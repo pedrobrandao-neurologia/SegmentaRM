@@ -4,6 +4,22 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [Não lançado]
+
+Documentos e ferramentas; nada muda no app.
+
+### Medido — equivalência com o SynthSeg 1.0 oficial (WP2, A9)
+- `docs/validacao/equivalencia_synthseg.md`, 24 exames públicos de 7 bases, por estrutura (viés,
+  limites de concordância, ICC, Dice, HD95). Volume em uso no app (3 maiores posteriores):
+  mediana do viés absoluto 2,10%; 16 de 31 estruturas acima de 2%; corno temporal −11,7% e
+  −11,0%; terceiro ventrículo −5,5%. Volume exato: mediana 0,25%; nenhuma estrutura acima de 2%
+  (maior: −1,15%, córtex cerebelar). Menor Dice médio por estrutura: 0,975 (pálido esquerdo).
+- O z do app não é afetado (normas e exame usam a mesma conta). A troca para o volume exato
+  segue prevista para a versão 2.0.0, junto com as normas refeitas.
+- Corrigido no script do lote: arquivos `.nii` sem compressão eram gravados com nome `.nii.gz` e
+  o SynthSeg oficial os recusava (3 exames, reprocessados).
+- Não executado: comparação com o FastSurfer oficial (sem Docker neste ambiente).
+
 ## [1.9.1] — 2026-11-29
 
 Nenhum número exibido pelo app muda nesta versão.

@@ -74,6 +74,9 @@ for ID in "${IDS[@]}"; do
   if [ "$ID" = "exemplo" ]; then IMG="$AQUI/example/t1_exemplo.nii.gz"; else
     IMG="$W/t1.nii.gz"; URL=$(url_de "$ID") || { falha "$ID" url "id ausente dos manifestos"; rm -rf "$W"; continue; }
     curl -fsSL --retry 3 --max-time 900 -o "$IMG" "$URL" || { falha "$ID" download "curl falhou ($URL)"; rm -rf "$W"; continue; }
+    # Algumas bases publicam .nii sem compressão: o SynthSeg oficial decide o formato pelo nome do
+    # arquivo, então o nome tem de dizer a verdade (os leitores do app decidem pelo conteúdo).
+    if [ "$(head -c 2 "$IMG" | od -An -tx1 | tr -d ' \n')" != "1f8b" ]; then mv "$IMG" "$W/t1.nii"; IMG="$W/t1.nii"; fi
   fi
   (cd "$EQ/SynthSeg" && medir "$W/oficial.json" "$PY" scripts/commands/SynthSeg_predict.py --i "$IMG" --o "$W/seg_of.nii.gz" --vol "$W/vol_of.csv" --v1 --cpu --threads "$THREADS" --crop "$CROP" > "$W/oficial.log" 2>&1)
   if [ ! -s "$W/seg_of.nii.gz" ] || [ ! -s "$W/vol_of.csv" ]; then

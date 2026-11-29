@@ -119,6 +119,38 @@ def tabela_ablacao(por_id):
     return '\n'.join(out)
 
 
+def resumo_da_tabela(tabela_md):
+    """Números-resumo de uma tabela por estrutura (a de tabela_principal), lidos das próprias linhas."""
+    lin = [[c.strip() for c in l.strip('|').split('|')] for l in tabela_md.split('\n') if l.startswith('|')][2:]
+    v = []
+    for c in lin:
+        try: v.append((c[0], float(c[2]), float(c[5].split()[0]), float(c[6]), float(c[7])))
+        except (ValueError, IndexError): continue
+    if not v: return None
+    pior = min(v, key=lambda x: -abs(x[1]))
+    return {'n': len(v), 'mediana': float(np.median([abs(x[1]) for x in v])), 'acima2': sum(abs(x[1]) > 2 for x in v), 'acima5': sum(abs(x[1]) > 5 for x in v),
+            'pior': (pior[0], pior[1]), 'icc_min': min(v, key=lambda x: x[2])[:3:2], 'dice_medio_min': min(v, key=lambda x: x[3])[::3], 'dice_min': min(v, key=lambda x: x[4])[::4]}
+
+
+def linha_resumo(nome, r):
+    return (f'- **{nome}**: mediana do \\|viés\\| por estrutura {r["mediana"]:.2f}%; {r["acima2"]} de {r["n"]} estruturas com \\|viés\\| acima de 2% e {r["acima5"]} acima de 5%; '
+            f'maior viés {r["pior"][1]:+.2f}% ({r["pior"][0]}); menor ICC(A,1) {r["icc_min"][1]:.3f} ({r["icc_min"][0]}).')
+
+
+def secao_falhas(arquivo, feitos):
+    """Falhas registradas pelo lote e se cada exame acabou com resultado."""
+    if not os.path.exists(arquivo): return []
+    fal = [json.loads(l) for l in open(arquivo) if l.strip()]
+    if not fal: return []
+    por_etapa = collections.Counter(x.get('etapa', '?') for x in fal)
+    ids = sorted({x['id'] for x in fal})
+    sem = [i for i in ids if i not in feitos]
+    return ['## Falhas do lote', '',
+            f'{len(fal)} falha(s) registrada(s) em `dados/equivalencia/falhas.jsonl`, em {len(ids)} exame(s): ' + '; '.join(f'{n} na etapa "{e}"' for e, n in sorted(por_etapa.items())) + '. '
+            + ('Todos esses exames foram reprocessados e têm resultado.' if not sem else f'Sem resultado até agora: {", ".join(sem)}.'), '',
+            'As falhas na etapa "oficial" vieram de arquivos `.nii` sem compressão gravados pelo script com nome `.nii.gz` (o SynthSeg oficial decide o formato pelo nome); o script foi corrigido e os exames, reprocessados. A falha de "download" foi de rede.' if 'oficial' in por_etapa else '', '']
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--entrada', default=os.path.join(RAIZ, 'dados/equivalencia/resultados.jsonl'))
@@ -148,6 +180,15 @@ def main():
         md += ['## Por estrutura: volume suave exato (registro por classes candidatas)', '',
                f'Mesma inferência, com o registro que preserva o que o pós-processamento oficial preserva (`docs/validacao/volume_suave_exato.md`). Exames com esse volume: {len(com_exato)}. Dice e HD95 são os mesmos da tabela acima (os rótulos duros não mudam).', '',
                tabela_principal(com_exato, 'vol_app_exato', 'app exato'), '']
+    r3 = resumo_da_tabela(tabela_principal(validos))
+    rex = resumo_da_tabela(tabela_principal(com_exato, 'vol_app_exato', 'app exato')) if com_exato else None
+    resumo = ['## Resumo', '']
+    if r3: resumo.append(linha_resumo('Volume suave em uso no app (3 maiores posteriores)', r3))
+    if rex: resumo.append(linha_resumo('Volume suave exato', rex))
+    if r3: resumo.append(f'- **Rótulos**: menor Dice médio por estrutura {r3["dice_medio_min"][1]:.4f} ({r3["dice_medio_min"][0]}); menor Dice num exame {r3["dice_min"][1]:.4f} ({r3["dice_min"][0]}).')
+    resumo += ['', 'O viés do volume em uso não afeta o z do app, porque as normas foram medidas com o mesmo volume; ele impede a comparação do volume absoluto com valores do SynthSeg oficial.', '']
+    i_res = md.index('## Por estrutura: volume suave das normas em uso (3 maiores posteriores por voxel)')
+    md[i_res:i_res] = resumo
     md += ['## Por exame', '', tabela_exames(validos), '']
     ab = tabela_ablacao({i: d for i, d in por_id.items() if not d.get(TILE_PRINCIPAL, {}).get('crop_truncou')})
     if ab: md += ['## Ablação do tamanho do bloco', '', ab]
@@ -158,6 +199,7 @@ def main():
            '- O volume rígido do app (contagem de voxels) é registrado nos dados; a comparação usa os volumes suaves.',
            '- Dice e HD95 usam a grade de saída do oficial e rótulos reamostrados por vizinho mais próximo a partir da grade da rede do app (ambas de 1 mm).',
            '- Os exames são de bancos públicos CC0 dos manifestos do projeto; não representam a população clínica.', '']
+    md += secao_falhas(os.path.join(os.path.dirname(os.path.abspath(a.entrada)), 'falhas.jsonl'), {l['id'] for l in principais})
     os.makedirs(os.path.dirname(os.path.abspath(a.saida)), exist_ok=True)
     open(a.saida, 'w').write('\n'.join(md))
     print('escrito', a.saida, 'exames', len(validos))
