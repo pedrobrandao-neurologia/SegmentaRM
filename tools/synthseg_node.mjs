@@ -75,8 +75,10 @@ export function lerNifti (arquivo) {
 const det3 = (G) => Math.abs(G[0][0] * (G[1][1] * G[2][2] - G[1][2] * G[2][1]) - G[0][1] * (G[1][0] * G[2][2] - G[1][2] * G[2][0]) + G[0][2] * (G[1][0] * G[2][1] - G[1][1] * G[2][0]))
 
 /** segmenta um arquivo → { soft, hard, voxGrid, dimsNat, nTiles } (mm³ por estrutura);
+ *  mapas = true devolve também seg (canal por voxel) e conf (posterior máxima, 0–255) na grade
+ *  conformada de 256³, para o QC da segmentação (lib/segqc.js);
  *  tile = 96 reproduz o app na variante "memória baixa" ou em GPUs com texturas de até 8192² */
-export async function segmentar (rede, arquivo, { tile = 128 } = {}) {
+export async function segmentar (rede, arquivo, { tile = 128, mapas = false } = {}) {
   const { tf, model, labels, runSynthSeg } = rede
   const nat = lerNifti(arquivo)
   const A = nat.affine
@@ -90,5 +92,5 @@ export async function segmentar (rede, arquivo, { tile = 128 } = {}) {
   const soft = {}; const hard = {}
   for (let k = 1; k < r.volumes.length; k++) if (labels[k]) soft[labels[k]] = r.volumes[k]
   for (let k = 1; k < 256; k++) if (cnt[k] && labels[k]) hard[labels[k]] = cnt[k] * det
-  return { soft, hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles }
+  return { soft, hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles, ...(mapas ? { seg: r.seg, conf: r.conf, dims: [256, 256, 256] } : {}) }
 }

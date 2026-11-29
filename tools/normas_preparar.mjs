@@ -24,20 +24,8 @@ const N = await import(path.join(RAIZ, 'lib/normative.js'))
 await N.loadNorms()
 const REC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/recentragem_synthseg.json'), 'utf8'))
 
-const H = ['Left', 'Right']
-const SUB = ['Thalamus', 'Caudate', 'Putamen', 'Pallidum', 'Hippocampus', 'Amygdala', 'Accumbens-area']
-const soma = (v, nomes) => nomes.reduce((a, k) => a + (v[k] || 0), 0)
-// mesmas definições do app (lib/stats.js) para o SynthSeg 1.0
-export const FENOTIPOS = {
-  CortexVol: v => soma(v, ['Left-Cerebral-Cortex', 'Right-Cerebral-Cortex']),
-  CerebralWhiteMatterVol: v => soma(v, ['Left-Cerebral-White-Matter', 'Right-Cerebral-White-Matter']),
-  SubCortGrayVol: v => soma(v, H.flatMap(h => [...SUB, 'VentralDC'].map(s => `${h}-${s}`))),
-  VentricleVol: v => soma(v, ['Left-Lateral-Ventricle', 'Right-Lateral-Ventricle', 'Left-Inf-Lat-Vent', 'Right-Inf-Lat-Vent', '3rd-Ventricle', '4th-Ventricle']),
-  TCV: v => soma(v, ['Left-Cerebral-Cortex', 'Right-Cerebral-Cortex', 'Left-Cerebral-White-Matter', 'Right-Cerebral-White-Matter']),
-  ...Object.fromEntries(H.flatMap(h => [...SUB, 'Inf-Lat-Vent', 'Lateral-Ventricle'].map(s => [`${h}-${s}`, v => v[`${h}-${s}`]]))),
-  CerebellumVol: v => soma(v, ['Left-Cerebellum-Cortex', 'Right-Cerebellum-Cortex', 'Left-Cerebellum-White-Matter', 'Right-Cerebellum-White-Matter']),
-  BrainStemVol: v => v['Brain-Stem']
-}
+import { FENOTIPOS } from './fenotipos.mjs'
+export { FENOTIPOS }
 
 // z do pipeline atual (com e sem a recentragem do DLBS), como no app
 function zAtual (v, idade, sexo) {

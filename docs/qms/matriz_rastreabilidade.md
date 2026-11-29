@@ -1,10 +1,10 @@
 # Matriz de rastreabilidade requisito → teste
 
 - **Propósito:** ligar cada requisito de `requisitos.md` aos testes que o verificam hoje, pelo nome exato no arquivo, e expor os requisitos sem teste.
-- **Data:** 29/11/2026 · **Versão do app:** 1.1.1 (`VERSION` em `app.js:25`).
+- **Data:** 29/11/2026 · **Versão do app:** 1.2.0 (`VERSION` em `lib/versao.js`; commit 87333e6).
 - Este documento não alega conformidade com IEC 62304 nem ISO 14971.
-- **Base:** código da versão 1.1.1 (29/11/2026). `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0.
-- Nomes copiados dos arquivos por busca (`grep`). Executado nesta sessão: só `npm test` (49 testes unitários, 49 passaram). Os testes de navegador e o golden **não foram executados** aqui; seus nomes vêm da leitura dos arquivos.
+- **Base:** código da versão 1.2.0 (29/11/2026). `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0.
+- Nomes copiados dos arquivos por busca (`grep`). Executado nesta sessão: só `npm test` (70 testes unitários, 70 passaram, 0 ignorados). Nomes dos testes unitários copiados de `grep -n "^test(" tests/unit/*.test.mjs`. Os testes de navegador e o golden **não foram executados** aqui; seus nomes vêm da leitura dos arquivos.
 
 ## Legenda dos testes
 
@@ -14,7 +14,8 @@
 | `estado` | `tests/browser/estado.mjs` | Playwright (Chromium) com inferência simulada (`?mockbet`, `workers-simulados.js`); nome = mensagem da asserção `R.ok` |
 | `layout` | `tests/browser/layout.mjs` | idem |
 | `golden/run` | `tests/golden/run.mjs` | roda o pipeline em 4 exames públicos e compara volume rígido e principal com `referencia/*.node.json` (tolerância 0,5%, sem justificativa registrada); é um script, sem asserções nomeadas |
-| `golden/motores` | `tests/golden/motores.mjs` | script de equivalência navegador × Node em um bloco; sem asserções nomeadas |
+| `golden/motores` | `tests/golden/motores.mjs` | script de equivalência navegador × Node em um bloco; com `--repeticoes N` repete o bloco; sem asserções nomeadas |
+| `golden/determinismo` | `tests/golden/determinismo.mjs` | script: N repetições do exame inteiro no motor Node; sai com código 1 se diferirem; sem asserções nomeadas |
 
 Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os arquivos gerados, não a acurácia da segmentação.
 
@@ -22,11 +23,11 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 
 | RS | Testes (arquivo › nome exato) | Observação |
 |---|---|---|
-| RS-001 | sem teste | nenhum teste procura chamada de rede externa |
-| RS-002 | sem teste | requisito não existe |
+| RS-001 | `unit/privacidade` › `código próprio sem endereços externos nem APIs de envio`; `unit/privacidade` › `todo fetch do código próprio usa caminho relativo`; `unit/privacidade` › `o service worker recusa pedidos externos e envios`; `estado` › `sem erros de página <detalhe>`; `layout` › `sem erros de página <detalhe>` | o texto exato da asserção de navegador é `sem erros de página ` seguido da lista de erros; ela falha se houver `pedido para fora do app: <url>` (`estado` e `layout`). Limites: o teste estático não varre `vendor/`, `brainchop/` nem `tools/`; o service worker é conferido por leitura do texto, não executado; `WebSocket` de worker não é coberto por CSP nem service worker |
+| RS-002 | `unit/privacidade` › `a página declara a política de segurança que impede conexões externas` | confere o texto da meta CSP no `index.html` (`default-src`, `connect-src`, `form-action`, `object-src`, sem endereço externo, sem `unsafe-inline` em `script-src`); não verifica que o navegador bloqueie de fato; workers não herdam a CSP-meta |
 | RS-003 | `unit/estatisticas` › `linha da coorte leva idade, sexo, protocolo e a marca de controle` | cobre o conteúdo da linha da coorte, não a gravação em `localStorage` |
-| RS-004 | sem teste | nenhum teste exercita o service worker |
-| RS-005 | sem teste | |
+| RS-004 | `unit/versao` › `todo módulo importado pelo app está no pré-cache do service worker` | só confere que os módulos importados estão na lista `SHELL`; nenhum teste executa o service worker nem abre o app offline |
+| RS-005 | `unit/versao` › `versão semântica e única`; `unit/versao` › `cache do service worker leva a versão do app e pré-carrega o módulo de versão`; `unit/versao` › `CHANGELOG registra a versão atual no topo` | confere `package.json`, o nome do cache em `sw.js` e o topo do `CHANGELOG.md` contra `VERSION`, e que `app.js` não redefine a versão; não confere o manifesto de hashes nem o `activate` que apaga o cache antigo |
 | RS-006 | sem teste | leitor DICOM próprio sem teste |
 | RS-007 | sem teste | os testes de navegador usam NIfTI sintético |
 | RS-008 | `estado` › `após carregar: só Segmentar habilitado`; `estado` › `reabrir o mesmo arquivo` | NIfTI sintético |
@@ -52,7 +53,7 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-028 | `unit/normas` › `CentileBrain em JS reproduz os quantis e o z do R/gamlss`; `unit/auditoria_normas` › `TCV = GMV + WMV (definição do BrainChart): componentes na mediana dão TCV ≈ 0`; `unit/auditoria_normas` › `BrainChart contra a CDF exata da GG no R: caudas até ±6 e idades pediátricas`; `unit/auditoria_normas` › `CentileBrain contra o R nas caudas (BCTo do putâmen incluído)` | |
 | RS-029 | `unit/normas` › `percentis sem falsa precisão nas caudas`; `unit/auditoria_normas` › `percentil no limite da tabela aparece como "< 0,1" / "> 99,9"` | |
 | RS-030 | `unit/normas` › `recentragem pelo método: desconta o desvio dos controles por idade e sexo; incerteza no intervalo`; `unit/referencias` › `recentragem fora do domínio: avisa em outro fabricante/campo; cala com o sítio calibrado`; `unit/referencias` › `recentragem embarcada foi ajustada com as normas embarcadas (SHA-256 confere)`; `layout` › `sem as normas próprias: z recentrado pelo método (nível A), com selo e opção visível` | |
-| RS-031 | `unit/normas` › `calibração de sítio: recupera um deslocamento simulado e respeita n mínimo`; `unit/normas` › `calibração guardada só vale para a mesma recentragem (coeficientes novos exigem recalcular)`; `unit/auditoria_normas` › `calibração do sítio separada por método (rede + convenção de volume)`; `unit/auditoria_normas` › `com calibração, a "mediana" mostrada é o volume de z final 0`; `unit/normas_proprias` › `calibração contra as normas próprias tem chave própria` | importação e exportação do JSON de calibração sem teste |
+| RS-031 | `unit/normas` › `calibração de sítio: recupera um deslocamento simulado e respeita n mínimo`; `unit/normas` › `calibração guardada só vale para a mesma recentragem (coeficientes novos exigem recalcular)`; `unit/auditoria_normas` › `calibração do sítio separada por método (rede + convenção de volume)`; `unit/auditoria_normas` › `com calibração, a "mediana" mostrada é o volume de z final 0`; `unit/normas_proprias` › `calibração contra as normas próprias tem chave própria`; `unit/proveniencia` › `calibração do sítio: hash do conteúdo, e importação recusa arquivo alterado` | a importação com recusa de arquivo alterado está no teste de `proveniencia`; a exportação do JSON de calibração e o botão de importação sem teste |
 | RS-032 | `unit/normas` › `intervalo de 90% do z: erro entre scanners sem calibração; ausente sem modelo de erro`; `layout` › `z com intervalo de 90% na tabela normativa`; `layout` › `JSON com intervalo de 90% e componentes da incerteza`; `layout` › `PDF: intervalo do z e z da assimetria (sem o corte fixo de 10%)` | testa a presença e a composição do IC; a adequação do erro de medida não é testada |
 | RS-033 | `unit/normas` › `multiplicidade: esperado m·P(\|Z\|>2) e Holm passo a passo`; `layout` › `multiplicidade explicada no painel`; `layout` › `JSON com proveniência e multiplicidade` | |
 | RS-034 | `unit/normas` › `sem z por lobo; proveniência e borda etária por família`; `unit/revisao_enxame` › `QC: idade na borda dispara com as normas SegmentaRM (década com poucos controles)`; `layout` › `selo de proveniência com borda etária e sítio não calibrado`; `unit/qc_pdf_manifesto` › `HOC e regras: hipocampo grande com corno temporal dilatado, fronteira SC/SB, desvios em bloco` | |
@@ -66,22 +67,27 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-042 | `unit/revisao_enxame` › `planilha larga: espessura da malha não sobrescreve a volumétrica de mesmo nome`; `unit/normas_proprias` › `normas próprias nos relatórios: CSV, planilha larga, JSON e PDF` | `lib/sav.js` (SPSS) sem teste |
 | RS-043 | `estado` › `exporta o conformado`; `estado` › `exporta o mapa de confiança`; `layout` › `ZIP sem malhas, talairach.xfm nem norm sintético`; `layout` › `botões de norm/talairach ocultos` | o conteúdo do NIfTI não é conferido |
 | RS-044 | sem teste | |
-| RS-045 | `unit/qc_pdf_manifesto` › `manifesto SHA-256 confere com os arquivos (rode tools/manifesto_sha256.mjs ao trocar pesos/normas)`; `unit/referencias` › `recentragem embarcada foi ajustada com as normas embarcadas (SHA-256 confere)`; `layout` › `JSON com SHA-256 dos pesos usados` | |
-| RS-046 | `layout` › `JSON com SHA-256 dos pesos usados`; `layout` › `JSON registra o bloco do SynthSeg`; `layout` › `JSON com parâmetros de aquisição`; `layout` › `PDF: como ler, selo, índice não validado e reprodutibilidade` | |
-| RS-047 | sem teste | planejado (A2) |
-| RS-048 | sem teste | em parte (A4): os workflows foram adicionados na v1.1.1; a execução no GitHub ainda não foi conferida; uma CI não é um teste de si mesma |
-| RS-049 | sem teste | planejado (A7) |
+| RS-045 | `unit/qc_pdf_manifesto` › `manifesto SHA-256 confere com os arquivos (rode tools/manifesto_sha256.mjs ao trocar pesos/normas)`; `unit/referencias` › `recentragem embarcada foi ajustada com as normas embarcadas (SHA-256 confere)`; `layout` › `JSON com SHA-256 dos pesos usados`; `unit/claims` › `o registro de claims está no manifesto de hashes` | |
+| RS-046 | `layout` › `JSON com SHA-256 dos pesos usados`; `layout` › `JSON registra o bloco do SynthSeg`; `layout` › `JSON com parâmetros de aquisição`; `layout` › `PDF: como ler, selo, índice não validado e reprodutibilidade`; `unit/proveniencia` › `calibração do sítio: hash do conteúdo, e importação recusa arquivo alterado` | a asserção do PDF só procura a palavra "Reprodutibilidade"; nenhum teste confere o hash completo, o motor ou `calibracaoSha256` no PDF ou no JSON |
+| RS-047 | `unit/proveniencia` › `sha256Hex confere com o SHA-256 do Node`; `unit/proveniencia` › `JSON canônico não depende da ordem das chaves`; `unit/proveniencia` › `calibração do sítio: hash do conteúdo, e importação recusa arquivo alterado`; `unit/proveniencia` › `descrição do motor de inferência`; `unit/bids` › `pacote BIDS-derivatives: árvore, nomes e sidecars` | testam o hash, o hash da calibração, `descreverExecucao`/`textoExecucao` com TensorFlow.js simulado e o sidecar de proveniência do BIDS; não há teste da mensagem dos workers, de `execucaoMeta` nem do texto "Motor da segmentação" no PDF; os workers simulados dos testes de navegador não são conferidos quanto ao motor |
+| RS-048 | sem teste | em parte (A4): os workflows `ci.yml` e `golden.yml` existem; informado pelo solicitante, não conferido por mim: no PR #36 os jobs "Testes unitários" e "Navegador" terminaram com sucesso e o golden estava em execução (resultado não verificado); uma CI não é um teste de si mesma |
+| RS-049 | sem teste | planejado (A7); os testes de `unit/claims` cobrem o registro (RS-053), não o uso dele na tela ou no relatório, que não existe |
 | RS-050 | sem teste | planejado (A18) |
+| RS-051 | `unit/bids` › `tabela longa: uma linha por estrutura × medida, com normativas só onde há norma`; `unit/bids` › `TSV: tabulação, n/a e nenhuma célula com tab ou quebra de linha`; `unit/bids` › `rótulo de sujeito só com letras e dígitos` | dados de entrada sintéticos; o botão "TSV longo" e a inclusão no `.zip` não têm teste de navegador |
+| RS-052 | `unit/bids` › `pacote BIDS-derivatives: árvore, nomes e sidecars`; `unit/bids` › `rótulo de sujeito só com letras e dígitos` | confere nomes, árvore e sidecars; não foi validado pelo bids-validator (não verificado); o botão "BIDS .zip" e `handleExport` sem teste de navegador |
+| RS-053 | `unit/claims` › `situação: validada só com os cinco critérios`; `unit/claims` › `registro: campos obrigatórios, ids únicos e chaves sem repetição`; `unit/claims` › `toda medida com norma própria tem claim`; `unit/claims` › `documentos de docs/claims em dia com o registro`; `unit/claims` › `o registro de claims está no manifesto de hashes` | cobre o registro e os documentos gerados; nenhum teste de uso na tela ou no relatório (não existe) |
+| RS-054 | `unit/proveniencia` › `calibração do sítio: hash do conteúdo, e importação recusa arquivo alterado`; `unit/proveniencia` › `JSON canônico não depende da ordem das chaves`; `unit/proveniencia` › `sha256Hex confere com o SHA-256 do Node` | o teste usa um `localStorage` simulado; a importação pelo botão e o `calibracaoSha256` no relatório não são testados |
+| RS-055 | só script: `golden/determinismo`; `golden/motores` (opção `--repeticoes`) | sem asserção nomeada e fora de `npm test` e do CI; resultado medido em 29/11/2026 e registrado em `docs/validacao/determinismo.md` (3 repetições idênticas no Node, no WebGL de 32 bits e na CPU do navegador); GPU física não medida |
 
 ## Resumo
 
 | Categoria | Quantidade | Requisitos |
 |---|---|---|
-| Com ao menos um teste automático nomeado | 36 | RS-003, 008 a 016, 018 a 025, 027 a 036, 038 a 043, 045, 046 (cobertura parcial em várias; ver coluna Observação) |
-| Só golden/script, sem asserção nomeada | 1 | RS-017 |
-| Sem teste | 13 | RS-001, 002, 004, 005, 006, 007, 026, 037, 044, 047, 048, 049, 050 |
-| **Total** | **50** | |
+| Com ao menos um teste automático nomeado | 45 | RS-001, 002, 003, 004, 005, 008 a 016, 018 a 025, 027 a 036, 038 a 043, 045, 046, 047, 051, 052, 053, 054 (cobertura parcial em várias; ver coluna Observação) |
+| Só script (golden), sem asserção nomeada | 2 | RS-017, RS-055 |
+| Sem teste | 8 | RS-006, 007, 026, 037, 044, 048, 049, 050 |
+| **Total** | **55** | |
 
-Dos 13 sem teste, 4 são planejados, em parte por workflow ainda não verificado ou inexistentes (RS-002, 047 a 050). Os demais 8 são requisitos implementados ou em parte sem verificação automática: RS-001 (privacidade), RS-004 e RS-005 (offline e cache), RS-006 e RS-007 (leitura de DICOM), RS-026 (VIC), RS-037 (nível de entrada) e RS-044 (aviso de uso).
+Dos 8 sem teste, 3 dependem de trabalho ainda planejado ou de CI (RS-048, 049, 050). Os outros 5 são requisitos implementados ou em parte sem verificação automática: RS-006 e RS-007 (leitura de DICOM), RS-026 (VIC), RS-037 (nível de entrada) e RS-044 (aviso de uso). Mudança desde a 1.1.1: RS-001, 002, 004, 005 e 047 passaram a ter teste; RS-051 a 055 são novos.
 
-Limites desta matriz: ter teste não significa que o requisito está verificado por inteiro (ver Observação); os testes de navegador usam inferência simulada; testes de navegador e golden não rodaram nesta sessão; os workflows de CI (`.github/workflows/`) estão na árvore de trabalho sem commit e não foram vistos executando.
+Limites desta matriz: ter teste não significa que o requisito está verificado por inteiro (ver Observação); os testes de navegador usam inferência simulada; testes de navegador e golden não rodaram nesta sessão; a execução dos workflows no GitHub é informação do solicitante (jobs "Testes unitários" e "Navegador" do PR #36 com sucesso), não conferida por mim, e o resultado do golden não foi verificado.
