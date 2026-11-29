@@ -46,3 +46,16 @@ test('campo magnético dos sítios: só o que o arquivo de normas informa', () =
   assert.doesNotMatch(t, /1,5 T/)
   assert.match(textoCamposDosSitios(null), /não informado/)
 })
+
+test('referência de assimetria e HOC: o relatório cita a que está em uso, não um sítio fixo', async () => {
+  const { textoRefMesmoMetodo } = await import('../../lib/report.js')
+  const fonte = ler('lib/report.js')
+  assert.ok(!/controles (saudáveis )?do DLBS/.test(fonte), 'texto fixo "controles do DLBS" no relatório')
+  assert.ok(!/fonteCurta \|\| 'DLBS'/.test(fonte))
+  for (const arq of ['referencia_mesmo_metodo.json', 'referencia_mesmo_metodo_ampliada.json']) {
+    const r = JSON.parse(ler('models/normative/' + arq))
+    const t = textoRefMesmoMetodo(r)
+    assert.ok(t.includes(`n = ${r.n}`) && t.includes(`${r.nSitios} sítios`) && t.includes(`${r.idadeFaixa[0]}–${r.idadeFaixa[1]} anos`), t)
+  }
+  assert.equal(textoRefMesmoMetodo(null), '')
+})
