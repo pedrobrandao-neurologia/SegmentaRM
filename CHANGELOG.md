@@ -35,6 +35,8 @@ Nenhum número exibido pelo app muda nesta versão.
   embarcados são do método do motor.
 - `docs/qms/limiares.md`: inventário dos 88 limiares em uso no app e da base de cada um.
 - `docs/roadmap/transicao_v2.md`: o que muda junto na versão 2.0.0.
+- `docs/guia_do_usuario.md`: guia curto para quem usa o app (passo a passo, como ler cada
+  número, quem está na norma, o que ainda não foi medido).
 
 ### Não executado
 - Acurácia contra rótulos manuais (item A12): as bases abertas com rótulo manual subcortical
