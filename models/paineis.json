@@ -1,0 +1,421 @@
+{
+ "versao": "1.0.0",
+ "atualizado": "2026-11-29",
+ "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
+ "paineis": [
+  {
+   "id": "cognicao_alzheimer",
+   "nome": "Cognição e doença de Alzheimer",
+   "documento": "docs/biomarcadores/cognicao_alzheimer.md",
+   "medidas": [
+    {
+     "chave": "Left-Hippocampus",
+     "papel": "A literatura mede o volume do hipocampo, manual pelo protocolo HarP ou automático, em comprometimento cognitivo leve e demência, e compara com a escala visual de atrofia temporal medial.",
+     "referencias": [
+      "10.1016/j.jalz.2014.05.1756",
+      "10.1016/j.jalz.2017.01.009",
+      "10.1016/j.neurobiolaging.2013.02.002",
+      "10.1371/journal.pone.0022506"
+     ]
+    },
+    {
+     "chave": "Right-Hippocampus",
+     "papel": "A literatura mede o volume do hipocampo, manual pelo protocolo HarP ou automático, em comprometimento cognitivo leve e demência, e compara com a escala visual de atrofia temporal medial.",
+     "referencias": [
+      "10.1016/j.jalz.2014.05.1756",
+      "10.1016/j.jalz.2017.01.009",
+      "10.1016/j.neurobiolaging.2013.02.002",
+      "10.1371/journal.pone.0022506"
+     ]
+    },
+    {
+     "chave": "Left-Inf-Lat-Vent",
+     "papel": "A literatura mede o corno temporal do ventrículo lateral, isolado e em razão com o hipocampo, e compara com a escala visual de atrofia temporal medial.",
+     "referencias": [
+      "10.1007/s00234-024-03280-8"
+     ]
+    },
+    {
+     "chave": "Right-Inf-Lat-Vent",
+     "papel": "A literatura mede o corno temporal do ventrículo lateral, isolado e em razão com o hipocampo, e compara com a escala visual de atrofia temporal medial.",
+     "referencias": [
+      "10.1007/s00234-024-03280-8"
+     ]
+    },
+    {
+     "chave": "HOC_E",
+     "papel": "A literatura relata a ocupação hipocampal de uma ferramenta comercial em clínica de memória, comparada com desempenho em teste de memória.",
+     "referencias": [
+      "10.1097/WNN.0000000000000390"
+     ]
+    },
+    {
+     "chave": "HOC_D",
+     "papel": "A literatura relata a ocupação hipocampal de uma ferramenta comercial em clínica de memória, comparada com desempenho em teste de memória.",
+     "referencias": [
+      "10.1097/WNN.0000000000000390"
+     ]
+    },
+    {
+     "chave": "Left-Lateral-Ventricle",
+     "papel": "A literatura inclui o volume do ventrículo lateral entre as medidas comparadas na predição de conversão a doença de Alzheimer em comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1016/j.neurobiolaging.2013.02.002"
+     ]
+    },
+    {
+     "chave": "Right-Lateral-Ventricle",
+     "papel": "A literatura inclui o volume do ventrículo lateral entre as medidas comparadas na predição de conversão a doença de Alzheimer em comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1016/j.neurobiolaging.2013.02.002"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Escala visual de atrofia temporal medial (Scheltens)",
+     "motivo": "O app não gera escala visual nem equivalente quantitativo mapeado para os graus da escala.",
+     "referencias": [
+      "10.1007/BF00868807"
+     ]
+    },
+    {
+     "nome": "Escala visual de atrofia posterior (Koedam)",
+     "motivo": "O app não gera escala visual nem agregado posterior definido com norma.",
+     "referencias": [
+      "10.1007/s00330-011-2205-4"
+     ]
+    },
+    {
+     "nome": "Escala de atrofia cortical global (GCA)",
+     "motivo": "O app não gera escala visual nem índice global equivalente com norma.",
+     "referencias": [
+      "10.1007/s00330-011-2205-4"
+     ]
+    },
+    {
+     "nome": "Córtex entorrinal e giro para-hipocampal",
+     "motivo": "O app tem parcelas corticais DKT, mas sem norma pelo mesmo método e sem erro de medida, e elas não entram neste painel.",
+     "referencias": []
+    }
+   ],
+   "limites": [
+    "O documento lê apenas resumos dos estudos citados.",
+    "Os estudos citados usam outros métodos de volumetria, como atlas em SPM, icobrain e NeuroQuant, e seus resultados não se transferem ao SynthSeg 1.0 do app.",
+    "A norma do app contém voluntários saudáveis de pesquisa e não contém pacientes nem aquisições clínicas de rotina.",
+    "O desfecho do estudo de ocupação hipocampal é comprometimento objetivo de memória e não a doença de Alzheimer.",
+    "O documento não encontrou a definição original da ocupação hipocampal na literatura.",
+    "A razão de Wittens e colegas usa corno temporal sobre hipocampo, e a ocupação hipocampal do app usa hipocampo sobre a soma dos dois.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "hpn",
+   "nome": "Hidrocefalia de pressão normal",
+   "documento": "docs/biomarcadores/hpn.md",
+   "medidas": [
+    {
+     "chave": "VentricleVol",
+     "papel": "A literatura compara o volume ventricular total, normalizado pelo volume intracraniano, entre respondedores e não respondedores ao teste de punção lombar e entre doença de Hakim e Alzheimer.",
+     "referencias": [
+      "10.1007/s00234-021-02782-z",
+      "10.1093/radadv/umae027"
+     ]
+    },
+    {
+     "chave": "Left-Lateral-Ventricle",
+     "papel": "A literatura inclui o volume ventricular lateral normalizado entre as medidas de um classificador automático de HPN a partir de T1.",
+     "referencias": [
+      "10.3174/ajnr.A8489"
+     ]
+    },
+    {
+     "chave": "Right-Lateral-Ventricle",
+     "papel": "A literatura inclui o volume ventricular lateral normalizado entre as medidas de um classificador automático de HPN a partir de T1.",
+     "referencias": [
+      "10.3174/ajnr.A8489"
+     ]
+    },
+    {
+     "chave": "vic",
+     "papel": "A literatura normaliza os volumes ventriculares pelo volume intracraniano total, aqui estimado no app por registro afim.",
+     "referencias": [
+      "10.1007/s00234-021-02782-z"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Índice de Evans",
+     "motivo": "O app não tem medida linear e a medida exige alinhamento ao plano AC-PC.",
+     "referencias": [
+      "10.2176/nmc.st.2020-0292",
+      "10.1007/s00330-020-07555-5",
+      "10.1016/j.neuri.2026.100275"
+     ]
+    },
+    {
+     "nome": "Ângulo calosal",
+     "motivo": "O app não tem medida angular e a medida exige alinhamento ao plano AC-PC e corte coronal pela comissura posterior.",
+     "referencias": [
+      "10.2176/nmc.st.2020-0292",
+      "10.1007/s00330-020-07555-5",
+      "10.1186/s12987-025-00750-w"
+     ]
+    },
+    {
+     "nome": "Índice de Evans no eixo z",
+     "motivo": "O app não tem medida linear nem reformatação coronal pela comissura anterior.",
+     "referencias": [
+      "10.3174/ajnr.A4440",
+      "10.1016/j.jns.2019.116581"
+     ]
+    },
+    {
+     "nome": "Razão cérebro/ventrículo",
+     "motivo": "O app não tem medida linear em corte coronal nos níveis das comissuras.",
+     "referencias": [
+      "10.2176/nmc.st.2020-0292"
+     ]
+    },
+    {
+     "nome": "DESH e índices de espaço subaracnoide",
+     "motivo": "O app não parcela o líquor extraventricular por compartimento.",
+     "referencias": [
+      "10.2176/nmc.st.2020-0292",
+      "10.1093/radadv/umae027"
+     ]
+    },
+    {
+     "nome": "Volume de líquor da convexidade parietal",
+     "motivo": "O app não parcela o líquor extraventricular por região.",
+     "referencias": [
+      "10.3174/ajnr.A4440"
+     ]
+    },
+    {
+     "nome": "Alterações periventriculares de substância branca",
+     "motivo": "O app não mede hiperintensidades de substância branca.",
+     "referencias": [
+      "10.1007/s00701-022-05402-8"
+     ]
+    }
+   ],
+   "limites": [
+    "O documento lê apenas resumos dos estudos citados, exceto as diretrizes japonesas e o ângulo calosal automatizado.",
+    "A literatura normaliza por volume intracraniano segmentado e o volume intracraniano do app é estimado por registro afim.",
+    "As medidas mais estudadas são o índice de Evans e o ângulo calosal, que o app não calcula.",
+    "O documento não encontrou dado sobre o app em HPN.",
+    "Os estudos de resposta à derivação não encontraram marcador consistente além do ângulo calosal.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "huntington",
+   "nome": "Doença de Huntington",
+   "documento": "docs/biomarcadores/huntington.md",
+   "medidas": [
+    {
+     "chave": "Left-Caudate",
+     "papel": "A literatura mede o volume do caudado em portadores pré-manifestos e manifestos, em corte transversal e como taxa de atrofia entre exames.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X",
+      "10.1016/S1474-4422(10)70276-3",
+      "10.1016/S1474-4422(11)70263-0",
+      "10.1136/jnnp.2010.208264",
+      "10.1002/ana.25709"
+     ]
+    },
+    {
+     "chave": "Right-Caudate",
+     "papel": "A literatura mede o volume do caudado em portadores pré-manifestos e manifestos, em corte transversal e como taxa de atrofia entre exames.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X",
+      "10.1016/S1474-4422(10)70276-3",
+      "10.1016/S1474-4422(11)70263-0",
+      "10.1136/jnnp.2010.208264",
+      "10.1002/ana.25709"
+     ]
+    },
+    {
+     "chave": "Left-Putamen",
+     "papel": "A literatura mede o volume do putâmen em portadores pré-manifestos e manifestos, em corte transversal e como variação em dois anos.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X",
+      "10.1136/jnnp.2010.208264",
+      "10.1002/ana.25709",
+      "10.1002/acn3.558"
+     ]
+    },
+    {
+     "chave": "Right-Putamen",
+     "papel": "A literatura mede o volume do putâmen em portadores pré-manifestos e manifestos, em corte transversal e como variação em dois anos.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X",
+      "10.1136/jnnp.2010.208264",
+      "10.1002/ana.25709",
+      "10.1002/acn3.558"
+     ]
+    },
+    {
+     "chave": "Left-Pallidum",
+     "papel": "A literatura inclui o globo pálido entre as regiões com atrofia precoce em modelos de progressão e em tamanhos de efeito na linha de base.",
+     "referencias": [
+      "10.1002/ana.25709",
+      "10.1212/NXG.0000000000000617"
+     ]
+    },
+    {
+     "chave": "Right-Pallidum",
+     "papel": "A literatura inclui o globo pálido entre as regiões com atrofia precoce em modelos de progressão e em tamanhos de efeito na linha de base.",
+     "referencias": [
+      "10.1002/ana.25709",
+      "10.1212/NXG.0000000000000617"
+     ]
+    },
+    {
+     "chave": "Left-Accumbens-area",
+     "papel": "A literatura inclui o núcleo accumbens entre as regiões com atrofia seletiva dos núcleos da base em três coortes.",
+     "referencias": [
+      "10.1093/braincomms/fcad214"
+     ]
+    },
+    {
+     "chave": "Right-Accumbens-area",
+     "papel": "A literatura inclui o núcleo accumbens entre as regiões com atrofia seletiva dos núcleos da base em três coortes.",
+     "referencias": [
+      "10.1093/braincomms/fcad214"
+     ]
+    },
+    {
+     "chave": "IA_Caudate",
+     "papel": "A literatura descreve assimetria hemisférica de volume do caudado, com atrofia predominante à esquerda, em estudo pós-morte.",
+     "referencias": []
+    },
+    {
+     "chave": "IA_Putamen",
+     "papel": "A literatura descreve assimetria hemisférica de volume do putâmen, com atrofia predominante à esquerda, em estudo pós-morte.",
+     "referencias": []
+    },
+    {
+     "chave": "vic",
+     "papel": "O estudo de linha de base do TRACK-HD expressa os volumes do estriado como porcentagem do volume intracraniano.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Taxa anualizada de atrofia",
+     "motivo": "O app mede um volume por exame e não tem modo longitudinal.",
+     "referencias": [
+      "10.1016/S1474-4422(10)70276-3",
+      "10.1016/S1474-4422(11)70263-0",
+      "10.1136/jnnp.2010.208264"
+     ]
+    },
+    {
+     "nome": "Volume do estriado (caudado mais putâmen)",
+     "motivo": "A soma não está entre as saídas do app.",
+     "referencias": [
+      "10.1016/S1474-4422(09)70170-X"
+     ]
+    },
+    {
+     "nome": "Volume da substância negra",
+     "motivo": "O app não segmenta a substância negra.",
+     "referencias": [
+      "10.1093/braincomms/fcad214"
+     ]
+    },
+    {
+     "nome": "Número de repetições CAG e escore de carga da doença",
+     "motivo": "Não são medidas de imagem e o app não tem campo para elas.",
+     "referencias": []
+    }
+   ],
+   "limites": [
+    "Os estudos usam outros pipelines de segmentação, como BRAINS e GIF, e o documento não encontrou dado de SynthSeg em Huntington.",
+    "Os estudos são coortes de pesquisa em 3 T com amostras sobrepostas entre TRACK-HD e PREDICT-HD.",
+    "Os números de TRACK-HD e PREDICT-HD vêm de pipelines diferentes e não são intercambiáveis com o SynthSeg do app.",
+    "Os dados por hemisfério vêm de estudo pós-morte com amostra pequena, e nenhum estudo in vivo lido separa os lados.",
+    "Controles também perdem volume ao longo do tempo no PREDICT-HD.",
+    "Os centis do putâmen no app ficaram fora do esperado em sítio não visto.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "epilepsia_temporal",
+   "nome": "Epilepsia do lobo temporal",
+   "documento": "docs/biomarcadores/epilepsia_temporal.md",
+   "medidas": [
+    {
+     "chave": "Left-Hippocampus",
+     "papel": "A literatura compara o volume do hipocampo de pacientes com esclerose hipocampal ou mesial temporal com o de controles, por segmentação manual e automática.",
+     "referencias": [
+      "10.3389/fneur.2021.613967",
+      "10.1016/j.neuroimage.2010.03.066",
+      "10.1111/j.1528-1167.2009.02243.x",
+      "10.1016/j.yebeh.2026.111035"
+     ]
+    },
+    {
+     "chave": "Right-Hippocampus",
+     "papel": "A literatura compara o volume do hipocampo de pacientes com esclerose hipocampal ou mesial temporal com o de controles, por segmentação manual e automática.",
+     "referencias": [
+      "10.3389/fneur.2021.613967",
+      "10.1016/j.neuroimage.2010.03.066",
+      "10.1111/j.1528-1167.2009.02243.x",
+      "10.1016/j.yebeh.2026.111035"
+     ]
+    },
+    {
+     "chave": "IA_Hippocampus",
+     "papel": "A literatura usa um índice de assimetria entre os hipocampos, com fórmula própria de cada estudo, para separar pacientes de controles e lateralizar.",
+     "referencias": [
+      "10.3389/fneur.2021.613967",
+      "10.1177/1971400917731301",
+      "10.1177/1971400917709627",
+      "10.3389/fneur.2022.812432"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Hipocampo ipsilateral e contralateral ao foco",
+     "motivo": "O app trabalha com esquerdo e direito e não tem campo para o lado do foco.",
+     "referencias": []
+    },
+    {
+     "nome": "Subcampos hipocampais",
+     "motivo": "O SynthSeg 1.0 gera um único rótulo por hipocampo.",
+     "referencias": []
+    },
+    {
+     "nome": "Índice de volume hipocampal",
+     "motivo": "O app não calcula esse índice com a fórmula usada no estudo.",
+     "referencias": [
+      "10.1177/1971400917731301"
+     ]
+    },
+    {
+     "nome": "Assimetria da razão superfície/volume do hipocampo",
+     "motivo": "O app não calcula medidas de superfície.",
+     "referencias": [
+      "10.3389/fneur.2022.812432"
+     ]
+    }
+   ],
+   "limites": [
+    "A evidência de acurácia vem de estudos pequenos, quase todos de sítio único.",
+    "Em três estudos o limiar de corte e o desempenho vêm da mesma amostra.",
+    "As fórmulas do índice de assimetria diferem entre estudos e da fórmula do app em porcentagem.",
+    "Nenhum estudo lido usa SynthSeg ou FastSurfer em esclerose hipocampal.",
+    "A norma do app não contém pacientes nem aquisições clínicas de rotina.",
+    "Os estudos medem a separação entre pacientes selecionados e controles saudáveis.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  }
+ ]
+}

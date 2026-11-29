@@ -344,6 +344,23 @@
         <p class="note" id="norm-sub-note" hidden></p>
       </section>
 
+      <section class="panel" id="contexto-panel" hidden>
+        <h3>Painel por contexto clínico</h3>
+        <div class="field">
+          <label for="painel-contexto">Contexto (escolha de quem usa; o app não sugere)</label>
+          <select id="painel-contexto"><option value="">Nenhum</option></select>
+        </div>
+        <div id="painel-corpo" hidden>
+          <div class="tablewrap" style="max-height:260px"><table id="painel-table"><thead></thead><tbody></tbody></table></div>
+          <details class="painel-det"><summary>A literatura também usa, e o app não calcula</summary><ul id="painel-faltam"></ul></details>
+          <details class="painel-det"><summary>Limites</summary><ul id="painel-limites"></ul></details>
+        </div>
+        <p class="note">Reúne as medidas que o app calcula e que a literatura revisada usa no contexto escolhido
+        (docs/biomarcadores). <b>Não é conclusão diagnóstica e não tem limiar.</b> z e percentis seguem as
+        regras do painel normativo; passe o cursor numa linha para ver o que a literatura mede com ela.
+        Com um contexto escolhido, o PDF ganha a página do painel.</p>
+      </section>
+
       <section class="panel">
         <h3>Assimetria — E contra D</h3>
         <div class="legend">

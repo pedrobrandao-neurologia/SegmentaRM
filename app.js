@@ -19,6 +19,7 @@ import { loadNorms, compareToNorms, formatPercentil, seloNorma } from './lib/nor
 import { VERSION } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
+import { carregarPaineis, definicaoDoPainel, montarPainel } from './lib/paineis.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
@@ -77,6 +78,8 @@ const state = {
   claims: null,        // registro de claims (models/claims.json): situação de cada medida
   modo: 'pesquisa',    // 'pesquisa' (todas as comparações, experimentais marcadas) | 'clinico' (só validadas)
   inspecao: null,      // registro da inspeção visual desta segmentação (lib/inspecao.js); reprovada → sem z
+  paineis: null,       // definições dos painéis por contexto clínico (models/paineis.json)
+  painelId: '',        // contexto escolhido por quem usa ('' = nenhum); o app não escolhe
   execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
   segBloco: null,      // { usado, pedido } — lado do bloco do SynthSeg (a recentragem foi medida com 128)
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
@@ -2251,6 +2254,37 @@ function registrarInspecao () {
   aposMudarInspecao()
 }
 
+// ---------- painel por contexto clínico (WP6) ----------
+// Reúne medidas já calculadas que a literatura revisada usa no contexto escolhido por quem usa
+// o app. Não classifica o exame e não tem limiar; o z segue o modo e o gate da inspeção.
+function painelAtual () {
+  const def = definicaoDoPainel(state.paineis, state.painelId)
+  if (!def || !state.stats) return null
+  return montarPainel(def, { norms: state.norms, stats: state.stats, hoc: state.hoc, assimetria: state.assimetria, icv: state.icv })
+}
+
+function renderPainel () {
+  const sec = $('contexto-panel')
+  if (!sec) return
+  sec.hidden = !state.stats || !state.paineis
+  const p = painelAtual()
+  $('painel-corpo').hidden = !p
+  if (!p) return
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+  const n = (v, d) => v == null ? '—' : v.toFixed(d).replace('.', ',')
+  $('painel-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Valor</th><th style="text-align:right">P</th><th style="text-align:right">z</th></tr>'
+  $('painel-table').querySelector('tbody').innerHTML = p.linhas.map(l => {
+    const ver = zVisivel(l.claim)
+    const dica = l.papel + (l.referencias.length ? ' DOI: ' + l.referencias.join('; ') : '')
+    return `<tr title="${esc(dica)}"><td>${esc(l.rotulo)}</td>` +
+      `<td class="num">${l.valor == null ? '—' : n(l.valor, l.unidade === 'cm³' ? 1 : 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
+      `<td class="num">${ver && l.percentil != null ? formatPercentil(l.percentil) : '—'}</td>` +
+      `<td class="num">${ver && l.z != null ? fmtZs(l.z) : '—'}</td></tr>`
+  }).join('')
+  $('painel-faltam').innerHTML = p.naoDisponiveis.map(x => `<li><b>${esc(x.nome)}</b>: ${esc(x.motivo)}</li>`).join('') || '<li>Nada listado.</li>'
+  $('painel-limites').innerHTML = p.limites.map(x => `<li>${esc(x)}</li>`).join('')
+}
+
 // ---------- comparação normativa (idade/sexo) ----------
 async function updateNorms () {
   const age = parseFloat($('age').value)
@@ -2328,6 +2362,7 @@ function renderAlertas () {
     : '<li class="al-ok">Nenhuma regra disparada.</li>') +
     (hocTxt ? `<li class="al-info">Ocupação hipocampal (HOC = hipocampo ÷ [hipocampo + corno temporal]): ${hocTxt} — ${hocRef ? 'z contra os controles das normas medidos com o mesmo SynthSeg, por idade' : 'descritiva (sem idade ou sem a referência do mesmo método)'}.</li>` : '')
   renderInspecao()
+  renderPainel()
 }
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
@@ -2382,6 +2417,7 @@ function fmtZs (z, d = 2) { return z == null || !isFinite(z) ? '—' : Math.abs(
 
 function renderNorms () {
   const n = state.norms
+  renderPainel()
   if (!n || !n.available) { $('norm-panel').hidden = true; return }
   $('norm-panel').hidden = false
   const thead = $('norm-table').querySelector('thead')
@@ -2591,6 +2627,8 @@ function metaNow () {
     modo: state.modo,
     claims: resumoDasClaims(),
     inspecaoVisual: state.inspecao || null,
+    painel: painelAtual(),
+    painelVersao: state.paineis ? state.paineis.versao : null,
     subject: $('subject').value || ($('stage-title').textContent || 'exame'),
     age: parseFloat($('age').value) || null,
     sex: $('sex').value || null,
@@ -3357,6 +3395,19 @@ async function main () {
   }
   carregarReferenciaDaAmostra()
   carregarRecentragem()
+  carregarPaineis().then(reg => {
+    state.paineis = reg
+    const sel = $('painel-contexto')
+    if (!reg || !sel) return
+    for (const p of reg.paineis) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.nome; sel.appendChild(o) }
+    sel.onchange = () => {
+      state.painelId = sel.value
+      const def = definicaoDoPainel(state.paineis, state.painelId)
+      log(def ? `Painel por contexto: ${def.nome} (reúne medidas; não é conclusão diagnóstica).` : 'Painel por contexto: nenhum.')
+      renderPainel()
+    }
+    renderPainel()
+  }).catch(() => {})
   carregarNormasProprias()
   log('SegmentaRM ' + VERSION + ' pronto. Nenhuma imagem sai do dispositivo.')
 }
