@@ -226,6 +226,16 @@
      "sha256": "4770a92cba6fb985b91e01077c03e242941a69336bd6181349ffcff4d9959ef1"
     }
    ]
+  },
+  "paineis": {
+   "descricao": "Painéis por contexto clínico: medidas reunidas a partir das revisões de literatura (sem limiar)",
+   "sha256": "db308432c1709fad63ef73c83e7e0c39eb5b076e8edd3f065603c11861696791",
+   "arquivos": [
+    {
+     "arquivo": "models/paineis.json",
+     "sha256": "19258decb4ee9607899acf16f2609f83f851cf0aac159dd9d938b554ecda83f8"
+    }
+   ]
   }
  }
 }

@@ -598,6 +598,24 @@ temporalpole, cujo tecido foi absorvido pelas regiões adjacentes sem partilha d
 parcelação DKT, as parcelas DK vizinhas saem **sem z** ("sem norma comparável"), em vez de
 um z inflado.
 
+### Painéis por contexto clínico
+
+No painel **Painel por contexto clínico**, quem usa o app escolhe um contexto: cognição e doença
+de Alzheimer, hidrocefalia de pressão normal, doença de Huntington ou epilepsia do lobo temporal.
+O app então reúne as medidas que já calcula e que a literatura revisada usa nesse contexto
+(`docs/biomarcadores/`), com valor, percentil e z, e mostra:
+
+- o que a literatura mede com cada medida, com os DOI;
+- o que a literatura usa e o app **não** calcula (índice de Evans, ângulo calosal, escalas
+  visuais, subcampos do hipocampo, taxa anualizada de atrofia etc.);
+- os limites da evidência.
+
+O painel **não classifica o exame, não tem limiar nem cor e não é conclusão diagnóstica**.
+Nenhuma das medidas tem validade clínica avaliada com o método do SegmentaRM. z e percentis
+seguem as mesmas regras do painel normativo (modo clínico e inspeção visual). Com um contexto
+escolhido, o PDF ganha a página do painel. As definições estão em `models/paineis.json`; um
+teste confere que cada DOI citado está na revisão correspondente.
+
 ### Convenções dos números exportados
 
 - **Volume principal:** com o SynthSeg, o **volume suave** (soma das posteriores na grade da
@@ -752,6 +770,7 @@ lib/calibracao.js · lib/protocolo.js   calibração do sítio (nível C) e fam�
 lib/qcrules.js · models/qc_rules.json  alertas de QC declarativos e alvos de captura
 lib/assimetria.js                      z da assimetria e da HOC contra controles do mesmo método
 lib/inspecao.js                        inspeção visual: cortes padronizados, registro, gate do z e kappa
+lib/paineis.js                         painéis por contexto clínico (reúne medidas; sem limiar)
 lib/stats.js · lib/labels.js           volumetria, lobos, assimetria, nomes em pt-BR
 lib/sav.js · lib/pdf.js · lib/report.js  SPSS, PDF e relatório
 lib/nifti-writer.js · lib/zip.js       NIfTI-1 e ZIP

@@ -26,7 +26,8 @@ const COMPONENTES = {
   referencia_mesmo_metodo_ampliada: { descricao: 'Assimetria e HOC por idade — idem, amostra ampliada (uso não comercial)', arquivos: ['models/normative/referencia_mesmo_metodo_ampliada.json'] },
   erro_medida: { descricao: 'Erro de medida teste-reteste por estrutura (intervalo de 90% do z)', arquivos: ['models/normative/erro_medida.json'] },
   regras_qc: { descricao: 'Regras declarativas de QC', arquivos: ['models/qc_rules.json'] },
-  claims: { descricao: 'Registro de claims: situação de cada medida (validada ou experimental)', arquivos: ['models/claims.json'] }
+  claims: { descricao: 'Registro de claims: situação de cada medida (validada ou experimental)', arquivos: ['models/claims.json'] },
+  paineis: { descricao: 'Painéis por contexto clínico: medidas reunidas a partir das revisões de literatura (sem limiar)', arquivos: ['models/paineis.json'] }
 }
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex')

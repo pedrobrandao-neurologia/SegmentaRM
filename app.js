@@ -2277,7 +2277,7 @@ function renderPainel () {
     const ver = zVisivel(l.claim)
     const dica = l.papel + (l.referencias.length ? ' DOI: ' + l.referencias.join('; ') : '')
     return `<tr title="${esc(dica)}"><td>${esc(l.rotulo)}</td>` +
-      `<td class="num">${l.valor == null ? '—' : n(l.valor, l.unidade === 'cm³' ? 1 : 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
+      `<td class="num">${l.valor == null ? '—' : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
       `<td class="num">${ver && l.percentil != null ? formatPercentil(l.percentil) : '—'}</td>` +
       `<td class="num">${ver && l.z != null ? fmtZs(l.z) : '—'}</td></tr>`
   }).join('')
@@ -2561,6 +2561,7 @@ function reprodutibilidadeMeta () {
   if ((state.assimetria || []).some(p => p.zIA != null)) add(referenciaAssimetria() && referenciaAssimetria().amostra === 'ampliada' ? 'referencia_mesmo_metodo_ampliada' : 'referencia_mesmo_metodo')
   if (state.regrasQC) add('regras_qc')
   if (state.claims) add('claims')
+  if (state.paineis && state.painelId) add('paineis')
   return {
     versaoApp: VERSION,
     manifestoGerado: state.manifesto ? state.manifesto.gerado : null,

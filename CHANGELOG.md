@@ -4,6 +4,35 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.7.0] — 2026-11-29
+
+### Adicionado — painéis por contexto clínico (WP6, primeiros quatro)
+- Painel **Painel por contexto clínico**: quem usa o app escolhe um contexto (cognição e doença
+  de Alzheimer, hidrocefalia de pressão normal, doença de Huntington ou epilepsia do lobo
+  temporal) e o app reúne as medidas que já calcula e que a literatura revisada usa nesse
+  contexto, com valor, percentil e z. Por padrão nenhum contexto está escolhido.
+- Para cada medida, o painel diz o que a literatura mede com ela e cita os DOI; lista também o
+  que a literatura usa e o app não calcula (por exemplo, índice de Evans e ângulo calosal) e os
+  limites da evidência.
+- Com um contexto escolhido, o PDF ganha a página "Painel: <contexto>" e o JSON e a
+  proveniência levam o painel (`painel_contexto`).
+- As definições ficam em `models/paineis.json` (versão 1.0.0, com SHA-256 no manifesto) e saem
+  só das revisões de `docs/biomarcadores/`: um teste confere que cada DOI citado está no
+  documento do painel.
+
+### O que o painel não faz
+- Não classifica o exame, não tem limiar nem cor, e não emite conclusão diagnóstica.
+- z e percentis seguem as regras já existentes: modo clínico só com claim validada; inspeção
+  visual reprovada retira o z. Nenhum cálculo mudou.
+
+### Não verificado
+- As revisões de literatura se baseiam, na maior parte, em resumos e não passaram por revisão de
+  especialista (atividade cancelada em 29/11/2026).
+- Nenhuma das medidas tem validade clínica avaliada com o método do SegmentaRM; o painel diz
+  isso na tela e no PDF.
+- Os estudos citados usam outros métodos de volumetria; seus resultados não se transferem aos
+  números do app.
+
 ## [1.6.1] — 2026-11-29
 
 Nenhum número exibido pelo app muda nesta versão.
