@@ -17,6 +17,10 @@
 //              VIC e metadados) em <pasta>/resultados_f<k>de<n>.jsonl. Esses arquivos são o
 //              registro DURÁVEL (versione-os): a retomada considera feito o que já está neles,
 //              mesmo numa máquina nova sem a pasta de saída. Falhas vão para <saída>/erros.jsonl.
+//   --qc:      mede também, em cada exame, o que o app mostra como QC: o índice de confiança
+//              interno por grupo tecidual (lib/segqc.js) e o nível de qualidade da entrada com o
+//              contraste tecidual (lib/quality.js). Usado no lote de teste-reteste e de QC.
+// Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
 // O download vai 3 exames à frente (curl, respeita o proxy do ambiente). Pode parar e retomar.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -29,6 +33,7 @@ const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2
 const PREVIOS = opt('--previos'); const T1LOCAL = opt('--t1')
 const [FK, FN] = (opt('--fatia') || '0/1').split('/').map(Number)
 const JSONL = opt('--jsonl')
+const QC = (() => { const i = args.indexOf('--qc'); if (i < 0) return false; args.splice(i, 1); return true })()
 const [MAN, RES] = args
 if (!MAN || !RES) { console.error('uso: node tools/normas_lote.mjs manifesto.json <saída> [--previos dir] [--t1 dir]'); process.exit(2) }
 fs.mkdirSync(RES, { recursive: true })
@@ -63,6 +68,8 @@ function obter (e) {
 globalThis.require = globalThis.require || (await import('node:module')).createRequire(import.meta.url)
 const { Niivue, NVImage } = await import(path.join(RAIZ, 'vendor/niivue.js'))
 const { carregaTemplate, estimaVIC } = await import(path.join(RAIZ, 'lib/icv.js'))
+const { computeSegQC } = QC ? await import(path.join(RAIZ, 'lib/segqc.js')) : {}
+const { assessQuality } = QC ? await import(path.join(RAIZ, 'lib/quality.js')) : {}
 const tpl = await carregaTemplate()
 const silencio = console.log
 async function medirVIC (arq) {
@@ -72,7 +79,13 @@ async function medirVIC (arq) {
     const v = await NVImage.new(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), path.basename(arq))
     const c = await Niivue.prototype.conform.call(Object.create(Niivue.prototype), v, false, true, false, false)
     const r = estimaVIC({ img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine, tpl })
-    return { vic: r.vic_mm3, vicAviso: r.aviso || null }
+    const saida = { vic: r.vic_mm3, vicAviso: r.aviso || null }
+    if (QC) {
+      // qualidade da entrada, como o app a avalia: na imagem bruta, com o voxel do cabeçalho
+      const q = assessQuality({ dims: v.hdr.dims.slice(1, 4), pixDims: v.hdr.pixDims.slice(1, 4) }, v.img, null)
+      saida.qualidade = { nivel: q.grade, pontos: q.score, voxel: q.voxel, anisotropia: q.aniso, cortes: q.nSlices, fov: q.fov, contraste: q.contrast ? { cjv: q.contrast.cjv, cnr: q.contrast.cnr, separacao: q.contrast.separation } : null }
+    }
+    return saida
   } finally { console.log = silencio }
 }
 
@@ -109,10 +122,18 @@ for (let i = 0; i < todo.length; i++) {
     if (prev && fs.existsSync(prev)) {
       const p = JSON.parse(fs.readFileSync(prev, 'utf8'))
       r = { soft: p.soft, hard: p.hard, voxGrid: p.voxGrid, dimsNat: p.dimsNat, nTiles: p.nTiles, reaproveitado: true }
-    } else r = await segmentar(rede, arq, { tile: 128 })
+    } else r = await segmentar(rede, arq, { tile: 128, mapas: QC })
+    let qc = null
+    if (QC && r.seg) {
+      const q = computeSegQC({ seg: r.seg, conf: r.conf, dims: r.dims, labelsMap: rede.labels, voxVol: 1 })
+      qc = { escoreMinimo: q.resumo.escoreMinimo, escoreMedio: q.resumo.escoreMedio, gruposEmAlerta: q.resumo.gruposEmAlerta, grupos: q.grupos.map(g => ({ grupo: g.grupo, voxels: g.voxels, confianca: g.confianca, coesao: g.coesao, simetria: g.simetria, escore: g.escore })) }
+    }
+    delete r.seg; delete r.conf; delete r.dims
     const vic = await medirVIC(arq)
-    const meta = { base: e.base, sujeito: e.sujeito, sitio: e.sitio, idade: e.idade, sexo: e.sexo, fabricante: e.fabricante, modelo: e.modelo, campo: e.campo }
-    const reg = { id: e.id, ...meta, ...r, ...vic, tile: 128, pesos: SHA_PESOS, s: (Date.now() - t0) / 1000 }
+    // campos próprios do manifesto (reteste: sessao, run, condicao, nota_qualidade…) vão junto
+    const { id: _id, url: _url, arquivo: _arq, bytes: _bytes, licenca: _lic, escala_nota: _esc, ...extras } = e
+    const meta = { ...extras, base: e.base, sujeito: e.sujeito, sitio: e.sitio, idade: e.idade, sexo: e.sexo, fabricante: e.fabricante, modelo: e.modelo, campo: e.campo }
+    const reg = { id: e.id, ...meta, ...r, ...vic, ...(qc ? { qc } : {}), tile: 128, pesos: SHA_PESOS, s: (Date.now() - t0) / 1000 }
     // escrita atômica: grava ao lado e renomeia
     const dest = path.join(RES, e.id + '.json')
     fs.writeFileSync(dest + '.tmp', JSON.stringify(reg)); fs.renameSync(dest + '.tmp', dest)

@@ -4,7 +4,7 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [1.2.0] — em preparação
+## [1.2.0] — 2026-11-29
 
 ### Acrescentado
 - Proveniência completa no relatório e no JSON: motor efetivo de cada rede (backend, precisão

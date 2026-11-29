@@ -8,7 +8,9 @@
 #   bash tools/normas_bloco.sh        # última linha: ESTADO: COMPLETO|CONTINUAR|SEM_PROGRESSO …
 set -u
 cd "$(dirname "$0")/.."
-MAN=dados/normas/manifesto.json; DUR=dados/normas
+# Outro lote (por exemplo o de teste-reteste): NORMAS_MANIFESTO, NORMAS_DADOS e NORMAS_OPCOES
+#   NORMAS_MANIFESTO=dados/reteste/manifesto.json NORMAS_DADOS=dados/reteste NORMAS_OPCOES=--qc bash tools/normas_bloco.sh
+MAN=${NORMAS_MANIFESTO:-dados/normas/manifesto.json}; DUR=${NORMAS_DADOS:-dados/normas}; OPC=${NORMAS_OPCOES:-}
 RES=${NORMAS_RES:-/tmp/normas_res}; LIM=${NORMAS_LIMITE:-6000}; TFN=${NORMAS_TFN:-/tmp/normas_tfn}
 mkdir -p "$RES"
 if [ ! -d "$TFN/node_modules/@tensorflow/tfjs-node" ]; then
@@ -25,7 +27,7 @@ console.log(m.filter(e=>f.has(e.id)).length+' '+m.length)"
 read -r ANTES TOTAL <<< "$(contar)"
 rm -f "$RES"/.t1/*.part 2>/dev/null
 for k in 0 1; do
-  timeout "$LIM" node tools/normas_lote.mjs "$MAN" "$RES" --jsonl "$DUR" --fatia $k/2 >> "$RES/lote$k.log" 2>&1 &
+  timeout "$LIM" node tools/normas_lote.mjs "$MAN" "$RES" --jsonl "$DUR" --fatia $k/2 $OPC >> "$RES/lote$k.log" 2>&1 &
 done
 wait
 read -r FEITOS TOTAL <<< "$(contar)"

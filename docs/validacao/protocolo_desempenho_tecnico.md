@@ -1,0 +1,111 @@
+# Protocolo de análise do desempenho técnico (WP2)
+
+Escrito em 29/11/2026, **antes** de processar os exames de teste-reteste. Define o que será
+medido e como, para que a análise não seja ajustada aos resultados. Mudanças posteriores
+entram numa seção "Desvios do protocolo", com a data e o motivo.
+
+## 1. Pergunta
+
+Quanto varia cada medida do SegmentaRM quando o mesmo adulto é examinado de novo, (a) na
+mesma sessão, (b) em outro dia no mesmo scanner e (c) em outro scanner? E quanto dessa
+variação o controle de qualidade do app detecta?
+
+## 2. Dados
+
+Bases abertas (CC0) verificadas em `docs/roadmap/bases_reteste.md`. O manifesto dos exames é
+gerado por `tools/reteste_selecao.py` e fica em `dados/reteste/manifesto.json`. Nenhuma base
+com termo de uso entra. O reescaneamento local foi cancelado (decisão de 29/11/2026): a
+repetibilidade **não** será medida no scanner do usuário.
+
+| Condição | Bases | O que varia entre os exames do mesmo sujeito |
+|---|---|---|
+| Mesma sessão | ds004332 (pares imóveis), MR-ART só para movimento | repetição da aquisição; reposicionamento não informado |
+| Outro dia, mesmo scanner | MSC (ds000224), Maclaren (ds000239), repetições do ON-Harmony | dia, posicionamento |
+| Outro scanner | ON-Harmony (ds004712), THP (ds000206), SPINS THP (ds003011), SDSU-TS (ds005664) | scanner, fabricante, protocolo |
+| Movimento e qualidade | MR-ART (ds004173), ds004332 | movimento deliberado; nota de especialista por exame |
+
+Limites conhecidos antes da análise: nenhuma base verificada compara 1,5 T com 3 T no mesmo
+adulto; a composição por idade é a de cada base (predomínio de adultos jovens a confirmar no
+manifesto).
+
+## 3. Processamento
+
+Cada exame passa pelo mesmo caminho das normas: `tools/normas_lote.mjs --qc` (SynthSeg 1.0 do
+app em Node, blocos de 128³ com sobreposição e espelhamento E/D, volume suave; VIC do app).
+Para cada exame ficam guardados os volumes, o VIC, o índice de confiança interno por grupo
+tecidual e o nível de qualidade da entrada com o contraste tecidual. A imagem é apagada depois
+de medida. Os pesos da rede são identificados pelo SHA-256 em cada registro.
+
+## 4. Medidas analisadas
+
+- Os 26 fenótipos com norma própria (globais, subcorticais E/D, cornos temporais, ventrículos
+  laterais, cerebelo, tronco, VIC).
+- Medidas derivadas: ocupação hipocampal (HOC) E/D e índice de assimetria (IA) de cada par.
+- Escala: logaritmo natural do volume para os volumes (a mesma das normas); escala original
+  para HOC e IA.
+
+## 5. Métricas (terminologia QIBA: Kessler et al. 2015; Raunig et al. 2015)
+
+Por medida e por condição:
+
+- **wSD**: desvio-padrão intrassujeito, raiz da variância residual de um modelo de efeitos
+  aleatórios com intercepto por sujeito (e por scanner, na condição "outro scanner").
+- **wCV**: coeficiente de variação intrassujeito. Para os volumes, `sqrt(exp(wSD²) − 1)` na
+  escala logarítmica; para HOC e IA, não se aplica (reportar o wSD).
+- **RC = 2,77 × wSD**, em % do volume (volumes) ou em unidades da medida (HOC, IA).
+- **ICC**: concordância absoluta, modelo de dois fatores com efeitos aleatórios, medida única,
+  ICC(A,1) na notação de McGraw e Wong, calculado dos componentes de variância:
+  σ²_sujeito / (σ²_sujeito + σ²_condição + σ²_resíduo). Interpretado pelo IC de 95% (Koo e Li
+  2016), não pelo ponto. Quando as repetições não têm rótulo comum entre os sujeitos (mesma
+  sessão, outro dia), o fator "condição" não existe e o modelo se reduz ao de um fator,
+  ICC(1). Os componentes saem dos estimadores de ANOVA de um fator para dados desbalanceados.
+- **Viés entre scanners**: efeito fixo ou aleatório de scanner, em % do volume, e a razão
+  entre o erro entre scanners e o do mesmo scanner.
+- **Erro em unidades de z**: wSD dividido pelo σ da norma na idade do sujeito, para ligar o
+  erro de medida ao intervalo do z.
+- Intervalos de 95% por bootstrap de **sujeitos** (2 000 reamostragens, semente fixa).
+
+O ICC depende da heterogeneidade da amostra: será reportado com a faixa etária e o DP entre
+sujeitos de cada base, e não será comparado entre bases sem essa ressalva.
+
+## 6. Regras fixadas antes de ver os dados
+
+1. Entram todos os exames processados sem erro. Exame com falha de processamento é contado e
+   listado, não descartado em silêncio.
+2. Nada é excluído por parecer discrepante. A análise principal usa os exames sem movimento
+   deliberado; os exames com movimento (MR-ART, ds004332) são analisados à parte.
+3. O VIC com aviso do registro fica fora da análise do VIC e é contado.
+4. Sujeito com um único exame válido numa condição não entra nessa condição.
+5. Cada base é analisada separadamente; a combinação entre bases, se feita, é por modelo com
+   efeito de base, e é marcada como secundária.
+6. Não há limiar de aceite pré-definido: não existe base, na literatura conferida até aqui,
+   para fixá-lo. Os resultados são reportados com seus intervalos e comparados com os valores
+   hoje usados em `models/normative/erro_medida.json`.
+
+## 7. QC (WP5)
+
+- Nota de especialista do MR-ART (1 boa, 2 média, 3 inutilizável) como referência.
+- Para cada índice automático (índice de confiança mínimo e médio, contraste tecidual, nível
+  de entrada): AUC para separar nota 3 das demais e nota 1 das demais, com IC de 95% por
+  bootstrap de sujeitos; sensibilidade e especificidade no corte hoje embarcado (0,65).
+- Um corte novo só é proposto se sair de um critério declarado (por exemplo, o ponto de
+  Youden) em metade dos sujeitos, e é testado na outra metade. A divisão é feita por sujeito,
+  com semente fixa, antes de olhar qualquer resultado.
+- Efeito do movimento no volume: diferença entre o exame com movimento e o exame padrão do
+  mesmo sujeito, por nota de qualidade.
+
+## 8. Uso dos resultados
+
+- `models/normative/erro_medida.json` passa a trazer o erro medido (mesmo scanner e entre
+  scanners), com a base, o n e o intervalo. Isso muda a largura do IC do z: versão nova do
+  app, novo hash e registro em `docs/validacao/`.
+- A mínima mudança detectável do modo longitudinal (MDC95 = 2,77 × SEM) usa o wSD da condição
+  "outro dia, mesmo scanner".
+- A tolerância do teste de referência no CI (hoje 0,5%, sem justificativa registrada) é
+  comparada com o menor RC medido; a regra de derivação é escolhida e registrada junto com
+  os resultados.
+
+## 9. O que este protocolo não cobre
+
+Acurácia contra referência manual, equivalência com as implementações oficiais e robustez a
+degradações sintéticas têm análise própria (itens A9, A11 e A12 do roteiro).
