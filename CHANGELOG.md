@@ -4,6 +4,36 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.6.1] — 2026-11-29
+
+Nenhum número exibido pelo app muda nesta versão.
+
+### Adicionado — motor e ferramentas (WP2, itens A9 e A15)
+- Motor do SynthSeg (`lib/synthseg-core.js`): opção de **volume suave exato**, que faz a mesma
+  conta do `--vol` do SynthSeg oficial guardando até 8 valores por voxel (registro por classes
+  candidatas). O app **não usa** essa opção ainda: segue com os 3 maiores posteriores por
+  voxel, que é como as normas foram medidas. Com a opção padrão, os volumes saem idênticos aos
+  de antes.
+- Por quê (`docs/validacao/volume_suave_exato.md`): contra o SynthSeg oficial, o volume suave
+  do app fica até 20% abaixo no corno temporal, por guardar só 3 posteriores por voxel. Com o
+  cálculo exato, a diferença no exame de exemplo é de no máximo 1,4%. O z não é afetado hoje,
+  porque norma e exame usam a mesma conta.
+- `tools/normas_lote.mjs --ambos`: grava os dois volumes na mesma inferência e medidas de
+  qualidade da imagem (SNR, CNR, CJV, EFC), para os lotes de teste-reteste, longitudinal e o
+  reprocessamento das normas.
+- `tools/equivalencia_*`: comparação com o SynthSeg 1.0 oficial (preparo do ambiente, seleção de
+  24 exames, lote, métricas, análise e ablação do número de posteriores).
+
+### Não executado
+- Teste de viabilidade do SynthSeg 2.0 (A15): os pesos oficiais não são alcançáveis deste
+  ambiente. Pelo critério escrito antes do teste, mantém-se o SynthSeg 1.0
+  (`docs/validacao/synthseg2_viabilidade.md`).
+
+### Não verificado
+- O volume exato só rodou no TensorFlow nativo (Node); no navegador (WebGL) ainda não.
+- As medidas de qualidade da imagem seguem definições usuais da literatura, mas não foram
+  conferidas contra o MRIQC.
+
 ## [1.6.0] — 2026-11-29
 
 ### Adicionado — inspeção visual da segmentação (WP5, itens A17 e parte do A18)

@@ -2,7 +2,9 @@
 // Equivalência SynthSeg do app × SynthSeg 1.0 oficial — lado do APP.
 // Roda o motor do app (lib/synthseg-core.js › runSynthSeg, o mesmo de tools/synthseg_node.mjs)
 // em UM exame e grava:
-//   <prefixo>.json         volumes suaves e rígidos por estrutura (mm³), blocos, tempo, memória
+//   <prefixo>.json         volumes suaves (soft = 3 maiores posteriores por voxel, o das normas em uso;
+//                          softExato = registro por classes candidatas, a conta do --vol oficial)
+//                          e rígidos por estrutura (mm³), blocos, tempo, memória
 //   <prefixo>_grade.nii.gz rótulos (canal 0–31) NA GRADE DA REDE (gridSeg + grid.affine, 1 mm RAS)
 //
 //   NODE_PATH=<pasta com node_modules do tfjs-node> node tools/equivalencia_synthseg.mjs \
@@ -29,14 +31,14 @@ const A = nat.affine
 const c = [0, 1, 2].map(r => A[r][0] * (nat.dims[0] - 1) / 2 + A[r][1] * (nat.dims[1] - 1) / 2 + A[r][2] * (nat.dims[2] - 1) / 2 + A[r][3])
 // mesma grade de saída conformada 256³ LIA que tools/synthseg_node.mjs › segmentar usa
 const C = [[-1, 0, 0, c[0] + 127.5], [0, 0, 1, c[1] - 127.5], [0, -1, 0, c[2] + 127.5], [0, 0, 0, 1]]
-const r = await runSynthSeg({ tf, model, img: null, dims: [256, 256, 256], affine: C, tile, overlap: 64, flip: true, native: nat })
+const r = await runSynthSeg({ tf, model, img: null, dims: [256, 256, 256], affine: C, tile, overlap: 64, flip: true, native: nat, volume: 'ambos' })
 const segundos = (Date.now() - t0) / 1000
 
 const cnt = new Float64Array(256)
 for (let i = 0; i < r.gridSeg.length; i++) cnt[r.gridSeg[i]]++
 const det = det3(r.grid.affine)
-const soft = {}; const hard = {}
-for (let k = 1; k < r.volumes.length; k++) if (labels[k]) soft[labels[k]] = r.volumes[k]
+const soft = {}; const softExato = {}; const hard = {}
+for (let k = 1; k < r.volumes.length; k++) if (labels[k]) { soft[labels[k]] = r.volumes[k]; softExato[labels[k]] = r.volumesExato[k] }
 for (let k = 1; k < 256; k++) if (cnt[k] && labels[k]) hard[labels[k]] = cnt[k] * det
 
 fs.mkdirSync(path.dirname(path.resolve(prefixo)), { recursive: true })
@@ -49,7 +51,7 @@ const saida = {
   entrada: path.basename(entrada), tile, overlap: 64, nTiles: r.nTiles, dimsNat: nat.dims,
   grade: { dims: gd, affine: r.grid.affine }, voxGrid: det,
   segundos, picoMemoriaMB: Math.round(ru.maxRSS / 1024),
-  soft, hard
+  soft, softExato, hard
 }
 fs.writeFileSync(prefixo + '.json', JSON.stringify(saida, null, 1) + '\n')
 console.log(`app: tile ${tile}, ${r.nTiles} blocos, ${segundos.toFixed(1)} s, pico ${saida.picoMemoriaMB} MB -> ${prefixo}.json`)

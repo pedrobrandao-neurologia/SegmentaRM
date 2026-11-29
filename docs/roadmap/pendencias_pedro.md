@@ -14,7 +14,9 @@ de cada cancelamento estão na seção 6 do plano.
 | DEC-11 | Caminho regulatório (se e quando buscar regularização na Anvisa). | D4. | O plano entrega só a análise de lacunas. |
 | 7 | Liberar no ambiente `www.nitrc.org` e `fcon_1000.projects.nitrc.org`. | Fabricante e campo de 21 sítios da norma; base SALD. | Sem isso, o campo desses sítios segue "não informado". |
 | 18 | GitHub Actions habilitado no repositório. | CI (A4). | Não verificado; confiro quando o workflow for enviado. |
-| DEC-2 | Trocar ou não o SynthSeg. | WP3, WP5, B2, B3. | Será decidida pelo critério escrito antes do teste A15. Se o teste indicar troca, trago os números antes de executar. |
+| DEC-2 | Trocar ou não o SynthSeg. | WP3, WP5, B2, B3. | Decidida em 29/11/2026 pelo critério escrito antes do teste (`docs/validacao/synthseg2_viabilidade.md`): **mantém-se o 1.0**, porque os pesos do 2.0 não puderam ser baixados daqui e nada pôde ser medido. Reabre se o endereço abaixo for liberado. |
+| DEC-12 | Volume suave exato. O app guarda só os 3 maiores posteriores por voxel e, por isso, mede volumes menores que os do SynthSeg oficial (até 20% no corno temporal; `docs/validacao/volume_suave_exato.md`). | WP2 (equivalência), B2, normas. | **Decidido no automático em 29/11/2026:** os lotes passam a gravar os dois volumes e, depois do reprocessamento único já aprovado (B2), as normas são refeitas com o volume exato e o app troca de método numa versão nova. Até lá o app não muda. Se preferir manter o método atual, basta dizer: a troca só acontece no fim do B2. |
+| 19 | Liberar no ambiente `liveuclac-my.sharepoint.com` (pesos oficiais do SynthSeg 2.0), ou fornecer os quatro arquivos `.h5`. | Teste de viabilidade do SynthSeg 2.0 (A15): VIC por segmentação e regressor de QC. | Opcional. Sem isso, o app segue com o SynthSeg 1.0. |
 
 ## 2. Respondidas em 29/11/2026
 
