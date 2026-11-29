@@ -2560,7 +2560,7 @@ async function makeExports () {
       // inspeção guiada: cortes pelas estruturas envolvidas nos alertas que pedem captura
       const alvos = alvosDeCaptura(state.alertasQC || [], state.stats)
       const imagens = alvos.length ? await capturarCortes(alvos) : []
-      return buildReport({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
+      return buildReport({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
     },
     niiSeg: async () => {
       const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'uint8', description: 'segmentarm ' + meta.model.slice(0, 40) }, state.seg)

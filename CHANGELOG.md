@@ -4,6 +4,24 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.4.0] — 2026-11-29
+
+### Acrescentado
+- Relatório: página **"Curvas de centil"** — para hipocampo, amígdala e corno temporal (E e D),
+  ventrículos, cérebro total e córtex, a curva da norma por idade (faixas P5–P95 e P25–P75,
+  mediana) com o ponto do exame e a barra do intervalo de 90% do z convertido em volume. Só
+  com as normas SegmentaRM; no modo clínico entram apenas medidas validadas. Fora da faixa de
+  idade da norma o ponto fica na borda (sem extrapolação).
+- Documentos sem execução de estudo: `docs/estudos/` (modelos de pré-registro, checklists
+  STARD 2015 e TRIPOD+AI com os itens conferidos na fonte, CLAIM 2024 só com a referência, e
+  um script de análise de acurácia com dados simulados) e
+  `docs/regulatorio/analise_de_lacunas.md` (sem alegar conformidade; nenhum texto oficial pôde
+  ser consultado deste ambiente).
+
+### Corrigido
+- Relatório: o título dos destaques normativos se sobrepunha ao texto à direita; a indicação
+  de medidas experimentais passou para a legenda do quadro.
+
 ## [1.3.1] — 2026-11-29
 
 ### Corrigido
