@@ -1,7 +1,7 @@
 // Cache offline: pré-carrega o casco do aplicativo; modelos, fontes e vendors
 // entram no cache na primeira utilização (cache-first).
 
-const CACHE = 'segmentarm-v33'
+const CACHE = 'segmentarm-v34'
 const SHELL = [
   './',
   './index.html',

@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-27",
+ "gerado": "2026-11-29",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -189,11 +189,11 @@
   },
   "regras_qc": {
    "descricao": "Regras declarativas de QC",
-   "sha256": "640b5971257ec028255bbb573dd18564d49e5349bca41262ee1dc8a016421bee",
+   "sha256": "9ee097347883ac2692cd204e7aded266e71e57ddc3331ff532af4abada3e748f",
    "arquivos": [
     {
      "arquivo": "models/qc_rules.json",
-     "sha256": "17ba5f15707402ae82c2cdf5066b154e94ca97c1dfa9dd7a243dccdf5f41011e"
+     "sha256": "2444b8c981b7046c015a3042b9e366537ddd51290e276e260c6d89b4680b9f49"
     }
    ]
   }

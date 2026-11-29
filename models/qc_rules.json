@@ -1,17 +1,17 @@
 {
-  "versao": "1.0.0",
+  "versao": "1.0.1",
   "descricao": "Regras declarativas de QC do SegmentaRM. Os limiares ficam aqui (editáveis); a lógica de cada tipo está em lib/qcrules.js. status 'provisório' = limiar escolhido por raciocínio anatômico/estatístico e ainda não calibrado em teste-reteste ou em controles do sítio.",
   "regras": [
     {
       "id": "z_extremo",
       "tipo": "z_extremo",
       "severidade": "alerta",
-      "titulo": "Desvio extremo — provável erro de segmentação",
+      "titulo": "Desvio extremo — conferir a segmentação",
       "params": {
         "zAbs": 4
       },
-      "mensagem": "{estrutura}: z {z}. Desvios dessa magnitude quase sempre indicam falha técnica (máscara, contraste fora do domínio, movimento).",
-      "recomendacao": "Inspecione a sobreposição antes de usar qualquer número deste exame.",
+      "mensagem": "{estrutura}: z {z}. Desvio acima do limite de verificação do QC.",
+      "recomendacao": "Inspecione a sobreposição antes de usar qualquer número deste exame; máscara, contraste fora do domínio e movimento estão entre as causas técnicas a excluir.",
       "capturas": [
         "estrutura"
       ],
@@ -22,14 +22,14 @@
       "id": "desvios_em_bloco",
       "tipo": "desvios_em_bloco",
       "severidade": "atencao",
-      "titulo": "Desvios em bloco — suspeite de viés de medida ou de sítio",
+      "titulo": "Desvios em bloco — conferir a medida e a calibração do sítio",
       "params": {
         "minObservados": 3,
         "fatorEsperado": 3,
         "fracMesmoSinal": 0.8
       },
       "mensagem": "{observados} de {m} medidas com |z| > 2 (por acaso, ~{esperado}); {pct}% no mesmo sentido.",
-      "recomendacao": "Desvios generalizados e concordantes são o padrão de diferença sistemática entre ferramentas (paciente × norma) ou de sítio não calibrado — calibre com controles do mesmo equipamento antes de interpretar estruturas isoladas.",
+      "recomendacao": "Antes de interpretar estruturas isoladas, confira a segmentação e calibre com controles do mesmo equipamento: uma diferença sistemática entre ferramentas (paciente × norma) ou um sítio não calibrado desloca todas as medidas no mesmo sentido.",
       "capturas": [],
       "status": "provisório",
       "fonte": "multiplicidade: m·P(|Z| > 2)"
@@ -45,7 +45,7 @@
         "idadeMin": 60
       },
       "mensagem": "Córtex z {zc} com substância branca z {zb} aos {idade} anos.",
-      "recomendacao": "Padrão típico de deslocamento da fronteira SC/SB (contraste da sequência, hipointensidades da SB rotuladas como cinzenta) e do viés de ferramenta: o córtex do SynthSeg é maior e a SB menor que no FreeSurfer. Confira a fronteira nos cortes abaixo.",
+      "recomendacao": "Confira a fronteira entre substância cinzenta e branca nos cortes abaixo. Nos controles do DLBS, o córtex do SynthSeg é maior e a substância branca menor que no FreeSurfer (docs/validacao/dlbs.md).",
       "capturas": [
         "cerebro"
       ],
@@ -63,7 +63,7 @@
         "zHocMax": -2
       },
       "mensagem": "{lado}: hipocampo z {z} com ocupação hipocampal (HOC) {hoc}.",
-      "recomendacao": "Combinação pouco coerente anatomicamente: suspeite de supersegmentação anterior (fronteira com a amígdala) ou de absorção de líquor pelo rótulo do hipocampo.",
+      "recomendacao": "Confira nos cortes a fronteira anterior do hipocampo (com a amígdala) e se o rótulo do hipocampo inclui líquor.",
       "capturas": [
         "hipocampo"
       ],
@@ -79,7 +79,7 @@
         "anos": 5
       },
       "mensagem": "{normas}: {criterio}.",
-      "recomendacao": "Na borda da distribuição a mediana e a dispersão da norma são instáveis — os z dessas famílias aparecem em cinza.",
+      "recomendacao": "Há poucos controles nessa faixa de idade; os z dessas famílias aparecem em cinza.",
       "capturas": [],
       "status": "validado",
       "fonte": "faixa de treino declarada por cada norma"
@@ -159,7 +159,7 @@
         "zAbs": 3
       },
       "mensagem": "{estruturas}.",
-      "recomendacao": "Assimetrias extremas com sinais opostos em estruturas vizinhas sugerem fronteira deslocada, não atrofia — confira nos cortes.",
+      "recomendacao": "Confira nos cortes a fronteira entre estruturas vizinhas, em especial quando as assimetrias têm sinais opostos.",
       "capturas": [
         "estrutura"
       ],

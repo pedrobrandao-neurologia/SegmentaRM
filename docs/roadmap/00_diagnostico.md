@@ -1,6 +1,6 @@
 # Diagnóstico do SegmentaRM frente ao plano de biomarcador quantitativo de imagem
 
-- **Situação:** aguardando a aprovação de Pedro. Nada foi implementado.
+- **Situação:** aprovado por Pedro em 29/11/2026. Retrato do código antes do início do plano.
 - **Base:** `main` em `1539c87` (PR #34), app v1.1.0, 29/11/2026.
 - **Como foi feito:** sete agentes leram o código por pacote de trabalho, sem editar nada. Os
   achados que sustentam decisões foram reconferidos por busca direta no código (seção 2 e
