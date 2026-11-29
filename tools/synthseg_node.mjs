@@ -80,11 +80,18 @@ const det3 = (G) => Math.abs(G[0][0] * (G[1][1] * G[2][2] - G[1][2] * G[2][1]) -
  * branca e córtex cerebrais, e EFC. Definições usuais da literatura de QC de RM (por exemplo,
  * Esteban et al. 2017); os valores não foram conferidos contra o MRIQC.
  */
+/** índice (código FreeSurfer) de um nome em labels, que pode ser array ou objeto {"código": "nome"} (labels.json) */
+function indiceDoRotulo (labels, nome) {
+  if (Array.isArray(labels)) return labels.indexOf(nome)
+  const k = Object.keys(labels).find((c) => labels[c] === nome)
+  return k === undefined ? -1 : Number(k)
+}
+
 export function medidasDeImagem (imagem, labels) {
   const junta = (nomes) => {
     let n = 0; let s = 0; let q = 0
     for (const nome of nomes) {
-      const r = imagem.rotulos[labels.indexOf(nome)]
+      const r = imagem.rotulos[indiceDoRotulo(labels, nome)]
       if (!r) continue
       n += r.n; s += r.media * r.n; q += r.dp * r.dp * (r.n - 1) + r.media * r.media * r.n
     }
