@@ -90,4 +90,9 @@ técnico (`docs/validacao/protocolo_desempenho_tecnico.md`), como análise explo
 
 ## 7. Desvios do protocolo
 
-Nenhum até 29/11/2026.
+1. **Defeito na conta, achado antes de qualquer resultado** (29/11/2026, 21:45 UTC). A função das
+   medidas falhava com a tabela real de rótulos (um mapa, não uma lista) e fazia todo exame dos
+   lotes terminar em erro. As definições da seção 1 não mudaram; a função passou a aceitar as
+   duas formas. Valores no exame público de exemplo, depois da correção: EFC 0,368; sinal ÷
+   variação 18,1 na substância branca e 6,9 no córtex; CNR 1,97; CJV 0,68. Esses cinco números
+   foram olhados para conferir que a conta roda; nenhum outro resultado foi visto.

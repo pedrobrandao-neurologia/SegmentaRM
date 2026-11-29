@@ -132,4 +132,17 @@ lote inicial foram descartados sem análise).
    pesa menos: os AUC são reportados todos, sem escolher o melhor depois.
 3. **Seção 8 (mínima mudança detectável).** A versão 1.8.0 do app já calcula a MDC95 com o erro
    de medida da literatura; os valores deste protocolo o substituem quando medidos.
-
+4. **O lote inicial não foi interrompido** (registrado em 29/11/2026, 21:45 UTC). A sessão
+   auxiliar do lote inicial, que mede só o volume dos 3 maiores posteriores, não atendeu aos dois
+   pedidos de parada e segue gravando no ramo `claude/reteste-lote` (104 exames até 21:30 UTC).
+   Esses exames **não entram na análise principal**, que usa o lote v2 (dois volumes). Uso
+   previsto: conferir que o lote v2 reproduz o mesmo volume nos mesmos exames (os dois rodam o
+   mesmo código, em máquinas diferentes).
+5. **Ensaio técnico dos scripts** (29/11/2026, 21:40 UTC). `tools/reteste_preparar.mjs`,
+   `tools/reteste_analise.R` (200 reamostragens) e `tools/reteste_relatorio.mjs` foram
+   executados sobre os 104 exames do lote inicial, só para conferir que rodam com dados reais
+   (código de saída e formato das tabelas). Nenhuma estimativa foi lida, registrada ou usada, e
+   os arquivos do ensaio ficaram fora do repositório. Antes disso os scripts só tinham rodado
+   com dados simulados.
+6. **Lote v2 relançado** (29/11/2026, 22:00 UTC). Os quatro lotes lançados em 29/11/2026 (teste-reteste v2, longitudinal e normas v2 às 19:48 UTC; robustez às 20:19 UTC) terminaram todo exame em erro e não gravaram nenhum resultado: a conta das medidas de qualidade da imagem falhava com a tabela real de rótulos. O defeito foi achado às 21:45 UTC, ao rodar o motor no exame de exemplo; corrigido e conferido de ponta a ponta com a ferramenta de lote num exame, com e sem degradação. Os lotes foram relançados às 22:00 UTC, com um primeiro bloco de 20 minutos para conferir cedo que gravam resultados. Nenhum resultado da
+   primeira tentativa existe; nada foi analisado.

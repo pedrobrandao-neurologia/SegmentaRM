@@ -74,3 +74,10 @@ A análise é feita para os dois volumes (o das normas em uso e o exato).
 - O corte espesso é simulado pela média de cortes de uma aquisição 3D; uma aquisição 2D real tem
   perfil de corte, intervalo entre cortes e contraste diferentes.
 - Os exames são de pesquisa, de adultos sem lesão conhecida.
+
+## Desvios do protocolo
+
+1. **Lote relançado** (29/11/2026, 22:00 UTC). A primeira tentativa (20:19 UTC) terminou todo
+   exame em erro por um defeito no motor dos lotes (medidas de qualidade da imagem com a tabela
+   real de rótulos) e não gravou nenhum resultado. Corrigido e conferido de ponta a ponta, com e
+   sem degradação, antes do relançamento. Nada foi analisado.

@@ -103,10 +103,21 @@ let motor
 if (NODE) {
   const { carregarSynthSeg, segmentar } = await import('../../tools/synthseg_node.mjs')
   const rede = await carregarSynthSeg()
+  let primeiro = true
   motor = {
     async rodar (arq) {
       const t0 = Date.now()
-      const r = await segmentar(rede, arq)
+      // O primeiro exame roda como os lotes (tools/normas_lote.mjs --ambos): dois volumes suaves e
+      // medidas de qualidade da imagem. Em 29/11/2026 esse caminho falhou em todo exame de quatro
+      // lotes sem que nenhum teste o exercitasse com a rede e a tabela de rótulos reais.
+      const comoLote = primeiro; primeiro = false
+      const r = await segmentar(rede, arq, comoLote ? { volume: 'ambos', imagem: true } : {})
+      if (comoLote) {
+        const iqmOk = !!r.iqm && ['efc', 'snrSB', 'snrCortex', 'cnr', 'cjv'].every(k => Number.isFinite(r.iqm[k]))
+        const exatoOk = !!r.softExato && Object.keys(r.softExato).length === Object.keys(r.soft).length && Object.values(r.softExato).every(v => v > 0)
+        if (!iqmOk || !exatoOk) throw new Error('caminho dos lotes (--ambos): ' + (!iqmOk ? 'medidas de qualidade da imagem ausentes ou não finitas' : 'volume exato ausente ou nulo'))
+        console.log(`  caminho dos lotes conferido: ${Object.keys(r.softExato).length} volumes exatos; EFC ${r.iqm.efc}, CNR ${r.iqm.cnr}, CJV ${r.iqm.cjv}`)
+      }
       return {
         modelo: 'SynthSeg 1.0 (núcleo do app em Node, TensorFlow nativo)', segKind: 'synthseg', volumeSuave: true,
         estruturas: Object.fromEntries(Object.keys(r.soft).map(k => [k, { principal: r.soft[k], rigido: r.hard[k] || 0, suave: r.soft[k], metodo: 'suave' }])),

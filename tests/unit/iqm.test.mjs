@@ -1,5 +1,6 @@
 // Medidas de qualidade da imagem (lib/iqm.js): contas, quantis e posição entre os controles.
 import test from 'node:test'
+import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { IQM_CHAVES, medidasDeImagem, quantil, posicaoNaReferencia, compararComControles } from '../../lib/iqm.js'
 import { medidasDeImagem as medidasDoMotor } from '../../tools/synthseg_node.mjs'
@@ -31,8 +32,27 @@ test('as contas seguem as definições escritas no módulo', () => {
   assert.ok(Math.abs(m.cjv - (dpSB + dpC) / 0.3) < 1e-3)
 })
 
-test('a conta do módulo é a mesma do motor em Node que os lotes usam', () => {
-  assert.deepEqual(medidasDeImagem(imagem, LABELS), medidasDoMotor(imagem, LABELS))
+test('o motor em Node dos lotes usa esta mesma função', () => {
+  assert.equal(medidasDoMotor, medidasDeImagem)
+})
+
+// Regressão: em 29/11/2026 quatro lotes falharam em todo exame porque a conta procurava o canal com
+// labels.indexOf, e a tabela real de rótulos (models/synthseg1/labels.json) é um mapa { canal: nome }.
+test('funciona com a tabela real de rótulos do SynthSeg (mapa canal → nome)', () => {
+  const reais = JSON.parse(fs.readFileSync(new URL('../../models/synthseg1/labels.json', import.meta.url), 'utf8'))
+  assert.ok(!Array.isArray(reais), 'a tabela real é um mapa')
+  const canal = (nome) => +Object.keys(reais).find(k => reais[k] === nome)
+  const rotulos = new Array(33).fill(null)
+  rotulos[canal('Left-Cerebral-White-Matter')] = { n: 1000, media: 0.80, dp: 0.05 }
+  rotulos[canal('Right-Cerebral-White-Matter')] = { n: 1000, media: 0.80, dp: 0.05 }
+  rotulos[canal('Left-Cerebral-Cortex')] = { n: 2000, media: 0.50, dp: 0.08 }
+  rotulos[canal('Right-Cerebral-Cortex')] = { n: 2000, media: 0.50, dp: 0.08 }
+  rotulos[canal('Left-Lateral-Ventricle')] = { n: 100, media: 0.10, dp: 0.02 }
+  const m = medidasDeImagem({ efc: 0.41234567, rotulos }, reais)
+  const esperado = medidasDeImagem(imagem, LABELS)
+  assert.deepEqual(m, esperado)
+  assert.ok(m.cnr > 0 && m.cjv > 0 && m.snrSB > 0)
+  assert.equal(medidasDeImagem({ efc: 0.4, rotulos }, null), null)
 })
 
 test('sem tecido, as medidas ficam nulas em vez de inventadas', () => {
