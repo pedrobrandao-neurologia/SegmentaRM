@@ -4,9 +4,15 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [Não lançado]
+## [1.9.2] — 2026-11-29
 
-Documentos e ferramentas; nada muda no app.
+Nenhum número exibido pelo app muda nesta versão.
+
+### Corrigido — painel por contexto
+- Quando uma medida do painel não existe no exame (modelo sem a estrutura, por exemplo), a linha
+  mostrava a chave técnica em inglês (`Left-Thalamus`, `SubCortGrayVol`). Passa a mostrar o nome
+  em português, na tela, no PDF e no JSON. Achado na conferência da página do PDF de um painel
+  novo.
 
 ### Medido — equivalência com o SynthSeg 1.0 oficial (WP2, A9)
 - `docs/validacao/equivalencia_synthseg.md`, 24 exames públicos de 7 bases, por estrutura (viés,

@@ -4,7 +4,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { montarPainel, definicaoDoPainel, chaveDaClaim, resumoDoPainel } from '../../lib/paineis.js'
+import { montarPainel, definicaoDoPainel, chaveDaClaim, resumoDoPainel, rotuloPadrao } from '../../lib/paineis.js'
 
 const texto = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
 const reg = JSON.parse(texto('models/paineis.json'))
@@ -129,4 +129,16 @@ test('exportações levam o painel escolhido (ou nulo)', () => {
   assert.equal(JSON.parse(statsToJSON(statsP, baseP)).painel_contexto, null)
   assert.deepEqual(proveniencia(meta).painel_contexto, { id: 'cognicao_alzheimer', nome: painelP.nome, versao_definicoes: reg.versao })
   assert.equal(proveniencia(baseP).painel_contexto, null)
+})
+
+test('medida ausente no exame aparece com nome em português, não com a chave técnica', () => {
+  for (const p of reg.paineis) {
+    const painel = montarPainel(p, {})
+    for (const l of painel.linhas) {
+      assert.equal(l.valor, null)
+      assert.ok(!/^(Left|Right)-|Vol$|^TCV$|^vic$|Caudate|Putamen|Hippocampus|Thalamus|Pallidum|Amygdala|Accumbens|Ventricle|Inf-Lat/.test(l.rotulo), `${p.id}: rótulo técnico "${l.rotulo}"`)
+    }
+  }
+  assert.equal(rotuloPadrao('Left-Thalamus'), 'Tálamo — esquerdo')
+  assert.equal(rotuloPadrao('SubCortGrayVol'), 'Cinzenta subcortical')
 })
