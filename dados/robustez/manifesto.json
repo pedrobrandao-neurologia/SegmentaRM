@@ -1,0 +1,4562 @@
+[
+ {
+  "id": "ds004173_sub-549056_acq-standard__base",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__ruido03",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__ruido06",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__ruido12",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__borrao10",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__borrao20",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__espesso3",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__espesso5",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__vies20",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-549056_acq-standard__vies40",
+  "exame": "ds004173_sub-549056_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-549056_acq-standard",
+  "sitio": "ds004173",
+  "idade": 25.05,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261129
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-549056/anat/sub-549056_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__base",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__ruido03",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__ruido06",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__ruido12",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__borrao10",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__borrao20",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__espesso3",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__espesso5",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__vies20",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1421_w1__vies40",
+  "exame": "ds004856_sub-1421_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1421_w1",
+  "sitio": "ds004856",
+  "idade": 44.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261130
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1421/ses-wave1/anat/sub-1421_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__base",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__ruido03",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__ruido06",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__ruido12",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__borrao10",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__borrao20",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__espesso3",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__espesso5",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__vies20",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON44262__vies40",
+  "exame": "ds005752_sub-ON44262",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON44262",
+  "sitio": "ds005752",
+  "idade": 51.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261131
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON44262/ses-01/anat/sub-ON44262_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__base",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__ruido03",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__ruido06",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__ruido12",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__borrao10",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__borrao20",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__espesso3",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__espesso5",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__vies20",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore__vies40",
+  "exame": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-15_acq-mpragepmcon_run-02_rec-wore",
+  "sitio": "ds004332",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261132
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-15/anat/sub-15_acq-mpragepmcon_rec-wore_run-02_T1w.nii"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__base",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__ruido03",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__ruido06",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__ruido12",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__borrao10",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__borrao20",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__espesso3",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__espesso5",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__vies20",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1169_w1__vies40",
+  "exame": "ds004856_sub-1169_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1169_w1",
+  "sitio": "ds004856",
+  "idade": 31.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261133
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1169/ses-wave1/anat/sub-1169_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__base",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__ruido03",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__ruido06",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__ruido12",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__borrao10",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__borrao20",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__espesso3",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__espesso5",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__vies20",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON65553__vies40",
+  "exame": "ds005752_sub-ON65553",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON65553",
+  "sitio": "ds005752",
+  "idade": 63.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261134
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON65553/ses-01/anat/sub-ON65553_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__base",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__ruido03",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__ruido06",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__ruido12",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__borrao10",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__borrao20",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__espesso3",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__espesso5",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__vies20",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore__vies40",
+  "exame": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-01_acq-mpragepmcon_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 21.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261135
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-01/anat/sub-01_acq-mpragepmcon_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__base",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__ruido03",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__ruido06",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__ruido12",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__borrao10",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__borrao20",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__espesso3",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__espesso5",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__vies20",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1797_w1__vies40",
+  "exame": "ds004856_sub-1797_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1797_w1",
+  "sitio": "ds004856",
+  "idade": 35.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261136
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1797/ses-wave1/anat/sub-1797_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__base",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__ruido03",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__ruido06",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__ruido12",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__borrao10",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__borrao20",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__espesso3",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__espesso5",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__vies20",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99620__vies40",
+  "exame": "ds005752_sub-ON99620",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99620",
+  "sitio": "ds005752",
+  "idade": 59.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261137
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99620/ses-01/anat/sub-ON99620_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__base",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__ruido03",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__ruido06",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__ruido12",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__borrao10",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__borrao20",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__espesso3",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__espesso5",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__vies20",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore__vies40",
+  "exame": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "base": "ds004332",
+  "sujeito": "ds004332_sub-06_acq-mpragepmcoff_run-03_rec-wore",
+  "sitio": "ds004332",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261138
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004332/sub-06/anat/sub-06_acq-mpragepmcoff_rec-wore_run-03_T1w.nii"
+ },
+ {
+  "id": "ds004856_sub-208_w1__base",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__ruido03",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__ruido06",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__ruido12",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__borrao10",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__borrao20",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__espesso3",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__espesso5",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__vies20",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-208_w1__vies40",
+  "exame": "ds004856_sub-208_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-208_w1",
+  "sitio": "ds004856",
+  "idade": 54.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261139
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-208/ses-wave1/anat/sub-208_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__base",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__ruido03",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__ruido06",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__ruido12",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__borrao10",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__borrao20",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__espesso3",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__espesso5",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__vies20",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-16745_ses-NOT4GEP001__vies40",
+  "exame": "ds004712_sub-16745_ses-NOT4GEP001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-16745_ses-NOT4GEP001",
+  "sitio": "ds004712",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "SIGNA Premier",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261140
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-16745/ses-NOT4GEP001/anat/sub-16745_ses-NOT4GEP001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__base",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__ruido03",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__ruido06",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__ruido12",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__borrao10",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__borrao20",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__espesso3",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__espesso5",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__vies20",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds004173_sub-152686_acq-standard__vies40",
+  "exame": "ds004173_sub-152686_acq-standard",
+  "base": "ds004173",
+  "sujeito": "ds004173_sub-152686_acq-standard",
+  "sitio": "ds004173",
+  "idade": 27.54,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261141
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004173/sub-152686/anat/sub-152686_acq-standard_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__base",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__ruido03",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__ruido06",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__ruido12",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__borrao10",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__borrao20",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__espesso3",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__espesso5",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__vies20",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1392__vies40",
+  "exame": "ds007522_sub-HML1392",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1392",
+  "sitio": "ds007522",
+  "idade": 57.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia Elition X",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261142
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1392/ses-01/anat/sub-HML1392_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__base",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__ruido03",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__ruido06",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__ruido12",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__borrao10",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__borrao20",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__espesso3",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__espesso5",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__vies20",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON99871__vies40",
+  "exame": "ds005752_sub-ON99871",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON99871",
+  "sitio": "ds005752",
+  "idade": 23.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261143
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON99871/ses-01/anat/sub-ON99871_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__base",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__ruido03",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__ruido06",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__ruido12",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__borrao10",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__borrao20",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__espesso3",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__espesso5",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__vies20",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-13192_ses-OXF1PRI005__vies40",
+  "exame": "ds004712_sub-13192_ses-OXF1PRI005",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-13192_ses-OXF1PRI005",
+  "sitio": "ds004712",
+  "idade": 47.0,
+  "sexo": "M",
+  "fabricante": "Siemens",
+  "modelo": "Prisma",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261144
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-13192/ses-OXF1PRI005/anat/sub-13192_ses-OXF1PRI005_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__base",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__ruido03",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__ruido06",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__ruido12",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__borrao10",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__borrao20",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__espesso3",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__espesso5",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__vies20",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-1882_w1__vies40",
+  "exame": "ds004856_sub-1882_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-1882_w1",
+  "sitio": "ds004856",
+  "idade": 86.0,
+  "sexo": "M",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261145
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-1882/ses-wave1/anat/sub-1882_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__base",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__ruido03",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__ruido06",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__ruido12",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__borrao10",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__borrao20",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__espesso3",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__espesso5",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__vies20",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON96522__vies40",
+  "exame": "ds005752_sub-ON96522",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON96522",
+  "sitio": "ds005752",
+  "idade": 18.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261146
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON96522/ses-01/anat/sub-ON96522_ses-01_acq-FSPGR_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__base",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__ruido03",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__ruido06",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__ruido12",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__borrao10",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__borrao20",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__espesso3",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__espesso5",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__vies20",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML0811__vies40",
+  "exame": "ds007522_sub-HML0811",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML0811",
+  "sitio": "ds007522",
+  "idade": 56.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Skyra",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261147
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML0811/ses-01/anat/sub-HML0811_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__base",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__ruido03",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__ruido06",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__ruido12",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__borrao10",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__borrao20",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__espesso3",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__espesso5",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__vies20",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds004856_sub-133_w1__vies40",
+  "exame": "ds004856_sub-133_w1",
+  "base": "ds004856",
+  "sujeito": "ds004856_sub-133_w1",
+  "sitio": "ds004856",
+  "idade": 22.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Achieva",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261148
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004856/sub-133/ses-wave1/anat/sub-133_ses-wave1_acq-MPRAGE_run-1_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__base",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__ruido03",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__ruido06",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__ruido12",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__borrao10",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__borrao20",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__espesso3",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__espesso5",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__vies20",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds000239_sub-01_run-08__vies40",
+  "exame": "ds000239_sub-01_run-08",
+  "base": "ds000239",
+  "sujeito": "ds000239_sub-01_run-08",
+  "sitio": "ds000239",
+  "idade": 26.0,
+  "sexo": "M",
+  "fabricante": "GE",
+  "modelo": "MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261149
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds000239/sub-01/anat/sub-01_run-08_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__base",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__ruido03",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__ruido06",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__ruido12",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__borrao10",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__borrao20",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__espesso3",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__espesso5",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__vies20",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds007522_sub-HML1262__vies40",
+  "exame": "ds007522_sub-HML1262",
+  "base": "ds007522",
+  "sujeito": "ds007522_sub-HML1262",
+  "sitio": "ds007522",
+  "idade": 75.0,
+  "sexo": "F",
+  "fabricante": "Siemens",
+  "modelo": "MAGNETOM Prisma Fit",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261150
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds007522/sub-HML1262/ses-01/anat/sub-HML1262_ses-01_rec-defaced_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__base",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__ruido03",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__ruido06",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__ruido12",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__borrao10",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__borrao20",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__espesso3",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__espesso5",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__vies20",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds004712_sub-12813_ses-NOT2ING001__vies40",
+  "exame": "ds004712_sub-12813_ses-NOT2ING001",
+  "base": "ds004712",
+  "sujeito": "ds004712_sub-12813_ses-NOT2ING001",
+  "sitio": "ds004712",
+  "idade": 24.0,
+  "sexo": "F",
+  "fabricante": "Philips",
+  "modelo": "Ingenia",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261151
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds004712/sub-12813/ses-NOT2ING001/anat/sub-12813_ses-NOT2ING001_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__base",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "base",
+  "degradacao": {
+   "tipo": "nenhuma",
+   "nivel": 0,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__ruido03",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido03",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.03,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__ruido06",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido06",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.06,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__ruido12",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "ruido12",
+  "degradacao": {
+   "tipo": "ruido",
+   "nivel": 0.12,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__borrao10",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao10",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 1.0,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__borrao20",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "borrao20",
+  "degradacao": {
+   "tipo": "borrao",
+   "nivel": 2.0,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__espesso3",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso3",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 3.0,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__espesso5",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "espesso5",
+  "degradacao": {
+   "tipo": "espesso",
+   "nivel": 5.0,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__vies20",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies20",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.2,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ },
+ {
+  "id": "ds005752_sub-ON04111__vies40",
+  "exame": "ds005752_sub-ON04111",
+  "base": "ds005752",
+  "sujeito": "ds005752_sub-ON04111",
+  "sitio": "ds005752",
+  "idade": 39.0,
+  "sexo": "F",
+  "fabricante": "GE",
+  "modelo": "DISCOVERY MR750",
+  "campo": 3,
+  "condicao": "vies40",
+  "degradacao": {
+   "tipo": "vies",
+   "nivel": 0.4,
+   "semente": 20261152
+  },
+  "url": "https://s3.amazonaws.com/openneuro.org/ds005752/sub-ON04111/ses-01/anat/sub-ON04111_ses-01_acq-MPRAGE_rec-SCIC_T1w.nii.gz"
+ }
+]

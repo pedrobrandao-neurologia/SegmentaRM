@@ -24,13 +24,17 @@
 //              em uso) e `softExato` (registro por classes candidatas, a conta do --vol oficial), e
 //              as medidas de qualidade da imagem (`iqm`). Com --ambos, só conta como feito o
 //              registro que já tem `softExato`.
+// Teste de robustez: uma entrada do manifesto com `degradacao: { tipo, nivel }` (tools/degradar.mjs)
+// tem a imagem degradada depois do download e antes de qualquer medida; o campo vai para o registro.
 // Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
 // O download vai 3 exames à frente (curl, respeita o proxy do ambiente). Pode parar e retomar.
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
-import { carregarSynthSeg, segmentar, RAIZ } from './synthseg_node.mjs'
+import { carregarSynthSeg, segmentar, lerNifti, RAIZ } from './synthseg_node.mjs'
+import { degradar } from './degradar.mjs'
+import { writeNifti } from '../lib/nifti-writer.js'
 
 const args = process.argv.slice(2)
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
@@ -121,8 +125,18 @@ for (let i = 0; i < todo.length; i++) {
   for (const f of todo.slice(i + 1, i + 4)) if (!(PREVIOS && fs.existsSync(path.join(PREVIOS, curto(f) + '.json')))) obter(f).catch(() => {})
   const t0 = Date.now()
   let arq = null; let local = false
+  let arqDeg = null; let original = null
   try {
     ({ arq, local } = await obter(e))
+    original = arq
+    if (e.degradacao && e.degradacao.tipo && e.degradacao.tipo !== 'nenhuma') {
+      // degrada a imagem baixada e mede a degradada; a original não é medida nesta entrada
+      const v = degradar(lerNifti(arq), e.degradacao)
+      const pix = [0, 1, 2].map(k => Math.hypot(v.affine[0][k], v.affine[1][k], v.affine[2][k]))
+      arqDeg = path.join(RES, e.id + '_degradado.nii')
+      fs.writeFileSync(arqDeg, Buffer.from(writeNifti({ dims: v.dims, pixDims: pix, affine: v.affine, datatype: 'float32', description: 'segmentarm degradado' }, v.data)))
+      arq = arqDeg
+    }
     const prev = PREVIOS && path.join(PREVIOS, curto(e) + '.json')
     let r
     if (prev && fs.existsSync(prev)) {
@@ -151,7 +165,8 @@ for (let i = 0; i < todo.length; i++) {
     erros.push(e.id)
     fs.appendFileSync(path.join(RES, 'erros.jsonl'), JSON.stringify({ id: e.id, erro: String(err.message).slice(0, 300), url: e.url || null }) + '\n')
   } finally {
-    if (arq && !local) { try { fs.unlinkSync(arq) } catch {} }
+    if (arqDeg) { try { fs.unlinkSync(arqDeg) } catch {} }
+    if (original && !local) { try { fs.unlinkSync(original) } catch {} }
     pendentes.delete(e.id)
   }
 }
