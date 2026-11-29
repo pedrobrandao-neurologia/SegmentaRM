@@ -11,6 +11,7 @@ import zlib from 'node:zlib'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
+import { medidasDeImagem } from '../lib/iqm.js'
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -80,32 +81,7 @@ const det3 = (G) => Math.abs(G[0][0] * (G[1][1] * G[2][2] - G[1][2] * G[2][1]) -
  * branca e córtex cerebrais, e EFC. Definições usuais da literatura de QC de RM (por exemplo,
  * Esteban et al. 2017); os valores não foram conferidos contra o MRIQC.
  */
-export function medidasDeImagem (imagem, labels) {
-  const junta = (nomes) => {
-    let n = 0; let s = 0; let q = 0
-    for (const nome of nomes) {
-      const r = imagem.rotulos[labels.indexOf(nome)]
-      if (!r) continue
-      n += r.n; s += r.media * r.n; q += r.dp * r.dp * (r.n - 1) + r.media * r.media * r.n
-    }
-    if (n < 2) return null
-    const media = s / n
-    return { n, media, dp: Math.sqrt(Math.max(0, (q - n * media * media) / (n - 1))) }
-  }
-  const sb = junta(['Left-Cerebral-White-Matter', 'Right-Cerebral-White-Matter'])
-  const sc = junta(['Left-Cerebral-Cortex', 'Right-Cerebral-Cortex'])
-  const lcr = junta(['Left-Lateral-Ventricle', 'Right-Lateral-Ventricle'])
-  const ok = sb && sc && sb.dp > 0 && sc.dp > 0 && sb.media !== sc.media
-  const a4 = (x) => x == null || !isFinite(x) ? null : +x.toFixed(4)
-  return {
-    efc: a4(imagem.efc),
-    snrSB: sb && sb.dp > 0 ? a4(sb.media / sb.dp) : null,
-    snrCortex: sc && sc.dp > 0 ? a4(sc.media / sc.dp) : null,
-    cnr: ok ? a4(Math.abs(sb.media - sc.media) / Math.sqrt(sb.dp * sb.dp + sc.dp * sc.dp)) : null,
-    cjv: ok ? a4((sb.dp + sc.dp) / Math.abs(sb.media - sc.media)) : null,
-    mediaSB: sb ? a4(sb.media) : null, mediaCortex: sc ? a4(sc.media) : null, mediaLCR: lcr ? a4(lcr.media) : null
-  }
-}
+export { medidasDeImagem }
 
 /** segmenta um arquivo → { soft, hard, voxGrid, dimsNat, nTiles } (mm³ por estrutura);
  *  mapas = true devolve também seg (canal por voxel) e conf (posterior máxima, 0–255) na grade
