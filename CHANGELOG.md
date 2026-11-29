@@ -4,6 +4,26 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [Não lançado]
+
+Documentos e ferramentas; nada muda no app.
+
+### Avaliado e não adotado — índice global de desvios (WP4, B5)
+- `tools/desvio_global.py` e `docs/validacao/desvio_global.md`: distância de Mahalanobis dos 22 z
+  que não se sobrepõem, avaliada nos 942 controles com menos de 80 anos, com o sítio deixado de
+  fora. Em 2 de 16 sítios com 20 controles ou mais, o IC 95% da fração acima do P95 dos outros
+  sítios não contém 5% (26,4% e 17,2%). O índice não entra no app; será reavaliado com as normas
+  refeitas.
+
+### Adicionado — preparo das medidas de qualidade da imagem (WP5, A19)
+- `lib/iqm.js`: as cinco contas (EFC, sinal ÷ variação na substância branca e no córtex, CNR,
+  CJV), quantis e posição de um exame entre os controles. Um teste confere que a conta é a
+  mesma do motor em Node que os lotes usam.
+- `docs/validacao/protocolo_qualidade_imagem.md`, escrito antes de qualquer resultado.
+- `tools/iqm_referencia.mjs` (referência nos controles) e `tools/iqm_analise.mjs` (resposta a
+  degradações sintéticas e a movimento real), testadas só com dados simulados.
+- Não medido: FBER e heterogeneidade de campo. Nada aparece no app até a referência existir.
+
 ## [1.9.0] — 2026-11-29
 
 Nenhum número exibido pelo app muda nesta versão.

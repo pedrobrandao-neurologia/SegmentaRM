@@ -1,6 +1,6 @@
 # SegmentaRM: guia rápido para quem usa
 
-Versão do app: 1.8.1 · 29/11/2026. Este guia resume o uso; os detalhes de método estão no
+Escrito para a versão 1.9.0 (29/11/2026). Este guia resume o uso; os detalhes de método estão no
 `README.md` e em `docs/validacao/`.
 
 **Antes de tudo:** o SegmentaRM é de uso em pesquisa e ensino. Não é dispositivo médico, não tem
@@ -60,7 +60,9 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 ## 5. Painel por contexto e comparação com exame anterior
 
 - O **painel por contexto** reúne medidas que a literatura usa num contexto (por exemplo,
-  hipocampo e corno temporal em queixa cognitiva). Ele organiza, não conclui: não tem limiar e
+  hipocampo e corno temporal em queixa cognitiva). Há oito contextos: cognição e Alzheimer,
+  hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e
+  afasias, parkinsonismos atípicos, esclerose múltipla e ataxias. Ele organiza, não conclui: não tem limiar e
   não classifica o exame. Também lista o que a literatura usa e o app não calcula.
 - A **comparação com exame anterior** mostra a variação de cada medida e a mínima mudança
   detectável (MDC95). Variação menor que a MDC95 não se distingue do erro de medida. O erro
