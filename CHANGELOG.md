@@ -4,6 +4,24 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.3.0] — 2026-11-29
+
+### Acrescentado
+- **Modos de exibição** das comparações normativas, no painel "Normativo": **pesquisa** (padrão)
+  mostra todas e marca como experimentais (`exp.`) as medidas que ainda não cumprem os cinco
+  critérios de validação; **clínico** mostra só as medidas com claim validada. Hoje nenhuma
+  medida é validada: no modo clínico, tela e relatório não exibem z nem percentis.
+- **Estado do controle de qualidade antes de qualquer número**, na capa do relatório e no
+  painel: nível da entrada, índice de confiança mínimo (não validado) e número de alertas.
+- Relatório: página "Comparação normativa" avisa quantas medidas são experimentais; a seção
+  de métodos descreve o modo e os cinco critérios.
+- Exportações: `modo_exibicao` e `claims` no JSON; coluna `situacao` (validada ou
+  experimental) nas medidas normativas do TSV longo.
+
+### Corrigido
+- Relatório: quando a capa não tinha espaço (ficha longa, vários avisos), o quadro de
+  destaques normativos era omitido sem aviso; agora vai para a página seguinte.
+
 ## [1.2.0] — 2026-11-29
 
 ### Acrescentado

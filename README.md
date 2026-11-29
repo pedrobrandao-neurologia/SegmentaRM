@@ -405,6 +405,20 @@ crânio). Erro individual típico de 3–4%: para grupos, prefira-o como covari�
 
 ## Comparação normativa (QC, não clínico)
 
+**Modos de exibição e medidas experimentais.** Cada medida tem uma claim em
+[`docs/claims/`](docs/claims/README.md), gerada do registro `models/claims.json`. Uma medida só
+é **validada** quando cumpre cinco critérios: claim documentada, repetibilidade medida com o
+próprio método, norma do mesmo método com os centis avaliados, gate de QC e rastreabilidade.
+Hoje nenhuma cumpre os cinco; todas são **experimentais**.
+
+- **Modo pesquisa** (padrão): mostra todas as comparações normativas e marca as experimentais
+  (`exp.` na tela; aviso no relatório).
+- **Modo clínico**: mostra só as medidas validadas. Enquanto não houver nenhuma, a tela e o
+  relatório não exibem z nem percentis; os volumes continuam disponíveis.
+
+O estado do controle de qualidade (nível da entrada, índice de confiança mínimo, alertas)
+aparece antes de qualquer número, no painel e na capa do relatório. O QC avisa e não bloqueia.
+
 Informando **idade e sexo** (lidos do DICOM quando há: a idade é calculada pela **data do
 exame**, não pela do processamento), os volumes são comparados com normas por idade e sexo.
 

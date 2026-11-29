@@ -17,6 +17,7 @@ import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotul
 import { fuseDKT } from './lib/dkt-fusion.js'
 import { loadNorms, compareToNorms, formatPercentil, seloNorma } from './lib/normative.js'
 import { VERSION } from './lib/versao.js'
+import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
@@ -71,6 +72,8 @@ const state = {
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
   normasPropriasPreferidas: false,
   normasPropriasAtivas: false,
+  claims: null,        // registro de claims (models/claims.json): situação de cada medida
+  modo: 'pesquisa',    // 'pesquisa' (todas as comparações, experimentais marcadas) | 'clinico' (só validadas)
   execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
   segBloco: null,      // { usado, pedido } — lado do bloco do SynthSeg (a recentragem foi medida com 128)
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
@@ -2276,8 +2279,33 @@ function renderNorms () {
   const sub = n.subcorticais || []
   const pv = n.proveniencia || {}
   const np = pv.segmentarm
-  const rows = [{ sep: np ? 'Globais — normas SegmentaRM (mesmo método)' : 'Globais — BrainChart', selo: seloNorma(np || pv.brainchart, pv) }, ...n.globals,
+  const todas = [{ sep: np ? 'Globais — normas SegmentaRM (mesmo método)' : 'Globais — BrainChart', selo: seloNorma(np || pv.brainchart, pv) }, ...n.globals,
     ...(sub.length ? [{ sep: np ? 'Subcorticais e ventrículos — normas SegmentaRM (por hemisfério)' : 'Subcorticais — CentileBrain (por hemisfério)', selo: seloNorma(np || pv.centilebrain, pv) }] : []), ...sub]
+  // estado do QC antes dos números
+  const qs = $('norm-qc-status')
+  if (qs) {
+    const rq = state.qc && state.qc.resumo
+    const al = state.alertasQC || []
+    qs.hidden = false
+    qs.textContent = `Controle de qualidade — entrada: ${state.quality ? 'nível ' + state.quality.grade : 'não avaliada'}; segmentação: ${rq ? `índice de confiança mínimo ${rq.escoreMinimo.toFixed(2).replace('.', ',')} (não validado), ${rq.gruposEmAlerta.length} grupo(s) abaixo do corte` : 'índice não calculado'}; alertas de QC: ${al.length}. O QC avisa e não bloqueia.`
+  }
+  // modo clínico: só as medidas com claim validada; modo pesquisa: todas, com as experimentais marcadas
+  const medidas = todas.filter(g => !g.sep)
+  const sit = (g) => situacao(state.claims, g.chave)
+  const visivel = (g) => state.modo !== 'clinico' || sit(g).status === 'validada'
+  const nExp = medidas.filter(g => sit(g).status !== 'validada').length
+  // linhas visíveis; o título de um grupo só entra se houver medida visível depois dele
+  const rows = []
+  for (let i = 0; i < todas.length; i++) {
+    const g = todas[i]
+    if (!g.sep) { if (visivel(g)) rows.push(g); continue }
+    let tem = false
+    for (let j = i + 1; j < todas.length && !todas[j].sep; j++) if (visivel(todas[j])) { tem = true; break }
+    if (tem) rows.push(g)
+  }
+  if (state.modo === 'clinico' && !medidas.some(visivel)) {
+    tbody.innerHTML = '<tr><td colspan="6" style="white-space:normal;color:var(--dim)">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>'
+  }
   for (const g of rows) {
     const tr = document.createElement('tr')
     if (g.sep) {
@@ -2293,7 +2321,9 @@ function renderNorms () {
     tr.title = [g.extrapolacao ? (g.recentrado && g.recentrado.foraDaFaixa ? 'idade fora da faixa em que a recentragem foi ajustada — z instável' : 'idade na borda/fora da faixa da norma — z instável') : '', g.holm ? 'significativo após correção de Holm (α 5%)' : '', g.preEspecificada ? 'estrutura pré-especificada' : '', g.calibrado ? `calibrado (n = ${g.calibrado.n})` : '', g.recentrado ? `z recentrado pelo método (controles do mesmo método ficam em z ${fmtZs(g.recentrado.desloc)} nesta idade; z sem recentragem ${fmtZs(g.zBruto)})` : '',
       g.nDecada != null && g.extrapolacao ? `poucos controles das normas próprias nesta década de idade (${g.nDecada} exames de ${g.sitiosDecada != null ? g.sitiosDecada : '?'} sítio(s)) — z instável` : '',
       inc ? 'IC 90%: ' + [inc.medida != null ? `medida ±${(1.645 * inc.medida).toFixed(2)} (${inc.entreScanners ? 'entre scanners' : 'mesmo scanner'}; ${inc.fonteMedida}${inc.aproximado ? ', aproximado' : ''})` : '', inc.sitio ? `sítio não calibrado ±${(1.645 * inc.sitio).toFixed(2)}` : '', inc.curva ? `curva ±${(1.645 * inc.curva).toFixed(2)}` : '', inc.recentragem ? `recentragem ±${(1.645 * inc.recentragem).toFixed(2)}` : '', inc.calibracao ? `calibração ±${(1.645 * inc.calibracao).toFixed(2)}` : ''].filter(Boolean).join(', ') : ''].filter(Boolean).join(' · ')
-    tr.innerHTML = `<td>${g.pt}${marca}</td>` +
+    const s = sit(g)
+    const tagExp = s.status !== 'validada' ? ` <span class="tag-exp" title="Medida experimental — ainda falta: ${s.faltam.map(k => NOME_CRITERIO[k] || k).join('; ')}">exp.</span>` : ''
+    tr.innerHTML = `<td>${g.pt}${marca}${tagExp}</td>` +
       `<td class="num">${(g.value / 1000).toFixed(1)}</td>` +
       `<td class="num" style="${cinza}">${formatPercentil(g.percentile)}</td>` +
       `<td class="num" style="${cinza}">${g.z != null ? fmtZs(g.z) : '—'}</td>` +
@@ -2311,6 +2341,7 @@ function renderNorms () {
         partes.push(`Desvios em bloco (${Math.round(100 * (m.fracPositivos > 0.5 ? m.fracPositivos : 1 - m.fracPositivos))}% no mesmo sentido): confira a segmentação e a calibração do sítio antes de interpretar estruturas isoladas.`)
       }
     }
+    if (nExp) partes.push(`${nExp} de ${medidas.length} medidas são experimentais (exp.): ainda não cumprem os cinco critérios de validação; o z serve a pesquisa e controle de qualidade.`)
     if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles. Parcelas corticais continuam no BrainChart.`)
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
     note.hidden = false
@@ -2378,6 +2409,7 @@ function reprodutibilidadeMeta () {
   }
   if ((state.assimetria || []).some(p => p.zIA != null)) add('referencia_mesmo_metodo')
   if (state.regrasQC) add('regras_qc')
+  if (state.claims) add('claims')
   return {
     versaoApp: VERSION,
     manifestoGerado: state.manifesto ? state.manifesto.gerado : null,
@@ -2389,6 +2421,16 @@ function reprodutibilidadeMeta () {
     nota: usados.length ? null : 'manifesto de hashes indisponível nesta sessão'
   }
 }
+
+// resumo do registro de claims para as exportações: situação por chave de medida
+function resumoDasClaims () {
+  const r = state.claims
+  if (!r || !r.medidas) return null
+  const porChave = {}
+  for (const m of r.medidas) for (const k of m.chaves || []) porChave[k] = statusDaMedida(m)
+  return { versao: r.versao, total: r.medidas.length, validadas: r.medidas.filter(m => statusDaMedida(m) === 'validada').length, porChave }
+}
+const NOME_CRITERIO = { claim: 'claim documentada', desempenhoTecnico: 'repetibilidade medida', normaMesmoMetodo: 'centis da norma avaliados', gateQC: 'gate de QC', rastreavel: 'rastreabilidade' }
 
 // motor efetivo de cada rede (informado pelo worker) e o ambiente em que o app rodou
 function execucaoMeta () {
@@ -2424,6 +2466,8 @@ function metaNow () {
     aquisicao: aquisicaoMeta(),
     protocolo: state.protocolo || null,
     reprodutibilidade: reprodutibilidadeMeta(),
+    modo: state.modo,
+    claims: resumoDasClaims(),
     subject: $('subject').value || ($('stage-title').textContent || 'exame'),
     age: parseFloat($('age').value) || null,
     sex: $('sex').value || null,
@@ -2514,7 +2558,7 @@ async function makeExports () {
       // inspeção guiada: cortes pelas estruturas envolvidas nos alertas que pedem captura
       const alvos = alvosDeCaptura(state.alertasQC || [], state.stats)
       const imagens = alvos.length ? await capturarCortes(alvos) : []
-      return buildReport({ stats: state.stats, meta: { ...meta, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
+      return buildReport({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
     },
     niiSeg: async () => {
       const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'uint8', description: 'segmentarm ' + meta.model.slice(0, 40) }, state.seg)
@@ -3163,6 +3207,18 @@ async function main () {
   // SHA-256 dos pesos e normas (tools/manifesto_sha256.mjs) — citados no laudo e no JSON
   fetch('./models/manifest-sha256.json').then(r => r.ok ? r.json() : null).then(m => { state.manifesto = m }).catch(() => {})
   fetch('./models/qc_rules.json').then(r => r.ok ? r.json() : null).then(m => { state.regrasQC = m }).catch(() => {})
+  // registro de claims e modo de exibição (pesquisa | clínico)
+  fetch('./models/claims.json').then(r => r.ok ? r.json() : null).then(m => { state.claims = m; if (state.norms) renderNorms() }).catch(() => {})
+  try { if (localStorage.getItem('segmentarm_modo') === 'clinico') state.modo = 'clinico' } catch { /* modo privado */ }
+  if ($('modo-exibicao')) {
+    $('modo-exibicao').value = state.modo
+    $('modo-exibicao').onchange = () => {
+      state.modo = $('modo-exibicao').value === 'clinico' ? 'clinico' : 'pesquisa'
+      try { localStorage.setItem('segmentarm_modo', state.modo) } catch { /* modo privado */ }
+      log(state.modo === 'clinico' ? 'Modo clínico: só medidas com claim validada.' : 'Modo pesquisa: todas as comparações, com as experimentais marcadas.')
+      renderNorms()
+    }
+  }
   carregarAssimetria().then(() => { if (state.stats) atualizarAlertas() })
   carregarRecentragem()
   carregarNormasProprias()
