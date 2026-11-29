@@ -1,5 +1,7 @@
 # Cognição e doença de Alzheimer: revisão de literatura prévia ao módulo
 
+> **Atualização (versão 1.5.0 do app, 29/11/2026).** Este documento foi escrito com a versão 1.4.0. Onde ele diz que a assimetria (IA) ou a ocupação hipocampal (HOC) do app usam referência de sítio único (DLBS, n = 201), vale desde a 1.5.0 a referência multissítio: todos os controles das normas, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`). O restante do texto não foi alterado.
+
 ## 0. Cabeçalho
 
 - **Data:** 29/11/2026.

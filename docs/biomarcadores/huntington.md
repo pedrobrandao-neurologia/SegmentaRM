@@ -1,5 +1,7 @@
 # Doença de Huntington: volume do caudado e do putâmen
 
+> **Atualização (versão 1.5.0 do app, 29/11/2026).** Este documento foi escrito com a versão 1.4.0. Onde ele diz que a assimetria (IA) ou a ocupação hipocampal (HOC) do app usam referência de sítio único (DLBS, n = 201), vale desde a 1.5.0 a referência multissítio: todos os controles das normas, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`). O restante do texto não foi alterado.
+
 Data: 29/11/2026. **Não revisado por especialista.** Revisão de literatura que precede a implementação do módulo 6 do WP6 (`docs/roadmap/00_diagnostico.md`). Não é recomendação clínica nem conclusão diagnóstica. O contexto de uso descrito na seção 5 é **proposto**, não validado para este app.
 
 **Como a busca foi feita.** Ferramenta: PubMed (servidor MCP), sessão de 29/11/2026. Termos: "Huntington caudate putamen volume TRACK-HD longitudinal atrophy"; "PREDICT-HD striatal volume premanifest Huntington"; "TRACK-HD Tabrizi"; "Huntington disease caudate putamen volume MRI"; "Aylward striatal volume PREDICT-HD longitudinal change"; "TRACK-HD 12-month OR 24-month ... caudate"; título do artigo de linha de base do TRACK-HD. Metadados e resumos por `get_article_metadata`; texto completo por `get_full_text_article` (PMC). Cada artigo da seção 3 foi lido nesta sessão; a coluna "lido em" diz se foi o resumo ou o texto completo. Números sem fonte lida estão marcados "não verificado". Máximo de 10 referências.

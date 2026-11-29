@@ -1,5 +1,7 @@
 # Epilepsia do lobo temporal: volume do hipocampo e índice de assimetria hipocampal
 
+> **Atualização (versão 1.5.0 do app, 29/11/2026).** Este documento foi escrito com a versão 1.4.0. Onde ele diz que a assimetria (IA) ou a ocupação hipocampal (HOC) do app usam referência de sítio único (DLBS, n = 201), vale desde a 1.5.0 a referência multissítio: todos os controles das normas, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`). O restante do texto não foi alterado.
+
 Data: 29/11/2026. **Não revisado por especialista.** Revisão de literatura que precede a implementação do módulo 8 do WP6 (`docs/roadmap/00_diagnostico.md`). Não é recomendação clínica nem conclusão diagnóstica. O contexto de uso da seção 5 é **proposto**, não validado para este app.
 
 **Aviso central: a evidência de acurácia vem de estudos pequenos, quase todos de sítio único, e é documentada como tal.** O n de cada estudo está na tabela da seção 3. Nenhum resultado deve ser generalizado além da amostra em que foi medido.
