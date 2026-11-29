@@ -4,6 +4,21 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.5.0] — 2026-11-29
+
+### Alterado — muda o z da assimetria e da ocupação hipocampal
+- A referência do índice de assimetria (IA) e da ocupação hipocampal (HOC) deixa de vir de um
+  sítio só (DLBS, n = 201) e passa a usar todos os controles das normas, com o sítio como
+  efeito aleatório: `referencia_mesmo_metodo.json` (só CC0, 641 controles, 14 sítios) e
+  `referencia_mesmo_metodo_ampliada.json` (1.026 controles, 35 sítios), versão 2.0. O app
+  carrega a que corresponde à amostra de controles escolhida. O DP entre sítios entra no z.
+- A HOC passa a ser avaliada na escala −ln(1 − HOC), em que a cauda inferior fica calibrada.
+- Por quê (`docs/validacao/assimetria_hoc_ampliada.md`): com a referência anterior, nos outros
+  sítios, 15 a 16% dos controles saíam com |z| > 1,96 na HOC (o esperado é 5%). Com a nova, em
+  sítio deixado de fora, 6,8 a 7,1%; abaixo do P5, 5,6 a 7,0%. Pela regra dos centis, 11 das
+  16 medidas (HOC E e D e 9 dos 14 pares de assimetria) ficam calibradas.
+- Registro de claims 1.2.0 e regras de QC 1.0.2 (texto).
+
 ## [1.4.0] — 2026-11-29
 
 ### Acrescentado

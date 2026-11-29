@@ -2216,7 +2216,7 @@ function renderAlertas () {
   ul.innerHTML = (al.length
     ? al.map(a => `<li class="al-${a.severidade}"><b>${esc(a.titulo)}</b> — ${esc(a.mensagem)}<br><span>${esc(a.recomendacao)}</span> <i>(${esc(a.status)})</i></li>`).join('')
     : '<li class="al-ok">Nenhuma regra disparada.</li>') +
-    (hocTxt ? `<li class="al-info">Ocupação hipocampal (HOC = hipocampo ÷ [hipocampo + corno temporal]): ${hocTxt} — ${hocRef ? 'z contra controles do DLBS medidos com o mesmo SynthSeg, por idade' : 'descritiva (sem idade ou sem a referência do mesmo método)'}.</li>` : '')
+    (hocTxt ? `<li class="al-info">Ocupação hipocampal (HOC = hipocampo ÷ [hipocampo + corno temporal]): ${hocTxt} — ${hocRef ? 'z contra os controles das normas medidos com o mesmo SynthSeg, por idade' : 'descritiva (sem idade ou sem a referência do mesmo método)'}.</li>` : '')
 }
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
@@ -2409,7 +2409,7 @@ function reprodutibilidadeMeta () {
     if (state.recentragemAtiva) add('recentragem')
     if (state.norms.globals.some(g => g.ic90) || (state.norms.subcorticais || []).some(g => g.ic90)) add('erro_medida')
   }
-  if ((state.assimetria || []).some(p => p.zIA != null)) add('referencia_mesmo_metodo')
+  if ((state.assimetria || []).some(p => p.zIA != null)) add(referenciaAssimetria() && referenciaAssimetria().amostra === 'ampliada' ? 'referencia_mesmo_metodo_ampliada' : 'referencia_mesmo_metodo')
   if (state.regrasQC) add('regras_qc')
   if (state.claims) add('claims')
   return {
@@ -2422,6 +2422,13 @@ function reprodutibilidadeMeta () {
     calibracaoSha256: state.calibracao ? (state.calibracao.sha256 || hashDaCalibracao(state.calibracao)) : null,
     nota: usados.length ? null : 'manifesto de hashes indisponível nesta sessão'
   }
+}
+
+// referência de assimetria e HOC da mesma amostra de controles das normas em uso (CC0 ou ampliada)
+function carregarReferenciaDaAmostra () {
+  const ampliada = !!(state.normasAmostras && state.normasProprias && state.normasProprias === state.normasAmostras.ampliada)
+  return carregarAssimetria(ampliada ? './models/normative/referencia_mesmo_metodo_ampliada.json' : './models/normative/referencia_mesmo_metodo.json', { recarregar: true })
+    .then(() => { if (state.stats) atualizarAlertas() })
 }
 
 // resumo do registro de claims para as exportações: situação por chave de medida
@@ -2797,6 +2804,7 @@ async function carregarNormasProprias () {
     try { amostra = localStorage.getItem('segmentarm_normas_amostra') } catch { /* modo privado */ }
     if (!state.normasAmostras[amostra]) amostra = state.normasAmostras.ampliada && state.normasAmostras.ampliada.ativoPorPadrao ? 'ampliada' : 'cc0'
     state.normasProprias = state.normasAmostras[amostra]
+    carregarReferenciaDaAmostra()
     const selA = $('normas-amostra')
     if (selA && state.normasAmostras.ampliada) {
       const rot = (np, nome) => `${nome} — n = ${np.n}, ${np.nSitios} sítios`
@@ -2806,6 +2814,7 @@ async function carregarNormasProprias () {
       selA.onchange = () => {
         state.normasProprias = state.normasAmostras[selA.value] || state.normasAmostras.cc0
         try { localStorage.setItem('segmentarm_normas_amostra', selA.value) } catch { /* modo privado */ }
+        carregarReferenciaDaAmostra()
         atualizarRecentragem()
         atualizarCalibracao()
         updateNorms()
@@ -3222,7 +3231,7 @@ async function main () {
       renderNorms()
     }
   }
-  carregarAssimetria().then(() => { if (state.stats) atualizarAlertas() })
+  carregarReferenciaDaAmostra()
   carregarRecentragem()
   carregarNormasProprias()
   log('SegmentaRM ' + VERSION + ' pronto. Nenhuma imagem sai do dispositivo.')

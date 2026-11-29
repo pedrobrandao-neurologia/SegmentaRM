@@ -562,9 +562,13 @@ a idade. A calibração fica no navegador e pode ser exportada e importada em JS
 todas as tabelas dizem "**não calibrado para este sítio**".
 
 **Assimetria e ocupação hipocampal do mesmo método.** O z do índice de assimetria e o da
-ocupação hipocampal (HOC = V_hip / (V_hip + V_corno temporal)) são calculados contra
-controles do DLBS medidos **com o mesmo SynthSeg do app**, com média e DP por idade
-(`models/normative/referencia_mesmo_metodo.json`). Parcelas corticais DKT não têm essa
+ocupação hipocampal (HOC = V_hip / (V_hip + V_corno temporal)) são calculados contra os
+controles das normas SegmentaRM medidos **com o mesmo SynthSeg do app**, com média e DP por
+idade e o sítio modelado (`models/normative/referencia_mesmo_metodo.json`, só CC0, ou
+`referencia_mesmo_metodo_ampliada.json`, conforme a amostra escolhida). A HOC é avaliada na
+escala −ln(1 − HOC). Até a versão 1.4 a referência vinha de um sítio só (DLBS): em outros
+sítios, 15 a 16% dos controles saíam com |z| > 1,96 na HOC; com a referência multissítio, cerca
+de 7% (`docs/validacao/assimetria_hoc_ampliada.md`). Parcelas corticais DKT não têm essa
 referência: o IA delas é descritivo, sem z e sem cor. O antigo corte fixo |IA| > 10% saiu.
 
 **DKT × normas DK.** As normas regionais dos brain charts são do atlas **DK**; o protocolo
@@ -749,7 +753,8 @@ models/normative/subcortical.json      centis subcorticais (CentileBrain)
 models/normative/normas_segmentarm.json       normas próprias (mesmo SynthSeg, só CC0: 641 controles, 14 sítios)
 models/normative/normas_segmentarm_ampliadas.json  idem, ampliada: 1026 controles, 35 sítios (uso não comercial)
 models/normative/recentragem_synthseg.json    recentragem do z pelo método (controles do DLBS)
-models/normative/referencia_mesmo_metodo.json assimetria e HOC por idade (DLBS, SynthSeg do app)
+models/normative/referencia_mesmo_metodo.json assimetria e HOC por idade, multissítio (controles das normas, só CC0)
+models/normative/referencia_mesmo_metodo_ampliada.json  idem, amostra ampliada (uso não comercial)
 models/normative/erro_medida.json      teste-reteste por estrutura (IC 90% do z)
 models/manifest-sha256.json            SHA-256 dos pesos/normas (reprodutibilidade)
 lib/icv.js · workers/icv.worker.js    volume intracraniano (eTIV) por registro afim ao MNI152

@@ -1,5 +1,5 @@
 {
- "versao": "1.1.0",
+ "versao": "1.2.0",
  "atualizado": "2026-11-29",
  "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
@@ -362,7 +362,7 @@
    "chaves": [
     "HOC"
    ],
-   "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno temporal), por hemisfério, com os volumes suaves do SynthSeg 1.0 do app.",
+   "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno temporal), por hemisfério, com os volumes suaves do SynthSeg 1.0 do app. O z é calculado na escala −ln(1 − HOC).",
    "contextosCandidatos": [
     "cognição e doença de Alzheimer (módulo 1)"
    ],
@@ -370,11 +370,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Mesmo método, mas referência de sítio único (DLBS, n = 201, Philips 3 T); sem norma multissítio."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório), na escala −ln(1 − HOC)."
   },
   {
    "id": "assimetria",
@@ -395,7 +395,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Mesmo método, mas referência de sítio único (DLBS, n = 201, Philips 3 T); sem norma multissítio. As parcelas corticais não têm referência para o IA."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 9 dos 14 pares estão calibrados. As parcelas corticais não têm referência para o IA."
   },
   {
    "id": "parcelas-corticais",

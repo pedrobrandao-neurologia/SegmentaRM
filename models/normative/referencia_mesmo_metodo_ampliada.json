@@ -1,0 +1,40 @@
+{
+ "versao": "2.0",
+ "gerado": "2026-11-29",
+ "fonte": "Controles das normas SegmentaRM ampliadas: bases CC0 do OpenNeuro e 1000 Functional Connectomes (CC BY-NC, uso não comercial); 1026 adultos saudáveis de 35 sítios, medidos com o SynthSeg 1.0 do SegmentaRM (volume suave)",
+ "fonteCurta": "normas SegmentaRM ampliadas (n = 1026, 35 sítios)",
+ "amostra": "ampliada",
+ "licenca": "inclui bases de uso não comercial",
+ "n": 1026,
+ "nSitios": 35,
+ "idadeRef": 60,
+ "idadeFaixa": [18, 89],
+ "sexo": {"F": 548, "M": 478},
+ "metodo": "IA = 200·(E − D)/(E + D) e HOC = V_hipocampo/(V_hipocampo + V_corno temporal), do volume suave do SynthSeg 1.0 do SegmentaRM; média linear na idade (quadrática na HOC) com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",
+ "assimetria": {
+  "estruturas": {
+   "Thalamus": {"media0": 2.7461, "media1": -0.070041, "dp0": 4.3009, "dp1": 0.0099125, "dpMin": 2.2338, "dpSitio": 1.8796, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Caudate": {"media0": -1.9055, "media1": 0.0059527, "dp0": 3.5192, "dp1": 0.029119, "dpMin": 1.6707, "dpSitio": 1.1465, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Putamen": {"media0": 4.9608, "media1": 0.032974, "dp0": 4.2269, "dp1": 0.03957, "dpMin": 2.0056, "dpSitio": 1.0296, "n": 1021, "nSitios": 35, "excluidos": 5},
+   "Pallidum": {"media0": -0.077375, "media1": 0.10304, "dp0": 9.9194, "dp1": 0.10466, "dpMin": 4.7772, "dpSitio": 4.2526, "n": 1014, "nSitios": 35, "excluidos": 12},
+   "Hippocampus": {"media0": -2.9405, "media1": -0.0033482, "dp0": 5.5316, "dp1": 0.036963, "dpMin": 2.7307, "dpSitio": 0.13235, "n": 1018, "nSitios": 35, "excluidos": 8},
+   "Amygdala": {"media0": -4.1684, "media1": -0.0075331, "dp0": 8.0598, "dp1": 0.055442, "dpMin": 3.8806, "dpSitio": 0.4854, "n": 1023, "nSitios": 35, "excluidos": 3},
+   "Accumbens-area": {"media0": 0.62722, "media1": -0.016489, "dp0": 9.7678, "dp1": 0.055746, "dpMin": 4.655, "dpSitio": 0.78287, "n": 1024, "nSitios": 35, "excluidos": 2},
+   "VentralDC": {"media0": 1.7586, "media1": 0.024627, "dp0": 4.3045, "dp1": 0.029511, "dpMin": 2.0732, "dpSitio": 0.35201, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Inf-Lat-Vent": {"media0": 0.35304, "media1": 0.017017, "dp0": 19.729, "dp1": 0.082377, "dpMin": 9.8384, "dpSitio": 0.48513, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Lateral-Ventricle": {"media0": 7.0932, "media1": 0.07363, "dp0": 17.174, "dp1": -0.039993, "dpMin": 9.2254, "dpSitio": 0.079126, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Cerebral-Cortex": {"media0": -0.21534, "media1": -4.3664e-05, "dp0": 1.0238, "dp1": 0.0023892, "dpMin": 0.50809, "dpSitio": 0.027738, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Cerebral-White-Matter": {"media0": -0.0011422, "media1": 0.0043104, "dp0": 1.101, "dp1": 0.0053713, "dpMin": 0.53536, "dpSitio": 0.14812, "n": 1023, "nSitios": 35, "excluidos": 3},
+   "Cerebellum-Cortex": {"media0": 0.63241, "media1": 0.007853, "dp0": 2.9944, "dp1": 0.0062897, "dpMin": 1.4808, "dpSitio": 0.58498, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Cerebellum-White-Matter": {"media0": 0.44897, "media1": -0.0024543, "dp0": 2.9629, "dp1": 0.0052859, "dpMin": 1.4691, "dpSitio": 0.21959, "n": 1023, "nSitios": 35, "excluidos": 3}
+  }
+ },
+ "hoc": {
+  "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno_temporal), volume suave; modelada na escala −ln(1 − HOC), com média quadrática e DP linear na idade; sítio como efeito aleatório",
+  "escala": "-ln(1-HOC)",
+  "lados": {
+   "E": {"media0": 1.9826, "media1": -0.014198, "media2": -0.00029824, "dp0": 0.24507, "dp1": 0.0023845, "dpMin": 0.11474, "dpSitio": 0.065853, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "D": {"media0": 2.0184, "media1": -0.013822, "media2": -0.00029433, "dp0": 0.25414, "dp1": 0.0021646, "dpMin": 0.11936, "dpSitio": 0.066873, "n": 1026, "nSitios": 35, "excluidos": 0}
+  }
+ }
+}
