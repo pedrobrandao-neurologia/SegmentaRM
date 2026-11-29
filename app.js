@@ -15,8 +15,8 @@ import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida } from './lib/normative.js'
-import { VERSION } from './lib/versao.js'
+import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma } from './lib/normative.js'
+import { VERSION, VOLUME_SUAVE } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
 import { carregarPaineis, definicaoDoPainel, montarPainel } from './lib/paineis.js'
@@ -2995,8 +2995,16 @@ function atualizarRecentragem () {
   const t = state.recentragem
   const origemOk = !!(state.stats && state.stats.volumeSoft && /SynthSeg/i.test(state.modelUsed || ''))
   const np = state.normasProprias
-  state.normasPropriasAtivas = !!(np && state.normasPropriasPreferidas && origemOk)
-  state.recentragemAtiva = !!(t && state.recentragemPreferida && origemOk && !state.normasPropriasAtivas)
+  // norma e recentragem só valem para o método de volume com que foram medidas: um arquivo de
+  // outro método (por exemplo, vindo de um cache antigo) não é usado, e o motivo vai para o log
+  const npMetodoOk = !np || metodoDoVolumeDaNorma(np) === VOLUME_SUAVE
+  const recMetodoOk = !t || metodoDoVolumeDaNorma(t) === VOLUME_SUAVE
+  if (origemOk && (!npMetodoOk || !recMetodoOk) && !state.avisouMetodoDaNorma) {
+    state.avisouMetodoDaNorma = true
+    log(`${!npMetodoOk ? 'As normas SegmentaRM' : 'A recentragem'} carregada(s) foram medidas com outro método de volume suave (${metodoDoVolumeDaNorma(!npMetodoOk ? np : t)}; o app usa ${VOLUME_SUAVE}) e não são usadas. Recarregue a página para atualizar os arquivos.`, 'err')
+  }
+  state.normasPropriasAtivas = !!(np && state.normasPropriasPreferidas && origemOk && npMetodoOk)
+  state.recentragemAtiva = !!(t && state.recentragemPreferida && origemOk && recMetodoOk && !state.normasPropriasAtivas)
   const wrap = $('recentragem-wrap')
   if (wrap && t) {
     wrap.title = `${t.fonte || ''} — n = ${t.n || '?'}; idades ${(t.idadeFaixa || []).join('–')}. ${t.metodo || ''}` + (origemOk ? '' : ' · indisponível para esta segmentação (só SynthSeg com volume suave)') + (state.normasPropriasAtivas ? ' · sem efeito com as normas SegmentaRM' : '')

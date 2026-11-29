@@ -29,6 +29,12 @@ Nenhum número exibido pelo app muda nesta versão.
 - `docs/roadmap/norma_federada.md`: plano de norma brasileira federada, sem execução.
 - Ferramentas de tabela com `--volume top3|exato`; desvios dos protocolos registrados antes de
   qualquer resultado.
+- Proteção para a futura troca de método: o app confere que as normas e a recentragem foram
+  medidas com o mesmo método de volume suave do motor (campo `volumeSuave` do arquivo); um
+  arquivo de outro método não é usado e o motivo vai para o registro. Hoje todos os arquivos
+  embarcados são do método do motor.
+- `docs/qms/limiares.md`: inventário dos 88 limiares em uso no app e da base de cada um.
+- `docs/roadmap/transicao_v2.md`: o que muda junto na versão 2.0.0.
 
 ### Não executado
 - Acurácia contra rótulos manuais (item A12): as bases abertas com rótulo manual subcortical
