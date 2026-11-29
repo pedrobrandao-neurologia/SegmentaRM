@@ -38,3 +38,19 @@ test('todo módulo importado pelo app está no pré-cache do service worker', ()
   }
   assert.deepEqual(faltam, [], 'módulos fora do pré-cache (o app não abriria offline)')
 })
+
+test('método do volume suave: o app e os arquivos de norma embarcados declaram o mesmo', async () => {
+  const { VOLUME_SUAVE } = await import('../../lib/versao.js')
+  const { metodoDoVolumeDaNorma } = await import('../../lib/normative.js')
+  assert.ok(['top3', 'exato'].includes(VOLUME_SUAVE))
+  assert.equal(metodoDoVolumeDaNorma(null), 'top3'); assert.equal(metodoDoVolumeDaNorma({}), 'top3'); assert.equal(metodoDoVolumeDaNorma({ volumeSuave: 'exato' }), 'exato')
+  // norma, referência de assimetria e recentragem embarcadas têm de ser do método do motor
+  for (const arq of ['normas_segmentarm.json', 'normas_segmentarm_ampliadas.json', 'referencia_mesmo_metodo.json', 'referencia_mesmo_metodo_ampliada.json', 'recentragem_synthseg.json']) {
+    const j = JSON.parse(fs.readFileSync(new URL('../../models/normative/' + arq, import.meta.url), 'utf8'))
+    assert.equal(metodoDoVolumeDaNorma(j), VOLUME_SUAVE, arq)
+  }
+  // o app confere o método antes de usar a norma
+  const app = fs.readFileSync(new URL('../../app.js', import.meta.url), 'utf8')
+  assert.ok(/metodoDoVolumeDaNorma\(np\) === VOLUME_SUAVE/.test(app) && /metodoDoVolumeDaNorma\(t\) === VOLUME_SUAVE/.test(app))
+})
+

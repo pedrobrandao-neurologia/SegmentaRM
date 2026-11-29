@@ -23,6 +23,9 @@
 // --repeticoes 3 determinismo: cada motor roda o MESMO bloco N vezes e as saídas (rótulos do
 //                top-K e posteriores em float32) são comparadas bit a bit com a primeira
 //
+// --registro classes  usa o registro por classes candidatas (volume suave exato,
+//                docs/validacao/volume_suave_exato.md) nos dois motores, em vez do top-3 do app
+//
 // Requer o @tensorflow/tfjs-node 4.22.0 (npm i --no-save, ou NODE_PATH apontando para ele).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -44,7 +47,9 @@ if (!ex) throw new Error('exame desconhecido: ' + val('--so'))
 const arq = ex.caminho ? path.join(RAIZ, ex.caminho) : path.join(CACHE, ex.id + '.nii.gz')
 if (!fs.existsSync(arq)) throw new Error(`${arq} ausente: rode antes node tests/golden/run.mjs --motor node --so ${ex.id}`)
 const labels = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/synthseg1/labels.json'), 'utf8'))
-const K = 3, QMAX = 65535
+// registro do app (3 maiores posteriores) ou por classes candidatas (8 entradas, volume exato)
+const REGISTRO = val('--registro', 'topk') === 'classes' ? 'classes' : 'topk'
+const K = REGISTRO === 'classes' ? 8 : 3, QMAX = 65535
 const pct = (x, d = 2) => (x >= 0 ? '+' : '') + x.toFixed(d) + '%'
 const saida = { exame: ex.id }
 fs.mkdirSync(path.join(DIR, 'resultados'), { recursive: true })
@@ -72,7 +77,7 @@ if (val('--tamanho')) {
 }
 
 // o motor do navegador: o mesmo núcleo, com o tfjs vendorizado do app (roda dentro da página)
-async function motorNavegador ({ modo, backend, f16, B, K, rep = 1 }) {
+async function motorNavegador ({ modo, backend, f16, B, K, rep = 1, registro = 'topk' }) {
   const tf = await import('/vendor/tf.fesm.min.js')
   const { registerUpSampling3D } = await import('/lib/tfjs-upsampling3d.js')
   const core = await import('/lib/synthseg-core.js')
@@ -94,7 +99,7 @@ async function motorNavegador ({ modo, backend, f16, B, K, rep = 1 }) {
   if (modo === 'info') return { info }
   const model = await tf.loadLayersModel('/models/synthseg1/model.json')
   const block = new Float32Array(await (await fetch('/_bloco.f32')).arrayBuffer())
-  const pred = core.makeTilePredictor(tf, model, { flip: false, sigma: 0.5, K })
+  const pred = core.makeTilePredictor(tf, model, { flip: false, sigma: 0.5, K, K2: K, registro })
   const t0 = performance.now()
   const { idx, val } = await pred(block, B, { x0: 0, x1: B[0], y0: 0, y1: B[1], z0: 0, z1: B[2] })
   const segundos = (performance.now() - t0) / 1000
@@ -180,7 +185,7 @@ try {
   const quantizar = (v) => { const q = new Uint16Array(v.length); for (let i = 0; i < v.length; i++) { const x = Math.round(v[i] * QMAX); q[i] = x < 0 ? 0 : x > QMAX ? QMAX : x } return q }
 
   // 2. motor Node (a referência)
-  const predN = makeTilePredictor(rede.tf, rede.model, { flip: false, sigma: 0.5, K })
+  const predN = makeTilePredictor(rede.tf, rede.model, { flip: false, sigma: 0.5, K, K2: K, registro: REGISTRO })
   const t0 = Date.now()
   const rn = await predN(block, B, { x0: 0, x1: bw, y0: 0, y1: bh, z0: 0, z1: bd })
   const segNode = (Date.now() - t0) / 1000
@@ -215,8 +220,8 @@ try {
       if (ia === ib) { igual++; if (t) igualT++; dp[nD++] = Math.abs(a.topVal[o] - b.topVal[o]) / QMAX }
     }
     const ds = dp.subarray(0, nD).sort()
-    const ppA = postprocessSegmentation({ topIdx: a.topIdx, topVal: a.topVal, K, dims: B })
-    const ppB = postprocessSegmentation({ topIdx: b.topIdx, topVal: b.topVal, K, dims: B })
+    const ppA = postprocessSegmentation({ topIdx: a.topIdx, topVal: a.topVal, K, dims: B, exato: REGISTRO === 'classes' })
+    const ppB = postprocessSegmentation({ topIdx: b.topIdx, topVal: b.topVal, K, dims: B, exato: REGISTRO === 'classes' })
     const nA = new Float64Array(32), nB = new Float64Array(32), nAB = new Float64Array(32)
     for (let v = 0; v < N; v++) { nA[ppA.seg[v]]++; nB[ppB.seg[v]]++; if (ppA.seg[v] === ppB.seg[v]) nAB[ppA.seg[v]]++ }
     const est = []
@@ -241,7 +246,7 @@ try {
   if (gl && flag('--f16')) variantes.push({ id: 'webglF16', nome: 'WebGL 16 bits', backend: 'webgl', f16: true })
   if (!gl || flag('--cpu')) variantes.push({ id: 'cpu', nome: 'CPU do navegador', backend: 'cpu', f16: false })
   for (const v of variantes) {
-    const res = await naPagina({ modo: 'bloco', backend: v.backend, f16: v.f16, B, K, rep: REP }, block)
+    const res = await naPagina({ modo: 'bloco', backend: v.backend, f16: v.f16, B, K, rep: REP, registro: REGISTRO }, block)
     const ib = Buffer.from(res.idx, 'base64'), vb = Buffer.from(res.val, 'base64')
     const nav = layout(new Uint8Array(ib.buffer.slice(ib.byteOffset, ib.byteOffset + ib.byteLength)), new Uint16Array(vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength)))
     const r = comparar(node, nav)

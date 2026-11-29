@@ -11,6 +11,9 @@ medidos com o mesmo método e calibração do sítio — e exporta tudo em **CSV
 PDF, NIfTI, malhas .mz3 e pacote .zip**. As escolhas de método estão justificadas, item a
 item, em [`docs/plano-metodologico.md`](docs/plano-metodologico.md).
 
+Para quem vai usar o app e não desenvolver: [`docs/guia_do_usuario.md`](docs/guia_do_usuario.md)
+(passo a passo e como ler cada número).
+
 > **Uso em pesquisa e ensino.** Não é dispositivo médico, não tem registro ANVISA e não
 > substitui leitura radiológica. Confira a segmentação sobre a imagem antes de usar qualquer número.
 
