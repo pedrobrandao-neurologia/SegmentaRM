@@ -144,3 +144,5 @@ lote inicial foram descartados sem análise).
    (código de saída e formato das tabelas). Nenhuma estimativa foi lida, registrada ou usada, e
    os arquivos do ensaio ficaram fora do repositório. Antes disso os scripts só tinham rodado
    com dados simulados.
+6. **Lote v2 relançado** (29/11/2026, 22:00 UTC). Os quatro lotes lançados em 29/11/2026 (teste-reteste v2, longitudinal e normas v2 às 19:48 UTC; robustez às 20:19 UTC) terminaram todo exame em erro e não gravaram nenhum resultado: a conta das medidas de qualidade da imagem falhava com a tabela real de rótulos. O defeito foi achado às 21:45 UTC, ao rodar o motor no exame de exemplo; corrigido e conferido de ponta a ponta com a ferramenta de lote num exame, com e sem degradação. Os lotes foram relançados às 22:00 UTC, com um primeiro bloco de 20 minutos para conferir cedo que gravam resultados. Nenhum resultado da
+   primeira tentativa existe; nada foi analisado.

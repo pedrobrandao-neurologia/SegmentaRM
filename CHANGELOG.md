@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [Não lançado]
+
+Ferramentas e documentos; nada muda no app.
+
+### Corrigido — motor dos lotes (falha em todos os exames)
+- Com `--ambos`, o motor em Node terminava todo exame em erro (`labels.indexOf is not a function`):
+  a conta das medidas de qualidade da imagem supunha uma lista de nomes de canais, e
+  `models/synthseg1/labels.json` é um mapa. Os testes só usavam dados simulados, com lista.
+- Consequência: os quatro lotes lançados em 29/11/2026 (teste-reteste v2, longitudinal e normas
+  v2 às 19:48 UTC; robustez às 20:19 UTC) terminaram todo exame em erro e não gravaram nenhum
+  resultado. Perdeu-se o primeiro bloco de cada uma das quatro sessões auxiliares (cerca de 1 h
+  50 min de máquina cada). Nenhum dado errado foi gravado: o erro impedia o registro.
+- Correção: `lib/iqm.js` aceita lista ou mapa; o motor em Node passa a usar essa única função
+  (antes havia duas cópias). Conferido com o exame de exemplo de ponta a ponta, pela ferramenta
+  de lote, com e sem degradação.
+- Para não repetir: teste unitário com a tabela real de rótulos; o teste de referência (CI) roda
+  o primeiro exame como os lotes rodam (dois volumes e medidas de qualidade) e falha se elas não
+  saírem; os lotes relançados começam por um bloco de 20 minutos.
+
+### Registrado — teste-reteste
+- O lote inicial de teste-reteste (só o volume dos 3 maiores posteriores) não atendeu aos pedidos
+  de parada e segue gravando num ramo próprio; não entra na análise principal
+  (`docs/validacao/protocolo_desempenho_tecnico.md`, seção 10).
+- Ensaio técnico dos scripts de análise com 104 exames desse lote: rodam de ponta a ponta com
+  dados reais. Nenhuma estimativa foi lida ou usada.
+
 ## [1.9.2] — 2026-11-29
 
 Nenhum número exibido pelo app muda nesta versão.

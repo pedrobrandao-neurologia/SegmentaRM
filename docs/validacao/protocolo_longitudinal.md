@@ -70,3 +70,7 @@ Registrado em 29/11/2026, antes de qualquer resultado do lote.
    seção 4 são feitas para os dois. O critério de estabilidade do VIC não muda: o VIC não depende
    do volume suave.
 
+3. **Lote relançado** (29/11/2026, 22:00 UTC). A primeira tentativa (19:48 UTC) terminou todo
+   exame em erro por um defeito no motor dos lotes (medidas de qualidade da imagem com a tabela
+   real de rótulos) e não gravou nenhum resultado. Corrigido e conferido de ponta a ponta antes
+   do relançamento. Nada foi analisado.
