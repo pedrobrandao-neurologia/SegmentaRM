@@ -1,0 +1,45 @@
+# Transição para a versão 2.0.0: o que muda junto
+
+29/11/2026 · lista de controle. Nada daqui foi aplicado ao app. A ideia é mudar os números
+exibidos **uma vez só**, numa versão maior, com normas, hashes e exames de referência novos,
+em vez de várias mudanças pequenas de z.
+
+## Por que uma versão maior
+
+Três achados medidos pedem mudança no que o app calcula:
+
+1. O volume suave fica abaixo do SynthSeg oficial por guardar só 3 posteriores por voxel
+   (`docs/validacao/volume_suave_exato.md`).
+2. A calibração de sítio com poucos controles não tem o efeito pretendido
+   (`docs/validacao/calibracao_simulacao.md`).
+3. O erro de medida usado no intervalo do z e na MDC95 vem da literatura, não do app.
+
+Cada um muda volumes ou z. Juntos, mudam uma vez.
+
+## Lista
+
+| # | Mudança | Depende de | Situação |
+|---|---|---|---|
+| 1 | Motor passa ao volume suave exato (`volume: 'exato'`) no navegador | grafo conferido em WebGL; memória e tempo medidos | motor pronto e conferido no Node; WebGL por conferir |
+| 2 | Normas refeitas com o volume exato (as duas amostras), com validação por sítio deixado de fora e calibração dos centis | lote "normas v2" (1.026 exames) | lote em execução |
+| 3 | Referência de assimetria e ocupação hipocampal refeita com o volume exato | lote "normas v2" | lote em execução |
+| 4 | Arquivo de normas declara o método do volume; o app recusa norma de método diferente do motor (protege contra cache antigo) | 1 e 2 | por fazer |
+| 5 | Erro de medida medido (mesmo scanner e entre scanners) substitui o da literatura no intervalo do z e na MDC95 | lote "teste-reteste v2" (1.142 exames) | lote em execução |
+| 6 | Calibração de sítio: média encolhida pela variância entre sítios (gravada no arquivo de normas); correção de escala revista | 2 | simulação feita; código por fazer |
+| 7 | Constante do VIC: decidir se é recalibrada com os 194 controles do DLBS (hoje vem de 31 adultos sem script) | `docs/validacao/vic.md`; lote longitudinal (estabilidade do VIC) | por decidir com os dados |
+| 8 | Cortes do QC automático: só se saírem das notas de especialista do MR-ART pelo critério do protocolo (metade para derivar, metade para testar) | lote "teste-reteste v2" | por analisar |
+| 9 | Exames de referência (golden) e tolerância do CI refeitos com o método novo | 1 | por fazer |
+| 10 | Registro de claims: critérios "desempenho técnico" e "norma do mesmo método" reavaliados com os dados novos | 2, 5 | por fazer |
+| 11 | Textos do relatório e da exportação sobre o volume e sobre a calibração | 1, 6 | por fazer |
+
+## O que não muda
+
+- A rede (SynthSeg 1.0) e os pesos.
+- A forma do modelo normativo (GAMLSS por estrutura, sítio como efeito aleatório).
+- As regras de exibição: modos pesquisa e clínico, gate da inspeção visual, painéis sem limiar.
+
+## Critério para publicar a 2.0.0
+
+Todos os itens 1 a 5 e 9 concluídos, com documento em `docs/validacao/` para cada um e testes
+passando. Os itens 6 a 8 entram se estiverem prontos; se não, ficam para uma 2.1.0 e o app diz
+que a regra antiga segue em uso.
