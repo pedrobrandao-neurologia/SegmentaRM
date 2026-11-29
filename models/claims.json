@@ -1,0 +1,440 @@
+{
+ "versao": "1.0.0",
+ "atualizado": "2026-11-29",
+ "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
+ "criterios": {
+  "claim": "Claim documentada em docs/claims/.",
+  "desempenhoTecnico": "Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2).",
+  "normaMesmoMetodo": "Norma pelo mesmo método, com a calibração dos centis avaliada (WP4).",
+  "gateQC": "Gate de QC ativo: medida reprovada no QC fica sem z (WP5).",
+  "rastreavel": "Resultado rastreável a versão e hashes (WP1)."
+ },
+ "fase": "Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica (fases 2 e 3) nem utilidade clínica (fases 4 e 5) avaliadas por este projeto.",
+ "medidas": [
+  {
+   "id": "hipocampo",
+   "nome": "Volume do hipocampo (esquerdo e direito)",
+   "chaves": [
+    "Left-Hippocampus",
+    "Right-Hippocampus"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do hipocampo de cada hemisfério.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)",
+    "epilepsia do lobo temporal (módulo 8)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "amigdala",
+   "nome": "Volume da amígdala (esquerda e direita)",
+   "chaves": [
+    "Left-Amygdala",
+    "Right-Amygdala"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo da amígdala de cada hemisfério.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)",
+    "epilepsia do lobo temporal (módulo 8)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "talamo",
+   "nome": "Volume do tálamo (esquerdo e direito)",
+   "chaves": [
+    "Left-Thalamus",
+    "Right-Thalamus"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do tálamo de cada hemisfério.",
+   "contextosCandidatos": [
+    "esclerose múltipla (módulo 5)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "caudado",
+   "nome": "Volume do núcleo caudado (esquerdo e direito)",
+   "chaves": [
+    "Left-Caudate",
+    "Right-Caudate"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do caudado de cada hemisfério.",
+   "contextosCandidatos": [
+    "doença de Huntington (módulo 6)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "putamen",
+   "nome": "Volume do putâmen (esquerdo e direito)",
+   "chaves": [
+    "Left-Putamen",
+    "Right-Putamen"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do putâmen de cada hemisfério.",
+   "contextosCandidatos": [
+    "doença de Huntington (módulo 6)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "palido",
+   "nome": "Volume do globo pálido (esquerdo e direito)",
+   "chaves": [
+    "Left-Pallidum",
+    "Right-Pallidum"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do pálido de cada hemisfério.",
+   "contextosCandidatos": [],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "accumbens",
+   "nome": "Volume do núcleo accumbens (esquerdo e direito)",
+   "chaves": [
+    "Left-Accumbens-area",
+    "Right-Accumbens-area"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do accumbens de cada hemisfério.",
+   "contextosCandidatos": [],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "corno-temporal",
+   "nome": "Volume do corno temporal do ventrículo lateral (esquerdo e direito)",
+   "chaves": [
+    "Left-Inf-Lat-Vent",
+    "Right-Inf-Lat-Vent"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do corno temporal (inferior) do ventrículo lateral de cada hemisfério.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "ventriculo-lateral",
+   "nome": "Volume do ventrículo lateral (esquerdo e direito)",
+   "chaves": [
+    "Left-Lateral-Ventricle",
+    "Right-Lateral-Ventricle"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo do corpo do ventrículo lateral de cada hemisfério (sem o corno temporal).",
+   "contextosCandidatos": [
+    "hidrocefalia de pressão normal (módulo 9)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "ventriculos",
+   "nome": "Volume ventricular total",
+   "chaves": [
+    "VentricleVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, somado nos ventrículos laterais, cornos temporais, terceiro e quarto ventrículos.",
+   "contextosCandidatos": [
+    "hidrocefalia de pressão normal (módulo 9)",
+    "esclerose múltipla (módulo 5)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "cortex",
+   "nome": "Volume do córtex cerebral",
+   "chaves": [
+    "CortexVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, somado nos rótulos de córtex cerebral dos dois hemisférios.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "substancia-branca",
+   "nome": "Volume da substância branca cerebral",
+   "chaves": [
+    "CerebralWhiteMatterVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, somado nos rótulos de substância branca cerebral dos dois hemisférios.",
+   "contextosCandidatos": [],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "cinzenta-subcortical",
+   "nome": "Volume da substância cinzenta subcortical",
+   "chaves": [
+    "SubCortGrayVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, somado em tálamo, caudado, putâmen, pálido, hipocampo, amígdala, accumbens e diencéfalo ventral.",
+   "contextosCandidatos": [],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "cerebro-total",
+   "nome": "Volume cerebral total (substância cinzenta e branca)",
+   "chaves": [
+    "TCV"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, soma da substância cinzenta e da substância branca.",
+   "contextosCandidatos": [
+    "esclerose múltipla (módulo 5)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "cerebelo",
+   "nome": "Volume do cerebelo",
+   "chaves": [
+    "CerebellumVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, somado no córtex e na substância branca cerebelares dos dois hemisférios.",
+   "contextosCandidatos": [
+    "ataxias (módulo 7)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "tronco",
+   "nome": "Volume do tronco encefálico",
+   "chaves": [
+    "BrainStemVol"
+   ],
+   "definicao": "Volume suave (soma das probabilidades posteriores do SynthSeg 1.0 do app, em blocos de 128³ com espelhamento E/D), em mm³, do rótulo único do tronco encefálico (sem subdivisão em mesencéfalo, ponte e bulbo).",
+   "contextosCandidatos": [
+    "parkinsonismos atípicos (módulo 4)",
+    "ataxias (módulo 7)"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+  },
+  {
+   "id": "vic",
+   "nome": "Volume intracraniano estimado (eTIV)",
+   "chaves": [
+    "vic"
+   ],
+   "definicao": "Volume intracraniano estimado por registro afim de 12 parâmetros ao template MNI152 2009c: VIC = 2 172 000 mm³ × det(A), na escala do eTIV do FreeSurfer.",
+   "contextosCandidatos": [
+    "covariável de tamanho da cabeça"
+   ],
+   "norma": "segmentarm",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Norma pelo mesmo método: sim (915 exames sem aviso do registro). A validação do eTIV citada no relatório (r = 0,92 em 31 adultos) não é reproduzível a partir do repositório."
+  },
+  {
+   "id": "hoc",
+   "nome": "Ocupação hipocampal (HOC), por lado",
+   "chaves": [
+    "HOC"
+   ],
+   "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno temporal), por hemisfério, com os volumes suaves do SynthSeg 1.0 do app.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)"
+   ],
+   "norma": "referencia_mesmo_metodo",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Mesmo método, mas referência de sítio único (DLBS, n = 201, Philips 3 T); sem norma multissítio."
+  },
+  {
+   "id": "assimetria",
+   "nome": "Índice de assimetria (IA) dos pares esquerdo e direito",
+   "chaves": [
+    "IA"
+   ],
+   "definicao": "IA = 200 · (E − D) / (E + D), em %, para cada par de estruturas; positivo = esquerda maior.",
+   "contextosCandidatos": [
+    "degeneração lobar frontotemporal e afasias progressivas (módulo 3)",
+    "epilepsia do lobo temporal (módulo 8)"
+   ],
+   "norma": "referencia_mesmo_metodo",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Mesmo método, mas referência de sítio único (DLBS, n = 201, Philips 3 T); sem norma multissítio. As parcelas corticais não têm referência para o IA."
+  },
+  {
+   "id": "parcelas-corticais",
+   "nome": "Volume das parcelas corticais (atlas DKT)",
+   "chaves": [
+    "parcelas"
+   ],
+   "definicao": "Volume de cada parcela cortical DKT (FastSurferCNN em três vistas): o córtex suave do hemisfério é redistribuído entre as parcelas na proporção do volume rígido.",
+   "contextosCandidatos": [
+    "cognição e doença de Alzheimer (módulo 1)",
+    "degeneração lobar frontotemporal e afasias progressivas (módulo 3)"
+   ],
+   "norma": "brainchart",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": false,
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "A comparação usa o BrainChart, medido com outra ferramenta (FreeSurfer) e outro atlas (DK); o z fica só no JSON, como exploratório. Não há norma pelo mesmo método."
+  },
+  {
+   "id": "espessura-cortical",
+   "nome": "Espessura cortical por parcela (método volumétrico)",
+   "chaves": [
+    "espessura"
+   ],
+   "definicao": "Espessura média por parcela DKT estimada por método volumétrico (equação de Laplace entre as bordas da substância cinzenta).",
+   "contextosCandidatos": [],
+   "norma": null,
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": false,
+    "normaMesmoMetodo": false,
+    "gateQC": false,
+    "rastreavel": true
+   },
+   "notaNorma": "Não há norma. Os valores absolutos podem diferir dos de métodos de superfície."
+  }
+ ]
+}

@@ -196,6 +196,16 @@
      "sha256": "2444b8c981b7046c015a3042b9e366537ddd51290e276e260c6d89b4680b9f49"
     }
    ]
+  },
+  "claims": {
+   "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
+   "sha256": "5afd16c883bf1ac382d4506ce262b5bb9929812f71993dff496a0a65c7233e83",
+   "arquivos": [
+    {
+     "arquivo": "models/claims.json",
+     "sha256": "38854204d5a741ae19cf27aae9ae609d2436616342db8adb1a9b5ba2f2ff4abe"
+    }
+   ]
   }
  }
 }

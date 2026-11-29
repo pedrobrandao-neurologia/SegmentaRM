@@ -7,6 +7,7 @@
 
 import * as tf from '../vendor/tf.fesm.min.js'
 import { toLIA, runFastSurferParc } from '../lib/fastsurfer-core.js'
+import { descreverExecucao } from '../lib/execucao.js'
 
 function ui (message, progressFrac = -1, modalMessage = '') {
   self.postMessage({ cmd: 'ui', message, progressFrac, modalMessage })
@@ -30,6 +31,7 @@ self.onmessage = async (ev) => {
     await tf.enableProdMode()
     await tf.ready()
     const backend = tf.getBackend()
+    self.postMessage({ cmd: 'backend', name: backend, exec: descreverExecucao(tf) })
     ui(`FastSurfer: backend ${backend === 'webgl' ? 'WebGL (GPU)' : 'CPU'}` +
       (fellBack ? ' — a GPU/WebGL não inicializou neste navegador; em CPU a parcelação leva horas' : '') +
       ', baixando a rede…', 0.01)

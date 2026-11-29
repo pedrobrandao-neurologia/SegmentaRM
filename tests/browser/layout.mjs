@@ -15,6 +15,8 @@ export async function testeLayout () {
   p.on('pageerror', e => errs.push(e.message))
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()) })
   p.on('response', r => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`) })
+  // privacidade: nenhum pedido pode sair do endereço do próprio app (página e workers)
+  ctx.on('request', r => { const u = r.url(); if (!u.startsWith(url) && !/^(data|blob):/.test(u)) errs.push('pedido para fora do app: ' + u) })
   await p.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
   try {
     await p.goto(url + '/index.html?mockbet')

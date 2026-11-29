@@ -6,6 +6,10 @@
 <title>SegmentaRM — segmentação e volumetria de RM no navegador</title>
 <meta name="description" content="Converte DICOM, segmenta o encéfalo (SynthSeg, aparc+aseg, DKT) e exporta estatísticas em CSV, JSON, SPSS e PDF — tudo no seu dispositivo.">
 <meta name="theme-color" content="#0B0C0F">
+<!-- Nada sai do dispositivo: a página só carrega e só se conecta ao próprio endereço (connect-src),
+     não envia formulários e não aceita scripts de fora. Os workers não herdam esta política
+     (o GitHub Pages não envia cabeçalhos); os pedidos deles são barrados pelo sw.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
@@ -314,6 +318,7 @@
       <div class="btn-row wrap">
         <button class="btn sm" data-export="csv">CSV</button>
         <button class="btn sm" data-export="json">JSON</button>
+        <button class="btn sm" data-export="tsv" title="Tabela longa, uma linha por estrutura e medida, pronta para o R (read.delim)">TSV longo</button>
         <button class="btn sm" data-export="sav">SPSS .sav</button>
         <button class="btn sm" data-export="pdf">PDF</button>
         <button class="btn sm" data-export="nii-seg">Segmentação .nii.gz</button>
@@ -327,6 +332,7 @@
         <button class="btn sm" data-export="nii-norm" disabled hidden title="Imagem sintética de córtex super-resolvido derivada das SDFs (norm.mgz do recon-all-clinical)">Norm sintético</button>
         <button class="btn sm" data-export="xfm" disabled hidden title="Transformada linear para o MNI por casamento de centros de massa (talairach.xfm)">talairach.xfm</button>
         <button class="btn sm" data-export="zip">Pacote .zip</button>
+        <button class="btn sm" data-export="bids" title="Pacote organizado como BIDS-derivatives: imagem conformada, segmentação, tabela longa, proveniência e relatório">BIDS .zip</button>
         <button class="btn sm" data-export="errlog" disabled title="Registro dos erros desta máquina (contexto completo para diagnóstico e reprocessamento)">Log de erros</button>
       </div>
       <div class="field" style="margin-top:10px">

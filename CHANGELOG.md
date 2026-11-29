@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.2.0] — em preparação
+
+### Acrescentado
+- Proveniência completa no relatório e no JSON: motor efetivo de cada rede (backend, precisão
+  das texturas, GPU, versão do TensorFlow.js, tempo de inferência), navegador, SHA-256
+  completo de pesos, normas e regras, e SHA-256 da calibração do sítio aplicada.
+- Calibração do sítio com hash do conteúdo; a importação recusa arquivo alterado.
+- Versão em fonte única (`lib/versao.js`), com teste que amarra `package.json`, o cache do
+  service worker e este registro.
+- Exportações novas: **TSV longo** (uma linha por estrutura × medida, pronto para o R) e
+  **pacote BIDS-derivatives** (imagem conformada, segmentação com a tabela de rótulos, tabela
+  longa com dicionário de colunas, proveniência e relatório). O pacote não foi conferido pelo
+  bids-validator.
+- Privacidade aplicada pelo navegador: política de segurança (CSP) que só permite conexão com
+  o próprio endereço, e service worker que recusa pedidos a outros endereços ou que enviem
+  dados. Testes estáticos e, no navegador, a verificação de que nenhum pedido sai do app.
+- Registro de claims (`models/claims.json`, com hash no manifesto) e um documento por medida em
+  `docs/claims/`, gerados por `tools/gerar_claims.mjs`. Todas as 21 medidas estão como
+  experimentais: nenhuma cumpre ainda os cinco critérios.
+- Testes de determinismo (`tests/golden/determinismo.mjs`, `motores.mjs --repeticoes`) e o
+  resultado em `docs/validacao/determinismo.md`.
+
+### Alterado
+- O relatório diz "Sem calibração de sítio aplicada neste exame" (a calibração existe; o texto
+  anterior podia ser lido como ausência do recurso).
+
 ## [1.1.1] — 2026-11-29
 
 ### Corrigido

@@ -13,16 +13,17 @@ import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
 import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
+import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
 import { loadNorms, compareToNorms, formatPercentil, seloNorma } from './lib/normative.js'
+import { VERSION } from './lib/versao.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
 import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc } from './lib/assimetria.js'
-import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
+import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, hashDaCalibracao, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
 
-const VERSION = '1.1.1'
 // Superfícies corticais (passo 05) em revisão: a malha gerada não está confiável, então
 // NADA do passo 05 entra nas exportações (CSV/JSON/SAV/PDF/ZIP/coorte, MZ3, norm,
 // talairach.xfm). Reative aqui quando o passo estiver validado.
@@ -70,6 +71,7 @@ const state = {
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
   normasPropriasPreferidas: false,
   normasPropriasAtivas: false,
+  execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
   segBloco: null,      // { usado, pedido } — lado do bloco do SynthSeg (a recentragem foi medida com 128)
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
   qc: null,            // { grupos, estruturas, resumo } — QC por grupo tecidual
@@ -866,6 +868,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   state.segVolSoft = null
   state.segVolSoftUnit = null
   state.segBloco = null
+  state.execucao = null
   state.segDominio = null
   state.labelsMap = null
   state.colormap = null
@@ -1095,6 +1098,8 @@ async function runSynthsrStep (vol, isGPU, lowMem, flip) {
 }
 
 // ---------- execução de redes (workers) ----------
+// etapa da proveniência a que cada worker de rede pertence
+const etapaDoWorker = (url) => /fastsurfer/.test(url) ? 'parcelacao' : /synthseg/.test(url) ? 'segmentacao' : 'rede'
 function runWorker (url, message, pFrom, pTo) {
   return new Promise((resolve, reject) => {
     const w = new Worker(url, { type: 'module' })
@@ -1119,7 +1124,12 @@ function runWorker (url, message, pFrom, pTo) {
     end = () => { clearTimeout(watchdog); end0() }
     w.onmessage = (ev) => {
       const d = ev.data
-      if (d.cmd === 'backend') { silentMs = d.name === 'webgl' ? 8 * 60000 : 0; arm(); return }
+      if (d.cmd === 'backend') {
+        silentMs = d.name === 'webgl' ? 8 * 60000 : 0; arm()
+        // motor efetivo desta etapa (proveniência): o worker informa backend, precisão e GPU
+        state.execucao = { ...(state.execucao || {}), [etapaDoWorker(url)]: { ...(d.exec || { backend: d.name }) } }
+        return
+      }
       arm()
       if (d.cmd === 'ui') {
         if (d.message) log('· ' + d.message)
@@ -1136,6 +1146,8 @@ function runWorker (url, message, pFrom, pTo) {
         if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels' }
         if (d.bloco) state.segBloco = { usado: d.bloco, pedido: d.blocoPedido || d.bloco }
         log(`Inferência concluída em ${((performance.now() - t0) / 1000).toFixed(1)} s.`, 'ok')
+        const etapa = etapaDoWorker(url)
+        if (state.execucao && state.execucao[etapa]) state.execucao[etapa].segundos = +((performance.now() - t0) / 1000).toFixed(1)
         resolve(new Uint8Array(d.img))
       }
     }
@@ -2371,7 +2383,25 @@ function reprodutibilidadeMeta () {
     manifestoGerado: state.manifesto ? state.manifesto.gerado : null,
     componentes: usados,
     synthsegBloco: state.segBloco ? state.segBloco.usado : null,
+    execucao: execucaoMeta(),
+    // calibração do sítio aplicada ao z (hash do conteúdo; confere com o arquivo exportado)
+    calibracaoSha256: state.calibracao ? (state.calibracao.sha256 || hashDaCalibracao(state.calibracao)) : null,
     nota: usados.length ? null : 'manifesto de hashes indisponível nesta sessão'
+  }
+}
+
+// motor efetivo de cada rede (informado pelo worker) e o ambiente em que o app rodou
+function execucaoMeta () {
+  const e = state.execucao || {}
+  const sel = $('backend') ? $('backend').value : null
+  return {
+    segmentacao: e.segmentacao || (state.seg ? { backend: null, selecionado: sel, nota: 'o worker desta rede não informa o motor efetivo' } : null),
+    parcelacao: e.parcelacao || null,
+    navegador: navigator.userAgent,
+    plataforma: navigator.platform || null,
+    nucleos: navigator.hardwareConcurrency || null,
+    memoriaGB: navigator.deviceMemory || null,
+    gpuDaPagina: gpuName()
   }
 }
 
@@ -2472,6 +2502,9 @@ async function makeExports () {
     meta,
     csv: () => statsToCSV(state.stats, meta, dec),
     json: () => statsToJSON(state.stats, meta),
+    // tabela longa (uma linha por estrutura × medida) e sidecar de proveniência
+    tsv: () => paraTsv(COLUNAS_LONGAS, tabelaLonga(state.stats, meta)),
+    proveniencia: () => JSON.stringify(proveniencia(meta), null, 2) + '\n',
     sav: () => {
       const { row, labels } = statsToWideRow(state.stats, meta)
       return tableToSav([row], labels, 'SegmentaRM ' + meta.subject)
@@ -2534,6 +2567,18 @@ async function handleExport (kind) {
     switch (kind) {
       case 'csv': saveBlob(ex.csv(), `${sub}_volumes.csv`, 'text/csv;charset=utf-8'); break
       case 'json': saveBlob(ex.json(), `${sub}_volumes.json`, 'application/json'); break
+      case 'tsv': saveBlob(ex.tsv(), `${sub}_volumes_longo.tsv`, 'text/tab-separated-values;charset=utf-8'); break
+      case 'bids': {
+        log('Montando o pacote BIDS-derivatives…')
+        const conf = await ex.niiConf()
+        const arquivos = arquivosBids({
+          sujeito: $('subject').value, versao: VERSION, rede: state.segKind || 'seg', stats: state.stats, meta: ex.meta,
+          niiSeg: new Uint8Array(await ex.niiSeg()), niiConformado: conf ? new Uint8Array(conf) : null, pdf: new Uint8Array(await ex.pdf())
+        })
+        saveBlob(makeZip(arquivos), `sub-${rotuloBids($('subject').value)}_segmentarm_bids.zip`, 'application/zip')
+        log(`Pacote BIDS-derivatives com ${arquivos.length} arquivos.`, 'ok')
+        break
+      }
       case 'sav': saveBlob(ex.sav(), `${sub}_volumes.sav`); break
       case 'pdf': saveBlob(await ex.pdf(), `${sub}_relatorio.pdf`, 'application/pdf'); break
       case 'nii-seg': saveBlob(await ex.niiSeg(), `${sub}_segmentacao.nii.gz`); break
@@ -2596,6 +2641,8 @@ async function handleExport (kind) {
         const files = [
           { name: `${sub}_volumes.csv`, data: ex.csv() },
           { name: `${sub}_volumes.json`, data: ex.json() },
+          { name: `${sub}_volumes_longo.tsv`, data: ex.tsv() },
+          { name: `${sub}_proveniencia.json`, data: ex.proveniencia() },
           { name: `${sub}_volumes.sav`, data: new Uint8Array(ex.sav()) },
           { name: `${sub}_relatorio.pdf`, data: new Uint8Array(await ex.pdf()) },
           { name: `${sub}_segmentacao.nii.gz`, data: new Uint8Array(await ex.niiSeg()) },
