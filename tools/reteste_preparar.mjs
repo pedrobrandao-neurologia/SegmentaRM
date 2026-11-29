@@ -30,7 +30,7 @@ for (const f of fs.readdirSync(RES).filter(f => /^resultados_.*\.jsonl$/.test(f)
     try { const o = JSON.parse(l); if (o && o.id && o.soft) { if (!o[CAMPO]) semVolume++; else if (!registros.has(o.id)) registros.set(o.id, o) } } catch { ilegiveis++ }
   }
 }
-const META = ['id', 'base', 'sujeito', 'sessao', 'run', 'acq', 'rec', 'sitio', 'fabricante', 'modelo', 'campo', 'idade', 'sexo', 'condicao', 'nota_qualidade', 'onda', 'intervalo_anos', 'intervalo_nominal_anos']
+const META = ['id', 'base', 'sujeito', 'sessao', 'run', 'acq', 'rec', 'sitio', 'fabricante', 'modelo', 'campo', 'idade', 'sexo', 'condicao', 'nota_qualidade', 'onda', 'intervalo_anos', 'intervalo_nominal_anos', 'exame']
 const FEN = Object.keys(FENOTIPOS)
 const IA = PARES.map(p => 'IA_' + p.replace(/-/g, '_'))
 const QCG = ['qc_min', 'qc_medio', 'qc_grupos_alerta', 'q_nivel', 'q_pontos', 'q_cjv', 'q_cnr', 'q_voxel_max', 'q_anisotropia', 'iqm_efc', 'iqm_snr_sb', 'iqm_snr_cortex', 'iqm_cnr', 'iqm_cjv']
