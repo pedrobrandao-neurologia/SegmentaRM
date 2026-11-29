@@ -188,3 +188,7 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | A10 | lote de teste-reteste em execução por sessão auxiliar (ramo `claude/reteste-lote`) | — |
 | A14 | concluído (v1.3.1): concordância do VIC com o eTIV do FreeSurfer refeita em 194 controles do DLBS, com script; o relatório cita só esses números. Protocolo de traçado manual não escrito (atividade cancelada) | WP3 |
 | B1 (parte) | calibração dos centis em sítio não visto medida e ligada às claims (`docs/validacao/normas_centis.md`); HOC e assimetria multissítio e modelo com log(VIC) ainda por fazer | WP4 |
+| C1 | concluído (v1.4.0): página de curvas de centil no relatório, com o ponto do exame e a incerteza | WP9 |
+| D1 | modelos de pré-registro, checklists e script de análise de acurácia entregues, sem execução de estudo | WP8 |
+| D4 | análise de lacunas regulatória entregue; nenhum texto oficial consultado (rede) | WP10 |
+| A9 | comparação com o SynthSeg oficial: scripts e piloto em preparo; FastSurfer oficial não executado (Docker sem daemon neste ambiente) | WP2 |

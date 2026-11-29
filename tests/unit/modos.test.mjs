@@ -75,3 +75,16 @@ test('exportações levam o modo e a situação de cada medida', () => {
   assert.equal(z('Right-Hippocampus').situacao, 'experimental')
   assert.equal(L.find(l => l.estrutura === 'Left-Hippocampus' && l.medida === 'volume').situacao, '', 'volume bruto não tem situação')
 })
+
+test('curvas de centil: página com a posição do exame, só com as normas próprias e conforme o modo', async () => {
+  const npA = ler('models/normative/normas_segmentarm.json')
+  const comCurvas = await pdf({ ...base, modo: 'pesquisa', claimsRegistro: registro, normasProprias: npA })
+  assert.ok(comCurvas.includes('Curvas de centil'), 'página das curvas no modo pesquisa')
+  assert.ok(comCurvas.includes('Hipocampo esquerdo') && comCurvas.includes('P95'), 'gráficos com rótulos diretos')
+  // sem o arquivo de normas (BrainChart/CentileBrain em uso), não há curva a desenhar
+  assert.ok(!(await pdf({ ...base, modo: 'pesquisa', claimsRegistro: registro })).includes('Curvas de centil'))
+  // modo clínico: nenhuma medida validada, nenhuma curva; com o hipocampo validado, só ele
+  assert.ok(!(await pdf({ ...base, modo: 'clinico', claimsRegistro: registro, normasProprias: npA })).includes('Curvas de centil'))
+  const soHip = await pdf({ ...base, modo: 'clinico', claimsRegistro: comHipocampoValidado, normasProprias: npA })
+  assert.ok(soHip.includes('Curvas de centil') && soHip.includes('Hipocampo esquerdo') && !soHip.includes('Corno temporal esquerdo'))
+})
