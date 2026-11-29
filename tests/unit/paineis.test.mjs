@@ -16,7 +16,7 @@ const PROIBIDOS = /sugere|sugerem|compatível com|provável|provavelmente|suspei
 
 test('definições dos painéis: campos, chaves que o app calcula e documento existente', () => {
   assert.match(reg.versao, /^\d+\.\d+\.\d+$/)
-  assert.ok(reg.paineis.length >= 4)
+  assert.ok(reg.paineis.length >= 8)
   assert.equal(new Set(reg.paineis.map(p => p.id)).size, reg.paineis.length, 'ids únicos')
   for (const p of reg.paineis) {
     assert.ok(p.nome && p.documento && fs.existsSync(new URL('../../' + p.documento, import.meta.url)), p.id)

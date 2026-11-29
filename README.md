@@ -604,13 +604,16 @@ um z inflado.
 ### Painéis por contexto clínico
 
 No painel **Painel por contexto clínico**, quem usa o app escolhe um contexto: cognição e doença
-de Alzheimer, hidrocefalia de pressão normal, doença de Huntington ou epilepsia do lobo temporal.
+de Alzheimer, hidrocefalia de pressão normal, doença de Huntington, epilepsia do lobo temporal,
+demência frontotemporal e afasias progressivas, parkinsonismos atípicos (PSP e AMS), esclerose
+múltipla ou ataxias hereditárias e degenerativas.
 O app então reúne as medidas que já calcula e que a literatura revisada usa nesse contexto
 (`docs/biomarcadores/`), com valor, percentil e z, e mostra:
 
 - o que a literatura mede com cada medida, com os DOI;
 - o que a literatura usa e o app **não** calcula (índice de Evans, ângulo calosal, escalas
-  visuais, subcampos do hipocampo, taxa anualizada de atrofia etc.);
+  visuais, subcampos do hipocampo, volumes lobares, polo temporal, MRPI, áreas do mesencéfalo e
+  da ponte, carga de lesões, lóbulos cerebelares, medula cervical etc.);
 - os limites da evidência.
 
 O painel **não classifica o exame, não tem limiar nem cor e não é conclusão diagnóstica**.

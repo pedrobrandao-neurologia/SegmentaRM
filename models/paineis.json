@@ -1,5 +1,5 @@
 {
- "versao": "1.0.0",
+ "versao": "1.1.0",
  "atualizado": "2026-11-29",
  "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
  "paineis": [
@@ -414,6 +414,575 @@
     "Nenhum estudo lido usa SynthSeg ou FastSurfer em esclerose hipocampal.",
     "A norma do app não contém pacientes nem aquisições clínicas de rotina.",
     "Os estudos medem a separação entre pacientes selecionados e controles saudáveis.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "dft_afasias",
+   "nome": "Demência frontotemporal e afasias progressivas",
+   "documento": "docs/biomarcadores/dft_afasias.md",
+   "medidas": [
+    {
+     "chave": "Left-Amygdala",
+     "papel": "A literatura mede o volume da amígdala em curvas de normalidade de variantes da demência frontotemporal e em portadores genéticos, em relação ao tempo até o início esperado.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.3233/JAD-2012-120736"
+     ]
+    },
+    {
+     "chave": "Right-Amygdala",
+     "papel": "A literatura mede o volume da amígdala em curvas de normalidade de variantes da demência frontotemporal e em portadores genéticos, em relação ao tempo até o início esperado.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.3233/JAD-2012-120736"
+     ]
+    },
+    {
+     "chave": "Left-Hippocampus",
+     "papel": "A literatura mede o volume do hipocampo em portadores genéticos e nas curvas de normalidade da variante semântica, em relação ao tempo até o início esperado.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.3233/JAD-2012-120736"
+     ]
+    },
+    {
+     "chave": "Right-Hippocampus",
+     "papel": "A literatura mede o volume do hipocampo em portadores genéticos e nas curvas de normalidade da variante semântica, em relação ao tempo até o início esperado.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.3233/JAD-2012-120736"
+     ]
+    },
+    {
+     "chave": "Left-Thalamus",
+     "papel": "A literatura mede o volume do tálamo em portadores genéticos, em corte transversal, e o inclui entre as estruturas subcorticais da variante não fluente.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2"
+     ]
+    },
+    {
+     "chave": "Right-Thalamus",
+     "papel": "A literatura mede o volume do tálamo em portadores genéticos, em corte transversal, e o inclui entre as estruturas subcorticais da variante não fluente.",
+     "referencias": [
+      "10.1002/alz.12975",
+      "10.1016/S1474-4422(14)70324-2"
+     ]
+    },
+    {
+     "chave": "Left-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões com redução de substância cinzenta na variante comportamental e na demência semântica, e entre as regiões de mudança longitudinal.",
+     "referencias": [
+      "10.1159/000338176",
+      "10.3233/JAD-2012-120736",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "chave": "Right-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões com redução de substância cinzenta na variante comportamental e na demência semântica, e entre as regiões de mudança longitudinal.",
+     "referencias": [
+      "10.1159/000338176",
+      "10.3233/JAD-2012-120736",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "chave": "vic",
+     "papel": "A literatura expressa os volumes lobares e subcorticais como porcentagem do volume intracraniano em portadores genéticos e no índice de assimetria cortical.",
+     "referencias": [
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1212/WNL.0000000000209944"
+     ]
+    },
+    {
+     "chave": "TCV",
+     "papel": "A literatura mede o volume cerebral total em portadores genéticos e o compara com o índice de assimetria cortical quanto ao tempo até o início esperado.",
+     "referencias": [
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1212/WNL.0000000000209944"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Volumes lobares agregados (frontal e temporal)",
+     "motivo": "O app não soma parcelas em lobos nem tem norma lobar; a parcelação DKT é experimental, sem norma do mesmo método.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "nome": "Polo temporal esquerdo",
+     "motivo": "O polo temporal não existe como parcela no atlas DKT do app, então não há volume isolado nem norma.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711",
+      "10.1093/brain/aww313",
+      "10.3233/JAD-2012-120736"
+     ]
+    },
+    {
+     "nome": "Volume da ínsula",
+     "motivo": "A ínsula é parcela própria do atlas DKT do app, mas experimental e sem norma do mesmo método.",
+     "referencias": [
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/alz.12975",
+      "10.1159/000338176"
+     ]
+    },
+    {
+     "nome": "Assimetria cortical lobar e do cérebro todo",
+     "motivo": "O IA do app cobre só pares subcorticais; não há assimetria cortical nem norma de assimetria cortical.",
+     "referencias": [
+      "10.1212/WNL.0000000000209944",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1016/j.nicl.2019.101711"
+     ]
+    },
+    {
+     "nome": "Índice anterior/posterior",
+     "motivo": "O app não calcula a razão entre volumes frontotemporais e parietais e occipitais, que depende de volumes lobares com norma.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711"
+     ]
+    },
+    {
+     "nome": "Espessura cortical com norma",
+     "motivo": "O app mede espessura por parcela, mas sem norma do mesmo método.",
+     "referencias": [
+      "10.1093/brain/aww313",
+      "10.1111/ene.70275"
+     ]
+    }
+   ],
+   "limites": [
+    "Os estudos lidos usam outros métodos de medida (multiatlas, SPM12, espessura e VBM), não o SynthSeg nem o FastSurferCNN do app.",
+    "As amostras do GENFI se sobrepõem entre três dos estudos lidos e os números não são independentes.",
+    "O diagnóstico nos estudos de acurácia lidos é clínico, sem confirmação neuropatológica, e a validação independente teve poucos casos de afasia progressiva primária.",
+    "Os índices de assimetria lidos são corticais; o IA do app é subcortical, apesar de a fórmula ser a mesma.",
+    "Acurácia de volumes lobares isolados, tamanho de efeito agrupado das metanálises e desempenho do método do app em atrofia frontotemporal não foram verificados.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "parkinsonismos_atipicos",
+   "nome": "Parkinsonismos atípicos (PSP e AMS)",
+   "documento": "docs/biomarcadores/parkinsonismos_atipicos.md",
+   "medidas": [
+    {
+     "chave": "BrainStemVol",
+     "papel": "A literatura mede o tronco encefálico dividido em mesencéfalo, ponte e pedúnculo cerebelar superior por FreeSurfer; os estudos lidos não relatam o tronco inteiro como um rótulo único.",
+     "referencias": [
+      "10.1016/j.parkreldis.2020.08.004",
+      "10.1007/s00415-025-13262-2",
+      "10.1007/s12311-022-01472-7"
+     ]
+    },
+    {
+     "chave": "CerebellumVol",
+     "papel": "A literatura mede o volume do cerebelo e da substância branca cerebelar em AMS cerebelar e como nó de árvore de decisão entre doenças e controles.",
+     "referencias": [
+      "10.1002/mds.26715",
+      "10.1007/s12311-022-01472-7"
+     ]
+    },
+    {
+     "chave": "Left-Putamen",
+     "papel": "A literatura mede o volume do putâmen por atlas ou FreeSurfer em AMS, PSP e DP, e descreve atrofia do putâmen em AMS parkinsoniana em relação a controles.",
+     "referencias": [
+      "10.1002/mds.26715",
+      "10.1007/s12311-022-01472-7"
+     ]
+    },
+    {
+     "chave": "Right-Putamen",
+     "papel": "A literatura mede o volume do putâmen por atlas ou FreeSurfer em AMS, PSP e DP, e descreve atrofia do putâmen em AMS parkinsoniana em relação a controles.",
+     "referencias": [
+      "10.1002/mds.26715",
+      "10.1007/s12311-022-01472-7"
+     ]
+    },
+    {
+     "chave": "Left-Thalamus",
+     "papel": "A literatura usa o volume do tálamo como variável de árvores de decisão que separam AMS, PSP e DP.",
+     "referencias": [
+      "10.1007/s12311-022-01472-7"
+     ]
+    },
+    {
+     "chave": "Right-Thalamus",
+     "papel": "A literatura usa o volume do tálamo como variável de árvores de decisão que separam AMS, PSP e DP.",
+     "referencias": [
+      "10.1007/s12311-022-01472-7"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "MRPI e MRPI 2.0",
+     "motivo": "O app não calcula as larguras dos pedúnculos cerebelares nem a razão de áreas, que compõem os índices.",
+     "referencias": [
+      "10.1148/radiol.2453061703",
+      "10.1016/j.parkreldis.2018.07.016",
+      "10.1007/s00330-016-4622-x"
+     ]
+    },
+    {
+     "nome": "Áreas do mesencéfalo e da ponte e razão mesencéfalo/ponte",
+     "motivo": "O app não mede áreas no plano sagital mediano e tem o tronco como um único rótulo.",
+     "referencias": [
+      "10.3390/neurolint16010001",
+      "10.1007/s00415-025-13262-2",
+      "10.1148/radiol.251394"
+     ]
+    },
+    {
+     "nome": "Largura dos pedúnculos cerebelares médio e superior",
+     "motivo": "O app não calcula medidas lineares de pedúnculos cerebelares.",
+     "referencias": [
+      "10.1016/j.jns.2016.06.061",
+      "10.1148/radiol.2453061703"
+     ]
+    },
+    {
+     "nome": "Largura do terceiro ventrículo e dos cornos frontais",
+     "motivo": "O app mede o volume do terceiro ventrículo sem norma e não mede larguras lineares.",
+     "referencias": [
+      "10.1016/j.parkreldis.2018.07.016",
+      "10.1148/ryai.230151"
+     ]
+    },
+    {
+     "nome": "Volumes separados de mesencéfalo, ponte e pedúnculo cerebelar superior",
+     "motivo": "O SynthSeg 1.0 usado pelo app não subdivide o tronco encefálico.",
+     "referencias": [
+      "10.1016/j.parkreldis.2020.08.004",
+      "10.1007/s12311-022-01472-7"
+     ]
+    }
+   ],
+   "limites": [
+    "Os estudos lidos usam planimetria manual, redes neurais, atlas com máquina de vetores de suporte ou FreeSurfer, e não o SynthSeg do app.",
+    "A maior parte vem de coortes de centros especializados com diagnóstico clínico, sem confirmação patológica.",
+    "Os pontos de corte dos estudos foram ajustados na própria amostra, e as metanálises lidas apontam risco de viés alto.",
+    "Acurácia do volume de putâmen e de cerebelo para AMS e o desempenho do SynthSeg em PSP e AMS não foram verificados.",
+    "Apenas quatro dos doze artigos tiveram o texto completo lido, um deles em parte.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "esclerose_multipla",
+   "nome": "Esclerose múltipla",
+   "documento": "docs/biomarcadores/esclerose_multipla.md",
+   "medidas": [
+    {
+     "chave": "TCV",
+     "papel": "A literatura mede a perda de volume encefálico global em esclerose múltipla, como taxa anual por método de registro e como volume em corte transversal, e a relaciona com a incapacidade.",
+     "referencias": [
+      "10.1038/s41582-020-0314-x",
+      "10.1016/j.nicl.2020.102478",
+      "10.1007/s00234-023-03189-8",
+      "10.1177/17562864241303681"
+     ]
+    },
+    {
+     "chave": "CerebralWhiteMatterVol",
+     "papel": "A literatura mede o volume da substância branca cerebral em esclerose múltipla e descreve que lesões hipointensas em T1 alteram a classificação dos tecidos na segmentação.",
+     "referencias": [
+      "10.1007/s00234-023-03189-8",
+      "10.1002/hbm.21402",
+      "10.1016/j.nicl.2014.01.004"
+     ]
+    },
+    {
+     "chave": "SubCortGrayVol",
+     "papel": "A literatura mede a perda de volume da cinzenta profunda em esclerose múltipla, em corte transversal e como taxa anual, com perda maior que a do encéfalo total em duas coortes.",
+     "referencias": [
+      "10.1016/j.nicl.2020.102478",
+      "10.1177/13524585251314779",
+      "10.1016/j.nicl.2016.11.005"
+     ]
+    },
+    {
+     "chave": "Left-Thalamus",
+     "papel": "A literatura mede o volume do tálamo em esclerose múltipla, em corte transversal e como taxa anual de perda, comparado a controles e ao longo da doença.",
+     "referencias": [
+      "10.1002/ana.25150",
+      "10.1016/j.nicl.2020.102478",
+      "10.1177/13524585251314779",
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005",
+      "10.1007/s00234-023-03189-8"
+     ]
+    },
+    {
+     "chave": "Right-Thalamus",
+     "papel": "A literatura mede o volume do tálamo em esclerose múltipla, em corte transversal e como taxa anual de perda, comparado a controles e ao longo da doença.",
+     "referencias": [
+      "10.1002/ana.25150",
+      "10.1016/j.nicl.2020.102478",
+      "10.1177/13524585251314779",
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005",
+      "10.1007/s00234-023-03189-8"
+     ]
+    },
+    {
+     "chave": "Left-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões de cinzenta profunda com atrofia em esclerose múltipla, em corte transversal.",
+     "referencias": [
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005"
+     ]
+    },
+    {
+     "chave": "Right-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões de cinzenta profunda com atrofia em esclerose múltipla, em corte transversal.",
+     "referencias": [
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005"
+     ]
+    },
+    {
+     "chave": "Left-Putamen",
+     "papel": "A literatura inclui o putâmen entre as regiões de cinzenta profunda com atrofia em esclerose múltipla, em corte transversal.",
+     "referencias": [
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005"
+     ]
+    },
+    {
+     "chave": "Right-Putamen",
+     "papel": "A literatura inclui o putâmen entre as regiões de cinzenta profunda com atrofia em esclerose múltipla, em corte transversal.",
+     "referencias": [
+      "10.1016/j.crad.2019.07.005",
+      "10.1016/j.nicl.2016.11.005"
+     ]
+    },
+    {
+     "chave": "vic",
+     "papel": "A literatura normaliza os volumes cerebrais pelo volume intracraniano ao comparar programas de segmentação em esclerose múltipla.",
+     "referencias": [
+      "10.1007/s00234-023-03189-8"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Carga de lesões de substância branca",
+     "motivo": "O app usa só T1, não lê FLAIR e não segmenta lesões, que são o marcador central de atividade inflamatória na literatura.",
+     "referencias": [
+      "10.1038/s41582-020-0314-x",
+      "10.1007/s00234-023-03189-8"
+     ]
+    },
+    {
+     "nome": "Preenchimento de lesões em T1",
+     "motivo": "O app não faz preenchimento de lesões, e a literatura descreve que lesões alteram a segmentação de tecidos em T1.",
+     "referencias": [
+      "10.1002/hbm.21402",
+      "10.1016/j.nicl.2014.01.004",
+      "10.1007/s00234-023-03189-8"
+     ]
+    },
+    {
+     "nome": "Perda anual de volume por método de registro",
+     "motivo": "O app compara duas segmentações independentes, sem registro entre os exames, e portanto não é SIENA nem integração do Jacobiano.",
+     "referencias": [
+      "10.1038/s41582-020-0314-x",
+      "10.1016/j.nicl.2020.102478",
+      "10.1002/ana.25150"
+     ]
+    },
+    {
+     "nome": "Área da medula cervical",
+     "motivo": "O app não mede a medula espinhal.",
+     "referencias": [
+      "10.1038/s41582-020-0314-x",
+      "10.1111/ene.15620"
+     ]
+    },
+    {
+     "nome": "Referência de controles por idade para a taxa anual",
+     "motivo": "A norma do app é transversal; não há faixa de controles por idade para a taxa anual de perda com o método do app.",
+     "referencias": [
+      "10.1016/j.nicl.2020.102478"
+     ]
+    },
+    {
+     "nome": "Início de terapia e uso de corticoide",
+     "motivo": "O app não tem campos de tratamento, que a literatura relaciona à pseudoatrofia nos primeiros meses de terapia.",
+     "referencias": [
+      "10.1038/s41582-020-0314-x",
+      "10.1111/ene.15620",
+      "10.1177/13524585251314779"
+     ]
+    }
+   ],
+   "limites": [
+    "Os estudos usam outros métodos, como SIENA, integração do Jacobiano, FreeSurfer longitudinal e programas de segmentação transversal, e o documento não encontrou estudo que compare o SynthSeg com métodos de registro em esclerose múltipla.",
+    "O estudo com SynthSeg v1.0 em esclerose múltipla tem 21 pacientes em 3 scanners, e a versão do SynthSeg usada no ensaio CLARITY não foi verificada.",
+    "A maioria das referências foi lida só pelo resumo; o texto completo foi lido para três delas.",
+    "O limiar de perda encefálica e as taxas de envelhecimento saudável vêm de artigos originais que não foram lidos, e nenhuma acurácia contra desfecho clínico foi verificada.",
+    "Pseudoatrofia, troca de scanner e hidratação alteram o volume medido, e o app não registra tratamento nem protocolo.",
+    "O app não mede carga de lesões.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+   ]
+  },
+  {
+   "id": "ataxias",
+   "nome": "Ataxias hereditárias e degenerativas",
+   "documento": "docs/biomarcadores/ataxias.md",
+   "medidas": [
+    {
+     "chave": "CerebellumVol",
+     "papel": "A literatura mede o cerebelo por partes (substância branca, substância cinzenta e lóbulos) em SCA1, SCA2, SCA3 e ataxia de Friedreich, em corte transversal e em seguimento; o cerebelo inteiro como um volume único não foi relatado nos estudos lidos.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610",
+      "10.1002/mds.70349",
+      "10.1002/mds.30143",
+      "10.1002/ana.26200",
+      "10.1007/s00415-021-10512-x"
+     ]
+    },
+    {
+     "chave": "BrainStemVol",
+     "papel": "A literatura mede o tronco encefálico dividido em ponte, bulbo e mesencéfalo, em SCA1, SCA3, ataxia de Friedreich e atrofia de múltiplos sistemas cerebelar, em corte transversal e como taxa anual de mudança; o efeito no tronco inteiro como volume único não foi verificado.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610",
+      "10.1002/ana.26200",
+      "10.1002/mds.29324"
+     ]
+    },
+    {
+     "chave": "vic",
+     "papel": "A literatura normaliza os volumes cerebelares e do tronco pelo volume intracraniano (READISCA) ou por um fator de escala ao molde MNI152 (SCA3 multicêntrico).",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    },
+    {
+     "chave": "Left-Pallidum",
+     "papel": "A literatura inclui o pálido entre as regiões com volume reduzido em portadores de SCA3, na fase pré-atáxica ou na fase atáxica.",
+     "referencias": [
+      "10.1002/mds.28610",
+      "10.1007/s00330-022-09214-3"
+     ]
+    },
+    {
+     "chave": "Right-Pallidum",
+     "papel": "A literatura inclui o pálido entre as regiões com volume reduzido em portadores de SCA3, na fase pré-atáxica ou na fase atáxica.",
+     "referencias": [
+      "10.1002/mds.28610",
+      "10.1007/s00330-022-09214-3"
+     ]
+    },
+    {
+     "chave": "Left-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões com perda de volume em SCA3 e entre as medidas com progressão anual em SCA1 e SCA3.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    },
+    {
+     "chave": "Right-Caudate",
+     "papel": "A literatura inclui o caudado entre as regiões com perda de volume em SCA3 e entre as medidas com progressão anual em SCA1 e SCA3.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    },
+    {
+     "chave": "Left-Thalamus",
+     "papel": "A literatura inclui o tálamo entre as regiões com perda de volume em SCA3 e entre as medidas com progressão anual em SCA1 e SCA3.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    },
+    {
+     "chave": "Right-Thalamus",
+     "papel": "A literatura inclui o tálamo entre as regiões com perda de volume em SCA3 e entre as medidas com progressão anual em SCA1 e SCA3.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
+     "nome": "Volume da ponte",
+     "motivo": "O app mede o tronco encefálico inteiro em um só rótulo e não separa a ponte, que foi a medida de maior sensibilidade à mudança no estudo READISCA.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610",
+      "10.1007/s00330-022-09214-3",
+      "10.1002/mds.70349",
+      "10.1002/mds.30143",
+      "10.1002/mds.29324"
+     ]
+    },
+    {
+     "nome": "Mesencéfalo e bulbo",
+     "motivo": "O app não separa mesencéfalo e bulbo dentro do tronco encefálico.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610"
+     ]
+    },
+    {
+     "nome": "Lóbulos cerebelares, vérmis e substância branca cerebelar com norma",
+     "motivo": "O app tem os rótulos de córtex e substância branca cerebelares, mas sem norma própria por rótulo, e não calcula lóbulos nem vérmis.",
+     "referencias": [
+      "10.1002/acn3.70325",
+      "10.1002/mds.28610",
+      "10.1002/mds.70349",
+      "10.1002/mds.30143",
+      "10.1002/ana.26200",
+      "10.1007/s00415-021-10512-x",
+      "10.3389/fneur.2023.1197822"
+     ]
+    },
+    {
+     "nome": "Pedúnculos cerebelares e núcleo denteado",
+     "motivo": "O app não segmenta os pedúnculos cerebelares nem o núcleo denteado.",
+     "referencias": [
+      "10.1002/mds.70349",
+      "10.1002/mds.30143",
+      "10.1002/ana.26200",
+      "10.1002/ana.27237",
+      "10.1007/s00415-021-10512-x"
+     ]
+    },
+    {
+     "nome": "Área e excentricidade da medula cervical alta",
+     "motivo": "O app não calcula a medula cervical nem verifica se o campo de visão cobre as vértebras C1 a C4.",
+     "referencias": [
+      "10.1136/jnnp-2023-332696",
+      "10.1002/mds.29261",
+      "10.1002/ana.27237",
+      "10.1002/mds.28610"
+     ]
+    }
+   ],
+   "limites": [
+    "Os estudos usam outros métodos, como FastSurfer com CerebNet, pipelines próprios, voxel a voxel e Spinal Cord Toolbox, e o documento não encontrou dado de SynthSeg em ataxias.",
+    "Só três dos doze estudos tiveram o texto completo lido; os demais foram lidos no resumo, e várias medidas numéricas ficaram não verificadas.",
+    "As coortes do ENIGMA-Ataxia, do estudo de SCA3 multicêntrico e do READISCA podem ter centros em comum, e os números não são independentes.",
+    "O tamanho de efeito do estudo de SCA3 multicêntrico vem de dados transversais e não é comparável ao de seguimento do READISCA, e as imagens do READISCA são todas de scanners Siemens.",
+    "Taxa anual do cerebelo inteiro, volume cerebelar em SCA6 e acurácia diagnóstica não foram verificados.",
+    "A norma do app é de adultos saudáveis, e a ataxia de Friedreich do estudo TRACK-FA inclui crianças.",
     "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
    ]
   }
