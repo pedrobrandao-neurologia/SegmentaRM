@@ -1,6 +1,6 @@
 # Claims das medidas do SegmentaRM
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.1, 2026-11-29). Não edite à mão.
 
 Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.
 

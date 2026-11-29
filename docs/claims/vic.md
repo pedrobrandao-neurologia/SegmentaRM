@@ -1,6 +1,6 @@
 # Volume intracraniano estimado (eTIV)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.1, 2026-11-29). Não edite à mão.
 
 **Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com a calibração dos centis avaliada (WP4); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
 
@@ -38,7 +38,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). | não cumprido |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: sim (915 exames sem aviso do registro). A validação do eTIV citada no relatório (r = 0,92 em 31 adultos) não é reproduzível a partir do repositório.
+Norma pelo mesmo método: sim (915 exames sem aviso do registro). Concordância com o eTIV do FreeSurfer medida em 194 controles do DLBS (docs/validacao/vic.md): r = 0,94; diferença individual com mediana de 4,1% e DP de 5,9%; viés proporcional (o VIC do app comprime a faixa). Não há comparação com traçado manual.
 
 ## (f) Evidência da literatura
 

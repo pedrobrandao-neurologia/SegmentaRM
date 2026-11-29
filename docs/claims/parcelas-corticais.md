@@ -1,6 +1,6 @@
 # Volume das parcelas corticais (atlas DKT)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.1, 2026-11-29). Não edite à mão.
 
 **Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com a calibração dos centis avaliada (WP4); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
 

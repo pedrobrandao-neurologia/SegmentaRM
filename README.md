@@ -391,17 +391,26 @@ normalizada, Levenberg–Marquardt, 8 → 4 → 2 mm, 90 inícios, pesos de Tuke
 VIC é `K × det(A)` com K = 2 172 000 mm³, calibrado para a **escala do eTIV do FreeSurfer**
 (Buckner et al., *NeuroImage* 2004), o mesmo princípio do `mri_segstats --etiv`.
 
-Validação (31 adultos do OpenNeuro com recon-all): r = 0,92 com o eTIV do FreeSurfer, viés
-±1% e DP 2,5–4% com K calibrado num conjunto e testado no outro (o afim do ANTs com
-informação mútua deu r = 0,79 nos mesmos sujeitos); reescalas ×0,9/×1,1 recuperadas com
-erro < 0,2%; rotação de 15° e recorte de pescoço mudam o VIC ≤ 0,1%. ~4–5 s no navegador.
+**Concordância com o eTIV do FreeSurfer** ([`docs/validacao/vic.md`](docs/validacao/vic.md),
+refeita por `tools/vic_validacao.py` com dados abertos): em 194 controles do DLBS (21 a 89
+anos, Philips 3 T), r = 0,94 com o eTIV do FreeSurfer 5.3; viés médio de −1,4%; diferença
+individual com mediana de 4,1% e DP de 5,9% (limites de concordância de −13% a +10%; 11 exames
+acima de 10%). Há viés proporcional: o VIC do app comprime a faixa, ficando acima do FreeSurfer
+nas cabeças menores e abaixo nas maiores. Isso é concordância entre dois estimadores do mesmo
+tipo, não acurácia contra traçado manual.
+
+A calibração original de K (31 adultos jovens com recon-all: r = 0,92, DP de 2,5–4% com K
+calibrado num conjunto e testado no outro) não tem script nem dados no repositório e não pode
+ser refeita. Testes sintéticos da época: reescalas ×0,9/×1,1 recuperadas com erro < 0,2%;
+rotação de 15° e recorte de pescoço mudam o VIC ≤ 0,1%. ~4–5 s no navegador.
 
 O VIC aparece como cartão nos resultados, como coluna **% VIC** na tabela e sai no CSV
 (linha `vic` e coluna `pct_vic`), no JSON (`volume_intracraniano`), na planilha larga
 (`eTIV`, pronta como covariável) e na capa do PDF. Avisos automáticos: registro de baixa
 qualidade, imagem já sem crânio (o VIC fica extrapolado), FOV cortado, escala fora da
 faixa, fração cerebral implausível. Não é estimado com o SynthSR ativo (T1 sintético sem
-crânio). Erro individual típico de 3–4%: para grupos, prefira-o como covariável.
+crânio). Diferença individual mediana de 4% em relação ao eTIV do FreeSurfer, com casos
+acima de 10%: para grupos, prefira-o como covariável.
 
 ## Comparação normativa (QC, não clínico)
 

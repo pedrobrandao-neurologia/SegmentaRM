@@ -127,6 +127,16 @@
     }
    ]
   },
+  "vic_validacao": {
+   "descricao": "VIC: concordância medida com o eTIV do FreeSurfer (números citados no relatório)",
+   "sha256": "7a8517c266435766465794ca64b04719671ed8f9a81756d764ae0503f0ccba41",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/vic_validacao.json",
+     "sha256": "871c41f35a9b78007212aad39c6e8d0ea93b998208ca1ef6f9ff9620e19e11ab"
+    }
+   ]
+  },
   "vic_template": {
    "descricao": "VIC: template MNI152 2009c embutido e constante de calibração",
    "sha256": "0c8cbe32e304eca6ab3940fb281e58a2203fdaa7688cf18d27098b66d7f342ef",
@@ -199,11 +209,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "5afd16c883bf1ac382d4506ce262b5bb9929812f71993dff496a0a65c7233e83",
+   "sha256": "87e7738e8eb5eb1bb9c5921db2ad0c0b05a4b05d399d0cf5d04be57694849c79",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "38854204d5a741ae19cf27aae9ae609d2436616342db8adb1a9b5ba2f2ff4abe"
+     "sha256": "01ec473ca102b5e7e321f73e2249de8ac1a4fb674d6b0509d82a3e903743d5a8"
     }
    ]
   }

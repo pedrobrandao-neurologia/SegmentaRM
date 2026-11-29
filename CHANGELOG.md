@@ -4,6 +4,21 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.3.1] — 2026-11-29
+
+### Corrigido
+- Relatório, métodos do volume intracraniano: o texto citava uma validação (31 adultos,
+  r = 0,92, erro de 3 a 4%) sem script nem dados no repositório. Passa a citar a concordância
+  medida por `tools/vic_validacao.py` em 194 controles do DLBS, lida de
+  `models/normative/vic_validacao.json` (com hash no manifesto): r = 0,94 com o eTIV do
+  FreeSurfer 5.3, diferença individual com mediana de 4,1% e DP de 5,9% (limites de
+  concordância de −13% a +10%), e o viés proporcional (o VIC do app comprime a faixa).
+  O valor do VIC e a constante de calibração não mudaram.
+
+### Acrescentado
+- `docs/validacao/vic.md` e o campo `volume_intracraniano.validacao` no JSON de exportação.
+- Registro de claims 1.0.1 (nota do VIC atualizada).
+
 ## [1.3.0] — 2026-11-29
 
 ### Acrescentado
