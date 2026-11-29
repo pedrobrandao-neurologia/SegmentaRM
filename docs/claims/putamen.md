@@ -1,8 +1,8 @@
 # Volume do putâmen (esquerdo e direito)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.1.0, 2026-11-29). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com a calibração dos centis avaliada (WP4); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
+**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
 
 ## (a) Definição operacional
 
@@ -41,11 +41,16 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 |---|---|
 | Claim documentada em docs/claims/. | cumprido |
 | Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
-| Norma pelo mesmo método, com a calibração dos centis avaliada (WP4). | em parte |
+| Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | em parte |
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). | não cumprido |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada.
+Norma pelo mesmo método: sim (normas SegmentaRM).
+
+Calibração dos centis (`docs/validacao/normas_centis.md`):
+
+- `Left-Putamen`, em sítio não visto (1006 controles de 32 sítios): 6,1% abaixo do P5 (IC 95% 3,7 a 8,1) e 8,0% acima do P95 (IC 95% 6,1 a 10,1); o esperado é 5%.
+- `Right-Putamen`, em sítio não visto (1006 controles de 32 sítios): 5,3% abaixo do P5 (IC 95% 2,6 a 7,6) e 7,0% acima do P95 (IC 95% 5,3 a 8,7); o esperado é 5%.
 
 ## (f) Evidência da literatura
 

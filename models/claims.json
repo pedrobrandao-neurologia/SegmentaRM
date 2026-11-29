@@ -1,11 +1,11 @@
 {
- "versao": "1.0.0",
+ "versao": "1.1.0",
  "atualizado": "2026-11-29",
  "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
   "claim": "Claim documentada em docs/claims/.",
   "desempenhoTecnico": "Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2).",
-  "normaMesmoMetodo": "Norma pelo mesmo método, com a calibração dos centis avaliada (WP4).",
+  "normaMesmoMetodo": "Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md).",
   "gateQC": "Gate de QC ativo: medida reprovada no QC fica sem z (WP5).",
   "rastreavel": "Resultado rastreável a versão e hashes (WP1)."
  },
@@ -27,11 +27,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "amigdala",
@@ -53,7 +53,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "talamo",
@@ -74,7 +74,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "caudado",
@@ -91,11 +91,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "putamen",
@@ -116,7 +116,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "palido",
@@ -135,7 +135,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "accumbens",
@@ -150,11 +150,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "corno-temporal",
@@ -175,7 +175,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "ventriculo-lateral",
@@ -192,11 +192,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "ventriculos",
@@ -213,11 +213,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "cortex",
@@ -233,11 +233,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "substancia-branca",
@@ -251,11 +251,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "cinzenta-subcortical",
@@ -269,11 +269,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "cerebro-total",
@@ -289,11 +289,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "cerebelo",
@@ -313,7 +313,7 @@
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "tronco",
@@ -330,11 +330,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada."
+   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
   },
   {
    "id": "vic",
@@ -350,11 +350,11 @@
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "normaMesmoMetodo": true,
     "gateQC": false,
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (915 exames sem aviso do registro). A validação do eTIV citada no relatório (r = 0,92 em 31 adultos) não é reproduzível a partir do repositório."
+   "notaNorma": "Norma pelo mesmo método: sim (915 exames sem aviso do registro). Concordância com o eTIV do FreeSurfer medida em 194 controles do DLBS (docs/validacao/vic.md): r = 0,94; diferença individual com mediana de 4,1% e DP de 5,9%; viés proporcional (o VIC do app comprime a faixa). Não há comparação com traçado manual."
   },
   {
    "id": "hoc",

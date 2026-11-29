@@ -17,6 +17,7 @@ const COMPONENTES = {
   synthsr: { descricao: 'SynthSR v1.0', pasta: 'models/synthsr', filtro: f => /\.(bin|json)$/.test(f) },
   normas_brainchart: { descricao: 'BrainChart — quantis tabelados (Bethlehem et al., Nature 2022)', arquivos: ['models/normative/brainchart.json'] },
   normas_centilebrain: { descricao: 'CentileBrain — quantis subcorticais (Ge et al., 2024)', arquivos: ['models/normative/subcortical.json'] },
+  vic_validacao: { descricao: 'VIC: concordância medida com o eTIV do FreeSurfer (números citados no relatório)', arquivos: ['models/normative/vic_validacao.json'] },
   vic_template: { descricao: 'VIC: template MNI152 2009c embutido e constante de calibração', arquivos: ['lib/icv.js'] },
   normas_segmentarm: { descricao: 'Normas SegmentaRM: GAMLSS (SHASHo, sítio aleatório) em volumes do mesmo SynthSeg, bases abertas CC0', arquivos: ['models/normative/normas_segmentarm.json'] },
   normas_segmentarm_ampliadas: { descricao: 'Normas SegmentaRM ampliadas: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_segmentarm_ampliadas.json'] },

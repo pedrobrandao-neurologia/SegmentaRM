@@ -1,8 +1,8 @@
 # Volume da substância cinzenta subcortical
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.1.0, 2026-11-29). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com a calibração dos centis avaliada (WP4); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
+**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
 
 ## (a) Definição operacional
 
@@ -40,11 +40,15 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 |---|---|
 | Claim documentada em docs/claims/. | cumprido |
 | Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
-| Norma pelo mesmo método, com a calibração dos centis avaliada (WP4). | em parte |
+| Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | cumprido |
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). | não cumprido |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: sim (normas SegmentaRM). Calibração dos centis externos (P1 a P99): ainda não avaliada.
+Norma pelo mesmo método: sim (normas SegmentaRM).
+
+Calibração dos centis (`docs/validacao/normas_centis.md`):
+
+- `SubCortGrayVol`, em sítio não visto (1006 controles de 32 sítios): 7,7% abaixo do P5 (IC 95% 3,8 a 11,0) e 7,0% acima do P95 (IC 95% 4,7 a 9,8); o esperado é 5%.
 
 ## (f) Evidência da literatura
 

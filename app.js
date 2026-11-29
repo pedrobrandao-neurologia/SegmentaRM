@@ -72,6 +72,7 @@ const state = {
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
   normasPropriasPreferidas: false,
   normasPropriasAtivas: false,
+  vicValidacao: null,  // concordância medida do VIC com o eTIV do FreeSurfer (números citados no relatório)
   claims: null,        // registro de claims (models/claims.json): situação de cada medida
   modo: 'pesquisa',    // 'pesquisa' (todas as comparações, experimentais marcadas) | 'clinico' (só validadas)
   execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
@@ -2403,6 +2404,7 @@ function reprodutibilidadeMeta () {
     if (pv.centilebrain) add('normas_centilebrain')
   }
   if (state.icv) add('vic_template')
+  if (state.icv && state.vicValidacao) add('vic_validacao')
   if (state.norms && state.norms.available) {
     if (state.recentragemAtiva) add('recentragem')
     if (state.norms.globals.some(g => g.ic90) || (state.norms.subcorticais || []).some(g => g.ic90)) add('erro_medida')
@@ -2472,7 +2474,7 @@ function metaNow () {
     age: parseFloat($('age').value) || null,
     sex: $('sex').value || null,
     norms: state.norms,
-    icv: state.icv || null,
+    icv: state.icv ? { ...state.icv, validacao: state.vicValidacao || null } : null,
     date: new Date().toISOString().slice(0, 10),
     input: state.inputDesc,
     quality: state.quality,
@@ -3207,6 +3209,7 @@ async function main () {
   // SHA-256 dos pesos e normas (tools/manifesto_sha256.mjs) — citados no laudo e no JSON
   fetch('./models/manifest-sha256.json').then(r => r.ok ? r.json() : null).then(m => { state.manifesto = m }).catch(() => {})
   fetch('./models/qc_rules.json').then(r => r.ok ? r.json() : null).then(m => { state.regrasQC = m }).catch(() => {})
+  fetch('./models/normative/vic_validacao.json').then(r => r.ok ? r.json() : null).then(m => { state.vicValidacao = m }).catch(() => {})
   // registro de claims e modo de exibição (pesquisa | clínico)
   fetch('./models/claims.json').then(r => r.ok ? r.json() : null).then(m => { state.claims = m; if (state.norms) renderNorms() }).catch(() => {})
   try { if (localStorage.getItem('segmentarm_modo') === 'clinico') state.modo = 'clinico' } catch { /* modo privado */ }

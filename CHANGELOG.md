@@ -4,6 +4,28 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.3.1] — 2026-11-29
+
+### Corrigido
+- Relatório, métodos do volume intracraniano: o texto citava uma validação (31 adultos,
+  r = 0,92, erro de 3 a 4%) sem script nem dados no repositório. Passa a citar a concordância
+  medida por `tools/vic_validacao.py` em 194 controles do DLBS, lida de
+  `models/normative/vic_validacao.json` (com hash no manifesto): r = 0,94 com o eTIV do
+  FreeSurfer 5.3, diferença individual com mediana de 4,1% e DP de 5,9% (limites de
+  concordância de −13% a +10%), e o viés proporcional (o VIC do app comprime a faixa).
+  O valor do VIC e a constante de calibração não mudaram.
+
+### Acrescentado
+- `docs/validacao/vic.md` e o campo `volume_intracraniano.validacao` no JSON de exportação.
+- **Calibração dos centis das normas em sítio não visto** (`docs/validacao/normas_centis.md`,
+  com figura; `tools/normas_centis.R`; z de validação versionados em `dados/normas/`): em média,
+  7,0% dos controles ficam abaixo do P5 e 6,2% acima do P95; 18 das 26 medidas têm as duas
+  caudas dentro da regra fixada antes dos resultados. Aos 80 anos ou mais, 13,6% ficam abaixo
+  do P5 (5 sítios).
+- Registro de claims 1.1.0: o critério da norma passa a depender da calibração medida dos
+  centis (das 17 medidas com norma própria, 11 cumprem e 6 ficam em parte); nota do VIC atualizada. Todas as medidas seguem
+  experimentais.
+
 ## [1.3.0] — 2026-11-29
 
 ### Acrescentado

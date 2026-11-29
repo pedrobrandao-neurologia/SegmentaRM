@@ -1,0 +1,29 @@
+{
+ "versao": "1.0",
+ "gerado": "2026-11-29",
+ "fonte": "Dallas Lifespan Brain Study (OpenNeuro ds004856, CC0), onda 1, Philips Achieva 3 T; referência: eTIV do FreeSurfer 5.3 (derivatives/brainsummary)",
+ "fonteCurta": "DLBS, FreeSurfer 5.3",
+ "documento": "docs/validacao/vic.md",
+ "n": 194,
+ "nComAviso": 7,
+ "idadeFaixa": [
+  21,
+  89
+ ],
+ "r": 0.936,
+ "rIC95": [
+  0.916,
+  0.953
+ ],
+ "viesPct": -1.44,
+ "dpPct": 5.92,
+ "medianaAbsPct": 4.09,
+ "p95AbsPct": 10.53,
+ "nAcimaDe10Pct": 11,
+ "limitesConcordanciaPct": [
+  -13.0,
+  10.2
+ ],
+ "inclinacaoProporcional": -31.3,
+ "nota": "Concordância entre dois estimadores afins do volume intracraniano; não é acurácia contra traçado manual."
+}

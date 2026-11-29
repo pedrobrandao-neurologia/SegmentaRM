@@ -186,3 +186,5 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | A10 (preparo) | manifesto do lote de reteste (1.142 exames, 8 bases CC0, 15,2 GB), protocolo de análise escrito antes dos dados, ferramenta de lote com índices de QC | WP1 |
 | A7 | concluído (v1.3.0): modos pesquisa e clínico, marcação de medidas experimentais, estado do QC antes dos números | WP9 (adiantado) |
 | A10 | lote de teste-reteste em execução por sessão auxiliar (ramo `claude/reteste-lote`) | — |
+| A14 | concluído (v1.3.1): concordância do VIC com o eTIV do FreeSurfer refeita em 194 controles do DLBS, com script; o relatório cita só esses números. Protocolo de traçado manual não escrito (atividade cancelada) | WP3 |
+| B1 (parte) | calibração dos centis em sítio não visto medida e ligada às claims (`docs/validacao/normas_centis.md`); HOC e assimetria multissítio e modelo com log(VIC) ainda por fazer | WP4 |

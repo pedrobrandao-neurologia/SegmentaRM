@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-1.3.0'
+const CACHE = 'segmentarm-1.3.1'
 const SHELL = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ const SHELL = [
   './lib/dkt-fusion.js', './lib/normative.js', './lib/fsl-prep.js', './lib/n4.js', './lib/icv.js',
   './fonts/inter/Inter-400.ttf', './fonts/inter/Inter-600.ttf', './fonts/inter/Inter-700.ttf', './fonts/inter/kern.json', './lib/dicom-scan.js',
   './lib/protocolo.js', './lib/qcrules.js', './lib/calibracao.js', './lib/assimetria.js',
-  './models/qc_rules.json', './models/claims.json', './models/manifest-sha256.json',
+  './models/qc_rules.json', './models/claims.json', './models/normative/vic_validacao.json', './models/manifest-sha256.json',
   './models/normative/brainchart.json',
   './models/normative/subcortical.json',
   './models/normative/erro_medida.json', './models/normative/recentragem_synthseg.json',
