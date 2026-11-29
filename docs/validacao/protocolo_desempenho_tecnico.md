@@ -59,10 +59,11 @@ Por medida e por condição:
   2016), não pelo ponto. Quando as repetições não têm rótulo comum entre os sujeitos (mesma
   sessão, outro dia), o fator "condição" não existe e o modelo se reduz ao de um fator,
   ICC(1). Os componentes saem dos estimadores de ANOVA de um fator para dados desbalanceados.
-- **Viés entre scanners**: efeito fixo ou aleatório de scanner, em % do volume, e a razão
-  entre o erro entre scanners e o do mesmo scanner.
-- **Erro em unidades de z**: wSD dividido pelo σ da norma na idade do sujeito, para ligar o
-  erro de medida ao intervalo do z.
+- **Viés entre scanners**: desvio médio de cada scanner em relação à média da pessoa nos
+  scanners em que foi examinada, em % do volume, e a razão entre o erro entre scanners e o
+  do mesmo scanner.
+- **Erro em unidades de z**: o app converte o erro em % do volume para z pela inclinação
+  local da norma na idade e no sexo do exame; a análise entrega o erro em % do volume.
 - Intervalos de 95% por bootstrap de **sujeitos** (2 000 reamostragens, semente fixa).
 
 O ICC depende da heterogeneidade da amostra: será reportado com a faixa etária e o DP entre
@@ -76,8 +77,11 @@ sujeitos de cada base, e não será comparado entre bases sem essa ressalva.
    deliberado; os exames com movimento (MR-ART, ds004332) são analisados à parte.
 3. O VIC com aviso do registro fica fora da análise do VIC e é contado.
 4. Sujeito com um único exame válido numa condição não entra nessa condição.
-5. Cada base é analisada separadamente; a combinação entre bases, se feita, é por modelo com
-   efeito de base, e é marcada como secundária.
+5. Cada base é analisada separadamente. A combinação entre bases é secundária e usa a
+   variância intrassujeito agrupada, ponderada pelos graus de liberdade de cada base (equivale
+   a um modelo com efeito de pessoa dentro de base). É ela que alimenta o arquivo de erro de
+   medida: "mesmo scanner" = condição "outro dia, mesmo scanner"; "entre scanners" = condição
+   "outro scanner".
 6. Não há limiar de aceite pré-definido: não existe base, na literatura conferida até aqui,
    para fixá-lo. Os resultados são reportados com seus intervalos e comparados com os valores
    hoje usados em `models/normative/erro_medida.json`.

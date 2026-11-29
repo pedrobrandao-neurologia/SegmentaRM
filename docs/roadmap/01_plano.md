@@ -184,3 +184,5 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | extra | privacidade aplicada pelo navegador (CSP e bloqueio no service worker), com testes | WP1 |
 | A8 | levantamento concluído: 13 bases abertas CC0 verificadas (`bases_reteste.md`) | #36 |
 | A10 (preparo) | manifesto do lote de reteste (1.142 exames, 8 bases CC0, 15,2 GB), protocolo de análise escrito antes dos dados, ferramenta de lote com índices de QC | WP1 |
+| A7 | concluído (v1.3.0): modos pesquisa e clínico, marcação de medidas experimentais, estado do QC antes dos números | WP9 (adiantado) |
+| A10 | lote de teste-reteste em execução por sessão auxiliar (ramo `claude/reteste-lote`) | — |

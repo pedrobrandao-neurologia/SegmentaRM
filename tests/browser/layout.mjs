@@ -65,6 +65,19 @@ export async function testeLayout () {
     R.ok(nm.alertas, 'painel de alertas de QC visível')
     R.ok(nm.ic90, 'z com intervalo de 90% na tabela normativa' + (nm.ic90 ? '' : ` (${nm.ic90diag})`))
     R.ok(nm.proprias && /Normas SegmentaRM/.test(nm.selo) && nm.icSitio, 'normas SegmentaRM por padrão (SynthSeg suave), com ventrículo lateral por hemisfério e variância do sítio no IC' + (nm.proprias && /Normas SegmentaRM/.test(nm.selo) && nm.icSitio ? '' : ` (${nm.diagNP.slice(0, 600)})`))
+    // modos de exibição: em pesquisa, medidas marcadas como experimentais; em clínico, só as validadas (hoje, nenhuma)
+    const md = await p.evaluate(async () => {
+      const sel = document.getElementById('modo-exibicao')
+      const tags = () => document.querySelectorAll('#norm-table .tag-exp').length
+      const linhas = () => document.querySelectorAll('#norm-table tbody tr').length
+      const pesquisa = { tags: tags(), linhas: linhas(), qc: document.getElementById('norm-qc-status').textContent }
+      sel.value = 'clinico'; sel.dispatchEvent(new Event('change'))
+      const clinico = { tags: tags(), linhas: linhas(), txt: document.querySelector('#norm-table tbody').textContent }
+      sel.value = 'pesquisa'; sel.dispatchEvent(new Event('change'))
+      return { pesquisa, clinico, volta: tags(), claims: !!window.__segrm.claims }
+    })
+    R.ok(md.claims && md.pesquisa.tags > 0 && /Controle de qualidade/.test(md.pesquisa.qc), `modo pesquisa: estado do QC antes da tabela e medidas marcadas como experimentais (${md.pesquisa.tags})`)
+    R.ok(md.clinico.tags === 0 && md.clinico.linhas === 1 && /nenhuma medida tem claim validada/.test(md.clinico.txt) && md.volta === md.pesquisa.tags, 'modo clínico: sem z enquanto nenhuma medida é validada; volta ao modo pesquisa')
     // desligando as normas próprias: BrainChart/CentileBrain com a recentragem pelo método
     await p.click('#opt-normas-proprias')
     await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.globals.some(g => g.familia === 'brainchart'), null, { timeout: 60000 })
