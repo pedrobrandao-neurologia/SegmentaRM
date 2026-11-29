@@ -2,7 +2,11 @@
 # com o MESMO método do app (SynthSeg 1.0, volume suave, bloco 128³), com o SÍTIO como efeito
 # aleatório, e validação deixando um sítio de fora. Ver docs/normas-proprias.md.
 #
-#   Rscript tools/normas_ajuste.R tabela.csv normas_segmentarm.json validacao_dir [B] [padrao] [versao]
+#   Rscript tools/normas_ajuste.R tabela.csv normas_segmentarm.json validacao_dir [B] [padrao] [versao] [volume]
+#
+# volume: como o volume suave da tabela foi medido. top3 (padrão) = 3 maiores posteriores por voxel
+#   (tools/normas_preparar.mjs sem opção); exato = registro por classes candidatas (--volume exato).
+#   O valor vai para o campo volumeSuave do arquivo: o app só pode usar a norma se medir do mesmo jeito.
 #     tabela.csv  ← tools/normas_preparar.mjs
 #     B           réplicas do bootstrap por sítio para o erro-padrão da curva (padrão 40; 0 = sem)
 #     padrao      1 = o app usa estas normas por padrão (decidido pela validação); 0 = opcional
@@ -26,6 +30,8 @@ if (length(args) < 3) stop("uso: Rscript tools/normas_ajuste.R tabela.csv saida.
 TAB <- args[1]; SAIDA <- args[2]; VDIR <- args[3]; B <- if (length(args) >= 4) as.integer(args[4]) else 40L
 PADRAO <- length(args) >= 5 && args[5] == "1"
 VERSAO <- if (length(args) >= 6) args[6] else "1.0"
+VOLUME <- if (length(args) >= 7) args[7] else "top3"
+if (!(VOLUME %in% c("top3", "exato"))) stop("volume deve ser top3 ou exato")
 # bases conhecidas → nome, DOI e licença (as de acesso condicionado levam o agradecimento exigido)
 BASES <- list(
   ds004856 = list(nome = "Dallas Lifespan Brain Study", doi = "10.18112/openneuro.ds004856", licenca = "CC0"),
@@ -187,11 +193,11 @@ write.csv(L, file.path(VDIR, "loso_z.csv"), row.names = FALSE)
 
 bs <- unique(d0$base)
 out <- list(
-  versao = VERSAO, gerado = as.character(Sys.Date()), ativoPorPadrao = PADRAO,
+  versao = VERSAO, gerado = as.character(Sys.Date()), ativoPorPadrao = PADRAO, volumeSuave = VOLUME,
   licenca = if (all(vapply(bs, function(b) identical((BASES[[b]] %||% list(licenca = "?"))$licenca, "CC0"), TRUE))) "CC0 (todas as bases)" else "inclui bases de uso não comercial (ver bases): uso não comercial",
   bases = lapply(setNames(bs, bs), function(b) c(BASES[[b]] %||% list(nome = b, licenca = "uso local"), list(n = sum(d0$base == b)))),
   faixa = range(d0$idade),
-  fonte = "Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave, bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório",
+  fonte = paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
   gerador = "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
   modelo = "log V ~ SHASHo (ou normal, pelo BIC); mu = pb(idade) + sexo + random(sitio); sigma = pb(idade) + sexo; nu, tau constantes. Curva populacional com efeito de sítio = 0.",
   z = "z = sinh(tau * asinh((ln V - mu) / sigma) - nu)",
