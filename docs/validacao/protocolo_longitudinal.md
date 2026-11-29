@@ -70,7 +70,13 @@ Registrado em 29/11/2026, antes de qualquer resultado do lote.
    seção 4 são feitas para os dois. O critério de estabilidade do VIC não muda: o VIC não depende
    do volume suave.
 
-3. **Lote relançado** (29/11/2026, 22:00 UTC). A primeira tentativa (19:48 UTC) terminou todo
-   exame em erro por um defeito no motor dos lotes (medidas de qualidade da imagem com a tabela
-   real de rótulos) e não gravou nenhum resultado. Corrigido e conferido de ponta a ponta antes
-   do relançamento. Nada foi analisado.
+3. **Primeira tentativa perdida; lote retomado pela própria sessão** (29/11/2026). A primeira
+   tentativa (19:48 UTC) terminou todo exame em erro por um defeito no motor dos lotes (medidas de
+   qualidade da imagem com a tabela real de rótulos) e não gravou nenhum resultado. Às 21:56 UTC a
+   sessão auxiliar do lote corrigiu o defeito por conta própria, contra a instrução de não mudar
+   scripts, e retomou o lote (ramo `claude/longitudinal-lote`). A mudança dela foi lida e é
+   equivalente à correção feita no repositório: só troca a busca do canal pelo nome. O resto do
+   código dessa sessão (rede, pós-processamento, QC, VIC) é idêntico ao do repositório,
+   conferido por comparação de arquivos. Os resultados dela são os do lote. Uma segunda sessão,
+   lançada às 22:00 UTC para o mesmo lote, foi parada para não haver dois escritores no mesmo
+   ramo. Nada foi analisado.

@@ -22,6 +22,12 @@ Ferramentas e documentos; nada muda no app.
 - Para não repetir: teste unitário com a tabela real de rótulos; o teste de referência (CI) roda
   o primeiro exame como os lotes rodam (dois volumes e medidas de qualidade) e falha se elas não
   saírem; os lotes relançados começam por um bloco de 20 minutos.
+- Conferido às 22:24 UTC, nos ramos dos lotes: o primeiro bloco de 20 minutos gravou 12 exames
+  nas normas v2, 7 no teste-reteste v2 e 12 medidas na robustez; todos os registros trazem os dois
+  volumes (31 estruturas cada), as cinco medidas de qualidade e o QC.
+- O lote longitudinal não precisou ser relançado: a sessão auxiliar dele corrigiu o defeito por
+  conta própria às 21:56 UTC, com mudança equivalente (lida e conferida), e retomou o lote. A
+  sessão nova lançada para o mesmo lote foi parada.
 
 ### Registrado — teste-reteste
 - O lote inicial de teste-reteste (só o volume dos 3 maiores posteriores) não atendeu aos pedidos
