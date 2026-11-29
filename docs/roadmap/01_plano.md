@@ -1,0 +1,134 @@
+# Plano de trabalho — SegmentaRM como biomarcador quantitativo de imagem
+
+- **Situação:** proposta, aguardando a aprovação de Pedro. Nada foi implementado.
+- **Leia junto:** `00_diagnostico.md` (o que existe hoje) e `pendencias_pedro.md` (o que
+  depende de você).
+- **Primeiro passo depois da aprovação:** A0 e o WP1.
+
+## 1. Princípios, com quem usa o app em vista
+
+1. **Ninguém perde o que funciona hoje enquanto a validação avança.** A separação entre o que
+   está validado e o que é experimental entra por modos de exibição (DEC-1), não apagando
+   números de uma versão para a outra.
+2. **O relatório nunca afirma mais do que foi medido.** Cada PR que muda um número exibido
+   (norma, z, IC, limiar, peso de rede) sobe a versão, regenera os hashes, registra a mudança
+   em `docs/validacao/` e só entra depois da sua confirmação.
+3. **Tudo continua no dispositivo.** O que é pesado (normas, calibração, validação) roda fora
+   do app; só coeficientes e tabelas são embarcados.
+4. **Um único reprocessamento dos controles.** As imagens dos 1.026 controles não ficam
+   guardadas; toda medida nova que dependa da imagem entra na mesma rodada (B2).
+5. **Limiar sem base fica "a definir"** e vira pergunta, com os dados que eu tiver medido.
+6. **Consumo contido.** Leitura e lotes longos ficam com agentes pequenos e sessões
+   auxiliares baratas; eu confiro e escrevo.
+
+## 2. Decisões que preciso de você
+
+| # | Decisão | Opções | Minha recomendação | O que ela trava |
+|---|---|---|---|---|
+| DEC-1 | Como aplicar "medida sem claim = experimental, sem z e sem cor". Hoje nenhuma medida cumpre os cinco critérios; ao pé da letra, o relatório ficaria sem z. | (a) aplicar já, ao pé da letra; (b) dois modos: **pesquisa** (padrão; mantém o z, cada medida marcada "experimental" com o que falta) e **clínico** (só medidas com claim validada; começa vazio); (c) manter como está até o fim da fase A. | (b) | A7, A18, C1 |
+| DEC-2 | SynthSeg 1.0 ou 2.0/SynthSeg⁺. Trocar implica: pesos novos, reprocessar os 1.026 exames, reajustar todas as normas e refazer a paridade. Vêm junto o VIC por segmentação e o regressor de QC. A viabilidade no navegador não está verificada. | (a) manter o 1.0; (b) migrar; (c) decidir depois de um teste de viabilidade (A15). | (c) | VIC por segmentação, regressor de QC, B2, B3 |
+| DEC-3 | Motor de inferência. O prompt cita ONNX Runtime com WebGPU/WASM; o app usa TensorFlow.js com WebGL/CPU. | (a) manter o TF.js; (b) migrar agora; (c) reavaliar ao fim da fase A. | (a) e (c): migrar muda a numérica e obriga a revalidar | escopo do A3 |
+| DEC-4 | Onde roda o processamento de referência (SynthSeg e FastSurfer oficiais). | (a) neste ambiente (4 núcleos, sem GPU, blocos de 2 h; Docker presente, download de imagens não testado); (b) no Mac Studio: eu entrego os scripts e você devolve só tabelas agregadas; (c) testar aqui com um exame e cair para o Mac se não couber. | (c) | A9, A12 |
+| DEC-5 | Regra de merge daqui para a frente. | (a) PR e merge automáticos sempre, como hoje; (b) automáticos para documentação, testes e infraestrutura, e com a sua confirmação para o que muda números exibidos; (c) você revisa cada PR. | (b), que é a soma da sua regra atual com o item 4 do prompt | todos os PRs |
+| DEC-6 | Amostra normativa padrão (pendente desde o PR #34). | ampliada, de uso não comercial (padrão atual), ou só CC0. | manter a ampliada, salvo plano de uso comercial | DEC-10 |
+| DEC-7 | Quarto não está instalado neste ambiente. | (a) autorizar a instalação; (b) eu versiono o `.qmd` e uma versão já renderizada em Markdown, e você gera o HTML no Mac. | (b), e (a) se a instalação for possível | A13, B1 |
+| DEC-8 | Baixar de novo os 1.026 exames abertos (mesmas bases já usadas: OpenNeuro CC0 e FCON1000 CC BY-NC) para o reprocessamento único. | aprovar quando a lista de medidas estiver fechada (depois da DEC-2). | aprovar nesse momento | B2, A19, B3 |
+| DEC-9 | Limiares hoje sem base: cortes dos níveis de entrada, tolerância do CI (0,5% hoje, sem justificativa registrada), n mínimo por década, bloqueio fora da faixa etária, n do reescaneamento. | eu trago proposta com dados em cada PR; você decide. | — | A4, A16, A18, B1 |
+| DEC-10 | Licença do repositório (não há arquivo LICENSE) e se existe intenção de uso comercial. | — | decidir antes do WP10 | `docs/licencas.md`, WP10 |
+
+## 3. Sequência de PRs
+
+Esforço: P até 1 dia, M 2 a 5 dias, G mais de 1 semana de trabalho de programação. São
+estimativas, não prazos: o calendário das fases A e B depende sobretudo das suas aprovações,
+do tempo de máquina e de terceiros (avaliadores, reescaneamento).
+
+### Fase A — Fidedignidade (WP1, WP2, WP3, WP5)
+
+| ID | WP | Entrega | O que muda para quem usa | Esforço | Depende de |
+|---|---|---|---|---|---|
+| A0 | — | Correções factuais do relatório: a frase "sem 1,5 T" passa a refletir o que o arquivo de normas informa; o link da validação segue a amostra em uso; os quatro textos com "sugere" e "provável" viram descrição. Versão 1.1.1. | O relatório deixa de afirmar o que não foi verificado. | P | aprovação do plano |
+| A1 | WP1 | Fonte única de versão (app, cache, manifesto), CHANGELOG, regra de versão semântica com teste, `docs/licencas.md`. | Versão coerente em todo lugar e histórico legível. | P | — |
+| A2 | WP1 | Proveniência completa no PDF e em sidecar JSON: backend, precisão, navegador, GPU, tempo, bibliotecas, hash completo, hash da calibração. | Relatório auditável e comparável entre máquinas. | P a M | A1 |
+| A3 | WP1 | Teste de determinismo (N repetições por backend), matriz entre backends, documento com as diferenças medidas. | Aviso com a diferença medida quando a precisão ou o bloco forem reduzidos. | M | A2, DEC-3 |
+| A4 | WP1 | CI no GitHub Actions: unitários, navegador com inferência simulada, golden em Node com cache. Tolerância declarada como provisória até o A10. | Nenhuma versão é publicada sem passar nos testes. | M | A1 |
+| A5 | WP1 | Exportação BIDS-derivatives, TSV e CSV longo. | Dados prontos para o R sem remontar tabelas. | M | A2 |
+| A6 | WP1, §1.4 | `docs/qms/` (requisitos, matriz requisito→teste, riscos), modelo de claim e as claims das medidas atuais, cada uma na fase em que está. | — | P a M | — |
+| A7 | WP9 (adiantado) | Modos pesquisa e clínico, marcador "experimental" e estado do QC antes de qualquer número. | Depende da DEC-1. | M | DEC-1, A6 |
+| A8 | WP2 | Levantamento de bases abertas de teste-reteste e de sujeitos viajantes (licença, n, desenho) para sua aprovação; protocolo de reescaneamento local. | — | P | acesso à web |
+| A9 | WP2 | Ferramenta de métricas (Bland-Altman, ICC com a forma declarada, diferença %, Dice, HD95) e equivalência com SynthSeg e FastSurfer oficiais; ablação de bloco, precisão e redistribuição do córtex. | Tabela de equivalência por estrutura. | G | DEC-4 |
+| A10 | WP2 | wSD, wCV, RC e ICC por estrutura e por medida derivada nas bases aprovadas; `erro_medida.json` passa a ser medido. | O IC do z muda de largura (versão nova; com a sua confirmação). | M | A8 aprovado, A9 |
+| A11 | WP2 | Robustez: degradações sintéticas, cortes espessos, lesões e os exames com movimento do MR-ART; quanto o QC detecta. | Limites de uso documentados. | M | confirmação do download |
+| A12 | WP2 | Acurácia contra rótulos manuais (Mindboggle-101; HarP se houver acesso). | — | G | licenças; DUA |
+| A13 | WP2 | `docs/validacao/desempenho_tecnico.qmd`, reunindo A9 a A12. | — | P a M | DEC-7 |
+| A14 | WP3 | Validação do eTIV refeita com script e dados abertos; protocolo de traçado manual do VIC. | Os números citados no relatório passam a ser rastreáveis. | M | — |
+| A15 | WP3, WP4 | Teste de viabilidade do SynthSeg 2.0/⁺ (conversão, memória, tempo, VIC, regressor de QC) e documento de impactos. | — | M | confirmação para baixar os pesos |
+| A16 | WP5 | Checagens de entrada com regras explícitas e níveis; distorção de gradiente para GE e Philips. | Um estado único de qualidade da entrada, no topo. | M | cabeçalhos de exemplo; DEC-9 |
+| A17 | WP5 | Inspeção visual: cortes padronizados, nota em três níveis, avaliador, registro exportável; script de kappa. | Tela de inspeção com registro. | M | — |
+| A18 | WP5 | Gate: medida com QC reprovado fica sem z, com a razão escrita. | O z deixa de aparecer quando o QC reprova. | P a M | A16, A17, DEC-9 |
+| A19 | WP5 | Métricas de qualidade de imagem (SNR, CNR, CJV, EFC, FBER, INU) e sua distribuição nos controles. | Qualidade do exame comparada à dos controles. | G | B2 |
+| A20 | WP5 | Regressor de QC do SynthSeg⁺, se viável, e validação do QC automático contra a inspeção visual. | — | G | A15; avaliadores |
+
+### Fase B — Validade normativa (WP4)
+
+| ID | Entrega | O que muda para quem usa | Esforço | Depende de |
+|---|---|---|---|---|
+| B1 | O que não exige novo download: HOC e assimetria com norma multissítio; modelo com log(VIC); avaliação dos centis P1 a P99 (viés, variância, cobertura, gráficos de calibração). | HOC e assimetria referidas a 35 sítios; z condicionado ao VIC. | M a G | sua confirmação (altera a norma); A14 |
+| B2 | Reprocessamento único dos 1.026 exames com tudo o que depende da imagem (parcelas DKT, métricas de qualidade, VIC por segmentação ou SynthSeg 2.0, conforme a DEC-2). Estimativa: 30 a 40 h de máquina, por sessão auxiliar. | — | G | DEC-2, DEC-8 |
+| B3 | Normas das parcelas corticais pelo mesmo método; reajuste geral se a DEC-2 mudar o método. | Parcelas com z do mesmo método. | M a G | B2 |
+| B4 | Calibração de sítio: versão e hash do arquivo; comparação do método atual com a reestimação do efeito aleatório e com a regressão bayesiana hierárquica; simulação por n local. | Arquivo de calibração auditável. | M | — |
+| B5 | Tabela de representatividade, plano de norma brasileira federada e índice global de desvios. | — | M | NITRC liberado; decisões suas |
+
+### Fase C — Utilidade (WP6, WP7, WP9)
+
+Cada módulo do WP6 segue três passos: documento de literatura em `docs/biomarcadores/`, sua
+revisão e só então a implementação. Nenhum emite conclusão diagnóstica.
+
+| ID | Entrega | Esforço | Depende de |
+|---|---|---|---|
+| C1 | Relatório na ordem final e gráficos de centil por idade com o ponto e a incerteza. | M | A7 |
+| C2 | Cognição e Alzheimer: painel temporal medial e equivalentes das escalas visuais. | M a G | B3; casos com escala visual |
+| C3 | Várias sequências por exame (T1 e FLAIR) com corregistro. É pré-requisito de C4 e C7. | G | — |
+| C4 | Pequenos vasos: hiperintensidades de substância branca. | G | C3; licença e porte do modelo |
+| C5 | DFT e afasias: lobares, temporal anterior, assimetrias com norma. | M | B3 |
+| C6 | Parkinsonismos atípicos: tronco subdividido e MRPI 2.0. | G | novo modelo; licença |
+| C7 | Esclerose múltipla: atrofia encefálica e talâmica; lesões. | G | C3, C12 |
+| C8 | Huntington: caudado e putâmen. | P | claim |
+| C9 | Ataxias: lóbulos cerebelares, tronco, medula cervical alta. | G | novo modelo; acesso ao ataxia-rm |
+| C10 | Epilepsia do lobo temporal: assimetria hipocampal. | P | B1 |
+| C11 | HPN: índice de Evans, ângulo calosal, ventrículos sobre o VIC. | M | revisão de literatura |
+| C12 | Modo longitudinal: pareamento, taxa anualizada, MDC95, avisos de troca. | G | A10 |
+| C13 | DICOM SEG e DICOM SR. | G | visualizador para conferência |
+
+C8 e C10 são pequenos e dependem só de norma e claim; podem ser adiantados se você quiser
+resultado visível mais cedo, sem mudar a ordem dos demais.
+
+### Fase D — Evidência clínica e regulatório (WP8, WP10)
+
+| ID | Entrega | Esforço | Depende de |
+|---|---|---|---|
+| D1 | Modelos de pré-registro e checklists STARD, TRIPOD+AI e CLAIM em `docs/estudos/`. | P a M | — |
+| D2 | Módulo de análise caso-controle e de acurácia (R e Quarto). | M | desenho do estudo |
+| D3 | Módulo de estudo de leitores. | G | leitores e casos |
+| D4 | `docs/regulatorio/analise_de_lacunas.md`, sem alegar conformidade. | M | DEC-10 |
+
+## 4. O que faço sozinho e o que depende de você
+
+- **Sozinho, depois da aprovação:** A0 a A6, A14, A17, B4, D1 e todos os documentos.
+- **Com a sua confirmação antes de executar:** downloads (A8 aprovado, A11, A15, B2), tudo o
+  que muda norma, z, IC ou limiar (A10, A18, B1, B3).
+- **Depende de execução sua ou de terceiros:** reescaneamento local, traçados manuais,
+  avaliadores e leitores, coortes e CEP, termos de uso de bases controladas, cabeçalhos DICOM
+  de exemplo, o que rodar no Mac Studio.
+
+## 5. Riscos do plano
+
+1. **O SynthSeg 2.0 pode não caber no navegador.** Nesse caso o VIC por segmentação e o
+   regressor de QC ficam restritos ao processamento fora do app, e o plano do WP3 e do WP5
+   muda. O A15 mede isso antes de qualquer compromisso.
+2. **As bases abertas de reteste podem não cobrir o seu cenário** (Philips Achieva 3 T,
+   1,5 T × 3 T). O RC local dependeria então do reescaneamento.
+3. **Licenças de uso não comercial** (BrainChart, FCON1000, SynthDist sob a licença do
+   FreeSurfer) limitam um caminho clínico ou comercial; a análise completa fica no D4.
+4. **Validações que dependem de pessoas** (kappa do QC visual, leitores, traçados) definem o
+   calendário mais do que a programação.
+5. **Reprocessar os controles é caro em tempo de máquina.** Por isso a regra de uma rodada só.
