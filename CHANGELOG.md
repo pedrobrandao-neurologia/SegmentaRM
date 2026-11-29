@@ -4,9 +4,21 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [Não lançado]
+## [1.9.1] — 2026-11-29
 
-Documentos e ferramentas; nada muda no app.
+Nenhum número exibido pelo app muda nesta versão.
+
+### Corrigido — tabelas do painel lateral
+- As tabelas do painel por contexto e da comparação com exame anterior ficavam com colunas
+  escondidas na largura normal do painel lateral (a coluna do z, na primeira; variação, taxa
+  anual e MDC95, na segunda), visíveis só com rolagem horizontal. O nome da medida passa a
+  quebrar a linha e as células ficam mais justas. Achado em captura de tela com inferência
+  simulada.
+
+### Verificado — volume exato no WebGL
+- O registro por classes candidatas (volume suave exato) foi conferido no navegador (WebGL 2 por
+  software, float32) contra o motor em Node, num bloco de 64³ do exame de exemplo: rótulo igual
+  em 99,9996% dos voxels e volume suave sem diferença por estrutura. GPU física: não medida.
 
 ### Avaliado e não adotado — índice global de desvios (WP4, B5)
 - `tools/desvio_global.py` e `docs/validacao/desvio_global.md`: distância de Mahalanobis dos 22 z

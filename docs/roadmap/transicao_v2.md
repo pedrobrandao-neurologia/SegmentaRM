@@ -20,7 +20,7 @@ Cada um muda volumes ou z. Juntos, mudam uma vez.
 
 | # | Mudança | Depende de | Situação |
 |---|---|---|---|
-| 1 | Motor passa ao volume suave exato (`volume: 'exato'`) no navegador | grafo conferido em WebGL; memória e tempo medidos | motor pronto e conferido no Node; WebGL por conferir |
+| 1 | Motor passa ao volume suave exato (`volume: 'exato'`) no navegador | grafo conferido em WebGL; memória e tempo medidos | motor pronto e conferido no Node; grafo conferido em WebGL por software num bloco de 64³ (29/11/2026: rótulo igual em 99,9996% dos voxels, volume suave sem diferença); memória e tempo do exame inteiro no navegador e GPU física por medir |
 | 2 | Normas refeitas com o volume exato (as duas amostras), com validação por sítio deixado de fora e calibração dos centis | lote "normas v2" (1.026 exames) | lote em execução |
 | 3 | Referência de assimetria e ocupação hipocampal refeita com o volume exato | lote "normas v2" | lote em execução |
 | 4 | Arquivo de normas declara o método do volume; o app recusa norma de método diferente do motor (protege contra cache antigo) | 1 e 2 | por fazer |
