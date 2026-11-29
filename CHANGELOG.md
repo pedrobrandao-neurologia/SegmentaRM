@@ -4,6 +4,46 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.6.0] — 2026-11-29
+
+### Adicionado — inspeção visual da segmentação (WP5, itens A17 e parte do A18)
+- Painel **Inspeção visual da segmentação**: oito cortes em posições fixadas pela anatomia do
+  próprio exame (ventrículos laterais, núcleos da base, hipocampos em três planos, linha média e
+  cerebelo), com a segmentação sobreposta e a opção de ocultar os rótulos. Cada corte diz o que
+  conferir.
+- Registro da inspeção: nota em três níveis (aprovada, aprovada com ressalvas, reprovada),
+  avaliador, data e observação. O app só registra depois de todos os cortes vistos e exige a
+  observação quando há ressalva ou reprovação. O registro vale para a segmentação inspecionada:
+  uma nova segmentação o apaga.
+- O registro aparece na faixa "Controle de qualidade" da capa do PDF, nos métodos, no JSON
+  (`inspecao_visual`), na proveniência do pacote BIDS e na coorte (colunas `inspecao_*`).
+- `tools/inspecao_kappa.mjs`: concordância entre dois avaliadores (kappa de Cohen sem pesos e
+  com pesos lineares, IC 95% por bootstrap) a partir de dois CSV de coorte.
+
+### Alterado — quando o z é exibido
+- **Inspeção reprovada retira o z e os percentis** da tela e do PDF (tabelas, destaques, curvas
+  de centil, assimetria e ocupação hipocampal), com a razão escrita. Os volumes seguem
+  exibidos. As exportações de dados (CSV, JSON, TSV, SAV) mantêm os valores e levam a nota da
+  inspeção, para o filtro ser feito na análise. O cálculo do z não mudou.
+- O QC automático continua avisando sem bloquear: não há corte validado para ele.
+- No modo clínico, a tela deixa de mostrar o z da assimetria e da ocupação hipocampal enquanto
+  essas medidas não têm claim validada (o PDF já seguia essa regra desde a 1.3.0). O aviso de
+  "achados atípicos" da capa do PDF só cita o z de medidas que o modo exibe.
+- Registro de claims 1.3.0: o critério "gate de QC" passa de "não cumprido" a "em parte" nas 21
+  medidas. Nenhuma medida muda de situação: todas seguem experimentais.
+- A coorte em CSV passa a proteger texto que começa com `=`, `+`, `-` ou `@` (não é avaliado
+  como fórmula pela planilha).
+
+### Corrigido
+- O relatório citava "controles do DLBS" para a referência de assimetria e ocupação hipocampal
+  em três trechos; desde a 1.5.0 a referência é multissítio. Os trechos passam a citar a
+  referência em uso.
+
+### Não verificado
+- A posição dos cortes foi conferida em testes com rótulos simulados e num exame público
+  (ver `docs/validacao/inspecao_visual.md`); não houve estudo com avaliadores, e a concordância
+  entre avaliadores não foi medida (atividade cancelada em 29/11/2026).
+
 ## [1.5.0] — 2026-11-29
 
 ### Alterado — muda o z da assimetria e da ocupação hipocampal

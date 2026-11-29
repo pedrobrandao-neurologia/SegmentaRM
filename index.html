@@ -290,6 +290,46 @@
         pelas estruturas envolvidas para a inspeção visual.</p>
       </section>
 
+      <section class="panel" id="inspecao-panel" hidden>
+        <h3>Inspeção visual da segmentação</h3>
+        <p class="insp-status" id="inspecao-status">Inspeção visual: não registrada</p>
+        <div id="inspecao-passos" hidden>
+          <p class="insp-corte"><b id="inspecao-titulo"></b> <span id="inspecao-contagem"></span></p>
+          <p class="note" id="inspecao-conferir" style="margin-top:2px"></p>
+          <div class="btn-row wrap" style="margin-top:8px">
+            <button class="btn sm" type="button" id="inspecao-anterior" aria-label="Corte anterior">◀ Anterior</button>
+            <button class="btn sm" type="button" id="inspecao-proximo" aria-label="Próximo corte">Próximo ▶</button>
+            <label class="check" style="margin:0" title="Esconde os rótulos para comparar o contorno com a anatomia da imagem"><input type="checkbox" id="inspecao-ocultar"> Ocultar rótulos</label>
+          </div>
+          <fieldset class="insp-notas" id="inspecao-notas">
+            <legend>Nota</legend>
+            <label class="check" title="Contornos coerentes com a anatomia em todos os cortes vistos"><input type="radio" name="inspecao-nota" value="aprovada"> Aprovada</label>
+            <label class="check" title="Há erro localizado, descrito na observação; os números seguem exibidos"><input type="radio" name="inspecao-nota" value="ressalvas"> Aprovada com ressalvas</label>
+            <label class="check" title="A segmentação não deve ser usada: z e percentis deixam de ser exibidos"><input type="radio" name="inspecao-nota" value="reprovada"> Reprovada</label>
+          </fieldset>
+          <div class="field">
+            <label for="inspecao-avaliador">Avaliador (iniciais ou nome)</label>
+            <input type="text" id="inspecao-avaliador" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="inspecao-obs">Observação (obrigatória se houver ressalva ou reprovação)</label>
+            <textarea id="inspecao-obs" maxlength="500" rows="2"></textarea>
+          </div>
+          <p class="note warn-note" id="inspecao-erro" role="alert" hidden></p>
+          <div class="btn-row wrap">
+            <button class="btn sm primary" type="button" id="inspecao-registrar">Registrar inspeção</button>
+            <button class="btn sm ghost" type="button" id="inspecao-fechar">Fechar</button>
+          </div>
+        </div>
+        <div class="btn-row wrap" id="inspecao-acoes">
+          <button class="btn sm" type="button" id="inspecao-iniciar">Inspecionar cortes padronizados</button>
+          <button class="btn sm ghost" type="button" id="inspecao-apagar" hidden>Apagar registro</button>
+        </div>
+        <p class="note">Oito cortes em posições fixadas pela anatomia do exame, com a segmentação sobreposta. A nota é sua:
+        o registro (nota, avaliador, data e observação) vai para o relatório e para as exportações. Uma inspeção
+        reprovada retira o z e os percentis, com a razão escrita. Nada sai deste dispositivo.</p>
+      </section>
+
       <section class="panel" id="norm-panel" hidden>
         <h3>Normativo — idade e sexo</h3>
         <p class="note" id="norm-qc-status" hidden></p>

@@ -319,6 +319,27 @@ O mapa de confiança também é exportável (`.nii.gz`, 0–255) e visualizável
 linha do tempo. Só o **SynthSeg** devolve posteriores; com os modelos MeshNet o
 componente de confiança fica neutro e a proveniência declara isso.
 
+### Inspeção visual da segmentação (com registro)
+
+Depois da segmentação, o painel **Inspeção visual da segmentação** percorre oito cortes em
+posições fixadas pela anatomia do próprio exame (centroides das estruturas): ventrículos
+laterais, núcleos da base e tálamos, caudado e putâmen, hipocampos em três planos, linha média
+e cerebelo. Cada corte mostra a segmentação sobreposta, diz o que conferir e permite ocultar os
+rótulos para comparar o contorno com a imagem.
+
+A nota é de quem inspeciona, em três níveis: **aprovada**, **aprovada com ressalvas** ou
+**reprovada**. O app só registra depois de todos os cortes abertos e exige uma observação quando
+há ressalva ou reprovação. O registro (nota, avaliador, data, observação e versão do protocolo
+de cortes) vai para o PDF, o JSON, a proveniência do pacote BIDS e a coorte.
+
+- **Inspeção reprovada retira o z e os percentis** da tela e do PDF, com a razão escrita. Os
+  volumes seguem exibidos e as exportações de dados mantêm os valores, com a nota ao lado.
+- O QC automático (índice de confiança e alertas) continua avisando sem bloquear: ele não tem
+  corte validado.
+- O app confere que os cortes foram abertos, não que foram examinados. A concordância entre
+  avaliadores não foi medida; `tools/inspecao_kappa.mjs` calcula o kappa de Cohen a partir de
+  dois CSV de coorte, um por avaliador. Detalhes em `docs/validacao/inspecao_visual.md`.
+
 ### Por que o modo robusto e o regressor de QC do SynthSeg 2.0 não rodam no navegador
 
 `tools/convert_synthseg2_tfjs.py` converte as **quatro** redes do SynthSeg 2.0 (S1,
@@ -730,6 +751,7 @@ lib/normative.js                       percentil/z, proveniência, IC 90%, recen
 lib/calibracao.js · lib/protocolo.js   calibração do sítio (nível C) e família do protocolo (DICOM)
 lib/qcrules.js · models/qc_rules.json  alertas de QC declarativos e alvos de captura
 lib/assimetria.js                      z da assimetria e da HOC contra controles do mesmo método
+lib/inspecao.js                        inspeção visual: cortes padronizados, registro, gate do z e kappa
 lib/stats.js · lib/labels.js           volumetria, lobos, assimetria, nomes em pt-BR
 lib/sav.js · lib/pdf.js · lib/report.js  SPSS, PDF e relatório
 lib/nifti-writer.js · lib/zip.js       NIfTI-1 e ZIP
