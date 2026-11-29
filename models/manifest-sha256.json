@@ -219,11 +219,21 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "9def630afa2980f8bbe64d84275c7536ce8a739ec4da3b60e9a22c6191f14bff",
+   "sha256": "6276799363be623cd613c7505b2a8fe8aedd2bf602583d9cadfe38edf5549060",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "4770a92cba6fb985b91e01077c03e242941a69336bd6181349ffcff4d9959ef1"
+     "sha256": "d56c8cd790520e25467f98e7d51ecde802a47cd56e1778b044f0d7ff229334cb"
+    }
+   ]
+  },
+  "paineis": {
+   "descricao": "Painéis por contexto clínico: medidas reunidas a partir das revisões de literatura (sem limiar)",
+   "sha256": "db308432c1709fad63ef73c83e7e0c39eb5b076e8edd3f065603c11861696791",
+   "arquivos": [
+    {
+     "arquivo": "models/paineis.json",
+     "sha256": "19258decb4ee9607899acf16f2609f83f851cf0aac159dd9d938b554ecda83f8"
     }
    ]
   }

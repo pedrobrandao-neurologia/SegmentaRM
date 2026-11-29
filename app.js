@@ -15,10 +15,12 @@ import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma } from './lib/normative.js'
+import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida } from './lib/normative.js'
 import { VERSION } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
+import { carregarPaineis, definicaoDoPainel, montarPainel } from './lib/paineis.js'
+import { lerExame, compararExames, intervaloPelasIdades } from './lib/longitudinal.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
@@ -77,6 +79,10 @@ const state = {
   claims: null,        // registro de claims (models/claims.json): situação de cada medida
   modo: 'pesquisa',    // 'pesquisa' (todas as comparações, experimentais marcadas) | 'clinico' (só validadas)
   inspecao: null,      // registro da inspeção visual desta segmentação (lib/inspecao.js); reprovada → sem z
+  paineis: null,       // definições dos painéis por contexto clínico (models/paineis.json)
+  painelId: '',        // contexto escolhido por quem usa ('' = nenhum); o app não escolhe
+  exameAnterior: null, // { exame, nomeArquivo } — JSON do exame anterior aberto para comparação (não é guardado)
+  intervaloAnos: null, // intervalo entre os exames informado na tela (anos)
   execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
   segBloco: null,      // { usado, pedido } — lado do bloco do SynthSeg (a recentragem foi medida com 128)
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
@@ -861,6 +867,10 @@ async function convertDicom (files) {
 // com o volume de outra — ex.: refazer o 03 com outras opções e ele falhar no meio
 async function clearSegmentationState ({ withConformed = false } = {}) {
   if (withConformed) {
+    // exame novo: a comparação aberta era com o exame anterior de outra entrada
+    state.exameAnterior = null
+    state.intervaloAnos = null
+    if ($('longitudinal-panel')) $('longitudinal-panel').hidden = true
     state.conformed = null
     state.native = null
     state.synthsr = null
@@ -2251,6 +2261,92 @@ function registrarInspecao () {
   aposMudarInspecao()
 }
 
+// ---------- painel por contexto clínico (WP6) ----------
+// Reúne medidas já calculadas que a literatura revisada usa no contexto escolhido por quem usa
+// o app. Não classifica o exame e não tem limiar; o z segue o modo e o gate da inspeção.
+function painelAtual () {
+  const def = definicaoDoPainel(state.paineis, state.painelId)
+  if (!def || !state.stats) return null
+  return montarPainel(def, { norms: state.norms, stats: state.stats, hoc: state.hoc, assimetria: state.assimetria, icv: state.icv })
+}
+
+function renderPainel () {
+  const sec = $('contexto-panel')
+  if (!sec) return
+  sec.hidden = !state.stats || !state.paineis
+  const p = painelAtual()
+  $('painel-corpo').hidden = !p
+  if (!p) return
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+  const n = (v, d) => v == null ? '—' : v.toFixed(d).replace('.', ',')
+  $('painel-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Valor</th><th style="text-align:right">P</th><th style="text-align:right">z</th></tr>'
+  $('painel-table').querySelector('tbody').innerHTML = p.linhas.map(l => {
+    const ver = zVisivel(l.claim)
+    const dica = l.papel + (l.referencias.length ? ' DOI: ' + l.referencias.join('; ') : '')
+    return `<tr title="${esc(dica)}"><td>${esc(l.rotulo)}</td>` +
+      `<td class="num">${l.valor == null ? '—' : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
+      `<td class="num">${ver && l.percentil != null ? formatPercentil(l.percentil) : '—'}</td>` +
+      `<td class="num">${ver && l.z != null ? fmtZs(l.z) : '—'}</td></tr>`
+  }).join('')
+  $('painel-faltam').innerHTML = p.naoDisponiveis.map(x => `<li><b>${esc(x.nome)}</b>: ${esc(x.motivo)}</li>`).join('') || '<li>Nada listado.</li>'
+  $('painel-limites').innerHTML = p.limites.map(x => `<li>${esc(x)}</li>`).join('')
+}
+
+// ---------- comparação com exame anterior (WP7) ----------
+// O exame atual passa pelo mesmo leitor do anterior (o JSON que o app exporta), para os dois
+// lados serem lidos da mesma forma. `semLongitudinal` evita a recursão com metaNow().
+let montandoLongitudinal = false
+function comparacaoAtual () {
+  if (!state.exameAnterior || !state.stats || montandoLongitudinal) return null
+  montandoLongitudinal = true
+  try {
+    const atual = lerExame(statsToJSON(state.stats, metaNow()))
+    const c = compararExames(state.exameAnterior.exame, atual, { intervaloAnos: state.intervaloAnos, erro: erroMedida() })
+    return { ...c, arquivoAnterior: state.exameAnterior.nomeArquivo, exameAnterior: state.exameAnterior.exame.exame, intervaloPelaIdade: intervaloPelasIdades(state.exameAnterior.exame, atual) }
+  } catch (e) {
+    return { comparavel: false, motivo: 'Não foi possível comparar: ' + e.message, avisos: [], linhas: [], intervaloAnos: null }
+  } finally { montandoLongitudinal = false }
+}
+
+function renderLongitudinal () {
+  const sec = $('longitudinal-panel')
+  if (!sec) return
+  sec.hidden = !state.stats
+  const c = comparacaoAtual()
+  $('long-corpo').hidden = !c
+  $('long-remover').hidden = !state.exameAnterior
+  if (!c) return
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  const n = (v, d = 1) => v == null ? '—' : (v > 0 && d < 3 ? '+' : '') + v.toFixed(d).replace('.', ',').replace('-', '−')
+  const cm3 = (v) => (v / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  if (document.activeElement !== $('long-intervalo')) $('long-intervalo').value = state.intervaloAnos != null ? state.intervaloAnos : ''
+  $('long-avisos').innerHTML = (c.comparavel ? '' : `<li class="al-alerta"><b>Comparação não realizada</b> — ${esc(c.motivo)}</li>`) +
+    `<li class="al-info">Exame anterior: ${esc(c.exameAnterior || '—')} (${esc(c.arquivoAnterior || '')})${c.comparavel ? ` · MDC95 com o erro ${c.mesmoProtocolo ? 'do mesmo scanner' : 'entre scanners'}` : ''}</li>` +
+    c.avisos.map(a => `<li class="al-atencao">${esc(a.texto)}</li>`).join('')
+  $('long-table').hidden = !c.comparavel
+  if (!c.comparavel) return
+  $('long-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Δ %</th><th style="text-align:right">% ao ano</th><th style="text-align:right" title="Mínima mudança detectável: 2,77 × erro de medida, em % do volume">MDC95 %</th><th title="A variação passa da mínima mudança detectável?">&gt; MDC</th></tr>'
+  $('long-table').querySelector('tbody').innerHTML = c.linhas.map(l =>
+    `<tr title="${l.tipoErro ? 'Erro de medida: ' + l.tipoErro : 'Sem erro de medida em % para esta medida: MDC95 a definir'}"><td>${esc(l.rotulo)}</td>` +
+    `<td class="num">${cm3(l.antes)}</td><td class="num">${cm3(l.depois)}</td><td class="num">${n(l.deltaPct)}</td><td class="num">${n(l.taxaAnualPct, 2)}</td>` +
+    `<td class="num">${l.mdc95Pct == null ? 'a definir' : l.mdc95Pct.toFixed(1).replace('.', ',')}</td><td>${l.acimaDaMdc == null ? '—' : l.acimaDaMdc ? 'sim' : 'não'}</td></tr>`).join('')
+}
+
+async function abrirExameAnterior (arquivo) {
+  try {
+    const exame = lerExame(await arquivo.text())
+    state.exameAnterior = { exame, nomeArquivo: arquivo.name }
+    state.intervaloAnos = null
+    const c = comparacaoAtual()
+    state.intervaloAnos = c && c.intervaloPelaIdade != null ? c.intervaloPelaIdade : null
+    log(`Exame anterior aberto para comparação: ${arquivo.name} (lido neste dispositivo; não é guardado).`)
+  } catch (e) {
+    state.exameAnterior = null
+    log('Exame anterior: ' + e.message, 'err')
+  }
+  renderLongitudinal()
+}
+
 // ---------- comparação normativa (idade/sexo) ----------
 async function updateNorms () {
   const age = parseFloat($('age').value)
@@ -2328,6 +2424,8 @@ function renderAlertas () {
     : '<li class="al-ok">Nenhuma regra disparada.</li>') +
     (hocTxt ? `<li class="al-info">Ocupação hipocampal (HOC = hipocampo ÷ [hipocampo + corno temporal]): ${hocTxt} — ${hocRef ? 'z contra os controles das normas medidos com o mesmo SynthSeg, por idade' : 'descritiva (sem idade ou sem a referência do mesmo método)'}.</li>` : '')
   renderInspecao()
+  renderPainel()
+  renderLongitudinal()
 }
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
@@ -2382,6 +2480,8 @@ function fmtZs (z, d = 2) { return z == null || !isFinite(z) ? '—' : Math.abs(
 
 function renderNorms () {
   const n = state.norms
+  renderPainel()
+  renderLongitudinal()
   if (!n || !n.available) { $('norm-panel').hidden = true; return }
   $('norm-panel').hidden = false
   const thead = $('norm-table').querySelector('thead')
@@ -2525,6 +2625,7 @@ function reprodutibilidadeMeta () {
   if ((state.assimetria || []).some(p => p.zIA != null)) add(referenciaAssimetria() && referenciaAssimetria().amostra === 'ampliada' ? 'referencia_mesmo_metodo_ampliada' : 'referencia_mesmo_metodo')
   if (state.regrasQC) add('regras_qc')
   if (state.claims) add('claims')
+  if (state.paineis && state.painelId) add('paineis')
   return {
     versaoApp: VERSION,
     manifestoGerado: state.manifesto ? state.manifesto.gerado : null,
@@ -2591,6 +2692,9 @@ function metaNow () {
     modo: state.modo,
     claims: resumoDasClaims(),
     inspecaoVisual: state.inspecao || null,
+    painel: painelAtual(),
+    longitudinal: comparacaoAtual(),
+    painelVersao: state.paineis ? state.paineis.versao : null,
     subject: $('subject').value || ($('stage-title').textContent || 'exame'),
     age: parseFloat($('age').value) || null,
     sex: $('sex').value || null,
@@ -3141,6 +3245,9 @@ function wireInputs () {
   $('show-surf').onchange = () => showSurfaces($('show-surf').checked)
   if ($('surf-show-kind')) $('surf-show-kind').onchange = () => { if ($('show-surf').checked) showSurfaces(true) }
   $('bet-f').oninput = () => { $('bet-f-out').textContent = (+$('bet-f').value).toFixed(2) }
+  $('long-arquivo').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) abrirExameAnterior(f) }
+  $('long-remover').onclick = () => { state.exameAnterior = null; state.intervaloAnos = null; log('Comparação com exame anterior removida.'); renderLongitudinal() }
+  $('long-intervalo').oninput = () => { const v = parseFloat($('long-intervalo').value); state.intervaloAnos = v > 0 ? v : null; renderLongitudinal() }
   $('inspecao-iniciar').onclick = () => { abrirInspecao() }
   $('inspecao-fechar').onclick = () => fecharInspecao()
   $('inspecao-registrar').onclick = () => registrarInspecao()
@@ -3357,6 +3464,19 @@ async function main () {
   }
   carregarReferenciaDaAmostra()
   carregarRecentragem()
+  carregarPaineis().then(reg => {
+    state.paineis = reg
+    const sel = $('painel-contexto')
+    if (!reg || !sel) return
+    for (const p of reg.paineis) { const o = document.createElement('option'); o.value = p.id; o.textContent = p.nome; sel.appendChild(o) }
+    sel.onchange = () => {
+      state.painelId = sel.value
+      const def = definicaoDoPainel(state.paineis, state.painelId)
+      log(def ? `Painel por contexto: ${def.nome} (reúne medidas; não é conclusão diagnóstica).` : 'Painel por contexto: nenhum.')
+      renderPainel()
+    }
+    renderPainel()
+  }).catch(() => {})
   carregarNormasProprias()
   log('SegmentaRM ' + VERSION + ' pronto. Nenhuma imagem sai do dispositivo.')
 }

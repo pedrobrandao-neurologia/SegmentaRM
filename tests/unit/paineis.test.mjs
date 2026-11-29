@@ -1,0 +1,132 @@
+// Painéis por contexto clínico (WP6): as definições só citam o que está nas revisões de
+// docs/biomarcadores/, usam chaves que o app calcula, não trazem termos interpretativos nem
+// limiares, e o painel montado leva os números do exame sem acrescentar conclusão.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { montarPainel, definicaoDoPainel, chaveDaClaim, resumoDoPainel } from '../../lib/paineis.js'
+
+const texto = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
+const reg = JSON.parse(texto('models/paineis.json'))
+const claims = JSON.parse(texto('models/claims.json'))
+const PARES = ['Thalamus', 'Caudate', 'Putamen', 'Pallidum', 'Hippocampus', 'Amygdala', 'Accumbens-area', 'Inf-Lat-Vent', 'Lateral-Ventricle']
+const CHAVES = new Set(['CortexVol', 'CerebralWhiteMatterVol', 'SubCortGrayVol', 'TCV', 'VentricleVol', 'CerebellumVol', 'BrainStemVol', 'vic', 'HOC_E', 'HOC_D',
+  ...PARES.flatMap(p => [`Left-${p}`, `Right-${p}`, `IA_${p.replace(/-/g, '_')}`])])
+const PROIBIDOS = /sugere|sugerem|compatível com|provável|provavelmente|suspeit|quase sempre|diagnóstico de|indica doença/i
+
+test('definições dos painéis: campos, chaves que o app calcula e documento existente', () => {
+  assert.match(reg.versao, /^\d+\.\d+\.\d+$/)
+  assert.ok(reg.paineis.length >= 4)
+  assert.equal(new Set(reg.paineis.map(p => p.id)).size, reg.paineis.length, 'ids únicos')
+  for (const p of reg.paineis) {
+    assert.ok(p.nome && p.documento && fs.existsSync(new URL('../../' + p.documento, import.meta.url)), p.id)
+    assert.ok(p.medidas.length >= 3 && p.medidas.length <= 12, `${p.id}: ${p.medidas.length} medidas`)
+    for (const m of p.medidas) {
+      assert.ok(CHAVES.has(m.chave), `${p.id}: chave desconhecida ${m.chave}`)
+      assert.ok(m.papel && Array.isArray(m.referencias), `${p.id}.${m.chave}`)
+    }
+    assert.equal(new Set(p.medidas.map(m => m.chave)).size, p.medidas.length, `${p.id}: medida repetida`)
+    // E e D do mesmo par vêm juntos
+    for (const m of p.medidas) {
+      const par = m.chave.match(/^(Left|Right)-(.+)$/)
+      if (par) assert.ok(p.medidas.some(x => x.chave === `${par[1] === 'Left' ? 'Right' : 'Left'}-${par[2]}`), `${p.id}: falta o outro lado de ${m.chave}`)
+    }
+    assert.ok(p.limites.includes('Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.'), `${p.id}: frase de limite obrigatória`)
+  }
+})
+
+test('definições dos painéis: todo DOI citado está no documento de literatura do painel', () => {
+  for (const p of reg.paineis) {
+    const doc = texto(p.documento)
+    for (const item of [...p.medidas, ...p.naoDisponiveis]) for (const doi of item.referencias) {
+      assert.match(doi, /^10\.\d{4,9}\/\S+$/, `${p.id}: DOI malformado ${doi}`)
+      assert.ok(doc.includes(doi), `${p.id}: DOI ${doi} não está em ${p.documento}`)
+    }
+  }
+})
+
+test('definições dos painéis: linguagem descritiva, sem limiar numérico', () => {
+  for (const p of reg.paineis) {
+    const frases = [p.nome, ...p.medidas.map(m => m.papel), ...p.naoDisponiveis.flatMap(n => [n.nome, n.motivo]), ...p.limites]
+    for (const f of frases) {
+      assert.ok(!PROIBIDOS.test(f), `${p.id}: termo interpretativo em "${f}"`)
+      assert.ok(!/[<>≤≥]\s*\d|\bcorte de \d|\bacima de \d|\babaixo de \d/.test(f), `${p.id}: limiar em "${f}"`)
+    }
+  }
+})
+
+test('toda medida de painel tem claim que rege a exibição do z', () => {
+  const comClaim = new Set(claims.medidas.flatMap(m => m.chaves))
+  for (const p of reg.paineis) for (const m of p.medidas) assert.ok(comClaim.has(chaveDaClaim(m.chave)), `${p.id}: ${m.chave} sem claim (${chaveDaClaim(m.chave)})`)
+  assert.equal(chaveDaClaim('HOC_E'), 'HOC'); assert.equal(chaveDaClaim('IA_Hippocampus'), 'IA'); assert.equal(chaveDaClaim('Left-Caudate'), 'Left-Caudate')
+})
+
+test('painel montado: números do exame, medida ausente fica sem valor, nada além das definições', () => {
+  const norms = { available: true, globals: [{ chave: 'vic', pt: 'Volume intracraniano (eTIV)', value: 1.45e6, z: 0.4, percentile: 65, ic90: [-0.2, 0.9] }], subcorticais: [{ chave: 'Left-Caudate', pt: 'Caudado — esquerdo', value: 3400, z: -1.2, percentile: 11.5, ic90: [-1.9, -0.5] }, { chave: 'Right-Caudate', pt: 'Caudado — direito', value: 3500, z: -0.9, percentile: 18, ic90: [-1.6, -0.2] }] }
+  const stats = { rows: [{ name: 'Left-Putamen', ptName: 'Putâmen esquerdo', volMm3: 4500 }], composites: [], pairs: [] }
+  const assimetria = [{ base: 'Caudate', ptName: 'Caudado', ai: -2.9, zIA: -0.7 }, { base: 'Putamen', ptName: 'Putâmen', ai: 1.5 }]
+  const def = definicaoDoPainel(reg, 'huntington')
+  const p = montarPainel(def, { norms, stats, assimetria, hoc: null, icv: { vic_mm3: 1.45e6 } })
+  assert.equal(p.linhas.length, def.medidas.length)
+  const l = (c) => p.linhas.find(x => x.chave === c)
+  assert.deepEqual([l('Left-Caudate').valor, l('Left-Caudate').z, l('Left-Caudate').percentil], [3.4, -1.2, 11.5])
+  assert.deepEqual([l('Left-Putamen').valor, l('Left-Putamen').z], [4.5, null], 'sem norma: valor da tabela de estruturas, sem z')
+  assert.deepEqual([l('Right-Putamen').valor, l('Right-Putamen').z], [null, null], 'estrutura ausente no exame')
+  assert.deepEqual([l('IA_Caudate').valor, l('IA_Caudate').z, l('IA_Caudate').unidade], [-2.9, -0.7, '%'])
+  assert.deepEqual([l('IA_Putamen').valor, l('IA_Putamen').z], [1.5, null])
+  assert.equal(l('vic').valor, 1450)
+  assert.deepEqual(p.naoDisponiveis, def.naoDisponiveis); assert.deepEqual(p.limites, def.limites)
+  const hocP = montarPainel(definicaoDoPainel(reg, 'cognicao_alzheimer'), { norms: null, stats, hoc: { E: { hoc: 0.8, z: -1.1 }, D: { hoc: 0.87 } } })
+  assert.deepEqual([hocP.linhas.find(x => x.chave === 'HOC_E').valor, hocP.linhas.find(x => x.chave === 'HOC_E').z, hocP.linhas.find(x => x.chave === 'HOC_D').z], [0.8, -1.1, null])
+  const r = resumoDoPainel(p, reg.versao)
+  assert.equal(r.id, 'huntington'); assert.equal(r.medidas.length, def.medidas.length); assert.match(r.aviso, /não é conclusão diagnóstica/)
+  assert.equal(montarPainel(null, {}), null); assert.equal(definicaoDoPainel(reg, 'inexistente'), null); assert.equal(resumoDoPainel(null), null)
+})
+
+// ---------- página do painel no PDF ----------
+const N = await import('../../lib/normative.js')
+const { buildReport } = await import('../../lib/report.js')
+const { statsToJSON } = await import('../../lib/stats.js')
+const { proveniencia } = await import('../../lib/bids.js')
+const { novoRegistro } = await import('../../lib/inspecao.js')
+globalThis.fetch = async (u) => ({ ok: true, json: async () => JSON.parse(texto(String(u).replace(/^\.\//, ''))) })
+await N.loadNorms()
+const np = JSON.parse(texto('models/normative/normas_segmentarm.json'))
+const rr = (name, v, group, hemi) => ({ name, ptName: name, volMm3: v, group, hemi, pctBrain: 0.3, meanInt: 90, index: 1 })
+const statsP = {
+  rows: [rr('Left-Hippocampus', 3600, 'subcortical', 'E'), rr('Right-Hippocampus', 3900, 'subcortical', 'D'), rr('Left-Inf-Lat-Vent', 900, 'ventrículos', 'E'), rr('Right-Inf-Lat-Vent', 600, 'ventrículos', 'D')],
+  composites: [{ id: 'CortexVol', ptName: 'Córtex', volMm3: 470e3, pctBrain: 40 }, { id: 'CerebralWhiteMatterVol', ptName: 'SB', volMm3: 430e3, pctBrain: 35 }, { id: 'VentricleVol', ptName: 'Ventrículos', volMm3: 30e3, pctBrain: 2 }],
+  lobes: [], pairs: [], brainVol: 1.2e6, hemiMethod: 'rótulos', volumeSoft: true
+}
+const normsP = N.compareToNorms(statsP, { age: 72, sex: 'F' }, { ferramentaPaciente: 'SynthSeg 1.0', metodoVolume: 'suave', normasProprias: np, vic: 1.45e6 })
+const baseP = { subject: 't', age: 72, sex: 'F', date: '2026-11-29', norms: normsP, icv: { vic_mm3: 1.45e6 }, caveats: [], quality: { grade: 'A', gradeTxt: 'ok', voxel: [1, 1, 1] }, qc: { resumo: { escoreMinimo: 0.83, gruposEmAlerta: [] }, grupos: [] }, alertasQC: [], modo: 'pesquisa', claimsRegistro: claims, claims: { versao: claims.versao }, normasProprias: np }
+const painelP = montarPainel(definicaoDoPainel(reg, 'cognicao_alzheimer'), { norms: normsP, stats: statsP, hoc: { E: { hoc: 0.8, z: -1.1 }, D: { hoc: 0.867, z: 0.3 } }, icv: { vic_mm3: 1.45e6 } })
+const pdfP = async (meta) => Buffer.from(await buildReport({ stats: statsP, meta, snapshot: null })).toString('latin1')
+
+test('PDF: a página do painel só existe com um contexto escolhido e diz que não é conclusão diagnóstica', async () => {
+  const sem = await pdfP(baseP)
+  assert.ok(!sem.includes('Painel: '), 'sem contexto escolhido, sem página de painel')
+  const com = await pdfP({ ...baseP, painel: painelP, painelVersao: reg.versao })
+  assert.ok(com.includes('Painel: Cogni'), 'título do painel')
+  assert.ok(com.includes('sem limiar') && com.includes('Como ler este painel'))
+  assert.ok(com.includes('O painel n') && com.includes('classifica'), 'aviso de que não classifica o exame')
+  assert.ok(com.includes('Limites') && com.includes('10.1016/j.jalz.2014.05.1756'), 'limites e referências por DOI')
+  assert.ok(com.indexOf('Painel: Cogni') > com.indexOf('Controle de qualidade'), 'o painel vem depois do QC')
+})
+
+test('PDF: com a inspeção reprovada o painel segue listado, sem z, com a razão escrita', async () => {
+  const insp = novoRegistro({ nota: 'reprovada', avaliador: 'PB', observacao: 'teste', vistos: 8, total: 8, quando: '2026-11-29T14:02:00' })
+  const t = await pdfP({ ...baseP, painel: painelP, painelVersao: reg.versao, inspecaoVisual: insp })
+  assert.ok(t.includes('Painel: Cogni'))
+  assert.ok(t.includes('z e percentis n') && t.includes('o exibidos: inspe'), 'razão do bloqueio no painel')
+})
+
+test('exportações levam o painel escolhido (ou nulo)', () => {
+  const meta = { ...baseP, painel: painelP, painelVersao: reg.versao }
+  const js = JSON.parse(statsToJSON(statsP, meta))
+  assert.equal(js.painel_contexto.id, 'cognicao_alzheimer'); assert.equal(js.painel_contexto.versao_definicoes, reg.versao)
+  assert.equal(js.painel_contexto.medidas.length, painelP.linhas.length)
+  assert.equal(JSON.parse(statsToJSON(statsP, baseP)).painel_contexto, null)
+  assert.deepEqual(proveniencia(meta).painel_contexto, { id: 'cognicao_alzheimer', nome: painelP.nome, versao_definicoes: reg.versao })
+  assert.equal(proveniencia(baseP).painel_contexto, null)
+})

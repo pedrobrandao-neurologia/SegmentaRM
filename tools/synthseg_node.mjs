@@ -74,23 +74,60 @@ export function lerNifti (arquivo) {
 
 const det3 = (G) => Math.abs(G[0][0] * (G[1][1] * G[2][2] - G[1][2] * G[2][1]) - G[0][1] * (G[1][0] * G[2][2] - G[1][2] * G[2][0]) + G[0][2] * (G[1][0] * G[2][1] - G[1][1] * G[2][0]))
 
+/**
+ * Medidas de qualidade da imagem a partir da intensidade normalizada por rótulo (0–1, a que a
+ * rede vê) e do volume inteiro: SNR da substância branca (média ÷ DP), CNR e CJV entre substância
+ * branca e córtex cerebrais, e EFC. Definições usuais da literatura de QC de RM (por exemplo,
+ * Esteban et al. 2017); os valores não foram conferidos contra o MRIQC.
+ */
+export function medidasDeImagem (imagem, labels) {
+  const junta = (nomes) => {
+    let n = 0; let s = 0; let q = 0
+    for (const nome of nomes) {
+      const r = imagem.rotulos[labels.indexOf(nome)]
+      if (!r) continue
+      n += r.n; s += r.media * r.n; q += r.dp * r.dp * (r.n - 1) + r.media * r.media * r.n
+    }
+    if (n < 2) return null
+    const media = s / n
+    return { n, media, dp: Math.sqrt(Math.max(0, (q - n * media * media) / (n - 1))) }
+  }
+  const sb = junta(['Left-Cerebral-White-Matter', 'Right-Cerebral-White-Matter'])
+  const sc = junta(['Left-Cerebral-Cortex', 'Right-Cerebral-Cortex'])
+  const lcr = junta(['Left-Lateral-Ventricle', 'Right-Lateral-Ventricle'])
+  const ok = sb && sc && sb.dp > 0 && sc.dp > 0 && sb.media !== sc.media
+  const a4 = (x) => x == null || !isFinite(x) ? null : +x.toFixed(4)
+  return {
+    efc: a4(imagem.efc),
+    snrSB: sb && sb.dp > 0 ? a4(sb.media / sb.dp) : null,
+    snrCortex: sc && sc.dp > 0 ? a4(sc.media / sc.dp) : null,
+    cnr: ok ? a4(Math.abs(sb.media - sc.media) / Math.sqrt(sb.dp * sb.dp + sc.dp * sc.dp)) : null,
+    cjv: ok ? a4((sb.dp + sc.dp) / Math.abs(sb.media - sc.media)) : null,
+    mediaSB: sb ? a4(sb.media) : null, mediaCortex: sc ? a4(sc.media) : null, mediaLCR: lcr ? a4(lcr.media) : null
+  }
+}
+
 /** segmenta um arquivo → { soft, hard, voxGrid, dimsNat, nTiles } (mm³ por estrutura);
  *  mapas = true devolve também seg (canal por voxel) e conf (posterior máxima, 0–255) na grade
  *  conformada de 256³, para o QC da segmentação (lib/segqc.js);
  *  tile = 96 reproduz o app na variante "memória baixa" ou em GPUs com texturas de até 8192² */
-export async function segmentar (rede, arquivo, { tile = 128, mapas = false } = {}) {
+export async function segmentar (rede, arquivo, { tile = 128, mapas = false, volume = 'top3', imagem = false } = {}) {
   const { tf, model, labels, runSynthSeg } = rede
   const nat = lerNifti(arquivo)
   const A = nat.affine
   const c = [0, 1, 2].map(r => A[r][0] * (nat.dims[0] - 1) / 2 + A[r][1] * (nat.dims[1] - 1) / 2 + A[r][2] * (nat.dims[2] - 1) / 2 + A[r][3])
   // grade de saída conformada 256³ LIA 1 mm centrada no volume (como o mri_convert --conform)
   const C = [[-1, 0, 0, c[0] + 127.5], [0, 0, 1, c[1] - 127.5], [0, -1, 0, c[2] + 127.5], [0, 0, 0, 1]]
-  const r = await runSynthSeg({ tf, model, img: null, dims: [256, 256, 256], affine: C, tile, overlap: 64, flip: true, native: nat })
+  // volume: 'top3' (o das normas em uso), 'exato' (conta do --vol oficial) ou 'ambos' (soft = top3, softExato)
+  const r = await runSynthSeg({ tf, model, img: null, dims: [256, 256, 256], affine: C, tile, overlap: 64, flip: true, native: nat, volume, medirImagem: imagem })
   const cnt = new Float64Array(256)
   for (let i = 0; i < r.gridSeg.length; i++) cnt[r.gridSeg[i]]++
   const det = det3(r.grid.affine)
   const soft = {}; const hard = {}
   for (let k = 1; k < r.volumes.length; k++) if (labels[k]) soft[labels[k]] = r.volumes[k]
+  let softExato = null
+  if (r.volumesExato) { softExato = {}; for (let k = 1; k < r.volumesExato.length; k++) if (labels[k]) softExato[labels[k]] = r.volumesExato[k] }
   for (let k = 1; k < 256; k++) if (cnt[k] && labels[k]) hard[labels[k]] = cnt[k] * det
-  return { soft, hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles, ...(mapas ? { seg: r.seg, conf: r.conf, dims: [256, 256, 256] } : {}) }
+  const iqm = r.imagem ? medidasDeImagem(r.imagem, labels) : null
+  return { soft, softExato, volumeModo: r.volumeModo, ...(iqm ? { iqm } : {}), hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles, ...(mapas ? { seg: r.seg, conf: r.conf, dims: [256, 256, 256] } : {}) }
 }

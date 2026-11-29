@@ -20,6 +20,10 @@
 //   --qc:      mede também, em cada exame, o que o app mostra como QC: o índice de confiança
 //              interno por grupo tecidual (lib/segqc.js) e o nível de qualidade da entrada com o
 //              contraste tecidual (lib/quality.js). Usado no lote de teste-reteste e de QC.
+//   --ambos:   grava os dois volumes suaves: `soft` (3 maiores posteriores por voxel, o das normas
+//              em uso) e `softExato` (registro por classes candidatas, a conta do --vol oficial), e
+//              as medidas de qualidade da imagem (`iqm`). Com --ambos, só conta como feito o
+//              registro que já tem `softExato`.
 // Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
 // O download vai 3 exames à frente (curl, respeita o proxy do ambiente). Pode parar e retomar.
 import fs from 'node:fs'
@@ -34,6 +38,8 @@ const PREVIOS = opt('--previos'); const T1LOCAL = opt('--t1')
 const [FK, FN] = (opt('--fatia') || '0/1').split('/').map(Number)
 const JSONL = opt('--jsonl')
 const QC = (() => { const i = args.indexOf('--qc'); if (i < 0) return false; args.splice(i, 1); return true })()
+const AMBOS = (() => { const i = args.indexOf('--ambos'); if (i < 0) return false; args.splice(i, 1); return true })()
+const feito = (o) => !!(o && o.soft && (!AMBOS || o.softExato))
 const [MAN, RES] = args
 if (!MAN || !RES) { console.error('uso: node tools/normas_lote.mjs manifesto.json <saída> [--previos dir] [--t1 dir]'); process.exit(2) }
 fs.mkdirSync(RES, { recursive: true })
@@ -98,11 +104,11 @@ if (JSONL) {
   for (const f of fs.readdirSync(JSONL).filter(f => /^resultados_.*\.jsonl$/.test(f))) {
     for (const l of fs.readFileSync(path.join(JSONL, f), 'utf8').split('\n')) {
       if (!l.trim()) continue
-      try { const o = JSON.parse(l); if (o && o.id && o.soft) feitos.add(o.id) } catch { /* linha cortada */ }
+      try { const o = JSON.parse(l); if (o && o.id && feito(o)) feitos.add(o.id) } catch { /* linha cortada */ }
     }
   }
 }
-const integro = (p) => { try { const o = JSON.parse(fs.readFileSync(p, 'utf8')); return !!(o && o.soft) } catch { return false } }
+const integro = (p) => { try { return feito(JSON.parse(fs.readFileSync(p, 'utf8'))) } catch { return false } }
 const todo = man.filter((e, i) => i % FN === FK && !feitos.has(e.id) && !integro(path.join(RES, e.id + '.json')))
 const ARQ_JSONL = JSONL ? path.join(JSONL, `resultados_f${FK}de${FN}.jsonl`) : null
 // processo morto no meio de um append deixa a última linha sem quebra: sem isto o próximo registro
@@ -122,7 +128,7 @@ for (let i = 0; i < todo.length; i++) {
     if (prev && fs.existsSync(prev)) {
       const p = JSON.parse(fs.readFileSync(prev, 'utf8'))
       r = { soft: p.soft, hard: p.hard, voxGrid: p.voxGrid, dimsNat: p.dimsNat, nTiles: p.nTiles, reaproveitado: true }
-    } else r = await segmentar(rede, arq, { tile: 128, mapas: QC })
+    } else r = await segmentar(rede, arq, { tile: 128, mapas: QC, volume: AMBOS ? 'ambos' : 'top3', imagem: AMBOS })
     let qc = null
     if (QC && r.seg) {
       const q = computeSegQC({ seg: r.seg, conf: r.conf, dims: r.dims, labelsMap: rede.labels, voxVol: 1 })

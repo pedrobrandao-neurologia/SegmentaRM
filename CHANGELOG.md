@@ -4,6 +4,96 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.8.0] — 2026-11-29
+
+### Adicionado — comparação com exame anterior (WP7, primeira parte do C12)
+- Painel **Comparação com exame anterior** (experimental): abra o JSON que o SegmentaRM exportou
+  no exame anterior da mesma pessoa. O arquivo é lido no dispositivo e não é guardado.
+- Para cada medida com norma e para o VIC: valor anterior e atual, variação em %, taxa anual
+  (com o intervalo informado; o app o preenche pela diferença das idades quando existe) e a
+  mínima mudança detectável, **MDC95 = 2,77 × erro de medida**. A coluna "> MDC" diz se a
+  variação passa da MDC95. Abaixo dela, a diferença não se distingue do erro de medida.
+- A MDC95 usa o erro do mesmo scanner quando o protocolo de aquisição é o mesmo nos dois
+  exames, e o erro entre scanners quando não é ou quando não está registrado.
+- A comparação **não é feita** quando os exames diferem no modelo, nos pesos da rede (SHA-256)
+  ou na medida de volume, ou quando a inspeção visual reprovou um deles. Diferenças de versão do
+  app, pré-processamento, tamanho de bloco, qualidade da entrada, sexo informado e ordem das
+  idades viram avisos.
+- Página "Comparação com exame anterior" no PDF e campo `comparacao_longitudinal` no JSON.
+- Registro de claims 1.4.0: nova medida "variação de volume entre dois exames", experimental.
+
+### Não verificado
+- O erro de medida usado na MDC95 vem da literatura do SynthSeg 1.0 (outra população, outra
+  implementação). Ele será trocado pelo erro medido com o app quando o lote de teste-reteste
+  terminar (WP2); até lá a medida é experimental.
+- No mesmo scanner, o arquivo de erro só tem valor em % para cérebro total, córtex, substância
+  branca, cinzenta subcortical, ventrículos e tálamo. Para hipocampo, amígdala, caudado,
+  putâmen, pálido e accumbens o erro em % só existe entre scanners: com o mesmo protocolo, a
+  MDC95 dessas estruturas fica "a definir". Cerebelo, tronco, cornos temporais, ventrículos
+  laterais por hemisfério e VIC não têm erro em % em nenhum dos casos.
+- Cada exame é medido de forma independente: não há registro entre os exames.
+- Não há norma da variação anual em adultos saudáveis com este método; o lote longitudinal que
+  a mede ainda não foi processado.
+
+## [1.7.0] — 2026-11-29
+
+### Adicionado — painéis por contexto clínico (WP6, primeiros quatro)
+- Painel **Painel por contexto clínico**: quem usa o app escolhe um contexto (cognição e doença
+  de Alzheimer, hidrocefalia de pressão normal, doença de Huntington ou epilepsia do lobo
+  temporal) e o app reúne as medidas que já calcula e que a literatura revisada usa nesse
+  contexto, com valor, percentil e z. Por padrão nenhum contexto está escolhido.
+- Para cada medida, o painel diz o que a literatura mede com ela e cita os DOI; lista também o
+  que a literatura usa e o app não calcula (por exemplo, índice de Evans e ângulo calosal) e os
+  limites da evidência.
+- Com um contexto escolhido, o PDF ganha a página "Painel: <contexto>" e o JSON e a
+  proveniência levam o painel (`painel_contexto`).
+- As definições ficam em `models/paineis.json` (versão 1.0.0, com SHA-256 no manifesto) e saem
+  só das revisões de `docs/biomarcadores/`: um teste confere que cada DOI citado está no
+  documento do painel.
+
+### O que o painel não faz
+- Não classifica o exame, não tem limiar nem cor, e não emite conclusão diagnóstica.
+- z e percentis seguem as regras já existentes: modo clínico só com claim validada; inspeção
+  visual reprovada retira o z. Nenhum cálculo mudou.
+
+### Não verificado
+- As revisões de literatura se baseiam, na maior parte, em resumos e não passaram por revisão de
+  especialista (atividade cancelada em 29/11/2026).
+- Nenhuma das medidas tem validade clínica avaliada com o método do SegmentaRM; o painel diz
+  isso na tela e no PDF.
+- Os estudos citados usam outros métodos de volumetria; seus resultados não se transferem aos
+  números do app.
+
+## [1.6.1] — 2026-11-29
+
+Nenhum número exibido pelo app muda nesta versão.
+
+### Adicionado — motor e ferramentas (WP2, itens A9 e A15)
+- Motor do SynthSeg (`lib/synthseg-core.js`): opção de **volume suave exato**, que faz a mesma
+  conta do `--vol` do SynthSeg oficial guardando até 8 valores por voxel (registro por classes
+  candidatas). O app **não usa** essa opção ainda: segue com os 3 maiores posteriores por
+  voxel, que é como as normas foram medidas. Com a opção padrão, os volumes saem idênticos aos
+  de antes.
+- Por quê (`docs/validacao/volume_suave_exato.md`): contra o SynthSeg oficial, o volume suave
+  do app fica até 20% abaixo no corno temporal, por guardar só 3 posteriores por voxel. Com o
+  cálculo exato, a diferença no exame de exemplo é de no máximo 1,4%. O z não é afetado hoje,
+  porque norma e exame usam a mesma conta.
+- `tools/normas_lote.mjs --ambos`: grava os dois volumes na mesma inferência e medidas de
+  qualidade da imagem (SNR, CNR, CJV, EFC), para os lotes de teste-reteste, longitudinal e o
+  reprocessamento das normas.
+- `tools/equivalencia_*`: comparação com o SynthSeg 1.0 oficial (preparo do ambiente, seleção de
+  24 exames, lote, métricas, análise e ablação do número de posteriores).
+
+### Não executado
+- Teste de viabilidade do SynthSeg 2.0 (A15): os pesos oficiais não são alcançáveis deste
+  ambiente. Pelo critério escrito antes do teste, mantém-se o SynthSeg 1.0
+  (`docs/validacao/synthseg2_viabilidade.md`).
+
+### Não verificado
+- O volume exato só rodou no TensorFlow nativo (Node); no navegador (WebGL) ainda não.
+- As medidas de qualidade da imagem seguem definições usuais da literatura, mas não foram
+  conferidas contra o MRIQC.
+
 ## [1.6.0] — 2026-11-29
 
 ### Adicionado — inspeção visual da segmentação (WP5, itens A17 e parte do A18)

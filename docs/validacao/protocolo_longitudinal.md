@@ -60,3 +60,13 @@ protocolo de desempenho técnico, e a diferença média entre sessões (viés de
 3. Pessoa com uma só onda válida não entra.
 4. Nenhum limiar de aceite além do critério do VIC acima: os demais resultados são reportados
    com seus intervalos.
+
+## 6. Desvios do protocolo
+
+Registrado em 29/11/2026, antes de qualquer resultado do lote.
+
+1. **Dois volumes por exame.** O lote grava o volume das normas em uso (`soft`, 3 maiores
+   posteriores por voxel) e o volume exato (`softExato`; `volume_suave_exato.md`). As análises da
+   seção 4 são feitas para os dois. O critério de estabilidade do VIC não muda: o VIC não depende
+   do volume suave.
+
