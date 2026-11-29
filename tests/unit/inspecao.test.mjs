@@ -70,6 +70,8 @@ test('texto e bloqueio: só a inspeção reprovada bloqueia o z', () => {
   assert.equal(textoInspecao(null), 'Inspeção visual: não registrada')
   assert.equal(textoInspecao(reg('aprovada')), 'Inspeção visual: aprovada por PB em 29/11/2026 14:02 (8 de 8 cortes do protocolo 1.0)')
   assert.ok(textoInspecao(reg('ressalvas', 'plexo coroide no ventrículo')).endsWith('— plexo coroide no ventrículo'))
+  // modelo sem todas as estruturas-âncora: o registro diz quantos cortes o protocolo tem
+  assert.match(textoInspecao(novoRegistro({ nota: 'aprovada', avaliador: 'PB', vistos: 3, total: 3, quando: '2026-11-29T14:02:00' })), /\(3 de 3 cortes do protocolo 1\.0; o protocolo tem 8, os demais não existem neste modelo\)/)
   assert.equal(inspecaoReprova(null), false)
   assert.equal(inspecaoReprova(reg('aprovada')), false)
   assert.equal(inspecaoReprova(reg('ressalvas', 'x')), false)

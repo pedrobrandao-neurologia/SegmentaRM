@@ -61,8 +61,9 @@ qualidade da segmentação.
   exame real não tem teste automático; a posição usa a mesma chamada dos cortes automáticos dos
   alertas de QC.
 - **Modelos sem as estruturas-âncora** (MeshNet de tecidos, máscara): os cortes cujas âncoras
-  faltam são omitidos; com nenhuma âncora, a inspeção não abre. Não há protocolo de cortes
-  próprio para esses modelos.
+  faltam são omitidos e o registro diz quantos cortes foram vistos e que o protocolo tem oito;
+  com nenhuma âncora, a inspeção não abre. Não há protocolo de cortes próprio para esses
+  modelos.
 - **Concordância entre avaliadores e sensibilidade a erros conhecidos:** não medidas. O estudo
   com avaliadores foi cancelado em 29/11/2026. `tools/inspecao_kappa.mjs` fica pronto para
   quando houver dois avaliadores sobre os mesmos exames.

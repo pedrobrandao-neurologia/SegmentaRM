@@ -85,6 +85,13 @@ export async function testeLayout () {
       const nota = (v) => { document.querySelector(`input[name="inspecao-nota"][value="${v}"]`).checked = true }
       const painel = !$('inspecao-panel').hidden
       const antes = $('inspecao-status').textContent
+      // a inferência simulada não gera todas as estruturas-âncora: completa a tabela só para
+      // este teste (centroides deslocados de uma estrutura existente) e a restaura no fim
+      const st = window.__segrm.stats
+      const linhasOriginais = st.rows
+      const ref = st.rows.find(r => r.centroid && r.volMm3 > 0)
+      const ancoras = ['Left-Lateral-Ventricle', 'Right-Lateral-Ventricle', 'Left-Thalamus', 'Right-Thalamus', 'Left-Caudate', 'Right-Caudate', 'Left-Putamen', 'Right-Putamen', 'Left-Hippocampus', 'Right-Hippocampus', 'Brain-Stem', 'Left-Cerebellum-Cortex', 'Right-Cerebellum-Cortex']
+      st.rows = [...st.rows, ...ancoras.filter(n => !st.rows.some(r => r.name === n && r.centroid && r.volMm3 > 0)).map((n, i) => ({ ...ref, name: n, ptName: n, volMm3: 1000, centroid: [ref.centroid[0] + (i % 2 ? 6 : -6), ref.centroid[1] + 2 * i - 12, ref.centroid[2] + i - 6] }))]
       $('inspecao-iniciar').click(); await espera(800)
       const aberta = !$('inspecao-passos').hidden
       const primeiro = $('inspecao-titulo').textContent
@@ -101,11 +108,12 @@ export async function testeLayout () {
       $('inspecao-registrar').click(); await espera(300)
       const reprovada = { reg: window.__segrm.inspecao, fechada: $('inspecao-passos').hidden, status: $('inspecao-status').textContent, classe: $('inspecao-status').className, tabela: document.querySelector('#norm-table tbody').textContent, linhas: document.querySelectorAll('#norm-table tbody tr').length, qc: $('norm-qc-status').textContent }
       $('inspecao-apagar').click(); await espera(200)
+      st.rows = linhasOriginais
       return { painel, antes, aberta, primeiro, recusa, n, contagem, semObs, reprovada, depois: { reg: window.__segrm.inspecao, tags: document.querySelectorAll('#norm-table .tag-exp').length, status: $('inspecao-status').textContent } }
     })
     R.ok(iv.painel && /não registrada/.test(iv.antes) && iv.aberta && /Ventrículos laterais/.test(iv.primeiro), 'inspeção visual: painel visível depois da segmentação e primeiro corte padronizado aberto' + (iv.aberta ? '' : ` (${iv.primeiro})`))
     R.ok(/Veja todos os cortes/.test(iv.recusa) && /observação/.test(iv.semObs), 'inspeção visual: não registra antes de ver todos os cortes nem reprova sem observação' + ` (${iv.recusa} | ${iv.semObs})`)
-    R.ok(iv.n >= 6 && iv.reprovada.reg && iv.reprovada.reg.nota === 'reprovada' && iv.reprovada.reg.cortesVistos === iv.n && iv.reprovada.fechada && /insp-reprovada/.test(iv.reprovada.classe), `inspeção visual: registro com nota, avaliador e os ${iv.n} cortes vistos (${iv.contagem})`)
+    R.ok(iv.n === 8 && iv.reprovada.reg && iv.reprovada.reg.nota === 'reprovada' && iv.reprovada.reg.cortesVistos === iv.n && iv.reprovada.fechada && /insp-reprovada/.test(iv.reprovada.classe), `inspeção visual: registro com nota, avaliador e os ${iv.n} cortes vistos (${iv.contagem})`)
     R.ok(iv.reprovada.linhas === 1 && /inspeção visual reprovou a segmentação/.test(iv.reprovada.tabela) && /reprovada por PB/.test(iv.reprovada.qc), 'inspeção reprovada: tabela normativa sem z, com a razão escrita')
     R.ok(iv.depois.reg === null && iv.depois.tags === md.pesquisa.tags && /não registrada/.test(iv.depois.status), 'apagar o registro da inspeção devolve as comparações normativas')
     // desligando as normas próprias: BrainChart/CentileBrain com a recentragem pelo método
