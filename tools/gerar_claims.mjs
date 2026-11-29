@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+// Gera docs/claims/<medida>.md e docs/claims/README.md a partir de models/claims.json, com os
+// números que hoje sustentam cada medida lidos dos próprios arquivos do app (normas, erro de
+// medida, referência do mesmo método). Não edite os .md à mão: mude o registro e rode
+//   node tools/gerar_claims.mjs
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { statusDaMedida, CRITERIOS } from '../lib/claims.js'
+import { camposDosSitios, textoCamposDosSitios } from '../lib/normative.js'
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const ler = (p) => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'))
+const reg = ler('models/claims.json')
+const np = ler('models/normative/normas_segmentarm_ampliadas.json')
+const erro = ler('models/normative/erro_medida.json')
+const ref = ler('models/normative/referencia_mesmo_metodo.json')
+const DIR = path.join(RAIZ, 'docs/claims')
+fs.mkdirSync(DIR, { recursive: true })
+
+const v = (x, d = 2) => x == null ? '—' : Number(x).toFixed(d).replace('.', ',')
+const marca = (c) => c === true ? 'cumprido' : c === 'parcial' ? 'em parte' : 'não cumprido'
+
+function populacao (m) {
+  if (m.norma === 'segmentarm') {
+    const f = np.fenotipos[m.chaves[0]]
+    const n = f ? f.n : np.n
+    const s = f ? f.nSitios : np.nSitios
+    const dec = f && f.nPorDecada ? Object.entries(f.nPorDecada).filter(([, k]) => k > 0).map(([d, k]) => `${d}: ${k}`).join('; ') : null
+    return [
+      `Normas SegmentaRM v${np.versao}: ${n} adultos saudáveis de ${s} sítios, ${np.faixa[0]} a ${np.faixa[1]} anos, de bases públicas; licença dos dados: ${np.licenca}.`,
+      textoCamposDosSitios(camposDosSitios(np)) + ' Nenhum sítio brasileiro.',
+      dec ? `Controles por década: ${dec}.` : null,
+      'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.'
+    ].filter(Boolean)
+  }
+  if (m.norma === 'referencia_mesmo_metodo') {
+    return [`Referência do mesmo método: ${ref.fonteCurta}, n = ${ref.n}, ${ref.idadeFaixa[0]} a ${ref.idadeFaixa[1]} anos, sítio único.`]
+  }
+  if (m.norma === 'brainchart') return ['BrainChart (Bethlehem et al., Nature 2022): curvas populacionais de volumes medidos com o FreeSurfer, não com o método do app.']
+  return ['Nenhuma população de referência.']
+}
+
+function desempenho (m) {
+  const linhas = []
+  for (const k of m.chaves) {
+    const e = erro.estruturas[k]
+    if (!e) continue
+    const intra = e.intraPct != null ? `${v(e.intraPct)}% do volume` : e.intraZ != null ? `${v(e.intraZ, 3)} z` : '—'
+    linhas.push(`| ${k} | ${intra} | ${e.entrePct != null ? v(e.entrePct) + '% do volume' : '—'} | ${e.fonte}${e.aproximado ? ' (aproximação)' : ''} |`)
+  }
+  if (!linhas.length) return ['**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.']
+  return [
+    '**Não medido pelo projeto.** O intervalo de 90% do z usa hoje erro de medida tomado da literatura (`models/normative/erro_medida.json`), e não repetibilidade medida com o método do app:',
+    '',
+    '| Chave | Erro no mesmo scanner | Erro entre scanners | Fonte |',
+    '|---|---|---|---|',
+    ...linhas,
+    '',
+    'O próprio arquivo registra que esses valores provavelmente subestimam o erro. A medição própria (wSD, wCV, RC, ICC) é o item A10 do roteiro.'
+  ]
+}
+
+function documento (m) {
+  const st = statusDaMedida(m)
+  const c = m.criterios
+  const L = [
+    `# ${m.nome}`,
+    '',
+    `> Gerado por \`tools/gerar_claims.mjs\` a partir de \`models/claims.json\` (versão ${reg.versao}, ${reg.atualizado}). Não edite à mão.`,
+    '',
+    `**Situação: ${st === 'validada' ? 'validada' : 'experimental'}.** ${st === 'validada' ? 'Cumpre os cinco critérios.' : 'Falta: ' + CRITERIOS.filter(k => c[k] !== true).map(k => reg.criterios[k].replace(/\.$/, '')).join('; ') + '.'}`,
+    '',
+    '## (a) Definição operacional',
+    '',
+    m.definicao,
+    '',
+    `Chaves no app e nas exportações: ${m.chaves.map(k => '`' + k + '`').join(', ')}.`,
+    '',
+    '## (b) Contexto de uso',
+    '',
+    'Nenhum contexto de uso está validado. Uso atual: pesquisa e controle de qualidade.',
+    m.contextosCandidatos.length ? `Contextos candidatos, ainda sem validação (roteiro, WP6): ${m.contextosCandidatos.join('; ')}.` : 'Nenhum contexto candidato definido no roteiro.',
+    '',
+    '## (c) População e aquisições em que foi avaliada',
+    '',
+    ...populacao(m).map(x => '- ' + x),
+    '',
+    '## (d) Desempenho técnico medido',
+    '',
+    ...desempenho(m),
+    '',
+    '## (e) Fase do roteiro',
+    '',
+    reg.fase,
+    '',
+    '| Critério | Situação |',
+    '|---|---|',
+    ...CRITERIOS.map(k => `| ${reg.criterios[k]} | ${marca(c[k])} |`),
+    '',
+    m.notaNorma || '',
+    '',
+    '## (f) Evidência da literatura',
+    '',
+    'Revisão de literatura pendente (roteiro, WP6). Nenhuma referência foi conferida para esta claim; nada é citado aqui até a conferência do DOI.',
+    ''
+  ]
+  return L.join('\n')
+}
+
+for (const m of reg.medidas) fs.writeFileSync(path.join(DIR, m.id + '.md'), documento(m))
+const indice = [
+  '# Claims das medidas do SegmentaRM',
+  '',
+  `> Gerado por \`tools/gerar_claims.mjs\` a partir de \`models/claims.json\` (versão ${reg.versao}, ${reg.atualizado}). Não edite à mão.`,
+  '',
+  reg.descricao,
+  '',
+  reg.fase,
+  '',
+  `| Medida | Situação | ${CRITERIOS.map(k => ({ claim: 'Claim', desempenhoTecnico: 'RC e ICC medidos', normaMesmoMetodo: 'Norma do mesmo método', gateQC: 'Gate de QC', rastreavel: 'Rastreável' }[k])).join(' | ')} |`,
+  `|---|---|${CRITERIOS.map(() => '---').join('|')}|`,
+  ...reg.medidas.map(m => `| [${m.nome}](${m.id}.md) | ${statusDaMedida(m)} | ${CRITERIOS.map(k => marca(m.criterios[k])).join(' | ')} |`),
+  '',
+  `Medidas validadas: ${reg.medidas.filter(m => statusDaMedida(m) === 'validada').length} de ${reg.medidas.length}.`,
+  ''
+]
+fs.writeFileSync(path.join(DIR, 'README.md'), indice.join('\n'))
+console.log(`docs/claims: ${reg.medidas.length} claims e o índice`)

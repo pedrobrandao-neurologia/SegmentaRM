@@ -174,10 +174,12 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 
 | Item | Situação | PR |
 |---|---|---|
-| A0 | concluído (v1.1.1) | — |
-| A1 (parte) | `docs/licencas.md` e `CHANGELOG.md` | — |
-| A4 (parte) | workflows escritos; execução no GitHub a conferir | — |
-| A6 (parte) | `docs/qms/` (50 requisitos, 13 sem teste; 22 riscos) | — |
-| A8 (parte) | `bases_reteste.md`: 13 bases abertas CC0 verificadas | — |
-| A3 (parte) | testes de determinismo escritos; medição a registrar | — |
-
+| A0 | concluído (v1.1.1): relatório só afirma o que foi medido | #36 |
+| A1 | concluído: versão em fonte única, CHANGELOG, `docs/licencas.md` | #36, WP1 |
+| A2 | concluído: proveniência com motor efetivo, navegador, hashes completos e hash da calibração | WP1 |
+| A3 | testes escritos; motor Node medido (3 repetições idênticas no exame inteiro); navegador em medição | WP1 |
+| A4 | concluído: CI no GitHub Actions (unitários e navegador verdes no #36; golden em execução) | #36 |
+| A5 | concluído: TSV longo e pacote BIDS-derivatives (sem conferência pelo bids-validator) | WP1 |
+| A6 | concluído: `docs/qms/`, registro de claims e 21 documentos de claim (todas experimentais) | #36, WP1 |
+| extra | privacidade aplicada pelo navegador (CSP e bloqueio no service worker), com testes | WP1 |
+| A8 | levantamento concluído: 13 bases abertas CC0 verificadas (`bases_reteste.md`) | #36 |

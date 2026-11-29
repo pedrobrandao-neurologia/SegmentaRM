@@ -1,7 +1,8 @@
 // Cache offline: pré-carrega o casco do aplicativo; modelos, fontes e vendors
 // entram no cache na primeira utilização (cache-first).
 
-const CACHE = 'segmentarm-v34'
+// o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
+const CACHE = 'segmentarm-1.2.0'
 const SHELL = [
   './',
   './index.html',
@@ -9,7 +10,7 @@ const SHELL = [
   './app.js',
   './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
-  './lib/labels.js', './lib/quality.js', './lib/stats.js', './lib/nifti-writer.js',
+  './lib/versao.js', './lib/sha256.js', './lib/execucao.js', './lib/bids.js', './lib/labels.js', './lib/quality.js', './lib/stats.js', './lib/nifti-writer.js',
   './lib/sav.js', './lib/pdf.js', './lib/zip.js', './lib/report.js',
   './workers/preprocess.worker.js', './workers/synthseg.worker.js',
   './workers/mask.worker.js', './workers/fastsurfer.worker.js',
@@ -46,9 +47,16 @@ self.addEventListener('activate', (e) => {
 })
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return
   const url = new URL(e.request.url)
-  if (url.origin !== location.origin) return
+  // Nada sai do dispositivo: o app só LÊ arquivos do próprio endereço. Pedido a outro endereço
+  // ou que envie dados (método diferente de GET/HEAD) é recusado aqui. Vale para a página e
+  // para os workers, que não herdam a política de segurança (CSP) declarada no index.html.
+  const local = url.protocol === 'data:' || url.protocol === 'blob:' || url.origin === location.origin
+  if (!local || !/^(GET|HEAD)$/.test(e.request.method)) {
+    e.respondWith(new Response('Bloqueado: o SegmentaRM não envia nem busca dados fora do próprio endereço.', { status: 403, statusText: 'Bloqueado pelo SegmentaRM' }))
+    return
+  }
+  if (e.request.method !== 'GET') return
   // navegação ignora a query (?mockbet etc.) para abrir offline pelo casco em cache
   const opts = e.request.mode === 'navigate' ? { ignoreSearch: true } : undefined
   e.respondWith(

@@ -17,6 +17,7 @@
 import * as tf from '../vendor/tf.fesm.min.js'
 import { registerUpSampling3D } from '../lib/tfjs-upsampling3d.js'
 import { runSynthSeg, SYNTHSEG1_TOPOLOGY, setContextLostCheck } from '../lib/synthseg-core.js'
+import { descreverExecucao } from '../lib/execucao.js'
 
 function ui (message, progressFrac = -1, modalMessage = '') {
   self.postMessage({ cmd: 'ui', message, progressFrac, modalMessage })
@@ -48,7 +49,7 @@ self.onmessage = async (ev) => {
       const gl = tf.backend().gpgpu && tf.backend().gpgpu.gl
       if (gl && gl.isContextLost) setContextLostCheck(() => gl.isContextLost())
     }
-    self.postMessage({ cmd: 'backend', name: tf.getBackend() })
+    self.postMessage({ cmd: 'backend', name: tf.getBackend(), exec: descreverExecucao(tf) })
     // bloco que cabe na GPU: a maior ativação da UNet é a concatenação de 72 canais em
     // resolução cheia (T³·72 valores numa textura de até maxTex²). Com blocos de 128
     // isso pede ~12 300² — acima do limite de 8192² de muitas GPUs integradas, onde a

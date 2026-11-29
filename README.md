@@ -582,8 +582,15 @@ um z inflado.
   - `alertas_qc` e `ocupacao_hipocampal`;
   - `aquisicao`: fabricante, campo, sequência, TR/TE/TI, correção de distorção;
   - `protocolo` (família) e `idade_fonte`;
-  - `reprodutibilidade`: SHA-256 dos pesos, normas, recentragem e referências usados, e versão do app;
+  - `reprodutibilidade`: versão do app, SHA-256 dos pesos, normas, recentragem, referências e regras de QC usados, SHA-256 da calibração do sítio aplicada e `execucao` (motor efetivo de cada rede — backend, precisão das texturas, GPU, versão do TensorFlow.js, tempo — e navegador);
   - espessura e ressalvas
+- **TSV longo** — uma linha por estrutura × medida (`medida`, `valor`, `unidade`, `norma`),
+  com `n/a` para ausente; abre direto no R com `read.delim()`
+- **BIDS `.zip`** — pacote organizado como BIDS-derivatives (BIDS 1.9): `dataset_description.json`,
+  `participants.tsv`, imagem conformada (`_desc-preproc_T1w`), segmentação (`_dseg.nii.gz` com
+  a tabela de rótulos `_dseg.tsv`), a tabela longa com o dicionário de colunas, o JSON de
+  **proveniência** e o relatório. A tabela de volumes e a proveniência não têm sufixo
+  padronizado no BIDS; o pacote **não foi conferido pelo bids-validator**
 - **SPSS `.sav`** — escritor próprio (nomes longos, rótulos em português UTF-8), incluindo
   `eTIV` e `thick_*`; abre no SPSS, `haven::read_sav()` e `pyreadstat`
 - **PDF** — laudo diagramado no estilo Apple (hierarquia por peso e tamanho, cartões
@@ -633,6 +640,10 @@ das exportações.
 library(dplyr); library(haven)
 vol <- read_sav("coorte_volumes.sav")
 vol |> mutate(across(-c(subject, BrainSegVol), ~ .x / BrainSegVol * 100, .names = "pct_{.col}"))
+
+# tabela longa (TSV ou a do pacote BIDS): uma linha por estrutura e medida
+longo <- read.delim("sub-01_desc-segmentarm_volumes.tsv", na.strings = "n/a")
+longo |> filter(medida == "z") |> arrange(valor)
 ```
 
 ---
@@ -661,6 +672,18 @@ npm run test:golden          # exames de referência com o pipeline real (tests/
 Após uma atualização do aplicativo, recarregue a página duas vezes (o service worker troca
 o cache na segunda visita).
 
+Os mesmos testes rodam no GitHub Actions a cada PR (`.github/workflows/ci.yml`); os exames
+de referência, quando muda o que afeta a segmentação (`golden.yml`). A versão do app vive em
+`lib/versao.js`; `package.json`, o cache do service worker e o `CHANGELOG.md` acompanham, e
+um teste confere.
+
+**Privacidade, na prática.** O código do app não contém endereços externos. A página declara
+uma política de segurança (CSP) que só permite conexão com o próprio endereço, e o service
+worker recusa qualquer pedido a outro endereço ou que envie dados — isso cobre também os
+workers, que não herdam a política da página. Limite conhecido: na primeira visita, antes de
+o service worker assumir, vale só a política da página. Testes: `tests/unit/privacidade.test.mjs`
+e, no navegador, a verificação de que nenhum pedido sai do app.
+
 ## Estrutura
 
 ```
@@ -683,6 +706,8 @@ lib/assimetria.js                      z da assimetria e da HOC contra controles
 lib/stats.js · lib/labels.js           volumetria, lobos, assimetria, nomes em pt-BR
 lib/sav.js · lib/pdf.js · lib/report.js  SPSS, PDF e relatório
 lib/nifti-writer.js · lib/zip.js       NIfTI-1 e ZIP
+lib/bids.js                            pacote BIDS-derivatives e tabela longa (TSV)
+lib/versao.js · lib/sha256.js · lib/execucao.js  versão única, SHA-256 próprio e motor de inferência (proveniência)
 workers/preprocess.worker.js           etapas nativas (FSL-like + ramo robusto)
 workers/mask.worker.js                 limpeza da máscara cerebral (BET-like)
 workers/synthseg.worker.js             inferência SynthSeg em blocos

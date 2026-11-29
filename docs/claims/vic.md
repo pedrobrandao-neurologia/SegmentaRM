@@ -1,0 +1,45 @@
+# Volume intracraniano estimado (eTIV)
+
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.0.0, 2026-11-29). Não edite à mão.
+
+**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com a calibração dos centis avaliada (WP4); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
+
+## (a) Definição operacional
+
+Volume intracraniano estimado por registro afim de 12 parâmetros ao template MNI152 2009c: VIC = 2 172 000 mm³ × det(A), na escala do eTIV do FreeSurfer.
+
+Chaves no app e nas exportações: `vic`.
+
+## (b) Contexto de uso
+
+Nenhum contexto de uso está validado. Uso atual: pesquisa e controle de qualidade.
+Contextos candidatos, ainda sem validação (roteiro, WP6): covariável de tamanho da cabeça.
+
+## (c) População e aquisições em que foi avaliada
+
+- Normas SegmentaRM v2.0: 915 adultos saudáveis de 33 sítios, 18 a 89 anos, de bases públicas; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
+- Campo magnético informado em 14 dos 35 sítios da norma (3 T); nos outros 21 não é informado nas planilhas públicas. Nenhum sítio brasileiro.
+- Controles por década: [18,30): 282; [30,40): 89; [40,50): 82; [50,60): 150; [60,70): 139; [70,80): 119; [80,90): 54.
+- Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.
+
+## (d) Desempenho técnico medido
+
+**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.
+
+## (e) Fase do roteiro
+
+Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica (fases 2 e 3) nem utilidade clínica (fases 4 e 5) avaliadas por este projeto.
+
+| Critério | Situação |
+|---|---|
+| Claim documentada em docs/claims/. | cumprido |
+| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
+| Norma pelo mesmo método, com a calibração dos centis avaliada (WP4). | em parte |
+| Gate de QC ativo: medida reprovada no QC fica sem z (WP5). | não cumprido |
+| Resultado rastreável a versão e hashes (WP1). | cumprido |
+
+Norma pelo mesmo método: sim (915 exames sem aviso do registro). A validação do eTIV citada no relatório (r = 0,92 em 31 adultos) não é reproduzível a partir do repositório.
+
+## (f) Evidência da literatura
+
+Revisão de literatura pendente (roteiro, WP6). Nenhuma referência foi conferida para esta claim; nada é citado aqui até a conferência do DOI.

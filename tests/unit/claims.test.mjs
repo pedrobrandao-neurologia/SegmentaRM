@@ -1,0 +1,58 @@
+// Registro de claims: toda medida com norma própria tem claim; "validada" exige os cinco
+// critérios; os documentos de docs/claims/ estão em dia com o registro.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { statusDaMedida, criteriosFaltantes, situacao, indiceDeClaims, CRITERIOS } from '../../lib/claims.js'
+
+const ler = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
+const reg = JSON.parse(ler('models/claims.json'))
+
+test('situação: validada só com os cinco critérios', () => {
+  const todos = Object.fromEntries(CRITERIOS.map(k => [k, true]))
+  assert.equal(statusDaMedida({ criterios: todos }), 'validada')
+  for (const k of CRITERIOS) {
+    assert.equal(statusDaMedida({ criterios: { ...todos, [k]: false } }), 'experimental', k)
+    assert.equal(statusDaMedida({ criterios: { ...todos, [k]: 'parcial' } }), 'experimental', k + ' parcial')
+    assert.deepEqual(criteriosFaltantes({ criterios: { ...todos, [k]: 'parcial' } }), [k])
+  }
+  assert.equal(statusDaMedida({}), 'experimental')
+  assert.equal(situacao(reg, 'medida-inexistente').status, 'experimental', 'sem claim = experimental')
+  assert.deepEqual(situacao(reg, 'medida-inexistente').faltam, CRITERIOS)
+})
+
+test('registro: campos obrigatórios, ids únicos e chaves sem repetição', () => {
+  const ids = new Set(); const chaves = new Set()
+  for (const m of reg.medidas) {
+    assert.match(m.id, /^[a-z0-9-]+$/); assert.ok(!ids.has(m.id), m.id); ids.add(m.id)
+    for (const campo of ['nome', 'definicao', 'chaves', 'contextosCandidatos', 'criterios']) assert.ok(m[campo] != null, `${m.id}.${campo}`)
+    for (const k of CRITERIOS) assert.ok([true, false, 'parcial'].includes(m.criterios[k]), `${m.id}.${k}`)
+    for (const k of m.chaves) { assert.ok(!chaves.has(k), 'chave repetida: ' + k); chaves.add(k) }
+  }
+  for (const k of CRITERIOS) assert.ok(reg.criterios[k], 'descrição do critério ' + k)
+})
+
+test('toda medida com norma própria tem claim', () => {
+  const idx = indiceDeClaims(reg)
+  for (const arq of ['models/normative/normas_segmentarm.json', 'models/normative/normas_segmentarm_ampliadas.json']) {
+    for (const k of Object.keys(JSON.parse(ler(arq)).fenotipos)) assert.ok(idx.has(k), `${k} (${arq}) sem claim`)
+  }
+})
+
+test('documentos de docs/claims em dia com o registro', () => {
+  const arquivos = fs.readdirSync(new URL('../../docs/claims/', import.meta.url)).filter(f => f.endsWith('.md') && f !== 'README.md')
+  assert.deepEqual(arquivos.sort(), reg.medidas.map(m => m.id + '.md').sort())
+  for (const m of reg.medidas) {
+    const txt = ler(`docs/claims/${m.id}.md`)
+    assert.ok(txt.startsWith('# ' + m.nome), m.id)
+    assert.ok(txt.includes(`versão ${reg.versao}, ${reg.atualizado}`), `${m.id}: gerado de outra versão do registro (rode node tools/gerar_claims.mjs)`)
+    assert.ok(txt.includes(`**Situação: ${statusDaMedida(m)}.**`), m.id)
+    for (const secao of ['(a) Definição operacional', '(b) Contexto de uso', '(c) População', '(d) Desempenho técnico', '(e) Fase do roteiro', '(f) Evidência da literatura']) assert.ok(txt.includes(secao), `${m.id}: ${secao}`)
+  }
+  const indice = ler('docs/claims/README.md')
+  assert.ok(indice.includes(`Medidas validadas: ${reg.medidas.filter(m => statusDaMedida(m) === 'validada').length} de ${reg.medidas.length}.`))
+})
+
+test('o registro de claims está no manifesto de hashes', () => {
+  assert.ok(JSON.parse(ler('models/manifest-sha256.json')).componentes.claims)
+})

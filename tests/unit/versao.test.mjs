@@ -1,0 +1,40 @@
+// Versão em fonte única: lib/versao.js. package.json, o cache do service worker e o
+// CHANGELOG têm de acompanhar — senão o PWA serviria arquivos de outra versão.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { VERSION } from '../../lib/versao.js'
+
+const ler = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
+
+test('versão semântica e única', () => {
+  assert.match(VERSION, /^\d+\.\d+\.\d+$/)
+  assert.equal(JSON.parse(ler('package.json')).version, VERSION, 'package.json')
+  assert.doesNotMatch(ler('app.js'), /const VERSION\s*=/, 'app.js não redefine a versão')
+})
+
+test('cache do service worker leva a versão do app e pré-carrega o módulo de versão', () => {
+  const sw = ler('sw.js')
+  const m = sw.match(/const CACHE = '([^']+)'/)
+  assert.ok(m, 'CACHE declarado')
+  assert.equal(m[1], `segmentarm-${VERSION}`)
+  assert.match(sw, /'\.\/lib\/versao\.js'/)
+})
+
+test('CHANGELOG registra a versão atual no topo', () => {
+  const m = ler('CHANGELOG.md').match(/^## \[(\d+\.\d+\.\d+)\]/m)
+  assert.ok(m, 'há uma entrada de versão')
+  assert.equal(m[1], VERSION)
+})
+
+test('todo módulo importado pelo app está no pré-cache do service worker', () => {
+  const sw = ler('sw.js')
+  const faltam = []
+  for (const arq of ['app.js', ...fs.readdirSync(new URL('../../workers/', import.meta.url)).map(f => 'workers/' + f)]) {
+    for (const m of ler(arq).matchAll(/from '(\.{1,2}\/[^']+\.js)'/g)) {
+      const alvo = new URL(m[1], new URL('../../' + arq, import.meta.url)).pathname.split('/SegmentaRM/').pop()
+      if (/^(lib|workers)\//.test(alvo) && !sw.includes(`'./${alvo}'`)) faltam.push(`${arq} → ${alvo}`)
+    }
+  }
+  assert.deepEqual(faltam, [], 'módulos fora do pré-cache (o app não abriria offline)')
+})

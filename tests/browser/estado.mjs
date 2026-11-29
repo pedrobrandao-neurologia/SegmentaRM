@@ -15,6 +15,8 @@ export async function testeEstado () {
   page.on('pageerror', e => errs.push(e.message))
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`) })
+  // privacidade: nenhum pedido pode sair do endereço do próprio app (página e workers)
+  ctx.on('request', r => { const u = r.url(); if (!u.startsWith(url) && !/^(data|blob):/.test(u)) errs.push('pedido para fora do app: ' + u) })
   await page.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
   const outro = niftiSintetico('outro_exame.nii.gz', [96, 112, 90])
   try {
