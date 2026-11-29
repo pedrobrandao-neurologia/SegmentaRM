@@ -16,8 +16,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const [RES, SAIDA] = process.argv.slice(2)
-if (!RES || !SAIDA) { console.error('uso: node tools/normas_preparar.mjs <resultados> <tabela.csv>'); process.exit(2) }
+// --volume top3|exato: qual volume suave vira a tabela (top3 = `soft`, o das normas em uso;
+// exato = `softExato`, dos lotes com --ambos). Com exato, exames sem `softExato` ficam fora.
+const argv = process.argv.slice(2)
+const iVol = argv.indexOf('--volume')
+const VOLUME = iVol >= 0 ? argv.splice(iVol, 2)[1] : 'top3'
+if (!['top3', 'exato'].includes(VOLUME)) { console.error('--volume deve ser top3 ou exato'); process.exit(2) }
+const CAMPO = VOLUME === 'exato' ? 'softExato' : 'soft'
+const [RES, SAIDA] = argv
+if (!RES || !SAIDA) { console.error('uso: node tools/normas_preparar.mjs <resultados> <tabela.csv> [--volume top3|exato]'); process.exit(2) }
 
 globalThis.fetch = async (u) => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(RAIZ, String(u).replace(/^\.\//, '')), 'utf8')) })
 const N = await import(path.join(RAIZ, 'lib/normative.js'))
@@ -52,14 +59,14 @@ for (const f of fs.readdirSync(RES).sort()) {
 }
 const vistos = new Set()
 for (const r of registros.sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
-  if (!r || !r.soft || !(r.idade > 0) || vistos.has(r.id)) continue
+  if (!r || !r[CAMPO] || !(r.idade > 0) || vistos.has(r.id)) continue
   vistos.add(r.id)
   const o = { id: r.id, base: r.base, sitio: r.sitio, idade: r.idade, sexo: r.sexo, fabricante: r.fabricante, modelo: r.modelo, campo: r.campo, vic: r.vic, vicAviso: r.vicAviso ? 1 : 0 }
-  for (const [k, g] of Object.entries(FENOTIPOS)) o[k] = g(r.soft)
-  Object.assign(o, zAtual(r.soft, r.idade, r.sexo))
+  for (const [k, g] of Object.entries(FENOTIPOS)) o[k] = g(r[CAMPO])
+  Object.assign(o, zAtual(r[CAMPO], r.idade, r.sexo))
   linhas.push(o)
 }
 const cols = [...new Set(linhas.flatMap(Object.keys))]
 const esc = (x) => x == null ? 'NA' : typeof x === 'string' ? `"${x.replace(/"/g, '""')}"` : (typeof x === 'number' && !isFinite(x)) ? 'NA' : String(x)
 fs.writeFileSync(SAIDA, [cols.join(','), ...linhas.map(l => cols.map(c => esc(l[c])).join(','))].join('\n') + '\n')
-console.log(linhas.length, 'exames →', SAIDA)
+console.log('volume ' + VOLUME + ':', linhas.length, 'exames →', SAIDA)

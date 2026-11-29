@@ -113,3 +113,23 @@ sujeitos de cada base, e não será comparado entre bases sem essa ressalva.
 
 Acurácia contra referência manual, equivalência com as implementações oficiais e robustez a
 degradações sintéticas têm análise própria (itens A9, A11 e A12 do roteiro).
+
+## 10. Desvios do protocolo
+
+Registrados em 29/11/2026, **antes de qualquer resultado do lote** (os 45 exames medidos pelo
+lote inicial foram descartados sem análise).
+
+1. **Dois volumes por exame.** A comparação com o SynthSeg oficial mostrou que o volume suave
+   do app, por guardar só os 3 maiores posteriores por voxel, fica abaixo do oficial
+   (`volume_suave_exato.md`). O lote foi reiniciado gravando, na mesma inferência, o volume das
+   normas em uso (`soft`) e o volume exato (`softExato`). Toda a análise das seções 4 a 6 é
+   feita para os dois. O arquivo de erro de medida do app usa o do método que o app estiver
+   usando na versão em que for publicado.
+2. **Índices de QC acrescentados.** Além dos índices da seção 7, entram as medidas de qualidade
+   da imagem gravadas pelo lote: EFC, SNR da substância branca e do córtex, CNR e CJV
+   calculados sobre a segmentação. A análise é a mesma (AUC com IC 95%; corte só pelo critério
+   de metade para derivar e metade para testar). Com mais índices testados, um resultado isolado
+   pesa menos: os AUC são reportados todos, sem escolher o melhor depois.
+3. **Seção 8 (mínima mudança detectável).** A versão 1.8.0 do app já calcula a MDC95 com o erro
+   de medida da literatura; os valores deste protocolo o substituem quando medidos.
+

@@ -147,7 +147,9 @@ auc_boot <- function(x, score, pos) { # bootstrap por pessoa
   bs <- replicate(B, { i <- unlist(idx[sample(pes, length(pes), TRUE)], use.names = FALSE); auc(x[[score]][i], pos[i]) })
   c(auc = p, ic(bs))
 }
-INDICES <- intersect(c("qc_min", "qc_medio", "q_cjv", "q_cnr", "q_pontos"), names(d))
+# índices automáticos: os do protocolo e as medidas de qualidade da imagem dos lotes com --ambos
+# (acrescentadas antes de qualquer resultado; ver "Desvios do protocolo")
+INDICES <- intersect(c("qc_min", "qc_medio", "q_cjv", "q_cnr", "q_pontos", "iqm_efc", "iqm_snr_sb", "iqm_snr_cortex", "iqm_cnr", "iqm_cjv"), names(d))
 qc_tab <- NULL; corte_tab <- NULL; mov_tab <- NULL
 for (b in sort(unique(d$base[!is.na(d$nota_qualidade)]))) {
   x <- d[d$base == b, ]
@@ -175,7 +177,7 @@ for (b in sort(unique(d$base[!is.na(d$nota_qualidade)]))) {
       sensibilidade = mean(al[pos], na.rm = TRUE), especificidade = mean(!al[!pos], na.rm = TRUE), n_pos = sum(pos, na.rm = TRUE), n_neg = sum(!pos, na.rm = TRUE)))
     # corte de Youden derivado numa metade das pessoas e testado na outra (divisão antes de olhar os resultados)
     pes <- sort(unique(x$pessoa)); treino <- x$pessoa %in% sample(pes, floor(length(pes) / 2))
-    for (s in intersect(c("qc_min", "qc_medio", "q_cjv"), names(x))) {
+    for (s in intersect(c("qc_min", "qc_medio", "q_cjv", "iqm_efc", "iqm_snr_sb", "iqm_cnr", "iqm_cjv"), names(x))) {
       sinal <- if (isTRUE(auc(x[[s]][treino], pos[treino]) < 0.5)) -1 else 1 # índice que cai com a piora: inverte
       v <- sinal * x[[s]]
       cand <- sort(unique(v[treino & !is.na(v)]))
