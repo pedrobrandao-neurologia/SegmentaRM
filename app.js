@@ -2086,7 +2086,7 @@ function renderTable () {
   const tbody = $('table').querySelector('tbody')
   const suave = !!s.volumeSoft
   thead.innerHTML = '<tr><th>Estrutura</th><th>Hemisfério</th>' +
-    `<th style="text-align:right" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede (convenção --vol do SynthSeg)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
+    `<th style="text-align:right" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede, com os 3 maiores posteriores por voxel (a medida das normas SegmentaRM; fica abaixo do volume do SynthSeg oficial em estruturas finas)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
     (suave ? '<th style="text-align:right" title="Auditoria: contagem de voxels do argmax (volume rígido)">Rígido</th>' : '') +
     '<th style="text-align:right" title="Percentual do total rotulado (todos os rótulos, com tronco e líquor) — o mesmo denominador do CSV e do PDF">% total rotulado</th><th style="text-align:right">Intensidade média</th>' +
     (vic ? '<th style="text-align:right" title="Percentual do volume intracraniano estimado (eTIV) — volume normalizado pelo tamanho da cabeça">% VIC</th>' : '') + '</tr>'

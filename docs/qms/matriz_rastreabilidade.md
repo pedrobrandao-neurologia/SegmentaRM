@@ -1,7 +1,7 @@
 # Matriz de rastreabilidade requisito → teste
 
 - **Propósito:** ligar cada requisito de `requisitos.md` aos testes que o verificam hoje, pelo nome exato no arquivo, e expor os requisitos sem teste.
-- **Data:** 29/11/2026 · **Versão do app:** 1.8.0 (`VERSION` em `lib/versao.js`).
+- **Data:** 29/11/2026 · **Versão do app:** 1.8.1 (`VERSION` em `lib/versao.js`).
 - Este documento não alega conformidade com IEC 62304 nem ISO 14971.
 - **Base:** código da versão 1.5.0 (29/11/2026). `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0.
 - Nomes copiados dos arquivos por busca (`grep`). Executado nesta sessão: só `npm test` (81 testes unitários, 81 passaram, 0 ignorados). Nomes dos testes unitários copiados de `grep -n "^test(" tests/unit/*.test.mjs`. Os testes de navegador e o golden **não foram executados** aqui; seus nomes vêm da leitura dos arquivos.

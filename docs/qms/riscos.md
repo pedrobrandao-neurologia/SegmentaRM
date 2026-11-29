@@ -1,7 +1,7 @@
 # Registro de riscos do SegmentaRM
 
 - **Propósito:** registro descritivo de situações perigosas, causas, danos possíveis, controles existentes e planejados e lacunas de medida, no estilo ISO 14971.
-- **Data:** 29/11/2026 · **Versão do app:** 1.8.0 (`VERSION` em `lib/versao.js`).
+- **Data:** 29/11/2026 · **Versão do app:** 1.8.1 (`VERSION` em `lib/versao.js`).
 - Este documento não alega conformidade com IEC 62304 nem ISO 14971.
 - **Base:** código da versão 1.5.0 (29/11/2026). `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0.
 - Não há probabilidade nem gravidade numérica: não existe base medida para elas. A coluna "O que falta medir" diz o que seria preciso. Uso declarado do app: pesquisa e ensino (`index.html:175`). "Dano" descreve a consequência para quem usa o número, sem diagnóstico. Requisitos em `requisitos.md` (RS), planos em `docs/roadmap/01_plano.md` (A, B, C, D, DEC).

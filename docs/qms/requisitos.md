@@ -1,7 +1,7 @@
 # Requisitos de software do SegmentaRM
 
 - **Propósito:** lista de requisitos verificáveis, com origem, módulo e situação, derivada do que o código e a documentação do repositório dizem hoje.
-- **Data:** 29/11/2026 · **Versão do app:** 1.8.0 (`VERSION` em `lib/versao.js`).
+- **Data:** 29/11/2026 · **Versão do app:** 1.8.1 (`VERSION` em `lib/versao.js`).
 - Este documento não alega conformidade com IEC 62304 nem ISO 14971.
 - **Base:** código da versão 1.5.0 (29/11/2026), conferido contra as entradas 1.3.0, 1.3.1, 1.4.0 e 1.5.0 do `CHANGELOG.md`. `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0. Números de linha de `app.js` citados abaixo são anteriores à 1.2.0 e podem estar deslocados; vale o nome da função. `npm test`: 81 testes, 81 passaram (testes de navegador e golden não executados nesta revisão).
 - Uso declarado do app (`index.html:175`): pesquisa e ensino; não é dispositivo médico, sem registro ANVISA. Os testes de cada requisito estão em `matriz_rastreabilidade.md`; os riscos em `riscos.md`.

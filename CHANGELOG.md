@@ -4,6 +4,36 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.8.1] — 2026-11-29
+
+Nenhum número exibido pelo app muda nesta versão.
+
+### Corrigido — o que o relatório diz sobre o volume
+- O relatório, a exportação JSON e a tela diziam que o volume suave segue a convenção do `--vol`
+  do SynthSeg oficial. A comparação com o oficial mostrou que ele fica abaixo, sobretudo em
+  estruturas finas como o corno temporal (`docs/validacao/volume_suave_exato.md`). Os três
+  textos passam a dizer isso e a avisar para não comparar o volume absoluto com valores do
+  SynthSeg oficial. O z não é afetado: normas e exame usam a mesma medida.
+
+### Adicionado — documentos e ferramentas (WP2 e WP4)
+- `docs/validacao/normas_representatividade.md`: quem está e quem não está na amostra das
+  normas (idade, sexo, país, equipamento). Por exemplo: 57 dos 63 controles com 80 anos ou mais
+  vêm de um único sítio; não há sítio da América Latina.
+- `docs/validacao/calibracao_simulacao.md`: simulação da calibração de sítio pelo número de
+  controles locais. Com 10 controles, a média local simples não melhora o z em relação a não
+  calibrar; a média encolhida pela variância entre sítios é melhor em todo n testado; a
+  correção de escala com 30 controles piora as caudas. O app não muda agora: a troca entra com
+  o reajuste das normas.
+- Teste de robustez (preparo): degradações sintéticas (`tools/degradar.mjs`), manifesto de 240
+  medidas e protocolo e análise escritos antes dos dados.
+- `docs/roadmap/norma_federada.md`: plano de norma brasileira federada, sem execução.
+- Ferramentas de tabela com `--volume top3|exato`; desvios dos protocolos registrados antes de
+  qualquer resultado.
+
+### Não executado
+- Acurácia contra rótulos manuais (item A12): as bases abertas com rótulo manual subcortical
+  não são alcançáveis deste ambiente ou exigem termo de uso.
+
 ## [1.8.0] — 2026-11-29
 
 ### Adicionado — comparação com exame anterior (WP7, primeira parte do C12)
