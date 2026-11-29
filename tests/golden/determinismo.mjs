@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Determinismo do exame inteiro: o MESMO exame segmentado N vezes no mesmo motor (Node,
+// TensorFlow nativo, o do lote das normas) deve dar exatamente os mesmos volumes suaves e
+// rígidos. A repetição dentro do navegador (WebGL, CPU) é medida num bloco real por
+// tests/golden/motores.mjs --repeticoes N.
+//
+//   node tests/golden/determinismo.mjs [--n 3] [--so exemplo] [--bloco 128]
+//
+// Sai com código 1 se alguma repetição diferir da primeira em qualquer estrutura. O resultado
+// vai para tests/golden/resultados/determinismo-<id>.json (fora do git) e, resumido, para
+// docs/validacao/determinismo.md.
+// Requer o @tensorflow/tfjs-node 4.22.0 (npm i --no-save, ou NODE_PATH apontando para ele).
+import fs from 'node:fs'
+import path from 'node:path'
+import { carregarSynthSeg, segmentar, RAIZ } from '../../tools/synthseg_node.mjs'
+
+const args = process.argv.slice(2)
+const val = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d }
+const N = Math.max(2, parseInt(val('--n', '3'), 10) || 3)
+const BLOCO = parseInt(val('--bloco', '128'), 10) || 128
+const DIR = path.join(RAIZ, 'tests/golden')
+const CACHE = process.env.SEGMENTARM_GOLDEN_CACHE || path.join(DIR, '.cache')
+const ex = JSON.parse(fs.readFileSync(path.join(DIR, 'exames.json'), 'utf8')).exames.find(e => e.id === val('--so', 'exemplo'))
+if (!ex) throw new Error('exame desconhecido: ' + val('--so'))
+const arq = ex.caminho ? path.join(RAIZ, ex.caminho) : path.join(CACHE, ex.id + '.nii.gz')
+if (!fs.existsSync(arq)) throw new Error(`exame ${ex.id} não está em ${arq} (rode antes: node tests/golden/run.mjs --motor node --so ${ex.id})`)
+
+const rede = await carregarSynthSeg()
+const rodadas = []
+for (let r = 0; r < N; r++) {
+  const t0 = Date.now()
+  const s = await segmentar(rede, arq, { tile: BLOCO })
+  rodadas.push({ soft: s.soft, hard: s.hard, segundos: Math.round((Date.now() - t0) / 1000) })
+  console.log(`  repetição ${r + 1}/${N}: ${rodadas[r].segundos} s`)
+}
+const base = rodadas[0]
+const difs = []
+for (let r = 1; r < N; r++) {
+  for (const tipo of ['soft', 'hard']) {
+    for (const k of new Set([...Object.keys(base[tipo]), ...Object.keys(rodadas[r][tipo])])) {
+      const a = base[tipo][k]; const b = rodadas[r][tipo][k]
+      if (a !== b) difs.push({ repeticao: r + 1, tipo, estrutura: k, primeira: a, esta: b, difPct: a ? 100 * (b - a) / a : null })
+    }
+  }
+}
+const maxAbs = difs.reduce((m, d) => Math.max(m, Math.abs(d.difPct || 0)), 0)
+const saida = {
+  exame: ex.id, motor: 'Node (TensorFlow nativo)', bloco: BLOCO, repeticoes: N,
+  estruturas: Object.keys(base.soft).length, identico: difs.length === 0,
+  diferencas: difs.length, maiorDifPct: maxAbs, segundos: rodadas.map(r => r.segundos), detalhes: difs.slice(0, 50)
+}
+fs.mkdirSync(path.join(DIR, 'resultados'), { recursive: true })
+fs.writeFileSync(path.join(DIR, 'resultados', `determinismo-${ex.id}.json`), JSON.stringify(saida, null, 1))
+console.log(difs.length
+  ? `NÃO determinístico: ${difs.length} valor(es) diferem da 1ª repetição (maior |Δ| ${maxAbs.toExponential(2)}%)`
+  : `determinístico: ${N} repetições idênticas em ${saida.estruturas} estruturas (volumes suave e rígido)`)
+process.exit(difs.length ? 1 : 0)

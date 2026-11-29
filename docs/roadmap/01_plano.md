@@ -1,9 +1,10 @@
 # Plano de trabalho — SegmentaRM como biomarcador quantitativo de imagem
 
-- **Situação:** proposta, aguardando a aprovação de Pedro. Nada foi implementado.
+- **Situação:** aprovado por Pedro em 29/11/2026, com uma ressalva: nenhuma atividade que
+  dependa de execução dele ou de terceiros será feita (seção 6). Execução automática.
 - **Leia junto:** `00_diagnostico.md` (o que existe hoje) e `pendencias_pedro.md` (o que
   depende de você).
-- **Primeiro passo depois da aprovação:** A0 e o WP1.
+- **Andamento:** registrado no `CHANGELOG.md` e, por item, na seção 7.
 
 ## 1. Princípios, com quem usa o app em vista
 
@@ -132,3 +133,51 @@ resultado visível mais cedo, sem mudar a ordem dos demais.
 4. **Validações que dependem de pessoas** (kappa do QC visual, leitores, traçados) definem o
    calendário mais do que a programação.
 5. **Reprocessar os controles é caro em tempo de máquina.** Por isso a regra de uma rodada só.
+
+## 6. Decisão de 29/11/2026
+
+Pedro aprovou o diagnóstico, o plano e as recomendações da seção 2, pediu execução automática
+e excluiu tudo o que dependeria de execução dele ou de terceiros.
+
+| Decisão | Como fica |
+|---|---|
+| DEC-1 | Dois modos: pesquisa (padrão, mantém o z, medidas marcadas como experimentais) e clínico (só medidas com claim validada). |
+| DEC-2 | Decidida depois do teste de viabilidade (A15), por critério escrito antes do teste. |
+| DEC-3 | Mantém o TensorFlow.js (WebGL/CPU); reavaliar ao fim da fase A. |
+| DEC-4 | Todo o processamento de referência roda neste ambiente. O que não couber aqui fica registrado como não feito. |
+| DEC-5 | PR e merge automáticos. Mudança de número exibido continua exigindo versão nova, hashes e registro em `docs/validacao/`. |
+| DEC-6 | Mantém a amostra ampliada como padrão. |
+| DEC-7 | `.qmd` versionado com uma cópia renderizada em Markdown; Quarto instalado aqui se a rede permitir. |
+| DEC-8 | Download dos exames abertos aprovado, para uma rodada única de reprocessamento. |
+| DEC-9 | Limiar só entra se sair de dado medido ou da literatura citada; sem base, fica "a definir" e o recurso que depende dele permanece desligado ou experimental. |
+| DEC-10 | Segue aberta; não trava as fases A a C. |
+
+**Atividades canceladas e a consequência de cada uma**
+
+| Atividade | Consequência |
+|---|---|
+| Reescaneamento local | A repetibilidade é medida só em bases abertas. As claims dirão que ela não foi medida no scanner do usuário. |
+| Traçado manual do VIC e do hipocampo | O VIC é validado só contra o eTIV do FreeSurfer em dados abertos; a acurácia contra referência manual depende de rótulos abertos (por exemplo Mindboggle-101, se a licença permitir). Sem HarP. |
+| Bases com termo de uso (OASIS-3, ADNI, PPMI, NACC, UK Biobank) | Não entram. Os 80 anos ou mais continuam com poucos controles. |
+| Cabeçalhos DICOM de exemplo (Philips, GE) | A correção de distorção de gradiente segue "não verificado" fora da Siemens. |
+| Avaliadores para o QC visual | O QC automático é validado só contra notas de qualidade já publicadas em bases abertas, se existirem; a tela de inspeção com registro é construída, mas o estudo de concordância não é feito. |
+| Leitores, coortes clínicas e CEP | Sem validade clínica local. As fases 2 a 5 ficam restritas ao que bases abertas com pacientes permitirem; as ferramentas de estudo são entregues sem execução. |
+| Processamento no Mac Studio | Tudo roda aqui (4 núcleos, sem GPU, blocos de 2 h). |
+| Visualizador ou PACS para DICOM SEG e SR | A conferência fica restrita a validadores automáticos. |
+| Repositório ataxia-rm | O módulo de ataxias não se integra a ele. |
+
+Consequência geral: sem validação clínica local e sem estudo com avaliadores, nenhuma medida
+passa da fase 1 (validade analítica) por este plano. O modo clínico mostrará só o que tiver
+claim validada com os dados abertos disponíveis; o restante permanece como experimental.
+
+## 7. Andamento
+
+| Item | Situação | PR |
+|---|---|---|
+| A0 | concluído (v1.1.1) | — |
+| A1 (parte) | `docs/licencas.md` e `CHANGELOG.md` | — |
+| A4 (parte) | workflows escritos; execução no GitHub a conferir | — |
+| A6 (parte) | `docs/qms/` (50 requisitos, 13 sem teste; 22 riscos) | — |
+| A8 (parte) | `bases_reteste.md`: 13 bases abertas CC0 verificadas | — |
+| A3 (parte) | testes de determinismo escritos; medição a registrar | — |
+

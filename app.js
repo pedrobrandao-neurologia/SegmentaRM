@@ -22,7 +22,7 @@ import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc } from
 import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
 
-const VERSION = '1.1.0'
+const VERSION = '1.1.1'
 // Superfícies corticais (passo 05) em revisão: a malha gerada não está confiável, então
 // NADA do passo 05 entra nas exportações (CSV/JSON/SAV/PDF/ZIP/coorte, MZ3, norm,
 // talairach.xfm). Reative aqui quando o passo estiver validado.
@@ -2296,10 +2296,10 @@ function renderNorms () {
     if (m && m.m) {
       partes.push(`${m.m} medidas comparadas: por acaso, espera-se ~${m.esperadoAbs2.toFixed(1).replace('.', ',')} com |z| > 2; observadas ${m.observadoAbs2}. Após a correção de Holm (α 5%, *), ${m.holmSignificativos} permanece(m). • = pré-especificada.`)
       if (m.observadoAbs2 >= 3 && m.observadoAbs2 > 3 * m.esperadoAbs2 && (m.fracPositivos > 0.8 || m.fracPositivos < 0.2)) {
-        partes.push(`Desvios em bloco (${Math.round(100 * (m.fracPositivos > 0.5 ? m.fracPositivos : 1 - m.fracPositivos))}% no mesmo sentido): padrão típico de viés de medida/norma ou de sítio não calibrado, não de biologia.`)
+        partes.push(`Desvios em bloco (${Math.round(100 * (m.fracPositivos > 0.5 ? m.fracPositivos : 1 - m.fracPositivos))}% no mesmo sentido): confira a segmentação e a calibração do sítio antes de interpretar estruturas isoladas.`)
       }
     }
-    if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em docs/validacao/normas.md). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles. Parcelas corticais continuam no BrainChart.`)
+    if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles. Parcelas corticais continuam no BrainChart.`)
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
     note.hidden = false
     note.textContent = partes.join(' ')

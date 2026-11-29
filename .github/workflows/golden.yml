@@ -1,0 +1,54 @@
+# Exames públicos de referência pelo pipeline real do SynthSeg (motor Node, TensorFlow nativo),
+# comparados com os valores versionados em tests/golden/referencia. Demora dezenas de minutos:
+# roda só quando muda o que afeta a segmentação, a cada envio ao main e sob demanda.
+name: Golden
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/synthseg-core.js'
+      - 'lib/tfjs-upsampling3d.js'
+      - 'lib/stats.js'
+      - 'lib/labels.js'
+      - 'models/synthseg1/**'
+      - 'tools/synthseg_node.mjs'
+      - 'tests/golden/**'
+      - '.github/workflows/golden.yml'
+  pull_request:
+    paths:
+      - 'lib/synthseg-core.js'
+      - 'lib/tfjs-upsampling3d.js'
+      - 'lib/stats.js'
+      - 'lib/labels.js'
+      - 'models/synthseg1/**'
+      - 'tools/synthseg_node.mjs'
+      - 'tests/golden/**'
+      - '.github/workflows/golden.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golden:
+    name: Exames de referência (motor Node)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cache dos exames públicos
+        uses: actions/cache@v4
+        with:
+          path: tests/golden/.cache
+          key: golden-exames-${{ hashFiles('tests/golden/exames.json') }}
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund @tensorflow/tfjs-node@4.22.0
+      - run: node tests/golden/run.mjs --motor node

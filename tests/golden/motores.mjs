@@ -20,6 +20,8 @@
 // --tamanho 96   segmenta o exame inteiro em Node com blocos de 96³ (o app na variante "memória
 //                baixa" ou numa GPU com texturas de até 8192²) e compara com a referência de 128³
 // --lado 64      bloco de outro tamanho (64: teste rápido do script)
+// --repeticoes 3 determinismo: cada motor roda o MESMO bloco N vezes e as saídas (rótulos do
+//                top-K e posteriores em float32) são comparadas bit a bit com a primeira
 //
 // Requer o @tensorflow/tfjs-node 4.22.0 (npm i --no-save, ou NODE_PATH apontando para ele).
 import fs from 'node:fs'
@@ -35,6 +37,7 @@ const args = process.argv.slice(2)
 const flag = (k) => args.includes(k)
 const val = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d }
 const DIR = path.join(RAIZ, 'tests/golden')
+const REP = Math.max(1, parseInt(val('--repeticoes', '1'), 10) || 1)
 const CACHE = process.env.SEGMENTARM_GOLDEN_CACHE || path.join(DIR, '.cache')
 const ex = JSON.parse(fs.readFileSync(path.join(DIR, 'exames.json'), 'utf8')).exames.find(e => e.id === val('--so', 'exemplo'))
 if (!ex) throw new Error('exame desconhecido: ' + val('--so'))
@@ -69,7 +72,7 @@ if (val('--tamanho')) {
 }
 
 // o motor do navegador: o mesmo núcleo, com o tfjs vendorizado do app (roda dentro da página)
-async function motorNavegador ({ modo, backend, f16, B, K }) {
+async function motorNavegador ({ modo, backend, f16, B, K, rep = 1 }) {
   const tf = await import('/vendor/tf.fesm.min.js')
   const { registerUpSampling3D } = await import('/lib/tfjs-upsampling3d.js')
   const core = await import('/lib/synthseg-core.js')
@@ -95,11 +98,24 @@ async function motorNavegador ({ modo, backend, f16, B, K }) {
   const t0 = performance.now()
   const { idx, val } = await pred(block, B, { x0: 0, x1: B[0], y0: 0, y1: B[1], z0: 0, z1: B[2] })
   const segundos = (performance.now() - t0) / 1000
+  // determinismo: o mesmo bloco de novo no mesmo motor, comparado bit a bit com a 1ª saída
+  let repeticoes = null
+  if (rep > 1) {
+    const idx0 = idx.slice(); const val0 = val.slice()
+    repeticoes = { n: rep, rotulosDiferentes: 0, posterioresDiferentes: 0, maxDifPosterior: 0 }
+    for (let r = 1; r < rep; r++) {
+      const o = await pred(block, B, { x0: 0, x1: B[0], y0: 0, y1: B[1], z0: 0, z1: B[2] })
+      for (let i = 0; i < idx0.length; i++) if (o.idx[i] !== idx0[i]) repeticoes.rotulosDiferentes++
+      for (let i = 0; i < val0.length; i++) {
+        if (o.val[i] !== val0[i]) { repeticoes.posterioresDiferentes++; const d = Math.abs(o.val[i] - val0[i]); if (d > repeticoes.maxDifPosterior) repeticoes.maxDifPosterior = d }
+      }
+    }
+  }
   pred.dispose(); model.dispose()
   const q = new Uint16Array(val.length)
   for (let i = 0; i < val.length; i++) { const x = Math.round(val[i] * 65535); q[i] = x < 0 ? 0 : x > 65535 ? 65535 : x }
   const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s) }
-  return { info, segundos, idx: b64(idx), val: b64(new Uint8Array(q.buffer)) }
+  return { info, segundos, repeticoes, idx: b64(idx), val: b64(new Uint8Array(q.buffer)) }
 }
 
 const { srv, url } = await servidor()
@@ -167,9 +183,26 @@ try {
   const predN = makeTilePredictor(rede.tf, rede.model, { flip: false, sigma: 0.5, K })
   const t0 = Date.now()
   const rn = await predN(block, B, { x0: 0, x1: bw, y0: 0, y1: bh, z0: 0, z1: bd })
+  const segNode = (Date.now() - t0) / 1000
+  const txtRep = (q) => q.rotulosDiferentes || q.posterioresDiferentes
+    ? `NÃO idêntico em ${q.n} repetições: ${q.rotulosDiferentes} rótulos e ${q.posterioresDiferentes} posteriores diferentes (maior |Δ| ${q.maxDifPosterior.toExponential(1)})`
+    : `idêntico bit a bit em ${q.n} repetições`
+  let repNode = null
+  if (REP > 1) {
+    const idx0 = rn.idx.slice(); const val0 = rn.val.slice()
+    repNode = { n: REP, rotulosDiferentes: 0, posterioresDiferentes: 0, maxDifPosterior: 0 }
+    for (let r = 1; r < REP; r++) {
+      const o = await predN(block, B, { x0: 0, x1: bw, y0: 0, y1: bh, z0: 0, z1: bd })
+      for (let i = 0; i < idx0.length; i++) if (o.idx[i] !== idx0[i]) repNode.rotulosDiferentes++
+      for (let i = 0; i < val0.length; i++) {
+        if (o.val[i] !== val0[i]) { repNode.posterioresDiferentes++; const d = Math.abs(o.val[i] - val0[i]); if (d > repNode.maxDifPosterior) repNode.maxDifPosterior = d }
+      }
+    }
+  }
   predN.dispose()
-  const node = { ...layout(rn.idx, quantizar(rn.val)), segundos: (Date.now() - t0) / 1000 }
-  console.log(`  Node (TensorFlow nativo): ${node.segundos.toFixed(1)} s`)
+  const node = { ...layout(rn.idx, quantizar(rn.val)), segundos: segNode }
+  console.log(`  Node (TensorFlow nativo): ${node.segundos.toFixed(1)} s${repNode ? ' · ' + txtRep(repNode) : ''}`)
+  if (repNode) saida.node = { segundos: segNode, repeticoes: repNode }
 
   // 3. comparação com o Node
   const comparar = (a, b) => {
@@ -208,7 +241,7 @@ try {
   if (gl && flag('--f16')) variantes.push({ id: 'webglF16', nome: 'WebGL 16 bits', backend: 'webgl', f16: true })
   if (!gl || flag('--cpu')) variantes.push({ id: 'cpu', nome: 'CPU do navegador', backend: 'cpu', f16: false })
   for (const v of variantes) {
-    const res = await naPagina({ modo: 'bloco', backend: v.backend, f16: v.f16, B, K }, block)
+    const res = await naPagina({ modo: 'bloco', backend: v.backend, f16: v.f16, B, K, rep: REP }, block)
     const ib = Buffer.from(res.idx, 'base64'), vb = Buffer.from(res.val, 'base64')
     const nav = layout(new Uint8Array(ib.buffer.slice(ib.byteOffset, ib.byteOffset + ib.byteLength)), new Uint16Array(vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength)))
     const r = comparar(node, nav)
@@ -218,7 +251,8 @@ try {
     console.log(`    |Δ posterior máxima|: média ${r.dPosterior.media.toExponential(1)} · p99 ${r.dPosterior.p99.toExponential(1)} · p99,9 ${r.dPosterior.p999.toExponential(1)} · máx ${r.dPosterior.max.toExponential(1)}`)
     console.log(`    volume suave no bloco: total ${pct(r.suaveTotalPct, 4)}, maior |Δ| ${r.suaveMaxAbsPct.toFixed(4)}% · Dice mínimo ${r.diceMin.toFixed(4)}`)
     for (const e of r.estruturas.slice(0, 5)) console.log(`      ${e.k.padEnd(32)} suave ${pct(e.dSuave, 4)} · rígido ${e.dRigido == null ? '—' : pct(e.dRigido, 3)} · Dice ${e.dice.toFixed(4)}`)
-    saida[v.id] = { info: i, segundos: res.segundos, ...r }
+    if (res.repeticoes) console.log(`    determinismo: ${txtRep(res.repeticoes)}`)
+    saida[v.id] = { info: i, segundos: res.segundos, repeticoes: res.repeticoes, ...r }
   }
 } finally {
   await browser.close()

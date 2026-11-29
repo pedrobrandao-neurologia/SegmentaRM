@@ -1,0 +1,48 @@
+// Regra de relato: o relatório e as regras de QC descrevem o que foi medido; não usam
+// "sugere", "provável", "compatível com" nem atribuem causa. E só afirmam sobre a amostra
+// normativa o que o arquivo de normas informa (campo magnético dos sítios).
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { camposDosSitios, textoCamposDosSitios } from '../../lib/normative.js'
+
+const ler = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
+const PROIBIDOS = /sugere|sugerem|compatível com|provável|provavelmente|suspeit|quase sempre/i
+
+test('regras de QC sem termos interpretativos', () => {
+  const regras = JSON.parse(ler('models/qc_rules.json')).regras
+  assert.ok(regras.length >= 10)
+  for (const r of regras) {
+    for (const campo of ['titulo', 'mensagem', 'recomendacao']) {
+      assert.doesNotMatch(String(r[campo] || ''), PROIBIDOS, `${r.id}.${campo}`)
+    }
+  }
+})
+
+test('textos do relatório e da tela sem termos interpretativos', () => {
+  for (const arq of ['lib/report.js', 'index.html']) {
+    const linhas = ler(arq).split('\n')
+    linhas.forEach((l, i) => {
+      if (/^\s*(\/\/|\*|\/\*)/.test(l)) return // comentário de código
+      assert.doesNotMatch(l, PROIBIDOS, `${arq}:${i + 1}`)
+    })
+  }
+})
+
+test('campo magnético dos sítios: só o que o arquivo de normas informa', () => {
+  const cc0 = JSON.parse(ler('models/normative/normas_segmentarm.json'))
+  const amp = JSON.parse(ler('models/normative/normas_segmentarm_ampliadas.json'))
+  const c0 = camposDosSitios(cc0)
+  assert.equal(c0.total, cc0.nSitios)
+  assert.equal(c0.informados, c0.total)
+  assert.deepEqual(c0.campos, [3])
+  assert.match(textoCamposDosSitios(c0), /^Todos os 14 sítios da norma são de 3 T\.$/)
+  const ca = camposDosSitios(amp)
+  assert.equal(ca.total, amp.nSitios)
+  assert.ok(ca.informados < ca.total, 'a ampliada tem sítios sem campo informado')
+  const t = textoCamposDosSitios(ca)
+  assert.match(t, new RegExp(`informado em ${ca.informados} dos ${ca.total} sítios`))
+  assert.match(t, /não é informado nas planilhas públicas/)
+  assert.doesNotMatch(t, /1,5 T/)
+  assert.match(textoCamposDosSitios(null), /não informado/)
+})
