@@ -362,6 +362,16 @@ thead th {
   box-shadow: 0 1px 0 var(--line);
 }
 td.num { text-align: right; font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+/* painel por contexto e comparação entre exames: várias colunas num painel estreito. O nome da
+   medida quebra a linha e as células ficam mais justas, para as colunas de resultado aparecerem
+   sem rolagem horizontal na largura normal do painel (a rolagem segue disponível). */
+#painel-table th, #painel-table td, #long-table th, #long-table td { padding: 5px 5px; }
+#painel-table td:first-child, #long-table td:first-child { white-space: normal; min-width: 84px; line-height: 1.25; }
+#long-table td.num, #long-table td:last-child { font-size: 10.5px; }
+#long-table td.adef { font-family: inherit; font-size: 10px; color: var(--dim); }
+#long-table thead th { letter-spacing: 0; font-size: 9.5px; }
+#long-table th, #long-table td { padding: 5px 4px; }
+#long-table td:first-child, #long-table th:first-child { padding-left: 8px; }
 tbody tr { cursor: pointer; transition: background var(--spring-fast); }
 tbody tr:hover { background: var(--accent-soft); }
 tbody tr:active { background: rgba(224, 101, 90, 0.22); }

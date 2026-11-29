@@ -2325,11 +2325,11 @@ function renderLongitudinal () {
     c.avisos.map(a => `<li class="al-atencao">${esc(a.texto)}</li>`).join('')
   $('long-table').hidden = !c.comparavel
   if (!c.comparavel) return
-  $('long-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Δ %</th><th style="text-align:right">% ao ano</th><th style="text-align:right" title="Mínima mudança detectável: 2,77 × erro de medida, em % do volume">MDC95 %</th><th title="A variação passa da mínima mudança detectável?">&gt; MDC</th></tr>'
+  $('long-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Δ %</th><th style="text-align:right" title="Variação por ano, em % do valor anterior">%/ano</th><th style="text-align:right" title="Mínima mudança detectável: 2,77 × erro de medida, em % do volume">MDC95 %</th><th title="A variação passa da mínima mudança detectável?">&gt; MDC</th></tr>'
   $('long-table').querySelector('tbody').innerHTML = c.linhas.map(l =>
     `<tr title="${l.tipoErro ? 'Erro de medida: ' + l.tipoErro : 'Sem erro de medida em % para esta medida: MDC95 a definir'}"><td>${esc(l.rotulo)}</td>` +
     `<td class="num">${cm3(l.antes)}</td><td class="num">${cm3(l.depois)}</td><td class="num">${n(l.deltaPct)}</td><td class="num">${n(l.taxaAnualPct, 2)}</td>` +
-    `<td class="num">${l.mdc95Pct == null ? 'a definir' : l.mdc95Pct.toFixed(1).replace('.', ',')}</td><td>${l.acimaDaMdc == null ? '—' : l.acimaDaMdc ? 'sim' : 'não'}</td></tr>`).join('')
+    `<td class="num${l.mdc95Pct == null ? ' adef' : ''}">${l.mdc95Pct == null ? 'a definir' : l.mdc95Pct.toFixed(1).replace('.', ',')}</td><td>${l.acimaDaMdc == null ? '—' : l.acimaDaMdc ? 'sim' : 'não'}</td></tr>`).join('')
 }
 
 async function abrirExameAnterior (arquivo) {
