@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.9.0] — 2026-11-29
+
+Nenhum número exibido pelo app muda nesta versão.
+
+### Adicionado — quatro painéis por contexto (WP6: C5, C6, C7 e C9, em parte)
+- Painéis novos: demência frontotemporal e afasias progressivas; parkinsonismos atípicos (PSP e
+  AMS); esclerose múltipla; ataxias hereditárias e degenerativas. Como os quatro anteriores, cada
+  um reúne medidas que o app já calcula e que a literatura revisada usa no contexto, lista o que
+  a literatura usa e o app não calcula (volumes lobares, polo temporal, MRPI, áreas do
+  mesencéfalo e da ponte, carga de lesões, lóbulos cerebelares, medula cervical) e os limites.
+  Sem medida nova, sem limiar e sem classificação do exame.
+- Revisões de literatura que precedem os painéis, em `docs/biomarcadores/`: `dft_afasias.md`,
+  `parkinsonismos_atipicos.md`, `esclerose_multipla.md` e `ataxias.md`. Doze referências cada,
+  buscadas no PubMed; de 3 a 4 por documento com o texto completo lido, as demais só no resumo.
+  Cada documento lista o que ficou "não verificado". Não revisadas por especialista.
+- Conferência das revisões: 16 dos 47 PMIDs conferidos de novo no PubMed (existem e tratam do
+  tema; primeiro autor e ano batem nos 8 em que o documento os cita); 5 linhas de resultado
+  conferidas contra o resumo, sem divergência. Os demais PMIDs e números não foram conferidos
+  uma segunda vez.
+- `models/paineis.json` passa à versão 1.1.0 (novo SHA-256 no manifesto).
+
+### Não feito
+- Nenhuma das medidas que os painéis listam como ausentes foi implementada: subdivisão do
+  tronco, MRPI, volumes lobares com norma, lesões de substância branca, lóbulos cerebelares e
+  medula cervical seguem fora do app.
+
 ## [1.8.1] — 2026-11-29
 
 Nenhum número exibido pelo app muda nesta versão.

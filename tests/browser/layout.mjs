@@ -129,7 +129,7 @@ export async function testeLayout () {
       sel.value = ''; sel.dispatchEvent(new Event('change'))
       return { antes, depois, meta, fim: !$('painel-corpo').hidden }
     })
-    R.ok(pc.antes.visivel && !pc.antes.corpo && pc.antes.valor === '' && pc.antes.opcoes >= 5, `painel por contexto: visível depois da segmentação, sem contexto escolhido por padrão (${pc.antes.opcoes - 1} contextos)`)
+    R.ok(pc.antes.visivel && !pc.antes.corpo && pc.antes.valor === '' && pc.antes.opcoes >= 9, `painel por contexto: visível depois da segmentação, sem contexto escolhido por padrão (${pc.antes.opcoes - 1} contextos)`)
     R.ok(pc.depois.corpo && pc.depois.linhas >= 3 && /Hipocampo/i.test(pc.depois.texto) && /10\.\d{4}/.test(pc.depois.dica) && pc.depois.faltam > 0 && /validade clínica/.test(pc.depois.limites) && !pc.depois.cor && pc.meta === 'cognicao_alzheimer' && !pc.fim, `painel por contexto: ${pc.depois.linhas} medidas com o que a literatura mede (DOI), itens não calculados e limites; sem cor; volta a "nenhum"`)
     // desligando as normas próprias: BrainChart/CentileBrain com a recentragem pelo método
     await p.click('#opt-normas-proprias')
