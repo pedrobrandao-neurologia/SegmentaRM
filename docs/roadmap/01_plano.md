@@ -175,4 +175,9 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | Item | Situação | PR |
 |---|---|---|
 | A0 | concluído (v1.1.1) | — |
+| A1 (parte) | `docs/licencas.md` e `CHANGELOG.md` | — |
+| A4 (parte) | workflows escritos; execução no GitHub a conferir | — |
+| A6 (parte) | `docs/qms/` (50 requisitos, 13 sem teste; 22 riscos) | — |
+| A8 (parte) | `bases_reteste.md`: 13 bases abertas CC0 verificadas | — |
+| A3 (parte) | testes de determinismo escritos; medição a registrar | — |
 
