@@ -35,9 +35,8 @@ e é registrada em `docs/validacao/`.
   como fórmula pela planilha).
 
 ### Corrigido
-- O relatório citava "controles do DLBS" para a referência de assimetria e ocupação hipocampal
-  em três trechos; desde a 1.5.0 a referência é multissítio. Os trechos passam a citar a
-  referência em uso.
+- A legenda dos destaques normativos na capa do PDF passava da margem direita quando trazia o
+  aviso de medidas experimentais; agora quebra em duas linhas.
 
 ### Não verificado
 - A posição dos cortes foi conferida em testes com rótulos simulados e num exame público
