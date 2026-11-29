@@ -4,6 +4,37 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.8.0] — 2026-11-29
+
+### Adicionado — comparação com exame anterior (WP7, primeira parte do C12)
+- Painel **Comparação com exame anterior** (experimental): abra o JSON que o SegmentaRM exportou
+  no exame anterior da mesma pessoa. O arquivo é lido no dispositivo e não é guardado.
+- Para cada medida com norma e para o VIC: valor anterior e atual, variação em %, taxa anual
+  (com o intervalo informado; o app o preenche pela diferença das idades quando existe) e a
+  mínima mudança detectável, **MDC95 = 2,77 × erro de medida**. A coluna "> MDC" diz se a
+  variação passa da MDC95. Abaixo dela, a diferença não se distingue do erro de medida.
+- A MDC95 usa o erro do mesmo scanner quando o protocolo de aquisição é o mesmo nos dois
+  exames, e o erro entre scanners quando não é ou quando não está registrado.
+- A comparação **não é feita** quando os exames diferem no modelo, nos pesos da rede (SHA-256)
+  ou na medida de volume, ou quando a inspeção visual reprovou um deles. Diferenças de versão do
+  app, pré-processamento, tamanho de bloco, qualidade da entrada, sexo informado e ordem das
+  idades viram avisos.
+- Página "Comparação com exame anterior" no PDF e campo `comparacao_longitudinal` no JSON.
+- Registro de claims 1.4.0: nova medida "variação de volume entre dois exames", experimental.
+
+### Não verificado
+- O erro de medida usado na MDC95 vem da literatura do SynthSeg 1.0 (outra população, outra
+  implementação). Ele será trocado pelo erro medido com o app quando o lote de teste-reteste
+  terminar (WP2); até lá a medida é experimental.
+- No mesmo scanner, o arquivo de erro só tem valor em % para cérebro total, córtex, substância
+  branca, cinzenta subcortical, ventrículos e tálamo. Para hipocampo, amígdala, caudado,
+  putâmen, pálido e accumbens o erro em % só existe entre scanners: com o mesmo protocolo, a
+  MDC95 dessas estruturas fica "a definir". Cerebelo, tronco, cornos temporais, ventrículos
+  laterais por hemisfério e VIC não têm erro em % em nenhum dos casos.
+- Cada exame é medido de forma independente: não há registro entre os exames.
+- Não há norma da variação anual em adultos saudáveis com este método; o lote longitudinal que
+  a mede ainda não foi processado.
+
 ## [1.7.0] — 2026-11-29
 
 ### Adicionado — painéis por contexto clínico (WP6, primeiros quatro)

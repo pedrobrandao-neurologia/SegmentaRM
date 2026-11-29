@@ -180,6 +180,28 @@ export async function testeLayout () {
     R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3$/.test(csv.split('\r\n')[0]) && /,SegmentaRM,/.test(csv), 'CSV com z, percentil e IC das normas SegmentaRM')
     const json = JSON.parse((await dl('json')).toString('utf8'))
     R.ok(json.superficie == null && json.espessura_volumetrica && /VOLUMÉTRICO/.test(json.espessura_volumetrica.aviso_metodologico), 'JSON sem malha; espessura com aviso')
+    // comparação com exame anterior: o JSON deste exame, com o cérebro total 10% maior e 2 anos a menos, como "anterior"
+    {
+      const ant = JSON.parse(JSON.stringify(json))
+      const tal = ant.agregados.find(c => c.id === 'TCV' && c.volMm3 > 0) || ant.agregados.find(c => c.volMm3 > 0)
+      const nomeAlterado = tal.id
+      tal.volMm3 *= 1.1
+      if (ant.normativo) ant.normativo.idade = ant.normativo.idade - 2
+      const arq = path.join(path.dirname(await (async () => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('[data-export="json"]')]); return d.path() })()), 'exame_anterior.json')
+      fs.writeFileSync(arq, JSON.stringify(ant))
+      await p.setInputFiles('#long-arquivo', arq)
+      await p.waitForFunction(() => !document.getElementById('long-corpo').hidden, null, { timeout: 30000 }).catch(() => {})
+      const lg = await p.evaluate((nome) => {
+        const st = window.__segrm
+        const linhas = [...document.querySelectorAll('#long-table tbody tr')].map(tr => [...tr.children].map(td => td.textContent))
+        return { aberto: !!st.exameAnterior, intervalo: document.getElementById('long-intervalo').value, n: linhas.length, cab: document.querySelector('#long-table thead').textContent, avisos: document.getElementById('long-avisos').textContent, temMenos: linhas.some(l => /−9,1/.test(l[3])), nome }
+      }, nomeAlterado)
+      R.ok(lg.aberto && lg.n >= 3 && /MDC95/.test(lg.cab) && +lg.intervalo === 2 && lg.temMenos, `comparação com exame anterior: ${lg.n} medidas, intervalo pela idade (${lg.intervalo} anos) e variação de −9,1% na estrutura alterada (${lg.nome})` + (lg.temMenos ? '' : ` [${lg.avisos.slice(0, 200)}]`))
+      const jl = JSON.parse((await dl('json')).toString('utf8'))
+      R.ok(jl.comparacao_longitudinal && jl.comparacao_longitudinal.comparavel === true && jl.comparacao_longitudinal.linhas.length === lg.n, 'JSON leva a comparação com o exame anterior')
+      await p.click('#long-remover')
+      R.ok(await p.evaluate(() => window.__segrm.exameAnterior === null && document.getElementById('long-corpo').hidden), 'comparação removida a pedido')
+    }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
     R.ok(json.normativo.globais.some(g => Array.isArray(g.ic90) && g.incerteza) && /ic90/.test(json.normativo.nota_intervalo), 'JSON com intervalo de 90% e componentes da incerteza')
     R.ok(json.reprodutibilidade && json.reprodutibilidade.componentes.some(c => c.nome === 'synthseg1' && /^[0-9a-f]{64}$/.test(c.sha256)), 'JSON com SHA-256 dos pesos usados')

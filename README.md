@@ -616,6 +616,24 @@ seguem as mesmas regras do painel normativo (modo clínico e inspeção visual).
 escolhido, o PDF ganha a página do painel. As definições estão em `models/paineis.json`; um
 teste confere que cada DOI citado está na revisão correspondente.
 
+### Comparação com exame anterior (experimental)
+
+No painel **Comparação com exame anterior**, abra o JSON que o SegmentaRM exportou no exame
+anterior da mesma pessoa. O arquivo é lido no dispositivo e não é guardado. Para cada medida com
+norma e para o VIC, o app mostra o valor anterior e o atual, a variação em %, a taxa anual e a
+**mínima mudança detectável (MDC95 = 2,77 × erro de medida)**: abaixo dela, a diferença não se
+distingue do erro de medida.
+
+- O intervalo vem da diferença das idades informadas nos dois exames e pode ser corrigido.
+- A MDC95 usa o erro do mesmo scanner quando o protocolo de aquisição é o mesmo, e o erro entre
+  scanners quando não é. Onde não há erro de medida em %, ela fica "a definir".
+- A comparação não é feita se os exames diferem no modelo, nos pesos da rede ou na medida de
+  volume, ou se a inspeção visual reprovou um deles. Outras diferenças (versão do app,
+  pré-processamento, bloco, qualidade) viram avisos.
+- O erro de medida usado hoje vem da literatura do SynthSeg 1.0 e não foi medido com este app;
+  por isso a medida é experimental. Cada exame é medido de forma independente, sem registro
+  entre os exames. A página não classifica o exame.
+
 ### Convenções dos números exportados
 
 - **Volume principal:** com o SynthSeg, o **volume suave** (soma das posteriores na grade da
@@ -771,6 +789,7 @@ lib/qcrules.js · models/qc_rules.json  alertas de QC declarativos e alvos de ca
 lib/assimetria.js                      z da assimetria e da HOC contra controles do mesmo método
 lib/inspecao.js                        inspeção visual: cortes padronizados, registro, gate do z e kappa
 lib/paineis.js                         painéis por contexto clínico (reúne medidas; sem limiar)
+lib/longitudinal.js                    comparação com exame anterior: variação, taxa anual e MDC95
 lib/stats.js · lib/labels.js           volumetria, lobos, assimetria, nomes em pt-BR
 lib/sav.js · lib/pdf.js · lib/report.js  SPSS, PDF e relatório
 lib/nifti-writer.js · lib/zip.js       NIfTI-1 e ZIP
