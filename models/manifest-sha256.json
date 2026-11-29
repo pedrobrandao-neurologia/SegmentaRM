@@ -219,11 +219,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "6e36f6f6908c7e5826b55697742f9644958576581d35a0adbb2d78c68d93243a",
+   "sha256": "9def630afa2980f8bbe64d84275c7536ce8a739ec4da3b60e9a22c6191f14bff",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "2773b938accc065a72308141bca8079258d60ee77e3a755d3328cb4a252401e2"
+     "sha256": "4770a92cba6fb985b91e01077c03e242941a69336bd6181349ffcff4d9959ef1"
     }
    ]
   }

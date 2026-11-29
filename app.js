@@ -18,6 +18,7 @@ import { fuseDKT } from './lib/dkt-fusion.js'
 import { loadNorms, compareToNorms, formatPercentil, seloNorma } from './lib/normative.js'
 import { VERSION } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
+import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
@@ -75,6 +76,7 @@ const state = {
   vicValidacao: null,  // concordância medida do VIC com o eTIV do FreeSurfer (números citados no relatório)
   claims: null,        // registro de claims (models/claims.json): situação de cada medida
   modo: 'pesquisa',    // 'pesquisa' (todas as comparações, experimentais marcadas) | 'clinico' (só validadas)
+  inspecao: null,      // registro da inspeção visual desta segmentação (lib/inspecao.js); reprovada → sem z
   execucao: null,      // { segmentacao, parcelacao }: motor efetivo informado pelos workers (proveniência)
   segBloco: null,      // { usado, pedido } — lado do bloco do SynthSeg (a recentragem foi medida com 128)
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
@@ -867,6 +869,9 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
     state.pipelineUsed = ''
   }
   state.seg = null
+  state.inspecao = null
+  insp.aberta = false
+  if ($('inspecao-panel')) $('inspecao-panel').hidden = true
   state.segKind = null
   state.segConf = null
   state.segVolSoft = null
@@ -1330,6 +1335,9 @@ function brainVolTxt (stats) {
 // recarrega rótulos/colormap, recalcula as estatísticas e re-renderiza
 async function applySegmentationResult (labelsPath, colormapPath) {
   await ensureViewerAlive()
+  // rótulos novos (segmentação ou fusão com o DKT): a inspeção registrada era da versão anterior
+  state.inspecao = null
+  insp.aberta = false
   state.labelsMap = labelsPath ? await fetchJson(labelsPath) : null
   state.colormap = colormapPath ? await fetchJson(colormapPath) : null
   await refreshOverlay()
@@ -2134,12 +2142,113 @@ function renderLadder () {
     svg += `<rect x="${mid - wl}" y="${y}" width="${Math.max(1, wl)}" height="12" fill="var(--accent)" rx="2"><title>${escapeXml(p.ptName)} E: ${Math.round(p.left)} mm³</title></rect>`
     svg += `<rect x="${mid}" y="${y}" width="${Math.max(1, wr)}" height="12" fill="#5E7286" rx="2"><title>${escapeXml(p.ptName)} D: ${Math.round(p.right)} mm³</title></rect>`
     // cor só com referência do mesmo método (|zIA| ≥ 2); sem referência, o IA é descritivo
-    const aiTxt = (p.ai > 0 ? '+' : '') + p.ai.toFixed(1) + '%' + (p.zIA != null ? ` z${fmtZs(p.zIA, 1)}` : '')
-    const tip = p.zIA != null ? `IA esperado ${p.iaMedia.toFixed(1)} ± ${p.iaDp.toFixed(1)}% (controles do mesmo método)` : 'sem referência do mesmo método: IA descritivo'
-    svg += `<text x="${W - 4}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${p.zIA != null && Math.abs(p.zIA) >= 2 ? 'var(--accent-strong)' : 'var(--dim)'}"><title>${escapeXml(tip)}</title>${aiTxt}</text>`
+    const zIA = zVisivel('IA') ? p.zIA : null
+    const aiTxt = (p.ai > 0 ? '+' : '') + p.ai.toFixed(1) + '%' + (zIA != null ? ` z${fmtZs(zIA, 1)}` : '')
+    const tip = zIA != null ? `IA esperado ${p.iaMedia.toFixed(1)} ± ${p.iaDp.toFixed(1)}% (controles do mesmo método)` : 'sem referência do mesmo método: IA descritivo'
+    svg += `<text x="${W - 4}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${zIA != null && Math.abs(zIA) >= 2 ? 'var(--accent-strong)' : 'var(--dim)'}"><title>${escapeXml(tip)}</title>${aiTxt}</text>`
   }
   svg += '</svg>'
   el.innerHTML = svg
+}
+
+// ---------- inspeção visual da segmentação (A17) e gate do z (A18) ----------
+// z e percentis na tela: fora quando a inspeção visual reprovou a segmentação e, no modo
+// clínico, quando a medida não tem claim validada (a mesma regra do relatório)
+function zVisivel (chave) {
+  return !inspecaoReprova(state.inspecao) && (state.modo !== 'clinico' || situacao(state.claims, chave).status === 'validada')
+}
+
+const insp = { cortes: [], idx: 0, vistos: new Set(), aberta: false, mira: null }
+
+function renderInspecao () {
+  const painel = $('inspecao-panel')
+  if (!painel) return
+  painel.hidden = !state.stats || !state.seg
+  const st = $('inspecao-status')
+  st.textContent = textoInspecao(state.inspecao) + (inspecaoReprova(state.inspecao) ? '. z e percentis não são exibidos.' : '.')
+  st.className = 'insp-status' + (state.inspecao ? ' insp-' + state.inspecao.nota : '')
+  $('inspecao-apagar').hidden = !state.inspecao
+  $('inspecao-iniciar').textContent = state.inspecao ? 'Inspecionar de novo' : 'Inspecionar cortes padronizados'
+  $('inspecao-passos').hidden = !insp.aberta
+  $('inspecao-acoes').hidden = insp.aberta
+}
+
+// tudo o que mostra z na tela é refeito quando o registro muda
+function aposMudarInspecao () {
+  renderInspecao()
+  renderAlertas()
+  renderNorms()
+  if ($('ladder') && state.stats && state.stats.pairs) renderLadder()
+}
+
+async function mostrarCorteDaInspecao () {
+  const c = insp.cortes[insp.idx]
+  const nv = state.nv
+  if (!c) return
+  $('inspecao-titulo').textContent = c.legenda
+  $('inspecao-conferir').textContent = 'Conferir: ' + c.conferir
+  $('inspecao-anterior').disabled = insp.idx === 0
+  $('inspecao-proximo').disabled = insp.idx === insp.cortes.length - 1
+  try {
+    if (nv.volumes.length < 2) await viewDeliverable('seg', 'segmentação')
+    nv.setSliceType(c.plano === 'coronal' ? nv.sliceTypeCoronal : c.plano === 'sagital' ? nv.sliceTypeSagittal : nv.sliceTypeAxial)
+    nv.scene.crosshairPos = nv.mm2frac(c.mm)
+    if (nv.volumes.length > 1) nv.setOpacity(1, $('inspecao-ocultar').checked ? 0 : (+$('opacity').value) / 100)
+    nv.drawScene()
+    insp.vistos.add(c.id)
+  } catch (e) {
+    log('Inspeção visual: não foi possível mostrar o corte (' + (e && e.message ? e.message : e) + ').', 'err')
+  }
+  $('inspecao-contagem').textContent = `corte ${insp.idx + 1} de ${insp.cortes.length} · ${insp.vistos.size} visto(s)`
+}
+
+async function abrirInspecao () {
+  if (state.running || !state.stats || !state.seg || !state.nv) return
+  insp.cortes = cortesPadronizados(state.stats)
+  if (!insp.cortes.length) { log('Inspeção visual: a tabela de estruturas não tem as âncoras dos cortes padronizados (o modelo escolhido não separa essas estruturas).', 'err'); return }
+  insp.idx = 0
+  insp.vistos = new Set()
+  insp.aberta = true
+  insp.mira = state.nv.scene && state.nv.scene.crosshairPos ? Array.from(state.nv.scene.crosshairPos) : null
+  const r = state.inspecao
+  for (const el of document.querySelectorAll('input[name="inspecao-nota"]')) el.checked = !!r && el.value === r.nota
+  let salvo = ''
+  try { salvo = localStorage.getItem('segmentarm_avaliador') || '' } catch { /* armazenamento indisponível */ }
+  $('inspecao-avaliador').value = r ? r.avaliador : salvo
+  $('inspecao-obs').value = r ? r.observacao : ''
+  $('inspecao-ocultar').checked = false
+  $('inspecao-erro').hidden = true
+  renderInspecao()
+  await mostrarCorteDaInspecao()
+}
+
+function fecharInspecao () {
+  insp.aberta = false
+  const nv = state.nv
+  try {
+    if (nv) {
+      applySliceType()
+      if (insp.mira) nv.scene.crosshairPos = insp.mira
+      if (nv.volumes.length > 1) nv.setOpacity(1, (+$('opacity').value) / 100)
+      nv.drawScene()
+    }
+  } catch { /* visualizador indisponível */ }
+  renderInspecao()
+}
+
+function registrarInspecao () {
+  const marcada = document.querySelector('input[name="inspecao-nota"]:checked')
+  try {
+    state.inspecao = novoRegistro({ nota: marcada && marcada.value, avaliador: $('inspecao-avaliador').value, observacao: $('inspecao-obs').value, vistos: insp.vistos.size, total: insp.cortes.length })
+  } catch (e) {
+    $('inspecao-erro').textContent = e.message
+    $('inspecao-erro').hidden = false
+    return
+  }
+  try { localStorage.setItem('segmentarm_avaliador', state.inspecao.avaliador) } catch { /* armazenamento indisponível */ }
+  log(textoInspecao(state.inspecao) + '.', inspecaoReprova(state.inspecao) ? 'err' : '')
+  fecharInspecao()
+  aposMudarInspecao()
 }
 
 // ---------- comparação normativa (idade/sexo) ----------
@@ -2211,12 +2320,14 @@ function renderAlertas () {
   $('alertas-panel').hidden = !state.stats
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   const hoc = state.hoc || {}
-  const hocTxt = ['E', 'D'].filter(l => hoc[l]).map(l => `${l} ${hoc[l].hoc.toFixed(2).replace('.', ',')}` + (hoc[l].z != null ? ` (z ${fmtZs(hoc[l].z, 1)})` : '')).join(' · ')
-  const hocRef = ['E', 'D'].some(l => hoc[l] && hoc[l].z != null)
+  const zHocVisivel = zVisivel('HOC')
+  const hocTxt = ['E', 'D'].filter(l => hoc[l]).map(l => `${l} ${hoc[l].hoc.toFixed(2).replace('.', ',')}` + (hoc[l].z != null && zHocVisivel ? ` (z ${fmtZs(hoc[l].z, 1)})` : '')).join(' · ')
+  const hocRef = zHocVisivel && ['E', 'D'].some(l => hoc[l] && hoc[l].z != null)
   ul.innerHTML = (al.length
     ? al.map(a => `<li class="al-${a.severidade}"><b>${esc(a.titulo)}</b> — ${esc(a.mensagem)}<br><span>${esc(a.recomendacao)}</span> <i>(${esc(a.status)})</i></li>`).join('')
     : '<li class="al-ok">Nenhuma regra disparada.</li>') +
     (hocTxt ? `<li class="al-info">Ocupação hipocampal (HOC = hipocampo ÷ [hipocampo + corno temporal]): ${hocTxt} — ${hocRef ? 'z contra os controles das normas medidos com o mesmo SynthSeg, por idade' : 'descritiva (sem idade ou sem a referência do mesmo método)'}.</li>` : '')
+  renderInspecao()
 }
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
@@ -2288,12 +2399,12 @@ function renderNorms () {
     const rq = state.qc && state.qc.resumo
     const al = state.alertasQC || []
     qs.hidden = false
-    qs.textContent = `Controle de qualidade — entrada: ${state.quality ? 'nível ' + state.quality.grade : 'não avaliada'}; segmentação: ${rq ? `índice de confiança mínimo ${rq.escoreMinimo.toFixed(2).replace('.', ',')} (não validado), ${rq.gruposEmAlerta.length} grupo(s) abaixo do corte` : 'índice não calculado'}; alertas de QC: ${al.length}. O QC avisa e não bloqueia.`
+    qs.textContent = `Controle de qualidade — entrada: ${state.quality ? 'nível ' + state.quality.grade : 'não avaliada'}; segmentação: ${rq ? `índice de confiança mínimo ${rq.escoreMinimo.toFixed(2).replace('.', ',')} (não validado), ${rq.gruposEmAlerta.length} grupo(s) abaixo do corte` : 'índice não calculado'}; alertas de QC: ${al.length}; ${textoInspecao(state.inspecao).replace(/^Inspeção/, 'inspeção')}. O QC automático avisa e não bloqueia; a inspeção visual reprovada retira o z.`
   }
   // modo clínico: só as medidas com claim validada; modo pesquisa: todas, com as experimentais marcadas
   const medidas = todas.filter(g => !g.sep)
   const sit = (g) => situacao(state.claims, g.chave)
-  const visivel = (g) => state.modo !== 'clinico' || sit(g).status === 'validada'
+  const visivel = (g) => zVisivel(g.chave)
   const nExp = medidas.filter(g => sit(g).status !== 'validada').length
   // linhas visíveis; o título de um grupo só entra se houver medida visível depois dele
   const rows = []
@@ -2304,7 +2415,9 @@ function renderNorms () {
     for (let j = i + 1; j < todas.length && !todas[j].sep; j++) if (visivel(todas[j])) { tem = true; break }
     if (tem) rows.push(g)
   }
-  if (state.modo === 'clinico' && !medidas.some(visivel)) {
+  if (inspecaoReprova(state.inspecao)) {
+    tbody.innerHTML = `<tr><td colspan="6" style="white-space:normal;color:var(--dim)">${escapeXml(razaoDoBloqueio(state.inspecao))} Os volumes seguem na tabela de regiões.</td></tr>`
+  } else if (state.modo === 'clinico' && !medidas.some(visivel)) {
     tbody.innerHTML = '<tr><td colspan="6" style="white-space:normal;color:var(--dim)">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>'
   }
   for (const g of rows) {
@@ -2477,6 +2590,7 @@ function metaNow () {
     reprodutibilidade: reprodutibilidadeMeta(),
     modo: state.modo,
     claims: resumoDasClaims(),
+    inspecaoVisual: state.inspecao || null,
     subject: $('subject').value || ($('stage-title').textContent || 'exame'),
     age: parseFloat($('age').value) || null,
     sex: $('sex').value || null,
@@ -2902,7 +3016,8 @@ function cohortCSV () {
   const keys = []
   const seen = new Set()
   for (const e of state.cohort) for (const k of Object.keys(e.row)) if (!seen.has(k)) { seen.add(k); keys.push(k) }
-  const q = (v) => { const t = String(v); return /[";\r\n,]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t }
+  // texto que começa com = + - @ ganha um apóstrofo: a planilha não o avalia como fórmula
+  const q = (v) => { const t0 = String(v); const t = /^[=+\-@\t\r]/.test(t0) ? "'" + t0 : t0; return /[";\r\n,]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t }
   const fmt = (v) => typeof v === 'number' ? (Number.isFinite(v) ? (dec === ',' ? v.toFixed(2).replace('.', ',') : v.toFixed(2)) : '') : (v == null ? '' : q(v))
   const lines = [keys.map(q).join(sep)]
   for (const e of state.cohort) lines.push(keys.map(k => fmt(e.row[k])).join(sep))
@@ -3026,6 +3141,13 @@ function wireInputs () {
   $('show-surf').onchange = () => showSurfaces($('show-surf').checked)
   if ($('surf-show-kind')) $('surf-show-kind').onchange = () => { if ($('show-surf').checked) showSurfaces(true) }
   $('bet-f').oninput = () => { $('bet-f-out').textContent = (+$('bet-f').value).toFixed(2) }
+  $('inspecao-iniciar').onclick = () => { abrirInspecao() }
+  $('inspecao-fechar').onclick = () => fecharInspecao()
+  $('inspecao-registrar').onclick = () => registrarInspecao()
+  $('inspecao-apagar').onclick = () => { state.inspecao = null; log('Registro da inspeção visual apagado.'); aposMudarInspecao() }
+  $('inspecao-anterior').onclick = () => { if (insp.idx > 0) { insp.idx--; mostrarCorteDaInspecao() } }
+  $('inspecao-proximo').onclick = () => { if (insp.idx < insp.cortes.length - 1) { insp.idx++; mostrarCorteDaInspecao() } }
+  $('inspecao-ocultar').onchange = () => { mostrarCorteDaInspecao() }
   $('opacity').oninput = () => {
     const nv = state.nv
     if (nv.volumes.length > 1) {
@@ -3228,7 +3350,9 @@ async function main () {
       state.modo = $('modo-exibicao').value === 'clinico' ? 'clinico' : 'pesquisa'
       try { localStorage.setItem('segmentarm_modo', state.modo) } catch { /* modo privado */ }
       log(state.modo === 'clinico' ? 'Modo clínico: só medidas com claim validada.' : 'Modo pesquisa: todas as comparações, com as experimentais marcadas.')
+      // o z da assimetria e da ocupação hipocampal segue a mesma regra do painel normativo
       renderNorms()
+      if (state.stats) { renderAlertas(); if ($('ladder') && state.stats.pairs) renderLadder() }
     }
   }
   carregarReferenciaDaAmostra()

@@ -1,8 +1,8 @@
 # Espessura cortical por parcela (método volumétrico)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.2.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.3.0, 2026-11-29). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5).
+**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
 ## (a) Definição operacional
 
@@ -32,7 +32,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Claim documentada em docs/claims/. | cumprido |
 | Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
 | Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | não cumprido |
-| Gate de QC ativo: medida reprovada no QC fica sem z (WP5). | não cumprido |
+| Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
 Não há norma. Os valores absolutos podem diferir dos de métodos de superfície.

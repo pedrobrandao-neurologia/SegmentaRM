@@ -1,7 +1,7 @@
 # Matriz de rastreabilidade requisito → teste
 
 - **Propósito:** ligar cada requisito de `requisitos.md` aos testes que o verificam hoje, pelo nome exato no arquivo, e expor os requisitos sem teste.
-- **Data:** 29/11/2026 · **Versão do app:** 1.5.0 (`VERSION` em `lib/versao.js`).
+- **Data:** 29/11/2026 · **Versão do app:** 1.6.0 (`VERSION` em `lib/versao.js`).
 - Este documento não alega conformidade com IEC 62304 nem ISO 14971.
 - **Base:** código da versão 1.5.0 (29/11/2026). `docs/roadmap/00_diagnostico.md` descreve a versão 1.1.0.
 - Nomes copiados dos arquivos por busca (`grep`). Executado nesta sessão: só `npm test` (81 testes unitários, 81 passaram, 0 ignorados). Nomes dos testes unitários copiados de `grep -n "^test(" tests/unit/*.test.mjs`. Os testes de navegador e o golden **não foram executados** aqui; seus nomes vêm da leitura dos arquivos.
@@ -82,15 +82,17 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-057 | `unit/vic_validacao` › `arquivo de validação do VIC: campos e coerência`; `unit/vic_validacao` › `texto do relatório sai dos números medidos` | o segundo também exige que o texto antigo (31 adultos, 3–4%) não esteja em `lib/report.js`; o arquivo no manifesto é conferido no primeiro; o texto montado no PDF em navegador não tem teste |
 | RS-058 | `unit/referencias` › `referência multissítio de assimetria e HOC: DP entre sítios e escala da HOC`; `unit/referencias` › `arquivos de referência embarcados: formato que o app lê` | conferem os dois arquivos; `app.js:carregarReferenciaDaAmostra` e a troca de amostra sem teste |
 | RS-059 | `unit/claims` › `critério da norma segue a calibração medida dos centis (docs/validacao/normas_centis.csv)`; `unit/claims` › `documentos de docs/claims em dia com o registro`; `unit/claims` › `toda medida com norma própria tem claim` | o teste recalcula a regra a partir do `.csv` (e do de assimetria e HOC) e compara com o registro; `tools/normas_centis.R` não é testado nem reexecutado |
+| RS-060 | `unit/inspecao` › `cortes padronizados: oito cortes na ordem do protocolo, posicionados pelas âncoras do exame`; `unit/inspecao` › `cortes padronizados: âncora ausente é ignorada; sem tabela, lista vazia`; `unit/inspecao` › `registro: exige nota, avaliador, todos os cortes vistos e observação quando não é aprovação simples`; `unit/inspecao` › `exportações levam o registro da inspeção`; `unit/inspecao` › `kappa de Cohen: valores conferidos à mão`; `unit/inspecao` › `ferramenta de concordância: lê os CSV da coorte, pareia por exame e calcula o kappa`; `layout` › inspeção visual (painel, recusa antes de ver todos os cortes, registro) | os testes de navegador usam inferência simulada; a posição dos cortes num exame real foi conferida à parte (`docs/validacao/inspecao_visual.md`), sem asserção automática |
+| RS-061 | `unit/inspecao` › `texto e bloqueio: só a inspeção reprovada bloqueia o z`; `unit/inspecao` › `relatório com inspeção reprovada: sem z, sem percentis e sem curvas, com a razão escrita`; `unit/inspecao` › `relatório sem inspeção ou com inspeção aprovada: z exibido e inspeção citada no QC da capa`; `unit/inspecao` › `relatório com ressalvas: z exibido e a observação aparece junto do QC`; `layout` › inspeção reprovada: tabela normativa sem z, com a razão escrita | o PDF é conferido pelo texto; a escada de assimetria e a linha da ocupação hipocampal na tela não têm asserção própria |
 
 ## Resumo
 
 | Categoria | Quantidade | Requisitos |
 |---|---|---|
-| Com ao menos um teste automático nomeado | 51 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 059 (cobertura parcial em várias; ver coluna Observação) |
+| Com ao menos um teste automático nomeado | 53 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 061 (cobertura parcial em várias; ver coluna Observação) |
 | Só script (golden), sem asserção nomeada | 2 | RS-017, RS-055 |
 | Sem teste | 6 | RS-006, 007, 037, 044, 048, 050 |
-| **Total** | **59** | |
+| **Total** | **61** | |
 
 Dos 6 sem teste, 2 dependem de trabalho ainda planejado ou de CI (RS-048, 050). Os outros 4 são requisitos implementados ou em parte sem verificação automática: RS-006 e RS-007 (leitura de DICOM), RS-037 (nível de entrada) e RS-044 (aviso de uso). Mudanças desde a 1.2.0: RS-026 passou a ter teste (só do arquivo de validação e do texto; `estimaVIC` segue sem teste); RS-056 a 059 são novos.
 

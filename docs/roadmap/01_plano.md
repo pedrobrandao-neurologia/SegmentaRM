@@ -194,3 +194,6 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | A9 | comparação com o SynthSeg oficial: scripts e piloto em preparo; FastSurfer oficial não executado (Docker sem daemon neste ambiente) | WP2 |
 | B1 (parte) | concluído (v1.5.0): assimetria e HOC com referência multissítio, validada com sítio deixado de fora. Falta o modelo com log(VIC), que depende do teste longitudinal do VIC | WP4 |
 | C12 (preparo) | manifesto do lote longitudinal: 963 exames (DLBS 314 sujeitos com 2 ou 3 ondas; QTIM 78 com 2 sessões) | WP7 |
+| C12 (preparo) | protocolo de análise do lote longitudinal escrito antes dos dados (`docs/validacao/protocolo_longitudinal.md`), com o critério de estabilidade do VIC; script de análise testado só com dados simulados | WP7 |
+| A17 | concluído (v1.6.0): inspeção visual em oito cortes padronizados, nota em três níveis, registro no relatório e nas exportações, ferramenta de kappa. Sem estudo com avaliadores (atividade cancelada) | WP5 |
+| A18 (parte) | inspeção reprovada retira o z e os percentis da tela e do PDF, com a razão escrita. O QC automático segue sem bloquear: falta corte validado (depende do A10 e do A16) | WP5 |
