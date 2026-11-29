@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-1.4.0'
+const CACHE = 'segmentarm-1.5.0'
 const SHELL = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ const SHELL = [
   './models/normative/subcortical.json',
   './models/normative/erro_medida.json', './models/normative/recentragem_synthseg.json',
   './models/normative/normas_segmentarm.json', './models/normative/normas_segmentarm_ampliadas.json',
-  './models/normative/referencia_mesmo_metodo.json',
+  './models/normative/referencia_mesmo_metodo.json', './models/normative/referencia_mesmo_metodo_ampliada.json',
   './brainchop/brainchop-webworker.js', './brainchop/brainchop-parameters.js',
   './brainchop/tensor-utils.js', './brainchop/bwlabels.js',
   './vendor/niivue.js', './vendor/tf.fesm.min.js',

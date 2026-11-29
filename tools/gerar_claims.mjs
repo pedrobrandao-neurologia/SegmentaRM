@@ -14,7 +14,16 @@ const ler = (p) => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'))
 const reg = ler('models/claims.json')
 const np = ler('models/normative/normas_segmentarm_ampliadas.json')
 const erro = ler('models/normative/erro_medida.json')
-const ref = ler('models/normative/referencia_mesmo_metodo.json')
+const ref = ler('models/normative/referencia_mesmo_metodo_ampliada.json')
+// calibração da assimetria e da HOC em sítio não visto (tools/referencia_multissitio.R)
+const calRef = new Map()
+{
+  const arq = path.join(RAIZ, 'docs/validacao/assimetria_hoc_ampliada.csv')
+  if (fs.existsSync(arq)) {
+    const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+    for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); calRef.set(o.medida, o) }
+  }
+}
 const DIR = path.join(RAIZ, 'docs/claims')
 // calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
 const centis = new Map()
@@ -53,7 +62,13 @@ function populacao (m) {
     ].filter(Boolean)
   }
   if (m.norma === 'referencia_mesmo_metodo') {
-    return [`Referência do mesmo método: ${ref.fonteCurta}, n = ${ref.n}, ${ref.idadeFaixa[0]} a ${ref.idadeFaixa[1]} anos, sítio único.`]
+    const L = [`Referência do mesmo método: ${ref.fonteCurta}, ${ref.idadeFaixa[0]} a ${ref.idadeFaixa[1]} anos, com o sítio como efeito aleatório (\`docs/validacao/assimetria_hoc_ampliada.md\`).`]
+    const quais = m.id === 'hoc' ? ['HOC_E', 'HOC_D'] : [...calRef.keys()].filter(k => k.startsWith('IA_'))
+    for (const k of quais) {
+      const c = calRef.get(k)
+      if (c) L.push(`\`${k}\`, em sítio não visto: ${v(c.baixo, 1)}% abaixo do P5 (IC 95% ${v(c.baixo_inf, 1)} a ${v(c.baixo_sup, 1)}) e ${v(c.alto, 1)}% acima do P95 (IC 95% ${v(c.alto_inf, 1)} a ${v(c.alto_sup, 1)}); o esperado é 5%.`)
+    }
+    return L
   }
   if (m.norma === 'brainchart') return ['BrainChart (Bethlehem et al., Nature 2022): curvas populacionais de volumes medidos com o FreeSurfer, não com o método do app.']
   return ['Nenhuma população de referência.']

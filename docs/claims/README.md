@@ -1,6 +1,6 @@
 # Claims das medidas do SegmentaRM
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.1.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.2.0, 2026-11-29). Não edite à mão.
 
 Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.
 
@@ -25,7 +25,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | [Volume do cerebelo](cerebelo.md) | experimental | cumprido | não cumprido | em parte | não cumprido | cumprido |
 | [Volume do tronco encefálico](tronco.md) | experimental | cumprido | não cumprido | cumprido | não cumprido | cumprido |
 | [Volume intracraniano estimado (eTIV)](vic.md) | experimental | cumprido | não cumprido | cumprido | não cumprido | cumprido |
-| [Ocupação hipocampal (HOC), por lado](hoc.md) | experimental | cumprido | não cumprido | em parte | não cumprido | cumprido |
+| [Ocupação hipocampal (HOC), por lado](hoc.md) | experimental | cumprido | não cumprido | cumprido | não cumprido | cumprido |
 | [Índice de assimetria (IA) dos pares esquerdo e direito](assimetria.md) | experimental | cumprido | não cumprido | em parte | não cumprido | cumprido |
 | [Volume das parcelas corticais (atlas DKT)](parcelas-corticais.md) | experimental | cumprido | não cumprido | não cumprido | não cumprido | cumprido |
 | [Espessura cortical por parcela (método volumétrico)](espessura-cortical.md) | experimental | cumprido | não cumprido | não cumprido | não cumprido | cumprido |

@@ -22,7 +22,8 @@ const COMPONENTES = {
   normas_segmentarm: { descricao: 'Normas SegmentaRM: GAMLSS (SHASHo, sítio aleatório) em volumes do mesmo SynthSeg, bases abertas CC0', arquivos: ['models/normative/normas_segmentarm.json'] },
   normas_segmentarm_ampliadas: { descricao: 'Normas SegmentaRM ampliadas: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_segmentarm_ampliadas.json'] },
   recentragem: { descricao: 'Recentragem pelo método (nível A): desvio do z de controles do DLBS medidos com o mesmo SynthSeg', arquivos: ['models/normative/recentragem_synthseg.json'] },
-  referencia_mesmo_metodo: { descricao: 'Assimetria e HOC por idade — SynthSeg 1.0 do SegmentaRM em controles do DLBS', arquivos: ['models/normative/referencia_mesmo_metodo.json'] },
+  referencia_mesmo_metodo: { descricao: 'Assimetria e HOC por idade — SynthSeg 1.0 do SegmentaRM nos controles das normas, só bases CC0 (multissítio)', arquivos: ['models/normative/referencia_mesmo_metodo.json'] },
+  referencia_mesmo_metodo_ampliada: { descricao: 'Assimetria e HOC por idade — idem, amostra ampliada (uso não comercial)', arquivos: ['models/normative/referencia_mesmo_metodo_ampliada.json'] },
   erro_medida: { descricao: 'Erro de medida teste-reteste por estrutura (intervalo de 90% do z)', arquivos: ['models/normative/erro_medida.json'] },
   regras_qc: { descricao: 'Regras declarativas de QC', arquivos: ['models/qc_rules.json'] },
   claims: { descricao: 'Registro de claims: situação de cada medida (validada ou experimental)', arquivos: ['models/claims.json'] }

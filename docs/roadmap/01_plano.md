@@ -192,3 +192,5 @@ claim validada com os dados abertos disponíveis; o restante permanece como expe
 | D1 | modelos de pré-registro, checklists e script de análise de acurácia entregues, sem execução de estudo | WP8 |
 | D4 | análise de lacunas regulatória entregue; nenhum texto oficial consultado (rede) | WP10 |
 | A9 | comparação com o SynthSeg oficial: scripts e piloto em preparo; FastSurfer oficial não executado (Docker sem daemon neste ambiente) | WP2 |
+| B1 (parte) | concluído (v1.5.0): assimetria e HOC com referência multissítio, validada com sítio deixado de fora. Falta o modelo com log(VIC), que depende do teste longitudinal do VIC | WP4 |
+| C12 (preparo) | manifesto do lote longitudinal: 963 exames (DLBS 314 sujeitos com 2 ou 3 ondas; QTIM 78 com 2 sessões) | WP7 |

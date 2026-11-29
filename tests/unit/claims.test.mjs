@@ -75,6 +75,12 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
     const esperado = m.chaves.every(calibrada) ? true : 'parcial'
     assert.equal(m.criterios.normaMesmoMetodo, esperado, `${m.id}: o registro diverge da calibração medida`)
   }
-  // medidas sem norma multissítio do mesmo método nunca cumprem este critério por inteiro
-  for (const m of reg.medidas.filter(x => x.norma !== 'segmentarm')) assert.notEqual(m.criterios.normaMesmoMetodo, true, m.id)
+  // assimetria e HOC: referência multissítio, mesma regra (docs/validacao/assimetria_hoc_ampliada.csv)
+  const [hr, ...lr] = ler('docs/validacao/assimetria_hoc_ampliada.csv').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+  const calRef = new Map(lr.map(l => [l[hr.indexOf('medida')], l[hr.indexOf('calibrada')] === 'TRUE']))
+  const hoc = reg.medidas.find(x => x.id === 'hoc'); const ia = reg.medidas.find(x => x.id === 'assimetria')
+  assert.equal(hoc.criterios.normaMesmoMetodo, calRef.get('HOC_E') && calRef.get('HOC_D') ? true : 'parcial', 'hoc')
+  assert.equal(ia.criterios.normaMesmoMetodo, [...calRef].filter(([k]) => k.startsWith('IA_')).every(([, c]) => c) ? true : 'parcial', 'assimetria')
+  // sem norma do mesmo método (parcelas corticais, espessura), o critério nunca é cumprido
+  for (const m of reg.medidas.filter(x => x.norma !== 'segmentarm' && x.norma !== 'referencia_mesmo_metodo')) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })

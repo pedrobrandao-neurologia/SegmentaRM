@@ -178,12 +178,22 @@
    ]
   },
   "referencia_mesmo_metodo": {
-   "descricao": "Assimetria e HOC por idade — SynthSeg 1.0 do SegmentaRM em controles do DLBS",
-   "sha256": "27b69a843e2d5c5ad6c877be1640fb1acb539db429178c0c431d7a5d7f9b06a7",
+   "descricao": "Assimetria e HOC por idade — SynthSeg 1.0 do SegmentaRM nos controles das normas, só bases CC0 (multissítio)",
+   "sha256": "8062eb980b33842a0085903f913987237a8681218944a007c730159e953be889",
    "arquivos": [
     {
      "arquivo": "models/normative/referencia_mesmo_metodo.json",
-     "sha256": "68a15c52b8ac2110e091fee64903feefa17829c59794ddbc35ee461413f85df7"
+     "sha256": "832d9e9a42811996669a9c8da80b93dbd9b73e62b428775adae714522eeda311"
+    }
+   ]
+  },
+  "referencia_mesmo_metodo_ampliada": {
+   "descricao": "Assimetria e HOC por idade — idem, amostra ampliada (uso não comercial)",
+   "sha256": "273e0334f97ac67e9722983e8dfcde60827748526118b341d0da883d78ae969c",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/referencia_mesmo_metodo_ampliada.json",
+     "sha256": "9091689f4139fdee5f48f3c2432618229ad0796c19dfebda9645b2f403b8fcd5"
     }
    ]
   },
@@ -199,21 +209,21 @@
   },
   "regras_qc": {
    "descricao": "Regras declarativas de QC",
-   "sha256": "9ee097347883ac2692cd204e7aded266e71e57ddc3331ff532af4abada3e748f",
+   "sha256": "9343dfe21aa90843a9736a6afa61f90ed7866b5bfe18cb1614064fb1b1ee5d58",
    "arquivos": [
     {
      "arquivo": "models/qc_rules.json",
-     "sha256": "2444b8c981b7046c015a3042b9e366537ddd51290e276e260c6d89b4680b9f49"
+     "sha256": "4fd171790e3b3301fb787cab7aac5b6d488404d8d66bcf574ce4e85e59f46dac"
     }
    ]
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "c7108cc0018af0f96942b8f334b6897e6d84533fbffc7b93f16834e52a6d9485",
+   "sha256": "6e36f6f6908c7e5826b55697742f9644958576581d35a0adbb2d78c68d93243a",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "776a786f97204b9251ff4695956e4406531d7c00197e678379f4d85e6fc6a7d2"
+     "sha256": "2773b938accc065a72308141bca8079258d60ee77e3a755d3328cb4a252401e2"
     }
    ]
   }

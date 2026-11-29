@@ -93,3 +93,26 @@ test('recentragem embarcada foi ajustada com as normas embarcadas (SHA-256 confe
   assert.equal(rc.normasSha256.brainchart, h('models/normative/brainchart.json'), 'brainchart.json mudou: rode tools/recentragem_dlbs.mjs de novo')
   assert.equal(rc.normasSha256.subcortical, h('models/normative/subcortical.json'), 'subcortical.json mudou: rode tools/recentragem_dlbs.mjs de novo')
 })
+
+test('referência multissítio de assimetria e HOC: DP entre sítios e escala da HOC', async () => {
+  const fs = await import('node:fs')
+  for (const [arq, amostra] of [['referencia_mesmo_metodo.json', 'cc0'], ['referencia_mesmo_metodo_ampliada.json', 'ampliada']]) {
+    const r = JSON.parse(fs.readFileSync(new URL('../../models/normative/' + arq, import.meta.url), 'utf8'))
+    assert.equal(r.amostra, amostra); assert.ok(r.nSitios >= 10 && r.n >= 600, arq)
+    assert.equal(r.hoc.escala, '-ln(1-HOC)')
+    const e = r.assimetria.estruturas.Hippocampus
+    assert.ok(e.dpSitio >= 0 && e.nSitios === r.nSitios)
+    // o DP usado no z inclui o DP entre sítios, em quadratura
+    const esp = iaEsperado(r, 'Hippocampus', 60)
+    assert.ok(Math.abs(esp.dp - Math.hypot(Math.max(e.dpMin, e.dp0), e.dpSitio)) < 1e-9)
+    // HOC: a mediana esperada volta à escala da razão; nela o z é 0; abaixo dela, negativo
+    const h = r.hoc.lados.E
+    const med = 1 - Math.exp(-h.media0)
+    const z0 = zHoc(med, 'E', 60, r)
+    assert.ok(Math.abs(z0.z) < 1e-9 && Math.abs(z0.media - med) < 1e-12 && med > 0.7 && med < 0.95)
+    assert.ok(zHoc(med - 0.05, 'E', 60, r).z < 0 && zHoc(med + 0.03, 'E', 60, r).z > 0)
+    assert.ok(isFinite(zHoc(1, 'E', 60, r).z), 'HOC = 1 não gera z infinito')
+    // fora da faixa etária não extrapola
+    assert.equal(zHoc(med, 'E', 99, r).media, zHoc(med, 'E', r.idadeFaixa[1], r).media)
+  }
+})

@@ -16,6 +16,6 @@ export const FENOTIPOS = {
 }
 
 // pares esquerdo/direito com índice de assimetria (IA = 200·(E − D)/(E + D)) e ocupação hipocampal
-export const PARES = [...SUB, 'Inf-Lat-Vent', 'Lateral-Ventricle', 'Cerebral-Cortex', 'Cerebral-White-Matter', 'Cerebellum-Cortex', 'Cerebellum-White-Matter']
+export const PARES = [...SUB, 'VentralDC', 'Inf-Lat-Vent', 'Lateral-Ventricle', 'Cerebral-Cortex', 'Cerebral-White-Matter', 'Cerebellum-Cortex', 'Cerebellum-White-Matter']
 export const indiceAssimetria = (e, d) => (e > 0 && d > 0) ? 200 * (e - d) / (e + d) : null
 export const ocupacaoHipocampal = (v, lado) => { const h = v[`${lado}-Hippocampus`]; const c = v[`${lado}-Inf-Lat-Vent`]; return (h > 0 && c >= 0) ? h / (h + c) : null }
