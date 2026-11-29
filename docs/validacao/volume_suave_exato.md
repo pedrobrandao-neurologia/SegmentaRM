@@ -78,8 +78,9 @@ Implementação: `lib/synthseg-core.js` (`makeTilePredictor` com `registro: 'cla
 
 - No navegador, o registro por classes foi conferido só num bloco de 64³ do exame de exemplo, em WebGL 2 por software (SwiftShader, float32), contra o TensorFlow nativo do Node (`node tests/golden/motores.mjs --so exemplo --lado 64 --registro classes`, 29/11/2026): rótulo igual em 99,9996% dos voxels; maior diferença de volume suave por estrutura 0,0000%; Dice mínimo 1,0000. O exame inteiro no navegador (memória e tempo) e uma GPU física não foram medidos.
   A memória e o tempo no navegador não foram medidos.
-- A comparação com o oficial em mais exames está no lote de equivalência
-  (`docs/validacao/equivalencia_synthseg.md`), que grava os dois volumes.
+- A comparação com o oficial em 24 exames está em `docs/validacao/equivalencia_synthseg.md`
+  (lote concluído em 29/11/2026): volume em uso, mediana do viés absoluto por estrutura 2,10%;
+  volume exato, 0,25%, nenhuma estrutura acima de 2%.
 - Em voxels com mais de 8 canais candidatos (fundo mais duas classes de 4 canais e outra), o
   registro despreza os menores. Não foi contado quantos voxels caem nesse caso; o efeito no
   exame de exemplo está dentro do 0,05% citado.
