@@ -17,7 +17,14 @@ e é registrada em `docs/validacao/`.
 
 ### Acrescentado
 - `docs/validacao/vic.md` e o campo `volume_intracraniano.validacao` no JSON de exportação.
-- Registro de claims 1.0.1 (nota do VIC atualizada).
+- **Calibração dos centis das normas em sítio não visto** (`docs/validacao/normas_centis.md`,
+  com figura; `tools/normas_centis.R`; z de validação versionados em `dados/normas/`): em média,
+  7,0% dos controles ficam abaixo do P5 e 6,2% acima do P95; 18 das 26 medidas têm as duas
+  caudas dentro da regra fixada antes dos resultados. Aos 80 anos ou mais, 13,6% ficam abaixo
+  do P5 (5 sítios).
+- Registro de claims 1.1.0: o critério da norma passa a depender da calibração medida dos
+  centis (das 17 medidas com norma própria, 11 cumprem e 6 ficam em parte); nota do VIC atualizada. Todas as medidas seguem
+  experimentais.
 
 ## [1.3.0] — 2026-11-29
 

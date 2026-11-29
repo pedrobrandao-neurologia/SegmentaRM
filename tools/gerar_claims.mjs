@@ -16,6 +16,24 @@ const np = ler('models/normative/normas_segmentarm_ampliadas.json')
 const erro = ler('models/normative/erro_medida.json')
 const ref = ler('models/normative/referencia_mesmo_metodo.json')
 const DIR = path.join(RAIZ, 'docs/claims')
+// calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
+const centis = new Map()
+{
+  const arq = path.join(RAIZ, 'docs/validacao/normas_centis.csv')
+  if (fs.existsSync(arq)) {
+    const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+    for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); centis.set(`${o.fenotipo}|${o.centil}`, o) }
+  }
+}
+function linhasDosCentis (m) {
+  const L = []
+  for (const k of m.chaves) {
+    const b = centis.get(`${k}|5`); const a = centis.get(`${k}|95`)
+    if (!b || !a) continue
+    L.push(`- \`${k}\`, em sítio não visto (${b.n} controles de ${b.sitios} sítios): ${v(b.observado_pct, 1)}% abaixo do P5 (IC 95% ${v(b.ic_inf, 1)} a ${v(b.ic_sup, 1)}) e ${v(100 - a.observado_pct, 1)}% acima do P95 (IC 95% ${v(100 - a.ic_sup, 1)} a ${v(100 - a.ic_inf, 1)}); o esperado é 5%.`)
+  }
+  return L.length ? ['', 'Calibração dos centis (`docs/validacao/normas_centis.md`):', '', ...L] : []
+}
 fs.mkdirSync(DIR, { recursive: true })
 
 const v = (x, d = 2) => x == null ? '—' : Number(x).toFixed(d).replace('.', ',')
@@ -99,6 +117,7 @@ function documento (m) {
     ...CRITERIOS.map(k => `| ${reg.criterios[k]} | ${marca(c[k])} |`),
     '',
     m.notaNorma || '',
+    ...linhasDosCentis(m),
     '',
     '## (f) Evidência da literatura',
     '',

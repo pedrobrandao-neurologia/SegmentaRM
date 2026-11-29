@@ -56,3 +56,25 @@ test('documentos de docs/claims em dia com o registro', () => {
 test('o registro de claims está no manifesto de hashes', () => {
   assert.ok(JSON.parse(ler('models/manifest-sha256.json')).componentes.claims)
 })
+
+test('critério da norma segue a calibração medida dos centis (docs/validacao/normas_centis.csv)', () => {
+  // mesma regra de tools/normas_centis.R: IC 95% de "abaixo de P5" e de "acima de P95" contém 5%,
+  // e o intervalo não é mais largo que o dobro da mediana das medidas (resultado pouco informativo)
+  const [h, ...ls] = ler('docs/validacao/normas_centis.csv').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+  const por = new Map()
+  for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); por.set(`${o.fenotipo}|${o.centil}`, { inf: +o.ic_inf, sup: +o.ic_sup }) }
+  const chaves = [...new Set(ls.map(l => l[0]))]
+  const mediana = (v) => { const s = [...v].sort((a, b) => a - b); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 }
+  const larg = (k, c) => por.get(`${k}|${c}`).sup - por.get(`${k}|${c}`).inf
+  const m5 = mediana(chaves.map(k => larg(k, 5))); const m95 = mediana(chaves.map(k => larg(k, 95)))
+  const calibrada = (k) => {
+    const b = por.get(`${k}|5`); const a = por.get(`${k}|95`)
+    return b.inf <= 5 && 5 <= b.sup && 100 - a.sup <= 5 && 5 <= 100 - a.inf && larg(k, 5) <= 2 * m5 && larg(k, 95) <= 2 * m95
+  }
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm')) {
+    const esperado = m.chaves.every(calibrada) ? true : 'parcial'
+    assert.equal(m.criterios.normaMesmoMetodo, esperado, `${m.id}: o registro diverge da calibração medida`)
+  }
+  // medidas sem norma multissítio do mesmo método nunca cumprem este critério por inteiro
+  for (const m of reg.medidas.filter(x => x.norma !== 'segmentarm')) assert.notEqual(m.criterios.normaMesmoMetodo, true, m.id)
+})
