@@ -180,12 +180,14 @@ export async function testeLayout () {
     R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3$/.test(csv.split('\r\n')[0]) && /,SegmentaRM,/.test(csv), 'CSV com z, percentil e IC das normas SegmentaRM')
     const json = JSON.parse((await dl('json')).toString('utf8'))
     R.ok(json.superficie == null && json.espessura_volumetrica && /VOLUMÉTRICO/.test(json.espessura_volumetrica.aviso_metodologico), 'JSON sem malha; espessura com aviso')
-    // comparação com exame anterior: o JSON deste exame, com o cérebro total 10% maior e 2 anos a menos, como "anterior"
+    // comparação com exame anterior: o JSON deste exame, com uma medida 10% maior e 2 anos a menos, como "anterior"
     {
       const ant = JSON.parse(JSON.stringify(json))
-      const tal = ant.agregados.find(c => c.id === 'TCV' && c.volMm3 > 0) || ant.agregados.find(c => c.volMm3 > 0)
-      const nomeAlterado = tal.id
-      tal.volMm3 *= 1.1
+      // altera uma medida que a comparação mostra: um agregado com norma ou, na falta, uma estrutura subcortical
+      const comparadas = /^(CortexVol|CerebralWhiteMatterVol|SubCortGrayVol|VentricleVol|CerebellumVol|BrainStemVol)$/
+      const tal = ant.agregados.find(c => comparadas.test(c.id) && c.volMm3 > 0) || ant.estruturas.find(e => /^(Left|Right)-(Thalamus|Caudate|Putamen|Pallidum|Hippocampus|Amygdala|Accumbens-area|Inf-Lat-Vent|Lateral-Ventricle)$/.test(e.name) && e.volMm3 > 0)
+      const nomeAlterado = tal ? (tal.id || tal.name) : 'nenhuma medida comparável'
+      if (tal) tal.volMm3 *= 1.1
       if (ant.normativo) ant.normativo.idade = ant.normativo.idade - 2
       const arq = path.join(path.dirname(await (async () => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('[data-export="json"]')]); return d.path() })()), 'exame_anterior.json')
       fs.writeFileSync(arq, JSON.stringify(ant))

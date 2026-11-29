@@ -26,6 +26,11 @@ test('leitura: só aceita a exportação do próprio app e tira volumes, z e mé
   assert.throws(() => lerExame('{"ferramenta":"outra","estruturas":[]}'), /exportação JSON do SegmentaRM/)
   const e = lerExame(exame())
   assert.equal(e.volumes['Left-Hippocampus'], 3600); assert.equal(e.volumes.TCV, 1.1e6); assert.equal(e.volumes.vic, 1.45e6)
+  // sem o agregado TCV na exportação (caso do app), ele sai de córtex + substância branca, como nas normas
+  const semTcv = JSON.parse(exame()); semTcv.agregados = [{ id: 'CortexVol', ptName: 'Córtex', volMm3: 480e3 }, { id: 'CerebralWhiteMatterVol', ptName: 'SB', volMm3: 450e3 }]
+  assert.equal(lerExame(semTcv).volumes.TCV, 930e3)
+  semTcv.normativo = null
+  assert.match(lerExame(semTcv).rotulos.TCV, /córtex \+ substância branca/, 'sem norma, o rótulo diz como o total foi obtido')
   assert.equal(e.z['Left-Hippocampus'], -0.5); assert.equal(e.rotulos['Left-Hippocampus'], 'Hipocampo — esquerdo')
   assert.equal(e.metodoVolume, 'suave'); assert.equal(lerExame(exame({ suave: false })).metodoVolume, 'rigido')
   assert.equal(e.protocolo, 'abc'); assert.equal(e.bloco, 128); assert.equal(e.pesos, 'a'.repeat(64)); assert.equal(e.idade, 70)
