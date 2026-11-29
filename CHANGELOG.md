@@ -13,6 +13,11 @@ e é registrada em `docs/validacao/`.
   quais campos; "nenhum sítio brasileiro" no lugar de "sem brasileiros".
 - Relatório e painel: a referência à validação segue a amostra em uso
   (`docs/validacao/normas_ampliadas.md` ou `docs/validacao/normas.md`).
+- JSON de exportação: a descrição das normas dizia "bases abertas CC0" e citava sempre
+  `normas_segmentarm.json`, mesmo com a amostra ampliada; passa a trazer a licença dos dados e a
+  remeter ao componente registrado em `reprodutibilidade`.
+- Créditos do relatório: inclui o 1000 Functional Connectomes Project (Biswal e col., PNAS
+  2010; CC BY-NC), exigido pela licença dos dados da amostra ampliada.
 
 ### Alterado
 - Textos do relatório, do painel e das regras de QC (`models/qc_rules.json` 1.0.1) descrevem o
