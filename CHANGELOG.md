@@ -4,6 +4,22 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.12.1] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão.
+
+### Corrigido — pico de memória ao montar o registro de posteriores (motor do SynthSeg)
+- Em cada bloco, os intermediários de 32 canais usados para tirar os maiores posteriores só eram
+  liberados no fim. Com o registro em uso (3 por voxel) isso não era o pico; com o registro do
+  volume exato (8 por voxel), que a 2.0.0 vai usar, o pico de memória de tensores passava de
+  0,29 GB para 1,12 GB num bloco de 64³ (medido com `tf.profile` no Node). Agora são liberados
+  a cada passo: 0,29 GB nos dois casos.
+- A conta não mudou: saídas idênticas antes e depois no Node (mesma assinatura de rótulos e
+  posteriores, nos três registros) e, no WebGL por software, rótulo igual em 99,9996% dos
+  voxels e volume suave sem diferença contra o Node, como antes
+  (`docs/validacao/volume_suave_exato.md`).
+- Não medido: memória de vídeo real numa GPU física; exame inteiro no navegador.
+
 ## [1.12.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão: a regra nova da calibração de sítio só

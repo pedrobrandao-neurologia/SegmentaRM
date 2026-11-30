@@ -106,6 +106,26 @@ let motor
 if (NODE) {
   const { carregarSynthSeg, segmentar } = await import('../../tools/synthseg_node.mjs')
   const rede = await carregarSynthSeg()
+  // Pico de memória de tensores do preditor de bloco: o registro por classes (volume exato) não
+  // pode custar mais que o registro em uso. Até a 1.12.0 custava 3,9 vezes mais (1,12 GB contra
+  // 0,29 GB num bloco de 64³), o que não caberia na memória de vídeo com blocos de 128³.
+  {
+    const { makeTilePredictor } = await import('../../lib/synthseg-core.js')
+    const L = 64; const bloco = Float32Array.from({ length: L * L * L }, (_, i) => ((i * 2654435761) % 1000) / 1000)
+    const reg = { x0: 0, x1: L, y0: 0, y1: L, z0: 0, z1: L }
+    const pico = {}
+    for (const registro of ['topk', 'classes']) {
+      const pred = makeTilePredictor(rede.tf, rede.model, { flip: true, sigma: 0.5, K: registro === 'classes' ? 8 : 3, K2: 8, registro })
+      await pred(bloco, [L, L, L], reg) // aquecimento: pesos e núcleos já alocados
+      const base = rede.tf.memory().numBytes
+      const info = await rede.tf.profile(async () => { await pred(bloco, [L, L, L], reg); return [] })
+      pico[registro] = info.peakBytes - base
+      pred.dispose()
+    }
+    const mb = (b) => (b / 1e6).toFixed(0) + ' MB'
+    console.log(`pico de memória de tensores por bloco de 64³: ${mb(pico.topk)} (registro em uso) e ${mb(pico.classes)} (registro por classes)`)
+    if (!(pico.classes <= 1.2 * pico.topk)) throw new Error(`o registro por classes passou a custar ${(pico.classes / pico.topk).toFixed(1)} vezes a memória do registro em uso por bloco`)
+  }
   let primeiro = true
   motor = {
     async rodar (arq) {
