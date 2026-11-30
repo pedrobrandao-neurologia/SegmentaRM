@@ -67,7 +67,8 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 - A **comparação com exame anterior** mostra a variação de cada medida e a mínima mudança
   detectável (MDC95). Variação menor que a MDC95 não se distingue do erro de medida. O erro
   usado hoje vem da literatura, não foi medido com este app; para várias estruturas a MDC95
-  ainda está "a definir".
+  ainda está "a definir". O app recusa a comparação quando os dois exames não foram medidos do
+  mesmo jeito (outra rede, outros pesos ou outra conta do volume) e diz o motivo.
 
 ## 6. O que fazer quando algo parece errado
 

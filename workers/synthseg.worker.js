@@ -18,6 +18,7 @@ import * as tf from '../vendor/tf.fesm.min.js'
 import { registerUpSampling3D } from '../lib/tfjs-upsampling3d.js'
 import { runSynthSeg, SYNTHSEG1_TOPOLOGY, setContextLostCheck } from '../lib/synthseg-core.js'
 import { descreverExecucao } from '../lib/execucao.js'
+import { VOLUME_SUAVE } from '../lib/versao.js'
 
 function ui (message, progressFrac = -1, modalMessage = '') {
   self.postMessage({ cmd: 'ui', message, progressFrac, modalMessage })
@@ -71,11 +72,13 @@ self.onmessage = async (ev) => {
       tf, model, img, dims, affine, tile: tileUse, overlap, flip, sigma, postprocess, native, cropShape: crop,
       // largura efetiva das bordas da imagem que a rede vê: base do aviso de imagem borrada
       medirNitidez: true,
+      // método do volume suave: o das normas embarcadas (lib/versao.js)
+      volume: VOLUME_SUAVE,
       onProgress: (msg, frac) => ui('SynthSeg: ' + msg + '.', frac)
     })
     model.dispose()
     ui(`SynthSeg: inferência concluída em ${((performance.now() - t0) / 1000).toFixed(0)} s.`, 0.97)
-    self.postMessage({ cmd: 'img', img: seg, conf, volumes, volumesUnit, bloco: tileUse, blocoPedido: tile, nitidez: nitidez || null }, [seg.buffer, conf.buffer, volumes.buffer])
+    self.postMessage({ cmd: 'img', img: seg, conf, volumes, volumesUnit, volumeSuave: VOLUME_SUAVE, bloco: tileUse, blocoPedido: tile, nitidez: nitidez || null }, [seg.buffer, conf.buffer, volumes.buffer])
   } catch (e) {
     const msg = String((e && e.message) || e)
     const oom = /memory|memória|alloc|texture|context lost|contexto WebGL|OOM/i.test(msg)

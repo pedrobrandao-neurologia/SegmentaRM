@@ -30,7 +30,10 @@ Cada um muda volumes ou z. Juntos, mudam uma vez.
 | 8 | Cortes do QC automático: só se saírem das notas de especialista do MR-ART pelo critério do protocolo (metade para derivar, metade para testar) | lote "teste-reteste v2" | por analisar |
 | 9 | Exames de referência (golden) e tolerância do CI refeitos com o método novo | 1 | por fazer |
 | 10 | Registro de claims: critérios "desempenho técnico" e "norma do mesmo método" reavaliados com os dados novos | 2, 5 | por fazer |
-| 11 | Textos do relatório e da exportação sobre o volume e sobre a calibração | 1, 6 | por fazer |
+| 11 | Textos do relatório e da exportação sobre o volume e sobre a calibração | 1, 6 | texto do relatório e do JSON sobre o volume já depende do método (1.11.0); texto da calibração por fazer |
+| 12 | Comparação com exame anterior recusa exames de métodos de volume diferentes; a exportação declara o método (`volume_suave`) | — | feito na 1.11.0 (exportação antiga, sem o campo, é lida como top3) |
+| 13 | Calibração de sítio: controles medidos com o método antigo não calibram exames do novo (`metodo_volume` = `suave` ou `suave-exato`) | — | feito na 1.11.0; falta, na 2.0.0, o aviso na tela de que a calibração precisa ser refeita |
+| 14 | O worker mede com o método de `lib/versao.js` e declara qual usou; trocar o método passa a ser trocar uma constante | 1 | feito na 1.11.0 (constante em `top3`) |
 
 ## O que não muda
 

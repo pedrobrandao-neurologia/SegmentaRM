@@ -9,8 +9,8 @@ import { statsToJSON } from '../../lib/stats.js'
 
 const erro = JSON.parse(fs.readFileSync(new URL('../../models/normative/erro_medida.json', import.meta.url), 'utf8'))
 const r = (name, v) => ({ name, ptName: name, volMm3: v, group: 'subcortical', pctBrain: 0.3, meanInt: 90, index: 1 })
-const exame = ({ hip = 3600, idade = 70, familia = 'abc', modelo = 'SynthSeg 1.0', versao = '1.8.0', suave = true, inspecao = null, pesos = 'a'.repeat(64), z = -0.5 } = {}) => {
-  const stats = { rows: [r('Left-Hippocampus', hip), r('Right-Hippocampus', 3900), r('Left-Putamen', 4500)], composites: [{ id: 'TCV', ptName: 'Cérebro total', volMm3: 1.1e6 }, { id: 'VentricleVol', ptName: 'Ventrículos', volMm3: 30e3 }], lobes: [], pairs: [], brainVol: 1.2e6, volumeSoft: suave }
+const exame = ({ hip = 3600, idade = 70, familia = 'abc', modelo = 'SynthSeg 1.0', versao = '1.8.0', suave = true, inspecao = null, pesos = 'a'.repeat(64), z = -0.5, volumeSuave = undefined } = {}) => {
+  const stats = { rows: [r('Left-Hippocampus', hip), r('Right-Hippocampus', 3900), r('Left-Putamen', 4500)], composites: [{ id: 'TCV', ptName: 'Cérebro total', volMm3: 1.1e6 }, { id: 'VentricleVol', ptName: 'Ventrículos', volMm3: 30e3 }], lobes: [], pairs: [], brainVol: 1.2e6, volumeSoft: suave, volumeSuave }
   const meta = {
     tool: 'SegmentaRM', version: versao, subject: 'p1', date: '2026-11-29', model: modelo, pipeline: 'padrão', quality: { grade: 'A' },
     protocolo: familia ? { familia, familiaTxt: 'MPRAGE 1 mm ' + familia } : null, inspecaoVisual: inspecao,
@@ -90,6 +90,29 @@ test('métodos diferentes ou inspeção reprovada: a variação não é calculad
   }
   const semPesos = compararExames(a, lerExame(exame({ pesos: null })), { intervaloAnos: 1, erro })
   assert.equal(semPesos.comparavel, true); assert.ok(semPesos.avisos.some(x => x.id === 'pesos_desconhecidos'))
+})
+
+test('método do volume suave: declarado na exportação; métodos diferentes não são comparados', () => {
+  // exportação nova declara o método; a antiga (sem o campo) é top3
+  assert.equal(JSON.parse(exame()).volume_suave, 'top3')
+  assert.equal(JSON.parse(exame({ volumeSuave: 'exato' })).volume_suave, 'exato')
+  assert.equal(JSON.parse(exame({ suave: false })).volume_suave, null)
+  const antiga = JSON.parse(exame()); delete antiga.volume_suave
+  assert.equal(lerExame(antiga).volumeSuave, 'top3')
+  assert.equal(lerExame(exame({ volumeSuave: 'exato' })).volumeSuave, 'exato')
+  assert.equal(lerExame(exame({ suave: false })).volumeSuave, null)
+  assert.match(JSON.parse(exame({ volumeSuave: 'exato' })).metodo_volume, /^volMm3 = valor PRINCIPAL = volume suave .*classes candidatas/)
+  assert.match(JSON.parse(exame()).metodo_volume, /3 maiores posteriores por voxel/)
+  // top3 × exato: recusa, nos dois sentidos, com o motivo
+  for (const [a, d] of [[antiga, exame({ volumeSuave: 'exato' })], [exame({ volumeSuave: 'exato' }), exame()]]) {
+    const c = compararExames(lerExame(a), lerExame(d), { intervaloAnos: 1, erro })
+    assert.equal(c.comparavel, false)
+    assert.match(c.motivo, /volume suave de formas diferentes/)
+    assert.equal(c.linhas.length, 0)
+  }
+  // mesmo método dos dois lados: compara
+  assert.equal(compararExames(lerExame(exame({ volumeSuave: 'exato' })), lerExame(exame({ volumeSuave: 'exato', hip: 3500 })), { intervaloAnos: 1, erro }).comparavel, true)
+  assert.equal(compararExames(lerExame(antiga), lerExame(exame({ hip: 3500 })), { intervaloAnos: 1, erro }).comparavel, true)
 })
 
 test('PDF e JSON: a página da comparação só existe com um exame anterior aberto', async () => {
