@@ -29,7 +29,11 @@ if (!RES || !SAIDA) { console.error('uso: node tools/normas_preparar.mjs <result
 globalThis.fetch = async (u) => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(RAIZ, String(u).replace(/^\.\//, '')), 'utf8')) })
 const N = await import(path.join(RAIZ, 'lib/normative.js'))
 await N.loadNorms()
-const REC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/recentragem_synthseg.json'), 'utf8'))
+// recentragem do "pipeline atual": a embarcada, ou outra (NORMAS_RECENTRAGEM) quando o volume da tabela
+// não é o do arquivo embarcado — a recentragem só vale para o método com que foi medida
+const REC = JSON.parse(fs.readFileSync(process.env.NORMAS_RECENTRAGEM || path.join(RAIZ, 'models/normative/recentragem_synthseg.json'), 'utf8'))
+const metodoRec = REC.volumeSuave || 'top3'
+if (metodoRec !== VOLUME) console.error(`AVISO: a tabela usa o volume ${VOLUME} e a recentragem do "pipeline atual" foi medida com ${metodoRec}; as colunas do pipeline atual não são comparáveis. Passe NORMAS_RECENTRAGEM=<arquivo do mesmo método>.`)
 
 import { FENOTIPOS } from './fenotipos.mjs'
 export { FENOTIPOS }

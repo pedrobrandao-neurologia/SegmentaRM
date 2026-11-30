@@ -20,6 +20,19 @@ Nenhum volume, z, percentil ou limiar muda nesta versão.
   (`docs/validacao/volume_suave_exato.md`).
 - Não medido: memória de vídeo real numa GPU física; exame inteiro no navegador.
 
+### Medido depois da correção e ferramentas
+- Exame de exemplo inteiro em Node, sem outro processo em paralelo: 123 s e pico de 2,65 GB com
+  o volume em uso; 133 s e 2,87 GB com o exato (antes da correção, 4,2 GB); 140 s e 2,94 GB
+  gravando os dois. Volumes idênticos aos de antes.
+- `tools/v2_reajuste.sh`: roteiro único do reajuste para o volume exato (recentragem, tabelas das
+  duas amostras, ajuste, componentes de variância, relatórios e referências). Só a etapa
+  "aplicar" escreve no repositório. Para se o lote das normas não estiver completo. Ensaio com
+  os ajustes atuais no lugar dos novos: os relatórios `normas.md`, `normas_ampliadas.md` e
+  `normas_externa.md` saem idênticos aos publicados (fora a data); em `normas_centis.md` uma
+  célula muda de 45,3% para 45,4% (um exame de 1.026 no limite da mediana).
+- `tools/normas_preparar.mjs` aceita outra recentragem para as colunas do "pipeline atual"
+  (`NORMAS_RECENTRAGEM`) e avisa quando ela é de outro método de volume.
+
 ## [1.12.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão: a regra nova da calibração de sítio só

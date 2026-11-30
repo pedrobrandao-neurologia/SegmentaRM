@@ -91,8 +91,12 @@ Implementação: `lib/synthseg-core.js` (`makeTilePredictor` com `registro: 'cla
   contada pelo tfjs; a memória de vídeo real de uma GPU não foi medida.
 - **Tempo e memória do processo em Node, exame inteiro (30/11/2026, antes da correção, com
   outros processos pesados em paralelo):** 239 s e pico de 2,6 GB com o volume em uso; 233 s e
-  pico de 4,2 GB com o exato. Depois da correção: não medido ainda. No bloco de 64³, o registro
-  por classes levou 2,2 s contra 1,7 s do registro em uso.
+  pico de 4,2 GB com o exato. No bloco de 64³, o registro por classes levou 2,2 s contra 1,7 s
+  do registro em uso.
+- **Depois da correção, exame inteiro em Node, sem outro processo em paralelo (30/11/2026):**
+  123 s e pico de 2,65 GB com o volume em uso; 133 s e pico de 2,87 GB com o exato; 140 s e
+  2,94 GB gravando os dois (o modo dos lotes). Volumes idênticos aos de antes da correção nos
+  dois métodos (hipocampo esquerdo e corno temporal esquerdo conferidos em todos os dígitos).
 - A comparação com o oficial em 24 exames está em `docs/validacao/equivalencia_synthseg.md`
   (lote concluído em 29/11/2026): volume em uso, mediana do viés absoluto por estrutura 2,10%;
   volume exato, 0,25%, nenhuma estrutura acima de 2%.
