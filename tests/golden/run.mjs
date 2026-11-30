@@ -113,10 +113,10 @@ if (NODE) {
       const comoLote = primeiro; primeiro = false
       const r = await segmentar(rede, arq, comoLote ? { volume: 'ambos', imagem: true } : {})
       if (comoLote) {
-        const iqmOk = !!r.iqm && ['efc', 'snrSB', 'snrCortex', 'cnr', 'cjv'].every(k => Number.isFinite(r.iqm[k]))
+        const iqmOk = !!r.iqm && ['efc', 'snrSB', 'snrCortex', 'cnr', 'cjv', 'bordaMm', 'bordaRazao'].every(k => Number.isFinite(r.iqm[k]))
         const exatoOk = !!r.softExato && Object.keys(r.softExato).length === Object.keys(r.soft).length && Object.values(r.softExato).every(v => v > 0)
         if (!iqmOk || !exatoOk) throw new Error('caminho dos lotes (--ambos): ' + (!iqmOk ? 'medidas de qualidade da imagem ausentes ou não finitas' : 'volume exato ausente ou nulo'))
-        console.log(`  caminho dos lotes conferido: ${Object.keys(r.softExato).length} volumes exatos; EFC ${r.iqm.efc}, CNR ${r.iqm.cnr}, CJV ${r.iqm.cjv}`)
+        console.log(`  caminho dos lotes conferido: ${Object.keys(r.softExato).length} volumes exatos; EFC ${r.iqm.efc}, CNR ${r.iqm.cnr}, CJV ${r.iqm.cjv}, largura das bordas ${r.iqm.bordaMm} mm`)
       }
       return {
         modelo: 'SynthSeg 1.0 (núcleo do app em Node, TensorFlow nativo)', segKind: 'synthseg', volumeSuave: true,

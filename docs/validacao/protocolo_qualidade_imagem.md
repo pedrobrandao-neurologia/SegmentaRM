@@ -87,6 +87,10 @@ técnico (`docs/validacao/protocolo_desempenho_tecnico.md`), como análise explo
 - Não fará: bloquear o z, mudar o nível de qualidade da entrada ou emitir alerta com base
   nestas medidas. Um limiar só entra com dado que o sustente e com decisão sua (registro em
   `docs/roadmap/pendencias_pedro.md`); até lá o campo fica "a definir".
+- Atualização de 30/11/2026: para o aviso de imagem borrada estas medidas foram descartadas.
+  Entre os 379 controles então processados, de 63% a 81% da variância delas estava entre sítios,
+  e um exame com borrão de 2 mm ficava dentro da faixa normal. O aviso usa a largura efetiva das
+  bordas (`protocolo_nitidez.md`).
 
 ## 7. Desvios do protocolo
 

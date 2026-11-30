@@ -30,7 +30,8 @@
           for (let i = 0; i < n; i++) volumes[out[i]] += 0.97
           window.__lastSynthsegMsg = { native: !!msg.native, nativeDims: msg.native && msg.native.dims, overlap: msg.overlap, flip: msg.flip }
           // bloco usado = o pedido (sem GPU que o reduza)
-          emit({ cmd: 'img', img: out, conf, volumes, volumesUnit: 'mm3', bloco: msg.tile, blocoPedido: msg.tile })
+          // nitidez como o worker real a devolve (largura efetiva das bordas da imagem que a rede vê)
+          emit({ cmd: 'img', img: out, conf, volumes, volumesUnit: 'mm3', bloco: msg.tile, blocoPedido: msg.tile, nitidez: { larguraMm: 0.7, razao: 0.7035, porEixo: [0.7, 0.7, 0.7], amostras: 100000, versao: '1.0', entrada: msg.native ? 'nativa' : 'conformada' } })
         } else if (/fastsurfer/.test(this.url)) {
           const mask = msg.mask
           for (let i = 0; i < n; i++) if (mask[i]) { const y = ((i / 256) | 0) % 256; out[i] = 1 + ((y >> 3) % 34) }

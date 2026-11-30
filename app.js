@@ -19,6 +19,7 @@ import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, meto
 import { VERSION, VOLUME_SUAVE } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
+import { carregarReferenciaDaNitidez, situarNitidez, textoDaNitidez } from './lib/nitidez.js'
 import { carregarPaineis, definicaoDoPainel, montarPainel } from './lib/paineis.js'
 import { lerExame, compararExames, intervaloPelasIdades } from './lib/longitudinal.js'
 import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
@@ -70,6 +71,8 @@ const state = {
   native: null,        // { vol: NVImage, prov } — pré-processado no espaço nativo
   synthsr: null,       // { vol: NVImage, buf, flip } — MP-RAGE T1 1 mm sintético (SynthSR)
   segConf: null,       // Uint8Array — posterior máxima por voxel (confiança da rede)
+  nitidez: null,       // largura efetiva das bordas da imagem que a rede viu (lib/nitidez.js)
+  nitidezRef: null,    // models/normative/nitidez_referencia.json: percentis nos controles e limiar do aviso
   segVolSoft: null,    // Float64Array — volume soft por canal do SynthSeg (voxels; soma dos posteriors, como o --vol oficial)
   normasAmostras: null,        // { cc0, ampliada } — arquivos de normas próprias carregados
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
@@ -884,6 +887,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   if ($('inspecao-panel')) $('inspecao-panel').hidden = true
   state.segKind = null
   state.segConf = null
+  state.nitidez = null
   state.segVolSoft = null
   state.segVolSoftUnit = null
   state.segBloco = null
@@ -1164,6 +1168,8 @@ function runWorker (url, message, pFrom, pTo) {
         if (d.conf) state.segConf = new Uint8Array(d.conf)
         if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels' }
         if (d.bloco) state.segBloco = { usado: d.bloco, pedido: d.blocoPedido || d.bloco }
+        // nitidez da imagem que a rede viu: só o worker do SynthSeg a mede; o passo DKT não a apaga
+        if (d.nitidez !== undefined) state.nitidez = d.nitidez
         log(`Inferência concluída em ${((performance.now() - t0) / 1000).toFixed(1)} s.`, 'ok')
         const etapa = etapaDoWorker(url)
         if (state.execucao && state.execucao[etapa]) state.execucao[etapa].segundos = +((performance.now() - t0) / 1000).toFixed(1)
@@ -2401,12 +2407,21 @@ function atualizarAlertas () {
       hoc: state.hoc,
       assimetria: state.assimetria || [],
       aquisicao: aquisicaoMeta(),
-      segmentacao: { bloco: state.segBloco, dominio: state.segDominio }
+      segmentacao: { bloco: state.segBloco, dominio: state.segDominio },
+      nitidez: nitidezAtual()
     })
     : []
   renderAlertas()
   if ($('ladder') && state.stats.pairs) renderLadder()
   for (const a of state.alertasQC.filter(x => x.severidade !== 'info')) log(`Alerta de QC — ${a.titulo}: ${a.mensagem}`, a.severidade === 'alerta' ? 'err' : '')
+}
+
+/** Nitidez do exame situada entre os controles (null quando a rede não a mediu). */
+function nitidezAtual () {
+  const s = situarNitidez(state.nitidez, state.nitidezRef, state.segDominio)
+  // o voxel nativo ajuda a ler o aviso: resolução nativa pior que 1 mm alarga as bordas sem movimento
+  if (s && state.quality && Array.isArray(state.quality.voxel)) s.voxelMaxMm = Math.max(...state.quality.voxel)
+  return s
 }
 
 function renderAlertas () {
@@ -2499,7 +2514,7 @@ function renderNorms () {
     const rq = state.qc && state.qc.resumo
     const al = state.alertasQC || []
     qs.hidden = false
-    qs.textContent = `Controle de qualidade — entrada: ${state.quality ? 'nível ' + state.quality.grade : 'não avaliada'}; segmentação: ${rq ? `índice de confiança mínimo ${rq.escoreMinimo.toFixed(2).replace('.', ',')} (não validado), ${rq.gruposEmAlerta.length} grupo(s) abaixo do corte` : 'índice não calculado'}; alertas de QC: ${al.length}; ${textoInspecao(state.inspecao).replace(/^Inspeção/, 'inspeção')}. O QC automático avisa e não bloqueia; a inspeção visual reprovada retira o z.`
+    qs.textContent = `Controle de qualidade — entrada: ${state.quality ? 'nível ' + state.quality.grade : 'não avaliada'}; segmentação: ${rq ? `índice de confiança mínimo ${rq.escoreMinimo.toFixed(2).replace('.', ',')} (não validado), ${rq.gruposEmAlerta.length} grupo(s) abaixo do corte` : 'índice não calculado'}; ${textoDaNitidez(nitidezAtual())}; alertas de QC: ${al.length}; ${textoInspecao(state.inspecao).replace(/^Inspeção/, 'inspeção')}. O QC automático avisa e não bloqueia; a inspeção visual reprovada retira o z.`
   }
   // modo clínico: só as medidas com claim validada; modo pesquisa: todas, com as experimentais marcadas
   const medidas = todas.filter(g => !g.sep)
@@ -2692,6 +2707,7 @@ function metaNow () {
     modo: state.modo,
     claims: resumoDasClaims(),
     inspecaoVisual: state.inspecao || null,
+    nitidez: nitidezAtual(),
     painel: painelAtual(),
     longitudinal: comparacaoAtual(),
     painelVersao: state.paineis ? state.paineis.versao : null,
@@ -3472,6 +3488,7 @@ async function main () {
   }
   carregarReferenciaDaAmostra()
   carregarRecentragem()
+  carregarReferenciaDaNitidez().then(ref => { state.nitidezRef = ref })
   carregarPaineis().then(reg => {
     state.paineis = reg
     const sel = $('painel-contexto')

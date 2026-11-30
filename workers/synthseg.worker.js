@@ -67,13 +67,15 @@ self.onmessage = async (ev) => {
     ui('SynthSeg: rede carregada (UNet 5 níveis, 32 estruturas).', 0.06)
 
     const t0 = performance.now()
-    const { seg, conf, volumes, volumesUnit } = await runSynthSeg({
+    const { seg, conf, volumes, volumesUnit, nitidez } = await runSynthSeg({
       tf, model, img, dims, affine, tile: tileUse, overlap, flip, sigma, postprocess, native, cropShape: crop,
+      // largura efetiva das bordas da imagem que a rede vê: base do aviso de imagem borrada
+      medirNitidez: true,
       onProgress: (msg, frac) => ui('SynthSeg: ' + msg + '.', frac)
     })
     model.dispose()
     ui(`SynthSeg: inferência concluída em ${((performance.now() - t0) / 1000).toFixed(0)} s.`, 0.97)
-    self.postMessage({ cmd: 'img', img: seg, conf, volumes, volumesUnit, bloco: tileUse, blocoPedido: tile }, [seg.buffer, conf.buffer, volumes.buffer])
+    self.postMessage({ cmd: 'img', img: seg, conf, volumes, volumesUnit, bloco: tileUse, blocoPedido: tile, nitidez: nitidez || null }, [seg.buffer, conf.buffer, volumes.buffer])
   } catch (e) {
     const msg = String((e && e.message) || e)
     const oom = /memory|memória|alloc|texture|context lost|contexto WebGL|OOM/i.test(msg)

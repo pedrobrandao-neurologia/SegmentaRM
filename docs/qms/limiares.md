@@ -1,6 +1,6 @@
 # Inventário de limiares do app
 
-- **Data:** 29/11/2026. **Versão do app:** 1.8.1 (`lib/versao.js`); o inventário foi feito sobre o código da 1.8.0, e a 1.8.1 só mudou textos.
+- **Data:** 29/11/2026. **Versão do app:** 1.8.1 (`lib/versao.js`); o inventário foi feito sobre o código da 1.8.0, e a 1.8.1 só mudou textos. Acrescentado em 30/11/2026 (1.10.0): o limiar do aviso de bordas largas, na seção das regras de QC.
 - **Como foi feito:** leitura dos arquivos de código, de `models/qc_rules.json` e de `tests/golden/`, mais `grep` por números e por palavras como limiar, corte, mínimo, máximo e comparações numéricas. Quando o código ou o JSON apontam para um documento, o documento foi conferido. Nada foi executado.
 - **Regra do projeto (DEC-9, `docs/roadmap/01_plano.md:152` e `docs/roadmap/pendencias_pedro.md:34`):** limiar só entra se sair de dado medido ou de literatura citada. Sem base, fica "a definir" e o recurso que depende dele permanece desligado ou experimental.
 - **Escopo:** este documento só registra. Não julga se um valor é bom e não propõe valores. Cada linha é um local de uso: o mesmo valor aparece em mais de uma linha quando está escrito em mais de um lugar.
@@ -52,6 +52,7 @@ Arquivos: `models/qc_rules.json` (valores), `lib/qcrules.js` (lógica). O JSON m
 | recentragem_fora_do_dominio, diferença de campo | \|campo do exame − campo do domínio\| > 0,25 T | `lib/qcrules.js:91` (não está no JSON) | Aviso de recentragem ajustada em outro equipamento | avisa (severidade info) | `models/qc_rules.json` (fonte): "domínio declarado na recentragem (models/normative/recentragem_synthseg.json)"; o domínio ali é Philips 3 T | escolha de projeto sem dado | O JSON marca a regra como "validado"; o domínio é declarado, a tolerância de 0,25 T não. |
 | bloco_reduzido, bloco de referência | bloco usado < 128 | `models/qc_rules.json:105`; `lib/qcrules.js:97` | Aviso de SynthSeg em blocos menores que os da recentragem | avisa | `models/qc_rules.json` (fonte): `tests/golden/motores.mjs --tamanho 96, 160 e 192`; `tests/golden/README.md` (efeito do tamanho do bloco); `docs/validacao/determinismo.md` §2; `docs/validacao/normas.md:7` (normas medidas com bloco 128³) | medido neste projeto | A medição do efeito do bloco é de um exame (o de exemplo). |
 | confianca_baixa, corte no JSON | 0,65 | `models/qc_rules.json:131`; `lib/qcrules.js:74-78` | Alerta de índice de confiança baixo | avisa | Igual à linha do corte em `lib/segqc.js` | literatura citada | O parâmetro do JSON só entra no texto do alerta; a decisão vem de `gruposEmAlerta`, calculado com o 0,65 fixo de `lib/segqc.js:226`. |
+| imagem_borrada, largura efetiva das bordas | > 0,84 mm | `models/normative/nitidez_referencia.json` (`limiarMm`); `lib/nitidez.js` (`situarNitidez`); `lib/qcrules.js` (`imagem_borrada`) | Alerta de imagem com bordas largas | avisa | `docs/validacao/nitidez.md`; `docs/validacao/protocolo_nitidez.md` | medido neste projeto | Percentil 99 dos 1.026 controles; a escolha de 1% é convenção de projeto. Medido: 24 de 24 exames com borrão de 1 e de 2 mm acima do limiar; 0 de 198 exames com movimento real de nota 3; 9 de 1.026 controles acima, todos de 3 sítios pequenos. |
 | assimetria_extrema | \|z IA\| ≥ 3 | `models/qc_rules.json:159`; `lib/qcrules.js:111` | Alerta de assimetria fora do intervalo de referência | avisa | `models/qc_rules.json` (fonte): "referência de assimetria (quando disponível para a estrutura)" | escolha de projeto sem dado | A fonte descreve a referência do z, não o 3. |
 
 ## Comparação normativa
@@ -172,10 +173,10 @@ Arquivos: `lib/inspecao.js`, `lib/longitudinal.js`. `lib/inspecao.js:3-4` declar
 | escolha de projeto sem dado | 67 |
 | literatura citada | 10 |
 | convenção do método original | 6 |
-| medido neste projeto | 5 |
-| **Total** | **88** |
+| medido neste projeto | 6 |
+| **Total** | **89** |
 
-Por área: Qualidade da entrada 9; QC da segmentação 2; Regras de QC 15; Comparação normativa 15; VIC 8; Calibração de sítio 6; Assimetria e HOC 6; Motor de segmentação 18; Inspeção e comparação entre exames 5; Testes 4.
+Por área: Qualidade da entrada 9; QC da segmentação 2; Regras de QC 16; Comparação normativa 15; VIC 8; Calibração de sítio 6; Assimetria e HOC 6; Motor de segmentação 18; Inspeção e comparação entre exames 5; Testes 4.
 
 Cada linha é um local de uso. Valores repetidos em mais de um arquivo (o 0,65, o \|z\| ≥ 4, a regra de desvios em bloco) contam em cada linha em que aparecem.
 

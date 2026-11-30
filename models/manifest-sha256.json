@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-29",
+ "gerado": "2026-11-30",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -209,11 +209,21 @@
   },
   "regras_qc": {
    "descricao": "Regras declarativas de QC",
-   "sha256": "9343dfe21aa90843a9736a6afa61f90ed7866b5bfe18cb1614064fb1b1ee5d58",
+   "sha256": "459078ad33ade747a4cd1af8df0ca4984916ae1629cf33c12295255317cf649a",
    "arquivos": [
     {
      "arquivo": "models/qc_rules.json",
-     "sha256": "4fd171790e3b3301fb787cab7aac5b6d488404d8d66bcf574ce4e85e59f46dac"
+     "sha256": "ab413e25c33c38bcbdf24998ee372ecc12b794e3e7e8d0dab24c3c1c0dff3a45"
+    }
+   ]
+  },
+  "nitidez": {
+   "descricao": "Nitidez da imagem: percentis da largura efetiva das bordas nos controles e limiar do aviso de imagem borrada",
+   "sha256": "aa56ce6347998a3a421f8e8a4aa456aabbc5badb07a988cfdabad8b21a5af9c7",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/nitidez_referencia.json",
+     "sha256": "b988fc89e4215ac69c7682217bafbf4e144e275b9897ebf87285f20aea280cec"
     }
    ]
   },

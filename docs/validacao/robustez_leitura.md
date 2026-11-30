@@ -80,6 +80,9 @@ qualquer razão que o use.
 
 ## 5. Propostas para o app
 
+> Atualização de 30/11/2026: a proposta 1 foi implementada na versão 1.10.0 com uma medida
+> própria de nitidez, e não com EFC, CNR ou CJV, que os dados descartaram (`nitidez.md`).
+
 Nada foi alterado no app. São propostas, com os números acima ao lado, à espera da comparação
 com o RC e de decisão sua (`docs/roadmap/pendencias_pedro.md`, DEC-16):
 

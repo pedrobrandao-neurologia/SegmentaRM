@@ -14,6 +14,7 @@ on:
       - 'models/synthseg1/**'
       - 'tools/synthseg_node.mjs'
       - 'lib/iqm.js'
+      - 'lib/nitidez.js'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   pull_request:
@@ -25,6 +26,7 @@ on:
       - 'models/synthseg1/**'
       - 'tools/synthseg_node.mjs'
       - 'lib/iqm.js'
+      - 'lib/nitidez.js'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   workflow_dispatch:

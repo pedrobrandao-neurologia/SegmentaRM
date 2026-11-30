@@ -1,0 +1,52 @@
+{
+ "versao": "1.0.0",
+ "criado": "2026-11-30",
+ "medida": "largura efetiva das bordas da imagem que a rede vê, em mm (lib/nitidez.js 1.0)",
+ "descricao": "Percentis da nitidez nos controles das normas e limiar do aviso de imagem borrada. O limiar é o percentil 99 dos controles; não é limiar clínico.",
+ "protocolo": "docs/validacao/protocolo_nitidez.md",
+ "validacao": "docs/validacao/nitidez.md",
+ "fonte": {
+  "manifesto": "dados/normas/manifesto.json",
+  "n": 1026,
+  "sitios": 35,
+  "semMedida": 0
+ },
+ "controles": {
+  "n": 1026,
+  "p": [
+   1,
+   5,
+   10,
+   25,
+   50,
+   75,
+   90,
+   95,
+   99
+  ],
+  "v": [
+   0.4773,
+   0.4947,
+   0.5054,
+   0.522,
+   0.5806,
+   0.6441,
+   0.7026,
+   0.7466,
+   0.8348
+  ]
+ },
+ "limiarMm": 0.84,
+ "criterio": {
+  "limiarCandidatoMm": 0.84,
+  "cumprido": true,
+  "borrao2mmComAviso": 1.0,
+  "minimoExigido": 0.9,
+  "piorSitio": {
+   "sitio": "dlbs",
+   "n": 201,
+   "comAviso": 0.0
+  },
+  "maximoPorSitio": 0.05
+ }
+}

@@ -153,6 +153,19 @@ export async function testeLayout () {
     await p.evaluate(() => { window.__segrm.segBloco = { usado: 128, pedido: 128 } })
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => !(window.__segrm.alertasQC || []).some(a => a.id === 'bloco_reduzido'), null, { timeout: 30000 }).catch(() => {})
+    // nitidez da imagem: medida pelo worker, situada entre os controles no resumo do QC; aviso de
+    // imagem borrada só acima do limiar do arquivo de referência (se o limiar estiver definido)
+    const nt0 = await p.evaluate(() => ({ n: window.__segrm.nitidez, ref: window.__segrm.nitidezRef, qc: document.getElementById('norm-qc-status').textContent, alerta: (window.__segrm.alertasQC || []).some(a => a.id === 'imagem_borrada') }))
+    R.ok(nt0.n && nt0.n.larguraMm === 0.7 && nt0.n.entrada === 'nativa' && /nitidez: bordas com largura efetiva de 0,70 mm/.test(nt0.qc) && !nt0.alerta, 'nitidez medida e mostrada no resumo do QC, sem aviso numa imagem nítida')
+    R.ok(nt0.ref && nt0.ref.controles && nt0.ref.controles.p.length === nt0.ref.controles.v.length && /mediana/.test(nt0.qc), 'referência da nitidez carregada (percentis nos controles)')
+    await p.evaluate(() => { window.__segrm.nitidez = { ...window.__segrm.nitidez, larguraMm: 2.1, razao: 0.948 } })
+    await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
+    await p.waitForFunction(() => /2,10 mm/.test(document.getElementById('norm-qc-status').textContent), null, { timeout: 30000 }).catch(() => {})
+    const nt1 = await p.evaluate(() => { const a = (window.__segrm.alertasQC || []).find(x => x.id === 'imagem_borrada'); return { msg: a ? a.mensagem : '', limiar: window.__segrm.nitidezRef && window.__segrm.nitidezRef.limiarMm, lista: document.getElementById('qc-alertas') ? document.getElementById('qc-alertas').textContent : '' } })
+    R.ok(nt1.limiar > 0 ? /2,10 mm/.test(nt1.msg) && /aviso acima de/.test(nt1.msg) : nt1.msg === '', nt1.limiar > 0 ? `aviso de imagem borrada com largura de 2,10 mm (limiar ${nt1.limiar} mm)` : 'sem limiar definido: nitidez mostrada sem aviso')
+    await p.evaluate(() => { window.__segrm.nitidez = { ...window.__segrm.nitidez, larguraMm: 0.7, razao: 0.7035 } })
+    await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
+    await p.waitForFunction(() => !(window.__segrm.alertasQC || []).some(a => a.id === 'imagem_borrada'), null, { timeout: 30000 }).catch(() => {})
 
     await p.selectOption('#surf-engine', 'edt')
     await p.click('#run-surf'); await p.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000 })
@@ -205,6 +218,7 @@ export async function testeLayout () {
       R.ok(await p.evaluate(() => window.__segrm.exameAnterior === null && document.getElementById('long-corpo').hidden), 'comparação removida a pedido')
     }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
+    R.ok(json.nitidez && json.nitidez.larguraMm === 0.7 && json.nitidez.comparavel === true && json.nitidez.percentilTxt, 'JSON leva a nitidez da imagem e a posição entre os controles')
     R.ok(json.normativo.globais.some(g => Array.isArray(g.ic90) && g.incerteza) && /ic90/.test(json.normativo.nota_intervalo), 'JSON com intervalo de 90% e componentes da incerteza')
     R.ok(json.reprodutibilidade && json.reprodutibilidade.componentes.some(c => c.nome === 'synthseg1' && /^[0-9a-f]{64}$/.test(c.sha256)), 'JSON com SHA-256 dos pesos usados')
     R.ok(json.aquisicao && json.aquisicao.correcaoDistorcao, 'JSON com parâmetros de aquisição')

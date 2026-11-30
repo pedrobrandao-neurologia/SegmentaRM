@@ -90,6 +90,22 @@ d. **Repetibilidade da medida.** Nos pares do mesmo sujeito e da mesma sessão d
   aviso, nesse caso, descreve a imagem corretamente, mas a causa é o protocolo e não o paciente.
 - Controles de pesquisa: exames clínicos de rotina podem ter outra distribuição.
 
-## 8. Desvios do protocolo
+## 8. Desvios e achados depois dos dados
 
-Nenhum até 30/11/2026, 10:40 UTC.
+Registrados em 30/11/2026, depois da análise (`nitidez.md`). A regra da seção 5 foi aplicada
+como escrita; o limiar não foi ajustado.
+
+1. **Sítios pequenos.** O critério 2 olha só sítios com 20 controles ou mais, e nesses nenhum
+   controle recebe o aviso. Os dados mostraram o que ele não cobria: os 9 controles acima do
+   limiar são de 3 sítios pequenos, e num deles (12 controles) 6 passam do limiar (11 com o
+   limiar calculado sem o sítio). A medida depende do protocolo de aquisição (84% da variância
+   entre sítios). O aviso foi mantido, com isso escrito no texto dele.
+2. **Movimento real.** No MR-ART, nenhum exame recebe o aviso, nem os 198 de nota 3. A largura
+   sobe com o movimento em 84% a 91% das pessoas, mas cerca de 0,02 mm. O aviso deixou de citar
+   movimento entre as causas e passou a dizer que não o detecta.
+3. **Nome do aviso.** "Imagem com bordas largas (resolução efetiva baixa)", e não "imagem
+   borrada": é o que a medida mede.
+4. **Voxel nativo na mensagem.** O aviso mostra o maior lado do voxel nativo do exame, sem
+   julgamento, para quem lê poder separar protocolo de artefato.
+5. **Hora do protocolo.** O protocolo foi gravado no repositório local às 10:39 UTC (relógio da
+   máquina), antes de qualquer medida em controle ou em exame com movimento real.
