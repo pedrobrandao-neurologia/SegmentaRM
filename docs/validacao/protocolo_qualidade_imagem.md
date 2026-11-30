@@ -100,3 +100,9 @@ técnico (`docs/validacao/protocolo_desempenho_tecnico.md`), como análise explo
    duas formas. Valores no exame público de exemplo, depois da correção: EFC 0,368; sinal ÷
    variação 18,1 na substância branca e 6,9 no córtex; CNR 1,97; CJV 0,68. Esses cinco números
    foram olhados para conferir que a conta roda; nenhum outro resultado foi visto.
+2. **Referência gerada** (30/11/2026). O lote das normas v2 terminou com os 1.026 exames e a
+   referência foi gerada como previsto na seção 2 (`qualidade_imagem.md`,
+   `models/normative/iqm_referencia.json`). De 77% a 90% da variância de cada medida está entre
+   sítios. A exibição no app prevista na seção 6 não foi feita; com esse resultado, a posição de
+   um exame entre os controles diria mais sobre o equipamento do que sobre o exame.
+

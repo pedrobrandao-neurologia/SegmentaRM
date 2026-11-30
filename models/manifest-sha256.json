@@ -217,6 +217,16 @@
     }
    ]
   },
+  "iqm_referencia": {
+   "descricao": "Medidas de qualidade da imagem (EFC, sinal ÷ variação, CNR, CJV): percentis nos controles das normas; descritivo, sem limiar e ainda não usado pelo app",
+   "sha256": "af00e79c9e9716d91e400522897d35038c9edba301204bbf6fd7c07c2d6feb1c",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/iqm_referencia.json",
+     "sha256": "0a54db66d9cd41230d5a5f2b6b13009c6aba6f480ca118bab4fbd1f664d7a935"
+    }
+   ]
+  },
   "nitidez": {
    "descricao": "Nitidez da imagem: percentis da largura efetiva das bordas nos controles e limiar do aviso de imagem borrada",
    "sha256": "aa56ce6347998a3a421f8e8a4aa456aabbc5badb07a988cfdabad8b21a5af9c7",
