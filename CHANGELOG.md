@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.11.0] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão: o volume suave continua medido como
+antes (3 maiores posteriores por voxel, "top3"). A versão prepara a troca de método da 2.0.0
+(`docs/roadmap/transicao_v2.md`), para que medidas de métodos diferentes nunca sejam combinadas.
+
+### Adicionado — o método do volume suave é declarado e conferido (WP2, WP4, WP7)
+- O JSON exportado ganha o campo `volume_suave` (`top3` ou `exato`; `null` com volume rígido).
+  Na tabela de coorte, `metodo_volume` passa a distinguir `suave` (top3, como sempre) de
+  `suave-exato`.
+- O worker do SynthSeg mede com o método de `lib/versao.js` e declara qual usou. Normas,
+  recentragem e referência de assimetria e ocupação hipocampal só são usadas quando são do
+  método com que o exame foi medido.
+- **Comparação com exame anterior:** recusa dois exames medidos com métodos de volume suave
+  diferentes e diz o motivo (a diferença entre as duas contas chega a 20% no corno temporal,
+  `docs/validacao/volume_suave_exato.md`). Exportações de versões anteriores, sem o campo, são
+  lidas como top3.
+- **Calibração de sítio:** controles medidos com outro método já ficavam fora; o painel passa a
+  dizer quantos são.
+- O texto do relatório e do JSON sobre o volume principal passa a depender do método.
+
+### Testes
+- `unit/longitudinal`: declaração do método na exportação, leitura de exportação antiga e recusa
+  nos dois sentidos. `unit/estatisticas`: rótulo na linha da coorte. `unit/versao`: rótulos,
+  chave da calibração, worker e referência de assimetria.
+
 ## [1.10.1] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.

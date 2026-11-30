@@ -16,7 +16,7 @@ import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
 import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma } from './lib/normative.js'
-import { VERSION, VOLUME_SUAVE } from './lib/versao.js'
+import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
 import { carregarReferenciaDaNitidez, situarNitidez, textoDaNitidez } from './lib/nitidez.js'
@@ -73,6 +73,7 @@ const state = {
   segConf: null,       // Uint8Array — posterior máxima por voxel (confiança da rede)
   nitidez: null,       // largura efetiva das bordas da imagem que a rede viu (lib/nitidez.js)
   nitidezRef: null,    // models/normative/nitidez_referencia.json: percentis nos controles e limiar do aviso
+  segVolSoftMetodo: null, // 'top3' | 'exato': como o worker mediu o volume suave (worker que não declara = top3)
   segVolSoft: null,    // Float64Array — volume soft por canal do SynthSeg (voxels; soma dos posteriors, como o --vol oficial)
   normasAmostras: null,        // { cc0, ampliada } — arquivos de normas próprias carregados
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
@@ -889,6 +890,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   state.segConf = null
   state.nitidez = null
   state.segVolSoft = null
+  state.segVolSoftMetodo = null
   state.segVolSoftUnit = null
   state.segBloco = null
   state.execucao = null
@@ -1166,7 +1168,7 @@ function runWorker (url, message, pFrom, pTo) {
         // pode apagar a confiança da segmentação que ele está refinando; a limpeza
         // por execução fica no início de runSegmentation.
         if (d.conf) state.segConf = new Uint8Array(d.conf)
-        if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels' }
+        if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels'; state.segVolSoftMetodo = d.volumeSuave || 'top3' }
         if (d.bloco) state.segBloco = { usado: d.bloco, pedido: d.blocoPedido || d.bloco }
         // nitidez da imagem que a rede viu: só o worker do SynthSeg a mede; o passo DKT não a apaga
         if (d.nitidez !== undefined) state.nitidez = d.nitidez
@@ -1372,7 +1374,7 @@ async function applySegmentationResult (labelsPath, colormapPath) {
         const nm = state.labelsMap && state.labelsMap[i]
         if (nm) suave[nm] = state.segVolSoft[i] * vv
       }
-      state.stats = aplicarVolumesSuaves(state.stats, suave)
+      state.stats = aplicarVolumesSuaves(state.stats, suave, state.segVolSoftMetodo || 'top3')
     }
     renderResults()
     await yieldUI()
@@ -2384,7 +2386,9 @@ function atualizarAlertas () {
   if (!state.stats) { state.alertasQC = []; state.hoc = null; state.assimetria = null; renderAlertas(); return }
   const idade = parseFloat($('age').value)
   state.hoc = ocupacaoHipocampal(state.stats)
-  const mesmoMetodo = !!(state.stats.volumeSoft && /SynthSeg/i.test(state.modelUsed || ''))
+  // a referência de assimetria e HOC embarcada é do método do app (lib/assimetria.js confere):
+  // só vale para um exame medido do mesmo jeito
+  const mesmoMetodo = !!(state.stats.volumeSoft && /SynthSeg/i.test(state.modelUsed || '') && (state.stats.volumeSuave || 'top3') === VOLUME_SUAVE)
   // HOC contra controles do mesmo método (quando há referência, idade e a mesma medida)
   for (const lado of Object.keys(state.hoc)) {
     const zh = mesmoMetodo && idade > 0 ? zHoc(state.hoc[lado].hoc, lado, idade) : null
@@ -3013,11 +3017,13 @@ function atualizarRecentragem () {
   const np = state.normasProprias
   // norma e recentragem só valem para o método de volume com que foram medidas: um arquivo de
   // outro método (por exemplo, vindo de um cache antigo) não é usado, e o motivo vai para o log
-  const npMetodoOk = !np || metodoDoVolumeDaNorma(np) === VOLUME_SUAVE
-  const recMetodoOk = !t || metodoDoVolumeDaNorma(t) === VOLUME_SUAVE
+  // `medido` = como o volume deste exame foi medido (o worker declara); sem exame, o método do app
+  const medido = (state.stats && state.stats.volumeSoft && state.stats.volumeSuave) || VOLUME_SUAVE
+  const npMetodoOk = !np || metodoDoVolumeDaNorma(np) === medido
+  const recMetodoOk = !t || metodoDoVolumeDaNorma(t) === medido
   if (origemOk && (!npMetodoOk || !recMetodoOk) && !state.avisouMetodoDaNorma) {
     state.avisouMetodoDaNorma = true
-    log(`${!npMetodoOk ? 'As normas SegmentaRM' : 'A recentragem'} carregada(s) foram medidas com outro método de volume suave (${metodoDoVolumeDaNorma(!npMetodoOk ? np : t)}; o app usa ${VOLUME_SUAVE}) e não são usadas. Recarregue a página para atualizar os arquivos.`, 'err')
+    log(`${!npMetodoOk ? 'As normas SegmentaRM' : 'A recentragem'} carregada(s) foram medidas com outro método de volume suave (${metodoDoVolumeDaNorma(!npMetodoOk ? np : t)}; este exame foi medido com ${medido}) e não são usadas. Recarregue a página para atualizar os arquivos.`, 'err')
   }
   state.normasPropriasAtivas = !!(np && state.normasPropriasPreferidas && origemOk && npMetodoOk)
   state.recentragemAtiva = !!(t && state.recentragemPreferida && origemOk && recMetodoOk && !state.normasPropriasAtivas)
@@ -3084,7 +3090,7 @@ async function carregarNormasProprias () {
 // ---------- calibração do sítio (nível C) ----------
 // método de medida do exame atual (rede + convenção de volume): a calibração é por método
 function metodoAtual () {
-  return metodoDe(state.modelUsed, state.stats && state.stats.volumeSoft ? 'suave' : 'rigido')
+  return metodoDe(state.modelUsed, state.stats && state.stats.volumeSoft ? rotuloDoVolumeSuave(state.stats.volumeSuave || 'top3') : 'rigido')
 }
 
 function controlesDoProtocolo () {
@@ -3096,6 +3102,15 @@ function controlesDoProtocolo () {
   return state.cohort.map(e => e.row).filter(r => +r.controle === 1 && r.protocolo_familia === fam && metodoDe(r.model, r.metodo_volume) === met)
 }
 
+// controles deste protocolo medidos com outro método (outra rede, volume rígido ou outra conta do
+// volume suave): ficam fora da calibração, e o painel diz quantos são
+function controlesDeOutroMetodo () {
+  const fam = state.protocolo && state.protocolo.familia
+  if (!fam) return 0
+  const met = metodoAtual()
+  return state.cohort.map(e => e.row).filter(r => +r.controle === 1 && r.protocolo_familia === fam && metodoDe(r.model, r.metodo_volume) !== met).length
+}
+
 // escolhe a calibração deste protocolo (no mesmo modo — com ou sem recentragem) e atualiza o painel
 function atualizarCalibracao () {
   const fam = state.protocolo && state.protocolo.familia
@@ -3103,12 +3118,14 @@ function atualizarCalibracao () {
   const el = $('calib-status')
   if (!el) return
   const n = controlesDoProtocolo().length
+  const outros = controlesDeOutroMetodo()
   $('calib-calcular').disabled = !fam || n < N_MIN_DESLOCAMENTO
   $('calib-exportar').disabled = !Object.keys(lerCalibracoes()).length
   if (!fam) { el.textContent = 'Sem exame carregado.'; return }
   const c = state.calibracao
   el.textContent = `Protocolo deste exame: ${state.protocolo.familiaTxt} (família ${fam}). Controles deste protocolo e método na coorte: ${n}` +
     (n < N_MIN_DESLOCAMENTO ? ` (mínimo ${N_MIN_DESLOCAMENTO}).` : '.') +
+    (outros ? ` Outros ${outros} controle(s) deste protocolo foram medidos com outro método (rede ou conta do volume) e não entram na calibração.` : '') +
     (c ? ` Calibração ativa: n = ${c.n} (${c.n >= N_MIN_ESCALA ? 'deslocamento + escala' : 'só deslocamento'}), criada em ${c.criada}.` + resumoControles(c)
       : calibracaoDesatualizada(fam, state.recentragemAtiva ? state.recentragem : null, metodoAtual(), state.normasPropriasAtivas ? state.normasProprias : null) ? ` A calibração guardada foi feita com outra versão ${state.normasPropriasAtivas ? 'das normas SegmentaRM' : 'da recentragem pelo método'} — recalcule-a com os controles.`
         : ' Sem calibração: os z deste exame saem com o selo "não calibrado para este sítio".') +

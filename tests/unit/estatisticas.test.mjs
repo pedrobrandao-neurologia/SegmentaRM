@@ -48,6 +48,14 @@ test('volume suave vira o principal; rígido fica como auditoria; córtex redist
   assert.match(csv.split('\r\n')[0], /volume_rigido_mm3,metodo_volume,dif_suave_rigido_pct/)
   const j = JSON.parse(statsToJSON(s2, { subject: 't' }))
   assert.match(j.metodo_volume, /PRINCIPAL = volume suave/)
+  assert.equal(j.volume_suave, 'top3')
+  // a linha da coorte guarda o rótulo do método: top3 = 'suave' (como sempre); exato = 'suave-exato'
+  assert.equal(statsToWideRow(s2, { subject: 't' }).row.metodo_volume, 'suave')
+  const s3 = aplicarVolumesSuaves(st, { 'Left-Hippocampus': 950, 'Right-Hippocampus': 980 }, 'exato')
+  assert.equal(s3.volumeSuave, 'exato')
+  assert.equal(statsToWideRow(s3, { subject: 't' }).row.metodo_volume, 'suave-exato')
+  assert.equal(JSON.parse(statsToJSON(s3, { subject: 't' })).volume_suave, 'exato')
+  assert.equal(statsToWideRow(st, { subject: 't' }).row.metodo_volume, 'rigido')
 })
 
 test('rede sem posteriores: tudo continua rígido', () => {

@@ -51,7 +51,17 @@ test('método do volume suave: o app e os arquivos de norma embarcados declaram 
   }
   // o app confere o método antes de usar a norma
   const app = fs.readFileSync(new URL('../../app.js', import.meta.url), 'utf8')
-  assert.ok(/metodoDoVolumeDaNorma\(np\) === VOLUME_SUAVE/.test(app) && /metodoDoVolumeDaNorma\(t\) === VOLUME_SUAVE/.test(app))
+  assert.ok(/metodoDoVolumeDaNorma\(np\) === medido/.test(app) && /metodoDoVolumeDaNorma\(t\) === medido/.test(app))
+  assert.ok(/state\.stats\.volumeSuave\) \|\| VOLUME_SUAVE/.test(app), 'o método medido vem do exame; sem exame, do app')
+  // rótulo nas coortes e na chave da calibração: o top3 mantém 'suave' (coortes já guardadas); o exato é outro
+  const { rotuloDoVolumeSuave, textoDoVolumeSuave } = await import('../../lib/versao.js')
+  const { metodoDe } = await import('../../lib/calibracao.js')
+  assert.equal(rotuloDoVolumeSuave('top3'), 'suave'); assert.equal(rotuloDoVolumeSuave('exato'), 'suave-exato')
+  assert.notEqual(metodoDe('SynthSeg 1.0', rotuloDoVolumeSuave('top3')), metodoDe('SynthSeg 1.0', rotuloDoVolumeSuave('exato')))
+  assert.match(textoDoVolumeSuave('top3'), /3 maiores posteriores/); assert.match(textoDoVolumeSuave('exato'), /classes candidatas/)
+  // o worker mede com o método do app e declara qual foi
+  const worker = fs.readFileSync(new URL('../../workers/synthseg.worker.js', import.meta.url), 'utf8')
+  assert.ok(/volume: VOLUME_SUAVE/.test(worker) && /volumeSuave: VOLUME_SUAVE/.test(worker))
   // a referência de assimetria e HOC de outro método não é carregada
   const { carregarAssimetria } = await import('../../lib/assimetria.js')
   const ref = JSON.parse(fs.readFileSync(new URL('../../models/normative/referencia_mesmo_metodo.json', import.meta.url), 'utf8'))
