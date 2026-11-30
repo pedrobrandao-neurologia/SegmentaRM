@@ -36,6 +36,8 @@ Nenhum volume, z, percentil ou limiar muda nesta versão.
   verificações com uma série DICOM sintética no app real).
 
 
+## [1.12.3] — 2026-11-30
+
 Nenhum volume, z, percentil ou limiar muda nesta versão.
 
 ### Alterado — os textos sobre a origem do erro de medida acompanham o arquivo
