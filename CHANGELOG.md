@@ -4,6 +4,20 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.12.2] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão. O manifesto de hashes ganha um arquivo
+de referência que o app ainda não usa.
+
+### Medido — lote das normas v2 completo e referência das medidas de qualidade da imagem
+- Os 1.026 exames das normas foram medidos de novo com os dois volumes suaves e as medidas de
+  qualidade da imagem (`dados/normas_v2/`). O volume em uso e o VIC saíram idênticos, em todos os
+  dígitos, aos do lote original nos 1.026 exames.
+- Medidas de qualidade da imagem nos controles (`docs/validacao/qualidade_imagem.md`,
+  `models/normative/iqm_referencia.json`): de 77% a 90% da variância de cada uma das cinco está
+  entre sítios. Elas descrevem o equipamento e o protocolo mais que o exame. Nada disso aparece
+  no app; o arquivo tem SHA-256 no manifesto.
+
 ## [1.12.1] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.
