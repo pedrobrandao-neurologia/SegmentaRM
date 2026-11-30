@@ -71,4 +71,18 @@ fica a que tiver menor fração da variância entre sítios nos controles.
 
 ## 7. Desvios do protocolo
 
-Nenhum até a gravação deste arquivo.
+Nenhum desvio na escolha da medida, no limiar ou no teste. Registro do que aconteceu (30/11/2026):
+
+1. O script da análise (`tools/movimento_analise.py`) foi gravado no repositório antes de as
+   medidas ficarem completas, conferido só com números aleatórios.
+2. Dois exames do MR-ART falharam no download na primeira passada e foram medidos numa segunda,
+   antes da análise. Os 436 exames com nota e os 1.026 controles entraram.
+3. A análise rodou uma vez. Resultado: **negativo** (`movimento.md`). A medida escolhida na
+   derivação foi o sinal no ar ÷ tecido (área sob a curva de 0,94; 0,90 na metade de teste). O
+   limiar dos controles ficou em 0,103, sete vezes a mediana dos exames de nota 3 (0,015):
+   nenhum dos 100 exames de nota 3 da metade de teste recebeu o aviso (critério 1 não cumprido),
+   e num sítio de controles 67 de 79 exames passam do limiar calculado sem ele (critério 3 não
+   cumprido). 99% da variância da medida nos controles está entre sítios. Nada entra no app.
+4. Depois do teste, uma análise exploratória não prevista aqui comparou a medida com uma
+   referência do próprio equipamento, só no MR-ART (`movimento_extra.md`). Ela não sustenta
+   aviso no app.

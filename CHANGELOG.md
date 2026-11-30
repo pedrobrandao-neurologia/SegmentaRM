@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.10.1] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão.
+
+### Corrigido — referência de assimetria e ocupação hipocampal confere o método de volume
+- `lib/assimetria.js` deixa de carregar uma referência medida com outro método de volume suave
+  (campo `volumeSuave` do arquivo; ausente = top3). As normas e a recentragem já eram conferidas
+  desde a 1.8.1. Com os arquivos embarcados, todos do método do motor, nada muda na tela.
+
+### Validação — medida de movimento: resultado negativo (WP5)
+- Protocolo escrito antes de qualquer cálculo (`docs/validacao/protocolo_movimento.md`): cinco
+  medidas candidatas sem segmentação, escolha na metade de derivação do MR-ART (74 pessoas),
+  limiar no percentil 99 dos controles das normas, um teste só na metade de teste (74 pessoas).
+- Resultado (`docs/validacao/movimento.md`): a medida escolhida, sinal no ar ÷ tecido, separa
+  nota 3 de nota 1 dentro do MR-ART (área sob a curva ROC de 0,90 na metade de teste), mas 99%
+  da variância dela nos controles está entre sítios. Com o limiar dos controles, 0 de 100 exames
+  de nota 3 recebem o aviso, e num sítio 67 de 79 controles o receberiam. Dois dos três
+  critérios não foram cumpridos. **Nenhum aviso de movimento entra no app.**
+- Em 269 dos 1.007 controles a medida não pôde ser calculada (sem ar bastante na imagem).
+- Análise exploratória, feita depois do teste e marcada como tal
+  (`docs/validacao/movimento_extra.md`): com limiar tirado de 58 aquisições padrão do próprio
+  equipamento, 77 de 100 exames de nota 3 e 5 de 64 de nota 1 passam do limiar (percentil 99).
+  É um só equipamento e a metade de teste já tinha sido vista; não sustenta aviso.
+- Ferramentas: `tools/movimento_medidas.mjs`, `tools/movimento_analise.py`,
+  `tools/movimento_extra.py`. Medidas por exame (só números) em `dados/movimento/`.
+
 ## [1.10.0] — 2026-11-30
 
 Nenhum volume, z ou percentil muda nesta versão. Há um aviso de QC novo, com limiar novo.
