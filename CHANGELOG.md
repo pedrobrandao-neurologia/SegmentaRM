@@ -30,6 +30,23 @@ os traz. Eles entram com as normas da 2.0.0 (`docs/roadmap/transicao_v2.md`, ite
 - `unit/normas_proprias`: as duas regras, o caso sem variância entre sítios, o mínimo de
   controles, o erro no IC e a conta dos componentes.
 
+### Ferramentas — preparo do reajuste para o volume exato (sem mudança no app)
+- `tools/recentragem_lote.mjs`: refaz a recentragem pelo método a partir dos registros de um lote,
+  com `--volume top3|exato`. Conferência: com o volume em uso, nos registros versionados em
+  `dados/normas`, os coeficientes a, c, d e e das 19 estruturas saem idênticos aos do arquivo
+  embarcado (teste `unit/recentragem_lote`). O DP do resíduo e o erro-padrão dos coeficientes
+  dependem da ordem dos sujeitos, que não ficou registrada no arquivo em uso: diferem em até
+  0,016 e 6,3%.
+- Os 201 controles do DLBS já foram medidos de novo no lote das normas v2. Com o volume exato,
+  o desvio aos 60 anos muda de +0,04 z (córtex, substância branca) a +0,28 z (hipocampo
+  esquerdo) em relação ao arquivo em uso. O arquivo novo só entra na 2.0.0.
+- `tools/referencia_multissitio.R` aceita o método do volume e grava `volumeSuave` no arquivo.
+  Conferência: com o volume em uso, o arquivo gerado é idêntico ao embarcado (amostra ampliada),
+  fora a data.
+- Tempo e memória do motor em Node no exame de exemplo, um processo por método, com outros
+  processos pesados em paralelo (os tempos servem só de comparação): 239 s e pico de 2,6 GB com
+  o volume em uso; 233 s e pico de 4,2 GB com o exato. No navegador: não medido.
+
 ## [1.11.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão: o volume suave continua medido como
