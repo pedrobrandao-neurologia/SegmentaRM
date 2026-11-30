@@ -4,6 +4,29 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.12.3] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão.
+
+### Alterado — os textos sobre a origem do erro de medida acompanham o arquivo
+- A tela, o relatório e a exportação em JSON diziam, em texto fixo, que o erro de medida vem da
+  literatura. Agora a frase sai do arquivo `models/normative/erro_medida.json`: com o erro da
+  literatura (como hoje), dizem isso; com o erro medido no teste-reteste do app, que entra na
+  2.0.0, dizem que foi medido pelo projeto. Um teste confere que a frase fixa da tela é a do
+  arquivo embarcado.
+- No relatório e no JSON com as normas SegmentaRM, a linha do intervalo de 90% do z passa a
+  dizer de onde vem o erro de medida ("da literatura do SynthSeg"). Antes não dizia.
+- A proveniência das normas ganha o campo `erroMedida` (versão do arquivo, se foi medido pelo
+  projeto e com que volume suave).
+
+### Ferramentas
+- `tools/reteste_relatorio.mjs`: a comparação com o erro da literatura lê uma cópia guardada
+  (`dados/reteste/erro_medida_literatura.json`, idêntica ao arquivo em uso), para continuar
+  possível depois que o arquivo do app trouxer o erro medido.
+- `tools/gerar_claims.mjs`: com o arquivo de erro medido, a seção de desempenho técnico de cada
+  claim mostra o wCV, o intervalo e o número de pessoas e exames. Com o arquivo atual, os
+  documentos de claims saem iguais.
+
 ## [1.12.2] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão. O manifesto de hashes ganha um arquivo

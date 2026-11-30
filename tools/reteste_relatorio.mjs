@@ -25,7 +25,11 @@ function csv (nome) {
 const rep = csv('repetibilidade.csv'); const comb = csv('combinado.csv'); const vies = csv('vies_scanner.csv')
 const qc = csv('qc_auc.csv'); const corte = csv('qc_corte.csv'); const mov = csv('movimento.csv')
 const resumo = JSON.parse(fs.readFileSync(path.join(DIR, 'resumo.json'), 'utf8'))
-const erro = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/erro_medida.json'), 'utf8'))
+// erro tomado da literatura (versão 1.0 do arquivo do app), guardado para a comparação continuar
+// possível depois que o arquivo do app passar a trazer o erro medido aqui
+const erro = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados/reteste/erro_medida_literatura.json'), 'utf8'))
+const emUso = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/erro_medida.json'), 'utf8'))
+const LITERATURA_EM_USO = !(emUso.fontes && emUso.fontes.medido)
 const manifesto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados/reteste/manifesto.json'), 'utf8'))
 
 const n = (x, d = 2) => x == null || !isFinite(+x) ? '—' : (+x).toFixed(d).replace('.', ',').replace('-', '−')
@@ -120,10 +124,10 @@ if (vies.length) {
 
 // ---------- combinação e comparação com o erro emprestado ----------
 if (comb.length) {
-  w(); w('## 5. Combinação entre bases e comparação com o erro hoje usado no IC do z'); w()
-  w('Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). A coluna "em uso" é o valor de `models/normative/erro_medida.json`, tomado da literatura; estruturas cujo erro em uso está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.')
+  w(); w('## 5. Combinação entre bases e comparação com o erro da literatura'); w()
+  w('Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). As colunas "literatura" trazem o erro tomado da literatura (`dados/reteste/erro_medida_literatura.json`, versão 1.0 de `models/normative/erro_medida.json`), ' + (LITERATURA_EM_USO ? 'que é o que o app usa hoje no intervalo do z e na MDC95' : 'que o app usou no intervalo do z e na MDC95 até a versão 1.12; o arquivo em uso traz o erro medido aqui') + '. Estruturas cujo erro da literatura está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.')
   w()
-  w('| Medida | Mesma sessão, wCV % | Mesmo scanner, outro dia, wCV % | Entre scanners, wCV % | Em uso: mesmo scanner | Em uso: entre scanners |')
+  w('| Medida | Mesma sessão, wCV % | Mesmo scanner, outro dia, wCV % | Entre scanners, wCV % | Literatura: mesmo scanner | Literatura: entre scanners |')
   w('|---|---|---|---|---|---|')
   const medidas = [...new Set(comb.filter(r => r.wcv_pct != null).map(r => r.medida))]
   for (const m of medidas) {
