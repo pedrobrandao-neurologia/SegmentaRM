@@ -1,6 +1,6 @@
 # SegmentaRM: guia rápido para quem usa
 
-Escrito para a versão 1.9.0 (29/11/2026). Este guia resume o uso; os detalhes de método estão no
+Escrito para a versão 1.10.0 (30/11/2026). Este guia resume o uso; os detalhes de método estão no
 `README.md` e em `docs/validacao/`.
 
 **Antes de tudo:** o SegmentaRM é de uso em pesquisa e ensino. Não é dispositivo médico, não tem
@@ -73,8 +73,15 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 
 - **z muito extremo (|z| de 4 ou mais):** antes de qualquer leitura, confira a segmentação.
 - **Contorno errado na inspeção:** registre a inspeção como reprovada ou com ressalvas.
-- **Exame com movimento, cortes espessos ou outro contraste que não T1:** o resultado é menos
-  confiável; o efeito de cada degradação está sendo medido (`docs/validacao/protocolo_robustez.md`).
+- **Aviso "Imagem com bordas largas":** a imagem tem resolução efetiva baixa (borrão, filtro de
+  reconstrução, cortes espessos ou voxel nativo maior que 1 mm). No teste de robustez, imagem
+  borrada deu córtex menor e corno temporal maior, um padrão parecido com atrofia. Confira a
+  imagem antes de ler os números. Se todos os exames do seu serviço recebem o aviso, ele está
+  descrevendo o protocolo.
+- **Exame com movimento:** o app **não** detecta artefato de movimento. Olhe a imagem. O efeito
+  do movimento real nos volumes ainda está sendo medido.
+- **Cortes espessos ou outro contraste que não T1:** o resultado é menos confiável; cortes de 3
+  e 5 mm mudaram os volumes de 1% a 10% conforme a estrutura (`docs/validacao/robustez_leitura.md`).
 - **Erro do app:** o botão "Log de erros" exporta o registro técnico, sem imagens.
 
 ## 7. O que ainda não foi medido

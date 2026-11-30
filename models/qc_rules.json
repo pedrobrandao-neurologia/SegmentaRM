@@ -1,5 +1,5 @@
 {
-  "versao": "1.0.2",
+  "versao": "1.1.0",
   "descricao": "Regras declarativas de QC do SegmentaRM. Os limiares ficam aqui (editáveis); a lógica de cada tipo está em lib/qcrules.js. status 'provisório' = limiar escolhido por raciocínio anatômico/estatístico e ainda não calibrado em teste-reteste ou em controles do sítio.",
   "regras": [
     {
@@ -121,6 +121,20 @@
       "capturas": [],
       "status": "validado",
       "fonte": "domínio da recentragem (tools/lote_synthseg_node.mjs: entrada nativa, bloco 128³, espelhamento)"
+    },
+    {
+      "id": "imagem_borrada",
+      "tipo": "imagem_borrada",
+      "severidade": "atencao",
+      "titulo": "Imagem com bordas largas (resolução efetiva baixa)",
+      "params": {},
+      "mensagem": "Largura efetiva das bordas de {largura} mm (controles: mediana {mediana} mm; aviso acima de {limiar} mm).{voxel}{suavizacao}",
+      "recomendacao": "Confira a imagem. Filtro de reconstrução, interpolação, cortes espessos ou resolução nativa pior que 1 mm alargam as bordas; no teste de robustez, imagem borrada mudou os volumes (córtex para menos, corno temporal para mais). Se o protocolo do serviço tem bordas largas, o aviso aparece em todos os exames. O aviso não detecta artefato de movimento.",
+      "capturas": [
+        "cerebro"
+      ],
+      "status": "provisório",
+      "fonte": "docs/validacao/nitidez.md: limiar no percentil 99 dos 1.026 controles das normas (models/normative/nitidez_referencia.json); 24 de 24 exames com borrão de 1 e de 2 mm acima do limiar; 0 de 198 exames com movimento real de nota 3"
     },
     {
       "id": "confianca_baixa",

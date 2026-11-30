@@ -4,9 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [Não lançado]
+## [1.10.0] — 2026-11-30
 
-Ferramentas e documentos; nada muda no app.
+Nenhum volume, z ou percentil muda nesta versão. Há um aviso de QC novo, com limiar novo.
+
+### Adicionado — nitidez da imagem e aviso de bordas largas (WP5, DEC-16)
+- O app mede a **largura efetiva das bordas** da imagem que a rede vê, em mm (`lib/nitidez.js`),
+  e a mostra no resumo do QC, no PDF e nas exportações, com a posição entre os 1.026 controles
+  das normas (mediana 0,58 mm). Não usa a segmentação e não guarda nada.
+- **Aviso de QC novo**, "Imagem com bordas largas (resolução efetiva baixa)", quando a largura
+  passa de **0,84 mm** (percentil 99 dos controles). Avisa e não bloqueia, como os demais avisos
+  automáticos. Limiar em `models/normative/nitidez_referencia.json` (SHA-256 no manifesto);
+  regra em `models/qc_rules.json` 1.1.0.
+- Protocolo escrito antes dos dados (`docs/validacao/protocolo_nitidez.md`); resultado em
+  `docs/validacao/nitidez.md`. O critério foi cumprido: 24 de 24 exames com borrão de 2 mm (e de
+  1 mm) recebem o aviso; nenhum controle o recebe nos 17 sítios com 20 controles ou mais.
+- **O que o aviso não faz**, medido: não detecta movimento real (0 de 198 exames do MR-ART com
+  nota "ruim" de neurorradiologista); pega só parte dos cortes espessos (10 de 24 com 3 mm, 18
+  de 24 com 5 mm); depende do protocolo (84% da variância entre sítios; num sítio de 12
+  controles, 6 passam do limiar).
+- A proposta original, de usar EFC, CNR ou CJV, foi descartada com dados: essas medidas
+  descrevem o contraste do equipamento, e um exame com borrão de 2 mm fica dentro da faixa
+  normal delas.
+- Só com a imagem original na entrada da rede: com extração cerebral ou SynthSR, a medida
+  aparece sem comparação e sem aviso.
+
+### Ferramentas e documentos
 
 ### Medido — teste de robustez (WP2, A11)
 - 24 exames públicos × 10 condições (original, ruído, borrão, corte espesso, viés linear): 240

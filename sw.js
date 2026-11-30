@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-1.9.2'
+const CACHE = 'segmentarm-1.10.0'
 const SHELL = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const SHELL = [
   './app.js',
   './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
-  './lib/versao.js', './lib/sha256.js', './lib/execucao.js', './lib/bids.js', './lib/claims.js', './lib/inspecao.js', './lib/paineis.js', './lib/longitudinal.js', './lib/labels.js', './lib/quality.js', './lib/stats.js', './lib/nifti-writer.js',
+  './lib/versao.js', './lib/sha256.js', './lib/execucao.js', './lib/bids.js', './lib/claims.js', './lib/inspecao.js', './lib/nitidez.js', './lib/paineis.js', './lib/longitudinal.js', './lib/labels.js', './lib/quality.js', './lib/stats.js', './lib/nifti-writer.js',
   './lib/sav.js', './lib/pdf.js', './lib/zip.js', './lib/report.js',
   './workers/preprocess.worker.js', './workers/synthseg.worker.js',
   './workers/mask.worker.js', './workers/fastsurfer.worker.js',

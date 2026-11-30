@@ -313,6 +313,9 @@ status (provisória/validada):
 - idade na borda da norma;
 - recentragem ajustada em outro equipamento (fabricante ou campo diferente do DLBS);
 - índice de confiança baixo;
+- imagem com bordas largas: a largura efetiva das bordas da imagem que a rede vê (`lib/nitidez.js`)
+  passa do percentil 99 dos controles das normas (0,84 mm). Pega perda de resolução (24 de 24
+  exames com borrão de 1 e de 2 mm); **não detecta movimento real** (`docs/validacao/nitidez.md`);
 - VIC com aviso;
 - assimetria extrema (z do IA).
 
@@ -792,6 +795,7 @@ lib/surfaces.js                        EDT, surface nets, Taubin, áreas, MZ3
 lib/normative.js                       percentil/z, proveniência, IC 90%, recentragem, multiplicidade
 lib/calibracao.js · lib/protocolo.js   calibração do sítio (nível C) e família do protocolo (DICOM)
 lib/qcrules.js · models/qc_rules.json  alertas de QC declarativos e alvos de captura
+lib/nitidez.js                         nitidez da imagem (largura efetiva das bordas) e aviso de bordas largas
 lib/assimetria.js                      z da assimetria e da HOC contra controles do mesmo método
 lib/inspecao.js                        inspeção visual: cortes padronizados, registro, gate do z e kappa
 lib/paineis.js                         painéis por contexto clínico (reúne medidas; sem limiar)
