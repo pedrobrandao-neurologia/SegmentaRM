@@ -4,6 +4,32 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [1.12.0] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão: a regra nova da calibração de sítio só
+vale quando o arquivo de normas traz os componentes de variância do z, e nenhuma norma embarcada
+os traz. Eles entram com as normas da 2.0.0 (`docs/roadmap/transicao_v2.md`, item 6; DEC-13).
+
+### Adicionado — calibração de sítio com média encolhida, pronta e inativa (WP4, B4)
+- Quando a norma traz, por medida, a variância do z entre sítios (tau2) e dentro do sítio
+  (sigma2), o z calibrado passa a ser `z − w·média dos controles`, com
+  `w = tau2 / (tau2 + sigma2/n)`, **sem correção de escala**. O erro do efeito do sítio entra no
+  IC 90%. Sem esses campos, vale a regra de sempre.
+- Base: simulação com sítios deixados de fora (`docs/validacao/calibracao_simulacao.md`). Com 10
+  controles a média simples não melhora o z (viés 0,28 contra 0,31 sem calibrar) e a encolhida
+  melhora (0,21); a correção de escala com 30 controles aumenta a fração de |z| > 1,96 (6,3%
+  contra 5,5%).
+- `tools/normas_variancia_z.mjs` calcula os dois componentes da validação com sítio deixado de
+  fora (a mesma conta da simulação) e os grava no arquivo de normas. Conferido com a validação
+  das normas atuais, com saída fora do repositório: 26 medidas, peso com 10 controles de 0,00
+  (ventrículo lateral) a 0,82 (tálamo esquerdo).
+- O painel da calibração, os avisos e a proveniência do relatório dizem qual regra foi usada.
+- O mínimo de 10 controles não mudou (a simulação testou de 5 a 50).
+
+### Testes
+- `unit/normas_proprias`: as duas regras, o caso sem variância entre sítios, o mínimo de
+  controles, o erro no IC e a conta dos componentes.
+
 ## [1.11.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão: o volume suave continua medido como
