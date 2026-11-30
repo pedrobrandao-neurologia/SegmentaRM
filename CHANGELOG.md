@@ -8,6 +8,23 @@ e é registrada em `docs/validacao/`.
 
 Ferramentas e documentos; nada muda no app.
 
+### Medido — teste de robustez (WP2, A11)
+- 24 exames públicos × 10 condições (original, ruído, borrão, corte espesso, viés linear): 240
+  medidas, nenhuma falha. Relatórios gerados por script em `docs/validacao/`: `robustez.md`
+  (volume em uso), `robustez_exato.md`, `robustez_extra.md` e `qualidade_imagem_resposta.md`;
+  leitura em `robustez_leitura.md`.
+- Viés linear de 20% e 40%: nenhum volume de estrutura mudou mais de 0,7%.
+- Borrão de 2 mm: córtex −11,5%, corno temporal +33% e +38%; o cérebro total mudou mais de 5% em
+  20 de 24 exames, com o nível de qualidade da entrada em A em todos e o alerta do índice de
+  confiança em 1. Nada no app acusa essa degradação hoje.
+- Cortes de 3 e 5 mm: de −1% a −10% conforme a estrutura; o nível da entrada cai para C e D.
+- Ruído de 12%: resultado instável (cérebro total mudou mais de 5% em 4 de 24 exames).
+- Volume intracraniano: estável em 21 de 24 exames; 12 de 216 medidas com salto acima de 10%,
+  todas com o aviso do próprio VIC.
+- EFC, CNR e CJV se movem no sentido esperado com ruído, borrão e corte espesso.
+- Não feito: comparação com o erro de medida entre exames repetidos (o teste-reteste não
+  terminou). Nada muda no app; a proposta de aviso de borrão está em DEC-16, sem limiar.
+
 ### Corrigido — motor dos lotes (falha em todos os exames)
 - Com `--ambos`, o motor em Node terminava todo exame em erro (`labels.indexOf is not a function`):
   a conta das medidas de qualidade da imagem supunha uma lista de nomes de canais, e
