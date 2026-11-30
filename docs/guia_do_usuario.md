@@ -23,8 +23,14 @@ clínica avaliada: todas aparecem como **experimentais**.
 6. **Leia os resultados** (seção 2).
 7. **Opcional:** escolha um contexto no "Painel por contexto clínico"; abra o JSON de um exame
    anterior na "Comparação com exame anterior".
-8. **Exporte**: PDF, CSV, JSON, TSV, SPSS, pacote BIDS. Guarde o JSON se pretender comparar com
-   um exame futuro.
+8. **Exporte**: PDF, CSV, JSON, TSV, SPSS, pacote BIDS e, com entrada DICOM, DICOM SEG + SR.
+   Guarde o JSON se pretender comparar com um exame futuro.
+
+O **DICOM SEG + SR** é um `.zip` com dois arquivos: a segmentação (SEG) e os volumes por
+estrutura (SR). Diferem das outras exportações em três pontos: levam o nome e o ID do paciente
+que vieram no exame; trazem só volumes, sem z nem percentis; e não foram conferidos em
+visualizador ou PACS. O SR sai marcado como preliminar e não verificado. Se a inspeção visual
+reprovou a segmentação, o app não gera esses arquivos.
 
 ## 2. Como ler os números
 
@@ -90,4 +96,4 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 ## 7. O que ainda não foi medido
 
 Repetibilidade com este app, acurácia contra traçado manual e validade clínica em qualquer
-doença. O andamento está em `docs/roadmap/01_plano.md` (seção 7).
+doença. A exibição do DICOM SEG e do SR em visualizador ou PACS também não foi conferida. O andamento está em `docs/roadmap/01_plano.md` (seção 7).

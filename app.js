@@ -22,7 +22,9 @@ import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razao
 import { carregarReferenciaDaNitidez, situarNitidez, textoDaNitidez } from './lib/nitidez.js'
 import { carregarPaineis, definicaoDoPainel, montarPainel } from './lib/paineis.js'
 import { lerExame, compararExames, intervaloPelasIdades } from './lib/longitudinal.js'
-import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao } from './lib/dicom-scan.js'
+import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao, origemDicom } from './lib/dicom-scan.js'
+import { montarSeg } from './lib/dicom-seg.js'
+import { montarSr } from './lib/dicom-sr.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
 import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc } from './lib/assimetria.js'
@@ -56,6 +58,7 @@ const state = {
   rawVol: null,        // NVImage carregado (antes do pipeline)
   conformed: null,     // NVImage 256³ após conformação
   seg: null,           // Uint8Array 256³
+  origemDicom: null,   // identificação do exame DICOM de origem: só para as exportações DICOM SEG/SR
   labelsMap: null,
   colormap: null,
   stats: null,
@@ -772,7 +775,7 @@ async function handleDicomInput (allFiles) {
         try {
           const { file, sidecar } = await directSeriesToNifti(g, (k, n) =>
             progress(0.15 + 0.75 * ((i + k / n) / plan.selected.length)))
-          entries.push({ file, sidecar })
+          entries.push({ file, sidecar, origem: origemDicom(g) })
           done = true
         } catch (err) {
           // leitura direta cobre só o caso simples; o dcm2niix é o caminho geral
@@ -784,7 +787,7 @@ async function handleDicomInput (allFiles) {
         const conv = await convertDicom(g.files)
         // o sidecar do dcm2niix (anonimizado) não traz a idade na data do exame nem o sexo:
         // completa com a leitura de cabeçalho da própria série (sem datas)
-        entries.push({ ...conv, sidecar: { ...(g.sidecar || {}), ...(conv.sidecar || {}) } })
+        entries.push({ ...conv, sidecar: { ...(g.sidecar || {}), ...(conv.sidecar || {}) }, origem: origemDicom(g) })
       }
     } catch (err) {
       log(`Série "${g.desc}" falhou: ${err.message} — seguindo para a próxima.`, 'err')
@@ -807,10 +810,10 @@ async function handleDicomInput (allFiles) {
   sel.value = String(best)
   sel.onchange = async () => {
     const en = entries[+sel.value]
-    try { await loadVolumeFile(en.file, en.sidecar, `DICOM → ${en.file.name}`) } catch (err) { log('Erro ao abrir a série: ' + err.message, 'err'); progress(0) }
+    try { await loadVolumeFile(en.file, en.sidecar, `DICOM → ${en.file.name}`, en.origem) } catch (err) { log('Erro ao abrir a série: ' + err.message, 'err'); progress(0) }
   }
   const en = entries[best]
-  await loadVolumeFile(en.file, en.sidecar, `DICOM → ${en.file.name}`)
+  await loadVolumeFile(en.file, en.sidecar, `DICOM → ${en.file.name}`, en.origem)
 }
 
 async function convertDicom (files) {
@@ -921,7 +924,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   syncButtons()
 }
 
-async function loadVolumeFile (file, sidecar, desc) {
+async function loadVolumeFile (file, sidecar, desc, origem = null) {
   if (refuseWhileBusy()) return
   progress(0.15)
   const vol = await NVImage.loadFromFile({ file, name: file.name })
@@ -939,6 +942,8 @@ async function loadVolumeFile (file, sidecar, desc) {
   state.rawVol = vol
   await clearSegmentationState({ withConformed: true })
   state.sidecar = sidecar || null
+  // identificação do exame DICOM (paciente, estudo, UIDs): só as exportações DICOM SEG/SR a usam
+  state.origemDicom = origem || null
   if (state.sidecar && !state.sidecar.CorrecaoDistorcao) state.sidecar.CorrecaoDistorcao = correcaoDistorcao(state.sidecar)
   state.inputDesc = desc
   preencherIdadeSexo(state.sidecar)
@@ -1331,6 +1336,7 @@ function updateIntermediateExports () {
   if (q('qc-csv')) q('qc-csv').disabled = !state.qc
   if (q('nii-conf')) q('nii-conf').disabled = !state.conformed
   if (q('nii-confmap')) q('nii-confmap').disabled = !state.segConf
+  if (q('dicom')) q('dicom').disabled = !(state.origemDicom && state.seg && state.stats)
 }
 
 // JSON do app (rótulos/colormaps): um 404 ou página de erro vira mensagem clara,
@@ -2807,6 +2813,21 @@ async function makeExports () {
       const imagens = alvos.length ? await capturarCortes(alvos) : []
       return buildReport({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
     },
+    // DICOM SEG + SR: gerados juntos, porque o SR cita o SEG pelo UID
+    dicom: () => {
+      const rotulos = state.labelsMap
+      const s = montarSeg({
+        seg: state.seg, dims: dimsOf(state.conformed), affine: affineOf(state.conformed), rotulos,
+        nomesPt: Object.fromEntries(state.stats.rows.map(r => [r.index, r.ptName])), cores: state.colormap,
+        origem: state.origemDicom, versao: VERSION, modelo: meta.model
+      })
+      const r = montarSr({
+        origem: state.origemDicom, seg: s, versao: VERSION, modelo: meta.model,
+        medidas: state.stats.rows.map(x => ({ indice: x.index, rigidoMm3: x.volHardMm3 != null ? x.volHardMm3 : x.volMm3, principalMm3: x.volMm3, metodo: x.metodoVolume || 'rigido' })),
+        volumeSuave: state.stats.volumeSuave || 'top3', volumeDoVoxel: state.stats.voxVol
+      })
+      return { seg: s, sr: r }
+    },
     niiSeg: async () => {
       const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'uint8', description: 'segmentarm ' + meta.model.slice(0, 40) }, state.seg)
       return await gzipBuffer(buf)
@@ -2873,6 +2894,19 @@ async function handleExport (kind) {
       case 'sav': saveBlob(ex.sav(), `${sub}_volumes.sav`); break
       case 'pdf': saveBlob(await ex.pdf(), `${sub}_relatorio.pdf`, 'application/pdf'); break
       case 'nii-seg': saveBlob(await ex.niiSeg(), `${sub}_segmentacao.nii.gz`); break
+      case 'dicom': {
+        if (!state.origemDicom) { log('DICOM SEG e SR só são gerados quando a entrada é uma série DICOM com os identificadores do estudo, da série e das imagens.', 'err'); break }
+        // segmentação reprovada na inspeção visual não vira objeto DICOM (que iria para o arquivo de imagens)
+        if (inspecaoReprova(state.inspecao)) { log('Inspeção visual reprovada: o DICOM SEG e o SR não são gerados. ' + razaoDoBloqueio(state.inspecao), 'err'); break }
+        const d = ex.dicom()
+        for (const a of state.origemDicom.avisos || []) log('DICOM: ' + a + '.', 'err')
+        saveBlob(makeZip([
+          { name: `${sub}_segmentacao.seg.dcm`, data: d.seg.bytes },
+          { name: `${sub}_volumes.sr.dcm`, data: d.sr.bytes }
+        ]), `${sub}_dicom_seg_sr.zip`, 'application/zip')
+        log(`DICOM exportado: SEG com ${d.seg.segmentos.length} segmentos em ${d.seg.quadros} quadros e SR com ${d.sr.grupos} grupos de medidas. Os arquivos trazem a identificação do paciente e do estudo de origem.`, 'ok')
+        break
+      }
       case 'nii-conf': {
         const b = await ex.niiConf()
         if (b) saveBlob(b, `${sub}_conformado.nii.gz`)

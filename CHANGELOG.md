@@ -4,7 +4,37 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [1.12.3] — 2026-11-30
+## [1.13.0] — 2026-11-30
+
+Nenhum volume, z, percentil ou limiar muda nesta versão.
+
+### Novo — exportação DICOM SEG e DICOM SR (item C13 do roteiro)
+- Botão **DICOM SEG + SR** no painel de exportação: um `.zip` com a segmentação como DICOM
+  Segmentation (binário, um segmento por estrutura) e os volumes como DICOM Structured Report
+  (Comprehensive 3D SR, modelo TID 1500, um grupo de medidas por segmento).
+- Só existe com entrada DICOM: os dois arquivos citam o estudo, a série e as imagens de origem,
+  usam o mesmo sistema de coordenadas do exame e levam a identificação do paciente que veio no
+  cabeçalho. Essa identificação fica em memória só para esta exportação; não vai para o JSON, o
+  CSV, o PDF nem para o registro de erros (testado).
+- O SR traz, por estrutura, o volume da contagem de voxels (método do padrão) e o volume
+  principal do app (volume suave, com código próprio de método). **Não traz z, percentis nem
+  leitura do resultado**, e sai marcado como parcial, preliminar e não verificado.
+- Os códigos anatômicos são os do padrão DICOM (CID 7140) para as 31 estruturas do SynthSeg; as
+  parcelas corticais saem como substância cinzenta cerebral do lado, com o nome da parcela no
+  rótulo.
+- Segmentação reprovada na inspeção visual não é exportada como DICOM.
+- A geometria do SEG é a da grade da segmentação (1 mm), não a das imagens de origem.
+
+### Conferido e não conferido (`docs/validacao/dicom_seg_sr.md`)
+- Conferido com ferramentas de terceiros, fora do CI: `dciodvfy` (dicom3tools), `dsrdump` e
+  `dcmdump` (DCMTK) e leitura pelo highdicom, com comparação voxel a voxel das coordenadas do
+  paciente e das medidas (`tools/dicom_validar.py`).
+- **Não conferido:** exibição em visualizador ou PACS; envio por rede (o app só grava arquivos).
+
+### Testes
+- `tests/unit/dicom_exportacao.test.mjs` (9 testes) e a suíte de navegador `dicom` (17
+  verificações com uma série DICOM sintética no app real).
+
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.
 

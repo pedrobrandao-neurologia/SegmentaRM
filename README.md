@@ -684,6 +684,12 @@ distingue do erro de medida.
   a tabela de rótulos `_dseg.tsv`), a tabela longa com o dicionário de colunas, o JSON de
   **proveniência** e o relatório. A tabela de volumes e a proveniência não têm sufixo
   padronizado no BIDS; o pacote **não foi conferido pelo bids-validator**
+- **DICOM SEG + SR** (`.zip`, só com entrada DICOM) — a segmentação como DICOM Segmentation
+  binário e os volumes por estrutura como DICOM Structured Report (TID 1500). Citam o estudo
+  de origem e **levam a identificação do paciente** que veio no cabeçalho. Trazem só volumes:
+  sem z, percentis ou leitura do resultado; o SR sai marcado como preliminar e não verificado.
+  Conferidos com `dciodvfy`, DCMTK e highdicom; **não conferidos em visualizador ou PACS**
+  (`docs/validacao/dicom_seg_sr.md`)
 - **SPSS `.sav`** — escritor próprio (nomes longos, rótulos em português UTF-8), incluindo
   `eTIV` e `thick_*`; abre no SPSS, `haven::read_sav()` e `pyreadstat`
 - **PDF** — laudo diagramado no estilo Apple (hierarquia por peso e tamanho, cartões
