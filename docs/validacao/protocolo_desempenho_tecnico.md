@@ -146,3 +146,15 @@ lote inicial foram descartados sem análise).
    com dados simulados.
 6. **Lote v2 relançado** (29/11/2026, 22:00 UTC). Os quatro lotes lançados em 29/11/2026 (teste-reteste v2, longitudinal e normas v2 às 19:48 UTC; robustez às 20:19 UTC) terminaram todo exame em erro e não gravaram nenhum resultado: a conta das medidas de qualidade da imagem falhava com a tabela real de rótulos. O defeito foi achado às 21:45 UTC, ao rodar o motor no exame de exemplo; corrigido e conferido de ponta a ponta com a ferramenta de lote num exame, com e sem degradação. Os lotes foram relançados às 22:00 UTC, com um primeiro bloco de 20 minutos para conferir cedo que gravam resultados. Nenhum resultado da
    primeira tentativa existe; nada foi analisado.
+7. **Intervalo da combinação entre bases e gerador do arquivo de erro** (30/11/2026, com o lote
+   em 397 de 1.142 exames). A seção 8 pede o intervalo no arquivo de erro de medida, mas o
+   script não calculava o intervalo da combinação entre bases. Foi acrescentado a
+   `tools/reteste_analise.R`: bootstrap de sujeitos dentro de cada base, com as mesmas
+   reamostragens da análise por base, somando soma de quadrados e graus de liberdade base a
+   base; base com menos de 3 pessoas entra fixa. As tabelas que já existiam não mudam
+   (conferido: arquivos idênticos antes e depois nos 397 exames, com 200 reamostragens). O
+   gerador do arquivo (`tools/erro_medida_gerar.mjs`) foi escrito e testado no mesmo ensaio,
+   com saída fora do repositório. Durante o ensaio apareceram na tela estimativas parciais de
+   quatro medidas (cérebro total, córtex, substância branca e hipocampo esquerdo); nenhuma foi
+   registrada, usada para decisão ou levada ao repositório. O protocolo não tem limiar de
+   aceite (seção 6, regra 6), então não há decisão que essas estimativas pudessem mudar.

@@ -71,21 +71,25 @@ suficientes <- function(y, g) {
 }
 componentes <- function(s, i = seq_along(s$n)) {
   n <- s$n[i]; m <- s$m[i]; k <- length(n); N <- sum(n)
-  if (k < 2 || N - k < 1) return(c(wsd = NA, icc = NA))
+  if (k < 2 || N - k < 1) return(c(wsd = NA, icc = NA, sq = NA, gl = NA))
   msw <- sum(s$ssw[i]) / (N - k)
   grand <- sum(n * m) / N
   msb <- sum(n * (m - grand)^2) / (k - 1)
   n0 <- (N - sum(n^2) / N) / (k - 1)
   vb <- max(0, (msb - msw) / n0)
-  c(wsd = sqrt(msw), icc = if (vb + msw > 0) vb / (vb + msw) else NA)
+  # sq e gl (soma de quadrados e graus de liberdade dentro da pessoa) servem ao intervalo da
+  # combinação entre bases: as mesmas reamostragens de sujeitos, somadas base a base
+  c(wsd = sqrt(msw), icc = if (vb + msw > 0) vb / (vb + msw) else NA, sq = sum(s$ssw[i]), gl = N - k)
 }
+BOOT <- new.env() # (base, desenho, medida) → matriz B × 2 com sq e gl de cada reamostragem
 ic <- function(v) if (sum(!is.na(v)) < 20) c(NA, NA) else as.numeric(quantile(v, c(0.025, 0.975), na.rm = TRUE))
-analisar <- function(x, medida, log_escala) {
+analisar <- function(x, medida, log_escala, chave = NULL) {
   y <- x[[medida]]; if (log_escala) y <- log(ifelse(y > 0, y, NA))
   s <- suficientes(y, x$pessoa); k <- length(s$n)
   if (k < 2) return(NULL)
   p <- componentes(s)
-  boot <- if (k >= 3) t(replicate(B, componentes(s, sample.int(k, k, TRUE)))) else matrix(NA, 1, 2)
+  boot <- if (k >= 3) t(replicate(B, componentes(s, sample.int(k, k, TRUE)))) else matrix(NA, 1, 4)
+  if (!is.null(chave)) assign(chave, if (k >= 3) boot[, 3:4, drop = FALSE] else NULL, envir = BOOT)
   cv <- function(w) if (log_escala) 100 * sqrt(exp(w^2) - 1) else NA
   w_ic <- ic(boot[, 1]); icc_ic <- ic(boot[, 2])
   data.frame(medida = medida, escala = if (log_escala) "ln" else "original", n_pessoas = k, n_exames = sum(s$n),
@@ -104,7 +108,7 @@ for (b in sort(unique(d$base))) {
   for (nome in names(ds)) {
     x <- ds[[nome]]
     for (m in c(FEN, DERIV)) {
-      r <- analisar(x, m, m %in% FEN)
+      r <- analisar(x, m, m %in% FEN, paste(b, nome, m, sep = "|"))
       if (!is.null(r)) rep_tab <- rbind(rep_tab, cbind(base = b, desenho = nome, r))
     }
     # viés por scanner: desvio médio de cada scanner em relação à média da pessoa, em % do volume
@@ -130,8 +134,18 @@ if (!is.null(rep_tab)) {
     r <- rep_tab[grupo == g & rep_tab$medida == m, ]
     if (!nrow(r)) next
     w <- sqrt(sum(r$sq) / sum(r$gl)); ln <- r$escala[1] == "ln"
+    # intervalo de 95% da combinação: bootstrap de sujeitos dentro de cada base (as reamostragens
+    # da análise por base), somando sq e gl base a base; base com menos de 3 pessoas entra fixa
+    sqb <- rep(0, B); glb <- rep(0, B); reamostradas <- 0
+    for (j in seq_len(nrow(r))) {
+      bt <- get0(paste(r$base[j], r$desenho[j], m, sep = "|"), envir = BOOT)
+      if (is.null(bt)) { sqb <- sqb + r$sq[j]; glb <- glb + r$gl[j] } else { sqb <- sqb + bt[, 1]; glb <- glb + bt[, 2]; reamostradas <- reamostradas + 1 }
+    }
+    wi <- if (reamostradas > 0) ic(sqrt(sqb / glb)) else c(NA, NA)
+    cvp <- function(v) if (ln) 100 * sqrt(exp(v^2) - 1) else NA
     comb <- rbind(comb, data.frame(condicao = g, medida = m, bases = paste(r$base, collapse = "+"), n_pessoas = sum(r$n_pessoas), n_exames = sum(r$n_exames),
-      wsd = w, wcv_pct = if (ln) 100 * sqrt(exp(w^2) - 1) else NA, rc = if (ln) 2.77 * 100 * sqrt(exp(w^2) - 1) else 2.77 * w))
+      wsd = w, wcv_pct = cvp(w), rc = if (ln) 2.77 * cvp(w) else 2.77 * w,
+      gl = sum(r$gl), wsd_inf = wi[1], wsd_sup = wi[2], wcv_inf = cvp(wi[1]), wcv_sup = cvp(wi[2])))
   }
   write.csv(comb, file.path(args[2], "combinado.csv"), row.names = FALSE)
 }
