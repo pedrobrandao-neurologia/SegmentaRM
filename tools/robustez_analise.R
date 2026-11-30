@@ -4,7 +4,7 @@
 # condição, e variação dos índices automáticos de qualidade. Só R base.
 #
 #   node tools/reteste_preparar.mjs dados/robustez tabela.csv [--volume exato]
-#   Rscript tools/robustez_analise.R tabela.csv docs/validacao/robustez.md [rc.csv] [B = 2000]
+#   Rscript tools/robustez_analise.R tabela.csv docs/validacao/robustez.md [rc.csv] [B = 2000] ["rótulo do volume"]
 #
 # rc.csv (opcional): repetibilidade.csv do teste-reteste, para a coluna "passa do RC".
 invisible(suppressWarnings(Sys.setlocale("LC_CTYPE", "C.UTF-8")))
@@ -12,6 +12,8 @@ args <- commandArgs(TRUE)
 if (length(args) < 2) stop("uso: Rscript tools/robustez_analise.R tabela.csv saida.md [rc.csv] [B]")
 RC <- if (length(args) >= 3 && nzchar(args[3]) && file.exists(args[3])) read.csv(args[3], stringsAsFactors = FALSE) else NULL
 B <- if (length(args) >= 4) as.integer(args[4]) else 2000L
+# rótulo do volume suave da tabela (5º argumento, opcional): vai para o cabeçalho do relatório
+ROTULO <- if (length(args) >= 5 && nzchar(args[5])) args[5] else NULL
 set.seed(20261129)
 d <- read.csv(args[1], stringsAsFactors = FALSE, na.strings = c("", "NA"))
 COND <- c(ruido03 = "Ruído 3%", ruido06 = "Ruído 6%", ruido12 = "Ruído 12%", borrao10 = "Borrão 1 mm", borrao20 = "Borrão 2 mm", espesso3 = "Corte de 3 mm", espesso5 = "Corte de 5 mm", vies20 = "Viés 20%", vies40 = "Viés 40%")
@@ -43,6 +45,7 @@ rcDe <- function(col) { if (is.null(RC)) return(NA); r <- RC[RC$medida == col & 
 
 w("# Teste de robustez: efeito de degradações controladas da imagem"); w("")
 w("> Gerado por `tools/robustez_analise.R`. Não edite à mão. Protocolo, escrito antes dos dados: `protocolo_robustez.md`."); w("")
+if (!is.null(ROTULO)) { w(sprintf("Volume suave desta tabela: **%s**.", ROTULO)); w("") }
 w(sprintf("Exames com linha de base: %d. Medidas processadas: %d de %d previstas. Exames sem linha de base válida, fora da análise: %d%s. Intervalos de 95%% por bootstrap de exames (%d).",
   length(unique(base$exame)), nrow(d), length(unique(d$exame)) * (length(COND) + 1), length(semBase), if (length(semBase)) paste0(" (", paste(semBase, collapse = ", "), ")") else "", B)); w("")
 w("## Medidas processadas por condição"); w("")

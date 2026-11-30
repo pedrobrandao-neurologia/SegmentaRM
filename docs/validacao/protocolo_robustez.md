@@ -81,3 +81,9 @@ A análise é feita para os dois volumes (o das normas em uso e o exato).
    exame em erro por um defeito no motor dos lotes (medidas de qualidade da imagem com a tabela
    real de rótulos) e não gravou nenhum resultado. Corrigido e conferido de ponta a ponta, com e
    sem degradação, antes do relançamento. Nada foi analisado.
+2. **Descrições acrescentadas depois dos resultados** (30/11/2026). `tools/robustez_extra.py`
+   (`robustez_extra.md`) conta, por condição, os exames em que o cérebro total mudou mais de 5% e
+   de 10%, quantos tiveram o alerta do índice de confiança, o nível de qualidade da entrada e os
+   saltos do volume intracraniano. Não estavam na seção 5; não sustentam limiar.
+3. **Comparação com o RC não feita** (30/11/2026): o teste-reteste ainda não terminou. A coluna
+   fica para quando o RC existir, com o mesmo script (argumento `rc.csv`).
