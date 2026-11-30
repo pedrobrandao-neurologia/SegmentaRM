@@ -166,6 +166,7 @@ Pálido e accumbens recebem marca de baixa confiabilidade (dependem do contraste
 | Tabela | `tools/normas_preparar.mjs` | fenótipos com as mesmas definições do app e, nos mesmos exames, o z do pipeline atual (com e sem recentragem) |
 | Ajuste | `tools/normas_ajuste.R` | GAMLSS por fenótipo (SHASHo ou normal sobre ln V, pelo BIC); μ = P-spline da idade + sexo + sítio aleatório; σ = P-spline da idade + sexo; σ_sítio por REML; erro da curva por bootstrap de sítios (B = 40); validação deixando cada sítio de fora |
 | Relatório | `tools/normas_relatorio.py` | [`validacao/normas.md`](validacao/normas.md) |
+| Componentes de variância (desde a 1.12.0; ainda não aplicado às normas embarcadas) | `tools/normas_variancia_z.mjs` | grava em cada fenótipo a variância do z entre sítios e dentro do sítio, tiradas da validação com sítio deixado de fora; a calibração de sítio usa esses números na média encolhida |
 | Locais (nível B) | `tools/normas_local.py` | manifesto de exames do disco do usuário (OASIS-3 ou controles do serviço) |
 
 Amostra (F/M): 10s 15/11 · 20s 58/44 · 30s 26/24 · 40s 23/20 · 50s 64/49 · 60s 64/60 ·

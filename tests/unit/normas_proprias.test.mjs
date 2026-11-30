@@ -80,6 +80,54 @@ test('com as normas próprias: substituem BrainChart/CentileBrain, sem recentrag
   assert.ok(Math.abs(N.avaliarProprio(NP, 'CortexVol', 'F', 60, c.median).z - 0.3) < 1e-9, 'mediana calibrada dá z final 0')
 })
 
+test('calibração com média encolhida: só quando a norma traz os componentes de variância do z', () => {
+  const stats = { composites: [{ id: 'CortexVol', volMm3: 4.6e5 }], rows: [] }
+  const z0 = N.avaliarProprio(NP, 'CortexVol', 'F', 60, 4.6e5).z
+  const com = (cal, np) => N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasProprias: np, calibracao: cal }).globals.find(g => g.chave === 'CortexVol')
+  // norma sem os componentes (as embarcadas hoje): regra anterior, média simples e escala com n ≥ 30
+  const cal40 = { n: 40, estruturas: { CortexVol: { n: 40, media: 0.3, dp: 1.2, ep: 0.19 } } }
+  const antigo = com(cal40, NP)
+  assert.equal(antigo.calibrado.regra, 'media')
+  assert.ok(Math.abs(antigo.z - (z0 - 0.3) / 1.2) < 1e-9)
+  // norma com os componentes: z − w·média, w = tau2 / (tau2 + sigma2/n), sem escala
+  const NPv = JSON.parse(JSON.stringify(NP))
+  NPv.fenotipos.CortexVol.calibracao = { tau2: 0.16, sigma2: 1.04, nSitios: 32, n: 1000 }
+  for (const n of [10, 40]) {
+    const cal = { n, estruturas: { CortexVol: { n, media: 0.3, dp: 1.2, ep: 0.19 } } }
+    const novo = com(cal, NPv)
+    const w = 0.16 / (0.16 + 1.04 / n)
+    assert.equal(novo.calibrado.regra, 'encolhida')
+    assert.equal(novo.calibrado.escala, 1)
+    assert.ok(Math.abs(novo.calibrado.peso - w) < 1e-12)
+    assert.ok(Math.abs(novo.z - (z0 - w * 0.3)) < 1e-9, 'deslocamento encolhido, sem divisão pelo DP')
+    assert.ok(Math.abs(novo.calibrado.ep - Math.sqrt(w * 1.04 / n)) < 1e-12)
+    assert.ok(Math.abs(novo.incerteza.calibracao - Math.sqrt(w * 1.04 / n)) < 1e-12, 'o erro do efeito do sítio entra no IC')
+    assert.ok(Math.abs(N.avaliarProprio(NPv, 'CortexVol', 'F', 60, novo.median).z - w * 0.3) < 1e-9, 'mediana calibrada dá z final 0')
+  }
+  // sem variância entre sítios (tau2 = 0): a calibração não desloca o z
+  NPv.fenotipos.CortexVol.calibracao = { tau2: 0, sigma2: 1.03 }
+  assert.ok(Math.abs(com(cal40, NPv).z - z0) < 1e-12)
+  // menos de 10 controles: não aplica, com qualquer norma
+  const cal5 = { n: 5, estruturas: { CortexVol: { n: 5, media: 0.3, dp: 1, ep: 0.4 } } }
+  assert.equal(com(cal5, NPv).calibrado, undefined)
+})
+
+test('componentes de variância do z em sítio não visto: a conta da simulação', async () => {
+  const { componentesDoZ, N_MIN_SITIO } = await import('../../tools/normas_variancia_z.mjs')
+  assert.equal(N_MIN_SITIO, 5)
+  // três sítios de 5 exames, médias −1, 0 e 1, mesma dispersão; um sítio de 2 exames fica fora
+  const base = [-0.2, -0.1, 0, 0.1, 0.2]
+  const linhas = []
+  for (const [s, m] of [['a', -1], ['b', 0], ['c', 1]]) for (const d of base) linhas.push({ fenotipo: 'X', sitio: s, z: m + d })
+  linhas.push({ fenotipo: 'X', sitio: 'pequeno', z: 9 }, { fenotipo: 'X', sitio: 'pequeno', z: 8 }, { fenotipo: 'X', sitio: 'a', z: NaN })
+  const c = componentesDoZ(linhas).X
+  assert.equal(c.nSitios, 3); assert.equal(c.n, 15)
+  assert.ok(Math.abs(c.sigma2 - 0.025) < 1e-9) // variância amostral de base
+  assert.ok(Math.abs(c.tau2 - (1 - 0.025 / 5)) < 1e-9) // var das médias (1) − sigma2/n
+  // um sítio só: sem componentes
+  assert.equal(componentesDoZ(linhas.filter(l => l.sitio === 'a')).X, undefined)
+})
+
 test('calibração contra as normas próprias tem chave própria', () => {
   const linhas = Array.from({ length: 12 }, (_, i) => ({ idade: 50 + i, sexo: i % 2 ? 'M' : 'F', CortexVol: 4.8e5 + 1000 * i, Left_Hippocampus: 3800 }))
   const cal = calcularCalibracao(linhas, { protocolo: { familia: 'np1', familiaTxt: 't' }, metodo: 'synthseg/suave', normasProprias: NP })

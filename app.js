@@ -15,7 +15,7 @@ import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma } from './lib/normative.js'
+import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida } from './lib/normative.js'
 import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
@@ -3126,7 +3126,7 @@ function atualizarCalibracao () {
   el.textContent = `Protocolo deste exame: ${state.protocolo.familiaTxt} (família ${fam}). Controles deste protocolo e método na coorte: ${n}` +
     (n < N_MIN_DESLOCAMENTO ? ` (mínimo ${N_MIN_DESLOCAMENTO}).` : '.') +
     (outros ? ` Outros ${outros} controle(s) deste protocolo foram medidos com outro método (rede ou conta do volume) e não entram na calibração.` : '') +
-    (c ? ` Calibração ativa: n = ${c.n} (${c.n >= N_MIN_ESCALA ? 'deslocamento + escala' : 'só deslocamento'}), criada em ${c.criada}.` + resumoControles(c)
+    (c ? ` Calibração ativa: n = ${c.n} (${state.normasPropriasAtivas && normaComMediaEncolhida(state.normasProprias) ? 'média encolhida pela variância entre sítios, sem correção de escala' : c.n >= N_MIN_ESCALA ? 'deslocamento + escala' : 'só deslocamento'}), criada em ${c.criada}.` + resumoControles(c)
       : calibracaoDesatualizada(fam, state.recentragemAtiva ? state.recentragem : null, metodoAtual(), state.normasPropriasAtivas ? state.normasProprias : null) ? ` A calibração guardada foi feita com outra versão ${state.normasPropriasAtivas ? 'das normas SegmentaRM' : 'da recentragem pelo método'} — recalcule-a com os controles.`
         : ' Sem calibração: os z deste exame saem com o selo "não calibrado para este sítio".') +
     (state.protocolo.semDicom ? ' Atenção: entrada sem cabeçalho DICOM — o protocolo não pôde ser identificado.' : '')
