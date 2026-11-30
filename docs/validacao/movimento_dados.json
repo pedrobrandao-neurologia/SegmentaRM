@@ -1,0 +1,374 @@
+{
+ "escolha": [
+  {
+   "medida": "arTecido",
+   "rotulo": "sinal no ar ÷ tecido",
+   "auc": 0.939403453689168,
+   "n3": 98,
+   "n1": 65,
+   "semMedida": 0,
+   "entreSitios": 0.9850178364994164,
+   "controlesComMedida": 738,
+   "sitiosComMedida": 33
+  },
+  {
+   "medida": "arCauda",
+   "rotulo": "cauda do sinal no ar (P99 ÷ mediana)",
+   "auc": 0.7700156985871272,
+   "n3": 98,
+   "n1": 65,
+   "semMedida": 0,
+   "entreSitios": 0.3688277221139552,
+   "controlesComMedida": 738,
+   "sitiosComMedida": 33
+  },
+  {
+   "medida": "efcCabeca",
+   "rotulo": "EFC no recorte da cabeça",
+   "auc": 0.6461538461538462,
+   "n3": 98,
+   "n1": 65,
+   "semMedida": 0,
+   "entreSitios": 0.7449398976134646,
+   "controlesComMedida": 1007,
+   "sitiosComMedida": 35
+  },
+  {
+   "medida": "texturaClara",
+   "rotulo": "textura no tecido claro",
+   "auc": 0.6877551020408164,
+   "n3": 98,
+   "n1": 65,
+   "semMedida": 0,
+   "entreSitios": 0.6462589671882747,
+   "controlesComMedida": 1007,
+   "sitiosComMedida": 35
+  },
+  {
+   "medida": "larguraBordas",
+   "rotulo": "largura efetiva das bordas",
+   "auc": 0.7565934065934066,
+   "n3": 98,
+   "n1": 65,
+   "semMedida": 0,
+   "entreSitios": 0.8394128272408002,
+   "controlesComMedida": 1007,
+   "sitiosComMedida": 35
+  }
+ ],
+ "medida": "arTecido",
+ "limiar": 0.10300000000000001,
+ "teste": {
+  "1": {
+   "n": 64,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.00954545
+  },
+  "2": {
+   "n": 55,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.01111
+  },
+  "3": {
+   "n": 100,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.015064000000000001
+  }
+ },
+ "derivacao": {
+  "1": {
+   "n": 65,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.0095997
+  },
+  "2": {
+   "n": 54,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.011174
+  },
+  "3": {
+   "n": 98,
+   "acimaN": 0,
+   "acima": 0.0,
+   "mediana": 0.014097
+  }
+ },
+ "aucTeste": 0.89953125,
+ "porSitio": [
+  {
+   "sitio": "fcon_icbm",
+   "n": 79,
+   "mediana": 0.091199,
+   "acimaN": 67,
+   "acima": 0.8481012658227848,
+   "acimaDoLimiarN": 5
+  },
+  {
+   "sitio": "pan_atlanta",
+   "n": 50,
+   "mediana": 0.0104525,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "pan_tucson",
+   "n": 50,
+   "mediana": 0.013737,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "pan_baltimore",
+   "n": 50,
+   "mediana": 0.0041988,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "pan_miami",
+   "n": 50,
+   "mediana": 0.019721,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "dlbs",
+   "n": 40,
+   "mediana": 0.010520999999999999,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "nimh_mprage",
+   "n": 40,
+   "mediana": 0.002752,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "ds3592_s1",
+   "n": 35,
+   "mediana": 0.0045809,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "la5c",
+   "n": 30,
+   "mediana": 0.0232895,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_annarbor_b",
+   "n": 29,
+   "mediana": 0.015505,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "ds3592_s2",
+   "n": 25,
+   "mediana": 0.011409,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_beijing_zang",
+   "n": 25,
+   "mediana": 0.027275,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_milwaukee_b",
+   "n": 22,
+   "mediana": 0.0767695,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "mrart",
+   "n": 21,
+   "mediana": 0.0099776,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "nimh_fspgr",
+   "n": 20,
+   "mediana": 0.0049918,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_oulu",
+   "n": 14,
+   "mediana": 0.00473955,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "aomic_id1000",
+   "n": 13,
+   "mediana": 0.0087174,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_cambridge_buckner",
+   "n": 12,
+   "mediana": 0.0288185,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_berlin_margulies",
+   "n": 12,
+   "mediana": 0.034376000000000004,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_baltimore",
+   "n": 12,
+   "mediana": 0.0176845,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_queensland",
+   "n": 12,
+   "mediana": 0.028826499999999998,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_paloalto",
+   "n": 12,
+   "mediana": 0.04306,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_bangor",
+   "n": 10,
+   "mediana": 0.009361749999999999,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_newyork_b",
+   "n": 10,
+   "mediana": 0.0678795,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_saintlouis",
+   "n": 10,
+   "mediana": 0.025553,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_newark",
+   "n": 10,
+   "mediana": 0.06593299999999999,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_oxford",
+   "n": 10,
+   "mediana": 0.050626000000000004,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_atlanta",
+   "n": 9,
+   "mediana": 0.078679,
+   "acimaN": 1,
+   "acima": 0.1111111111111111,
+   "acimaDoLimiarN": 1
+  },
+  {
+   "sitio": "fcon_annarbor_a",
+   "n": 8,
+   "mediana": 0.014061,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_leiden_2180",
+   "n": 6,
+   "mediana": 0.0328795,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_leiden_2200",
+   "n": 6,
+   "mediana": 0.033336,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  },
+  {
+   "sitio": "fcon_munchen",
+   "n": 4,
+   "mediana": 0.1009465,
+   "acimaN": 2,
+   "acima": 0.5,
+   "acimaDoLimiarN": 1
+  },
+  {
+   "sitio": "aomic_piop1",
+   "n": 2,
+   "mediana": 0.0115555,
+   "acimaN": 0,
+   "acima": 0.0,
+   "acimaDoLimiarN": 0
+  }
+ ],
+ "cumprido": false,
+ "criterios": {
+  "nota3": false,
+  "nota1": true,
+  "sitios": false
+ }
+}

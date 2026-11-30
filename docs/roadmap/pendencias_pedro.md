@@ -1,6 +1,6 @@
 # Pendências que dependem de Pedro
 
-Atualizado em 29/11/2026. Este arquivo é mantido a cada PR do plano (`01_plano.md`).
+Atualizado em 30/11/2026. Este arquivo é mantido a cada PR do plano (`01_plano.md`).
 
 **Decisão de 29/11/2026:** diagnóstico, plano e recomendações aprovados; execução automática;
 nenhuma atividade que dependa de execução de Pedro ou de terceiros será feita. As consequências
@@ -19,6 +19,7 @@ de cada cancelamento estão na seção 6 do plano.
 | DEC-13 | Regra da calibração de sítio. A simulação (`docs/validacao/calibracao_simulacao.md`) mostra que as regras atuais (média local com 10 controles; média e DP com 30) não têm o efeito pretendido com poucos controles. | Calibração de sítio (z calibrado). | **Encaminhado no automático:** trocar para a média encolhida pela variância entre sítios e rever a correção de escala, na mesma versão do reajuste das normas. Até lá o app não muda. Reversível: basta dizer. |
 | DEC-14 | Limiares sem base. O inventário (`docs/qms/limiares.md`) achou 67 limiares que são escolha de projeto sem dado; os de maior efeito para quem usa são os cortes do nível de qualidade da entrada, \|z\| ≥ 3 e ≥ 4, o mínimo de 30 controles e 3 sítios por década, os avisos do VIC e as regras de QC provisórias. | DEC-9, WP5. | Nenhum valor foi mudado. O que os lotes em execução permitirem medir (cortes de QC contra as notas do MR-ART, calibração, erro de medida) será proposto com os números. Para os demais, diga se prefere manter como "provisório" declarado ou desligar o recurso até haver dado. |
 | DEC-15 | Índice global de desvios. A distância multivariada dos z (Mahalanobis) não ficou estável em sítio não visto: em 2 de 16 sítios o IC 95% da fração de controles acima do P95 dos outros sítios não contém 5% (26% num deles; `docs/validacao/desvio_global.md`). | B5. | Decidi **não pôr o índice no app**. Reavalio com as normas refeitas (2.0.0). Se você quiser o índice mesmo assim, como medida experimental sem regra de leitura, diga. |
+| DEC-17 | Aviso de movimento relativo ao próprio equipamento. O teste com limiar único para todos os equipamentos deu negativo (`docs/validacao/movimento.md`): o sinal no ar depende quase só do equipamento. Numa análise exploratória só no MR-ART (`movimento_extra.md`), com limiar tirado de 58 aquisições padrão de nota 1 do mesmo equipamento, 77 de 100 exames de nota 3 e 5 de 64 de nota 1 passam do limiar. | WP5 (QC). | **Nada foi posto no app.** Um aviso assim exigiria exames de referência de cada serviço (como a calibração de sítio) e um protocolo novo com outra base que tenha nota de movimento; não encontrei nem procurei outra base aberta com essa nota. Limiar: a definir. Diga se quer que eu siga por esse caminho. |
 | 19 | Liberar no ambiente `liveuclac-my.sharepoint.com` (pesos oficiais do SynthSeg 2.0), ou fornecer os quatro arquivos `.h5`. | Teste de viabilidade do SynthSeg 2.0 (A15): VIC por segmentação e regressor de QC. | Opcional. Sem isso, o app segue com o SynthSeg 1.0. |
 
 ## 2. Respondidas em 29/11/2026

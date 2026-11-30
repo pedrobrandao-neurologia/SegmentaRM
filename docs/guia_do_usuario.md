@@ -78,8 +78,10 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
   borrada deu córtex menor e corno temporal maior, um padrão parecido com atrofia. Confira a
   imagem antes de ler os números. Se todos os exames do seu serviço recebem o aviso, ele está
   descrevendo o protocolo.
-- **Exame com movimento:** o app **não** detecta artefato de movimento. Olhe a imagem. O efeito
-  do movimento real nos volumes ainda está sendo medido.
+- **Exame com movimento:** o app **não** detecta artefato de movimento. Olhe a imagem. Um aviso
+  automático foi testado e não adotado: as medidas testadas dependem mais do equipamento que do
+  movimento (`docs/validacao/movimento.md`). O efeito do movimento real nos volumes ainda está
+  sendo medido.
 - **Cortes espessos ou outro contraste que não T1:** o resultado é menos confiável; cortes de 3
   e 5 mm mudaram os volumes de 1% a 10% conforme a estrutura (`docs/validacao/robustez_leitura.md`).
 - **Erro do app:** o botão "Log de erros" exporta o registro técnico, sem imagens.
