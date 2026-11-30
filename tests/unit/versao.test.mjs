@@ -52,5 +52,12 @@ test('método do volume suave: o app e os arquivos de norma embarcados declaram 
   // o app confere o método antes de usar a norma
   const app = fs.readFileSync(new URL('../../app.js', import.meta.url), 'utf8')
   assert.ok(/metodoDoVolumeDaNorma\(np\) === VOLUME_SUAVE/.test(app) && /metodoDoVolumeDaNorma\(t\) === VOLUME_SUAVE/.test(app))
+  // a referência de assimetria e HOC de outro método não é carregada
+  const { carregarAssimetria } = await import('../../lib/assimetria.js')
+  const ref = JSON.parse(fs.readFileSync(new URL('../../models/normative/referencia_mesmo_metodo.json', import.meta.url), 'utf8'))
+  const outro = VOLUME_SUAVE === 'top3' ? 'exato' : 'top3'
+  assert.equal(await carregarAssimetria({ ...ref, volumeSuave: outro }, { recarregar: true }), null)
+  assert.equal(await carregarAssimetria(ref, { recarregar: true, metodo: outro }), null)
+  assert.ok(await carregarAssimetria(ref, { recarregar: true }))
 })
 
