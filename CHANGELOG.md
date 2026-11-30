@@ -20,6 +20,11 @@ Nenhum volume, z, percentil ou limiar muda nesta versão.
   (`docs/validacao/volume_suave_exato.md`).
 - Não medido: memória de vídeo real numa GPU física; exame inteiro no navegador.
 
+### Testes
+- Navegador (`layout`): um exame medido com outro método de volume suave deixa de usar as normas
+  SegmentaRM, a recentragem e o z da assimetria, e o motivo aparece no registro da tela; de volta
+  ao método do app, as normas voltam. O worker simulado passa a declarar o método, como o real.
+
 ### Medido depois da correção e ferramentas
 - Exame de exemplo inteiro em Node, sem outro processo em paralelo: 123 s e pico de 2,65 GB com
   o volume em uso; 133 s e 2,87 GB com o exato (antes da correção, 4,2 GB); 140 s e 2,94 GB

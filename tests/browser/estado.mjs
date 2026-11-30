@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { RAIZ, servidor, navegador, niftiSintetico, relator } from './comum.mjs'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 export async function testeEstado () {
   const R = relator('ESTADO')
@@ -18,6 +19,7 @@ export async function testeEstado () {
   // privacidade: nenhum pedido pode sair do endereço do próprio app (página e workers)
   ctx.on('request', r => { const u = r.url(); if (!u.startsWith(url) && !/^(data|blob):/.test(u)) errs.push('pedido para fora do app: ' + u) })
   await page.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
+  await page.addInitScript((m) => { window.__fakeVolumeSuave = m }, VOLUME_SUAVE)
   const outro = niftiSintetico('outro_exame.nii.gz', [96, 112, 90])
   try {
     await page.goto(url + '/index.html?mockbet')

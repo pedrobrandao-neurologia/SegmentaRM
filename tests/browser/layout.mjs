@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { RAIZ, servidor, navegador, relator } from './comum.mjs'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 import { textoDoPdf } from '../pdftexto.mjs'
 
 export async function testeLayout () {
@@ -18,6 +19,7 @@ export async function testeLayout () {
   // privacidade: nenhum pedido pode sair do endereço do próprio app (página e workers)
   ctx.on('request', r => { const u = r.url(); if (!u.startsWith(url) && !/^(data|blob):/.test(u)) errs.push('pedido para fora do app: ' + u) })
   await p.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
+  await p.addInitScript((m) => { window.__fakeVolumeSuave = m }, VOLUME_SUAVE)
   try {
     await p.goto(url + '/index.html?mockbet')
     await p.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent))
@@ -164,6 +166,25 @@ export async function testeLayout () {
     const nt1 = await p.evaluate(() => { const a = (window.__segrm.alertasQC || []).find(x => x.id === 'imagem_borrada'); return { msg: a ? a.mensagem : '', limiar: window.__segrm.nitidezRef && window.__segrm.nitidezRef.limiarMm, lista: document.getElementById('qc-alertas') ? document.getElementById('qc-alertas').textContent : '' } })
     R.ok(nt1.limiar > 0 ? /2,10 mm/.test(nt1.msg) && /aviso acima de/.test(nt1.msg) : nt1.msg === '', nt1.limiar > 0 ? `aviso de imagem borrada com largura de 2,10 mm (limiar ${nt1.limiar} mm)` : 'sem limiar definido: nitidez mostrada sem aviso')
     await p.evaluate(() => { window.__segrm.nitidez = { ...window.__segrm.nitidez, larguraMm: 0.7, razao: 0.7035 } })
+
+    // método do volume suave: exame medido com outro método que o das normas embarcadas → as normas
+    // SegmentaRM, a recentragem e a referência de assimetria deixam de valer, e o motivo vai para o log
+    await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
+    await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.available, null, { timeout: 30000 })
+    const mv0 = await p.evaluate(() => ({ metodo: window.__segrm.stats.volumeSuave, np: window.__segrm.normasPropriasAtivas, fam: window.__segrm.norms.proveniencia && !!window.__segrm.norms.proveniencia.segmentarm, zIA: (window.__segrm.assimetria || []).some(a => a.zIA != null) }))
+    R.ok(mv0.metodo === VOLUME_SUAVE && mv0.np && mv0.fam, `exame medido com o método do app (${mv0.metodo}): normas SegmentaRM ativas`)
+    const outroMetodo = VOLUME_SUAVE === 'top3' ? 'exato' : 'top3'
+    await p.evaluate((m) => { window.__segrm.stats.volumeSuave = m }, outroMetodo)
+    await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
+    await p.waitForFunction(() => window.__segrm.normasPropriasAtivas === false, null, { timeout: 30000 }).catch(() => {})
+    const mv1 = await p.evaluate(() => ({ np: window.__segrm.normasPropriasAtivas, rec: window.__segrm.recentragemAtiva, fam: !!(window.__segrm.norms && window.__segrm.norms.proveniencia && window.__segrm.norms.proveniencia.segmentarm), zIA: (window.__segrm.assimetria || []).some(a => a.zIA != null), log: document.getElementById('console').textContent }))
+    R.ok(!mv1.np && !mv1.rec && !mv1.fam, 'exame de outro método de volume: normas SegmentaRM e recentragem não são usadas')
+    R.ok(!mv1.zIA, 'exame de outro método de volume: assimetria sem z')
+    R.ok(/outro método de volume suave/.test(mv1.log), 'o motivo aparece no registro da tela')
+    await p.evaluate((m) => { window.__segrm.stats.volumeSuave = m }, VOLUME_SUAVE)
+    await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
+    await p.waitForFunction(() => window.__segrm.normasPropriasAtivas === true, null, { timeout: 30000 }).catch(() => {})
+    R.ok(await p.evaluate(() => window.__segrm.normasPropriasAtivas && !!window.__segrm.norms.proveniencia.segmentarm), 'de volta ao método do app: normas SegmentaRM ativas de novo')
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => !(window.__segrm.alertasQC || []).some(a => a.id === 'imagem_borrada'), null, { timeout: 30000 }).catch(() => {})
 

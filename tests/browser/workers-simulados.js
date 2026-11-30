@@ -4,6 +4,8 @@
   const RealWorker = window.Worker
   window.__fakeDelay = 300
   window.__fakeFail = null // regex de URL que deve falhar
+  // método do volume suave que o worker do SynthSeg declara (o real declara o de lib/versao.js);
+  // os testes o definem com outro addInitScript. Indefinido = worker antigo, lido pelo app como top3
   class FakeWorker {
     constructor (url) { this.url = String(url); this.onmessage = null; this.onerror = null; this.terminated = false; window.__fakeCount = (window.__fakeCount || 0) + 1 }
     terminate () { this.terminated = true; window.__fakeTerminated = (window.__fakeTerminated || 0) + 1 }
@@ -31,7 +33,7 @@
           window.__lastSynthsegMsg = { native: !!msg.native, nativeDims: msg.native && msg.native.dims, overlap: msg.overlap, flip: msg.flip }
           // bloco usado = o pedido (sem GPU que o reduza)
           // nitidez como o worker real a devolve (largura efetiva das bordas da imagem que a rede vê)
-          emit({ cmd: 'img', img: out, conf, volumes, volumesUnit: 'mm3', bloco: msg.tile, blocoPedido: msg.tile, nitidez: { larguraMm: 0.7, razao: 0.7035, porEixo: [0.7, 0.7, 0.7], amostras: 100000, versao: '1.0', entrada: msg.native ? 'nativa' : 'conformada' } })
+          emit({ cmd: 'img', img: out, conf, volumes, volumesUnit: 'mm3', volumeSuave: window.__fakeVolumeSuave, bloco: msg.tile, blocoPedido: msg.tile, nitidez: { larguraMm: 0.7, razao: 0.7035, porEixo: [0.7, 0.7, 0.7], amostras: 100000, versao: '1.0', entrada: msg.native ? 'nativa' : 'conformada' } })
         } else if (/fastsurfer/.test(this.url)) {
           const mask = msg.mask
           for (let i = 0; i < n; i++) if (mask[i]) { const y = ((i / 256) | 0) % 256; out[i] = 1 + ((y >> 3) % 34) }
