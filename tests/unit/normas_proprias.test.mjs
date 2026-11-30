@@ -170,6 +170,10 @@ test('normas próprias nos relatórios: CSV, planilha larga, JSON e PDF', { skip
   }
   const norms = N.compareToNorms(stats, { age: 72, sex: 'F' }, { ferramentaPaciente: 'SynthSeg 1.0', metodoVolume: 'suave', normasProprias: np, vic: 1.45e6 })
   const meta = { subject: 't', age: 72, sex: 'F', date: '2026-10-06', norms, icv: { vic_mm3: 1.45e6 }, caveats: [] }
+  // a proveniência diz de onde vem o erro de medida do intervalo do z (arquivo embarcado ou o que foi passado)
+  assert.equal(norms.proveniencia.erroMedida.medido, N.erroDeMedidaMedido(N.erroMedida()))
+  assert.equal(N.compareToNorms(stats, { age: 72, sex: 'F' }, { normasProprias: np, vic: 1.45e6, erroMedida: { versao: '2.0', volumeSuave: 'exato', fontes: { medido: 'x' }, estruturas: {} } }).proveniencia.erroMedida.medido, true)
+  assert.equal(N.compareToNorms(stats, { age: 72, sex: 'F' }, { normasProprias: np, vic: 1.45e6, erroMedida: null }).proveniencia.erroMedida, null)
   // CSV por exame: norma, z, percentil, IC e mediana esperada nas linhas com norma
   const campos = (l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"')).slice(0, -1)
   const csv = statsToCSV(stats, meta).replace(/^\uFEFF/, '').split('\r\n').filter(Boolean).map(campos)

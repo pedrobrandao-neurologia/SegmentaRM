@@ -14,6 +14,8 @@ const ler = (p) => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'))
 const reg = ler('models/claims.json')
 const np = ler('models/normative/normas_segmentarm_ampliadas.json')
 const erro = ler('models/normative/erro_medida.json')
+// o arquivo traz o erro medido pelo projeto (teste-reteste do app) ou o tomado da literatura?
+const MEDIDO = !!(erro.fontes && erro.fontes.medido)
 const ref = ler('models/normative/referencia_mesmo_metodo_ampliada.json')
 // calibração da assimetria e da HOC em sítio não visto (tools/referencia_multissitio.R)
 const calRef = new Map()
@@ -79,10 +81,27 @@ function desempenho (m) {
   for (const k of m.chaves) {
     const e = erro.estruturas[k]
     if (!e) continue
+    if (MEDIDO) {
+      // arquivo com o erro medido no teste-reteste do app (tools/erro_medida_gerar.mjs)
+      const lado = (pct, ic, N) => pct == null ? '—' : `${v(pct)}%${ic ? ` (IC 95% ${v(ic[0])} a ${v(ic[1])})` : ''}${N ? `; ${N.pessoas} pessoas, ${N.exames} exames` : ''}`
+      linhas.push(`| ${k} | ${lado(e.intraPct, e.intraIc95, e.intraN)} | ${lado(e.entrePct, e.entreIc95, e.entreN)} |`)
+      continue
+    }
     const intra = e.intraPct != null ? `${v(e.intraPct)}% do volume` : e.intraZ != null ? `${v(e.intraZ, 3)} z` : '—'
     linhas.push(`| ${k} | ${intra} | ${e.entrePct != null ? v(e.entrePct) + '% do volume' : '—'} | ${e.fonte}${e.aproximado ? ' (aproximação)' : ''} |`)
   }
   if (!linhas.length) return ['**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.']
+  if (MEDIDO) {
+    return [
+      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`docs/validacao/desempenho_tecnico.md\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) do volume, usado no intervalo de 90% do z e na MDC95 (\`models/normative/erro_medida.json\`, versão ${erro.versao}):`,
+      '',
+      '| Chave | Mesmo scanner, outro dia | Entre scanners |',
+      '|---|---|---|',
+      ...linhas,
+      '',
+      'RC = 2,77 × wCV. O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.'
+    ]
+  }
   return [
     '**Não medido pelo projeto.** O intervalo de 90% do z usa hoje erro de medida tomado da literatura (`models/normative/erro_medida.json`), e não repetibilidade medida com o método do app:',
     '',
