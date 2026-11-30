@@ -77,7 +77,22 @@ Implementação: `lib/synthseg-core.js` (`makeTilePredictor` com `registro: 'cla
 **Não verificado**
 
 - No navegador, o registro por classes foi conferido só num bloco de 64³ do exame de exemplo, em WebGL 2 por software (SwiftShader, float32), contra o TensorFlow nativo do Node (`node tests/golden/motores.mjs --so exemplo --lado 64 --registro classes`, 29/11/2026): rótulo igual em 99,9996% dos voxels; maior diferença de volume suave por estrutura 0,0000%; Dice mínimo 1,0000. O exame inteiro no navegador (memória e tempo) e uma GPU física não foram medidos.
-  A memória e o tempo no navegador não foram medidos.
+  Repetido em 30/11/2026, depois da correção de memória abaixo, com o mesmo resultado.
+  O exame inteiro no navegador e uma GPU física não foram medidos.
+- **Memória (30/11/2026).** Medido com `tf.profile` no TensorFlow nativo do Node, num bloco de
+  64³ do exame de exemplo: o pico de memória de tensores do preditor de bloco era de 0,29 GB com
+  o registro em uso e de 1,12 GB com o registro por classes (1,33 GB com os dois), porque os
+  intermediários de 32 canais só eram liberados no fim. Num bloco de 128³, oito vezes mais
+  voxels, isso não caberia na memória de vídeo da maioria dos computadores (extrapolação, não
+  medida). Corrigido na versão 1.12.1: os intermediários são liberados a cada passo. Depois da
+  correção o pico é de 0,29 GB nos três casos e as saídas são idênticas às de antes (mesma
+  assinatura de rótulos e posteriores no Node; no WebGL por software, rótulo igual em 99,9996%
+  dos voxels e volume suave sem diferença contra o Node). O número é a soma dos tensores
+  contada pelo tfjs; a memória de vídeo real de uma GPU não foi medida.
+- **Tempo e memória do processo em Node, exame inteiro (30/11/2026, antes da correção, com
+  outros processos pesados em paralelo):** 239 s e pico de 2,6 GB com o volume em uso; 233 s e
+  pico de 4,2 GB com o exato. Depois da correção: não medido ainda. No bloco de 64³, o registro
+  por classes levou 2,2 s contra 1,7 s do registro em uso.
 - A comparação com o oficial em 24 exames está em `docs/validacao/equivalencia_synthseg.md`
   (lote concluído em 29/11/2026): volume em uso, mediana do viés absoluto por estrutura 2,10%;
   volume exato, 0,25%, nenhuma estrutura acima de 2%.

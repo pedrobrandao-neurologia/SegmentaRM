@@ -160,6 +160,7 @@ Arquivos: `lib/inspecao.js`, `lib/longitudinal.js`. `lib/inspecao.js:3-4` declar
 | Limiar | Valor | Onde | O que ele decide | Efeito | Base registrada | Situação | Observação |
 |---|---|---|---|---|---|---|---|
 | Tolerância dos exames de referência | \|Δ volume rígido\| ≤ 0,5% por estrutura (`--tol`) | `tests/golden/run.mjs:26,147-151` | Se o teste dos exames golden passa | só interno (falha o teste) | `tests/golden/README.md:44`: "A tolerância padrão é 0,5%"; `docs/roadmap/01_plano.md:37` (DEC-9): "tolerância do CI (0,5% hoje, sem justificativa registrada)"; `:54` (A4): "provisória até o A10" | escolha de projeto sem dado | `docs/validacao/determinismo.md:42` registra 0,14% como a maior diferença entre motores e a chama de referência para a tolerância; o repositório não registra como o 0,5% foi escolhido. |
+| Pico de memória do registro por classes | ≤ 1,2 vez o pico do registro em uso, num bloco de 64³ | `tests/golden/run.mjs` (conferência antes dos exames) | Se o teste dos exames golden passa | só interno (falha o teste) | `CHANGELOG.md` 1.12.1; `docs/validacao/volume_suave_exato.md` (medido: razão de 3,9 antes da correção e de 1,0 depois) | escolha de projeto sem dado | A margem de 20% sobre a razão medida (1,0) é escolha; serve para acusar a volta do defeito, não para aceitar desempenho. |
 | Estruturas comparadas no teste de motores | ≥ 500 voxels no bloco (~0,5 mL) | `tests/golden/motores.mjs:224` | Quais estruturas entram na comparação navegador × Node | só interno | Comentário na mesma linha | escolha de projeto sem dado | |
 | Regra dos centis calibrados em sítio não visto | IC 95% das proporções abaixo de P5 e acima de P95 contém 5%; na referência de assimetria e HOC, também largura ≤ 2 × a mediana das medidas | `docs/validacao/normas_centis.md:7`; `docs/validacao/assimetria_hoc.md:7`; `tools/normas_centis.R`; `tools/referencia_multissitio.R` | Resultado "calibrado" ou "fora" de cada medida, que alimenta o critério "norma do mesmo método" do registro de claims (`models/claims.json`) | esconde número (indireto: no modo clínico só medidas com os cinco critérios mostram z; hoje 0 de 22) | Os dois documentos dizem "regra fixada antes dos resultados" | escolha de projeto sem dado | A regra não roda no app; ela rotula a validação. A largura de 2 × mediana aparece só em `assimetria_hoc.md`; `normas_centis.md:7` diz que a largura está na tabela. |
 | Critério de VIC estável (protocolo longitudinal) | IC 95% da mudança anual contém 0 e a mudança média do VIC é menor que 1/10 da do TCV | `docs/validacao/protocolo_longitudinal.md:43-46` | Se ln(VIC) entra nas normas com este estimador | só interno (decisão de projeto; protocolo) | O próprio protocolo: "critério fixado antes dos dados" | escolha de projeto sem dado | `docs/validacao/protocolo_longitudinal.md:61-62` (regra 4) diz que não há outro limiar de aceite. |
@@ -170,13 +171,13 @@ Arquivos: `lib/inspecao.js`, `lib/longitudinal.js`. `lib/inspecao.js:3-4` declar
 
 | Situação | Linhas |
 |---|---|
-| escolha de projeto sem dado | 67 |
+| escolha de projeto sem dado | 68 |
 | literatura citada | 10 |
 | convenção do método original | 6 |
 | medido neste projeto | 6 |
-| **Total** | **89** |
+| **Total** | **90** |
 
-Por área: Qualidade da entrada 9; QC da segmentação 2; Regras de QC 16; Comparação normativa 15; VIC 8; Calibração de sítio 6; Assimetria e HOC 6; Motor de segmentação 18; Inspeção e comparação entre exames 5; Testes 4.
+Por área: Qualidade da entrada 9; QC da segmentação 2; Regras de QC 16; Comparação normativa 15; VIC 8; Calibração de sítio 6; Assimetria e HOC 6; Motor de segmentação 18; Inspeção e comparação entre exames 5; Testes 5.
 
 Cada linha é um local de uso. Valores repetidos em mais de um arquivo (o 0,65, o \|z\| ≥ 4, a regra de desvios em bloco) contam em cada linha em que aparecem.
 
