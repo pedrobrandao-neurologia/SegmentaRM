@@ -19,6 +19,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { RAIZ } from '../browser/comum.mjs'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 const args = process.argv.slice(2)
 const flag = (k) => args.includes(k)
@@ -69,6 +70,8 @@ async function rodar (page, url, arquivo) {
       modelo: S.modelUsed,
       segKind: S.segKind,
       volumeSuave: !!S.stats.volumeSoft,
+      // como o volume suave foi medido ('top3' | 'exato'): a coluna "principal" só se compara dentro do mesmo método
+      volumeSuaveMetodo: S.stats.volumeSoft ? (S.stats.volumeSuave || 'top3') : null,
       estruturas: Object.fromEntries(S.stats.rows.filter(r => r.volMm3 > 0 || r.volHardMm3 > 0).map(r => [r.name, {
         principal: r.volMm3, rigido: r.volHardMm3 != null ? r.volHardMm3 : r.volMm3, suave: r.volSoftMm3 != null ? r.volSoftMm3 : null, metodo: r.metodoVolume || 'rigido'
       }])),
@@ -111,7 +114,10 @@ if (NODE) {
       // medidas de qualidade da imagem. Em 29/11/2026 esse caminho falhou em todo exame de quatro
       // lotes sem que nenhum teste o exercitasse com a rede e a tabela de rótulos reais.
       const comoLote = primeiro; primeiro = false
-      const r = await segmentar(rede, arq, comoLote ? { volume: 'ambos', imagem: true } : {})
+      // os demais rodam com o método de volume suave do app (lib/versao.js)
+      const r = await segmentar(rede, arq, comoLote ? { volume: 'ambos', imagem: true } : { volume: VOLUME_SUAVE })
+      // volume principal = o do método do app: no caminho dos lotes ('ambos'), soft é o top3 e softExato, o exato
+      const principal = comoLote && VOLUME_SUAVE === 'exato' ? r.softExato : r.soft
       if (comoLote) {
         const iqmOk = !!r.iqm && ['efc', 'snrSB', 'snrCortex', 'cnr', 'cjv', 'bordaMm', 'bordaRazao'].every(k => Number.isFinite(r.iqm[k]))
         const exatoOk = !!r.softExato && Object.keys(r.softExato).length === Object.keys(r.soft).length && Object.values(r.softExato).every(v => v > 0)
@@ -119,8 +125,8 @@ if (NODE) {
         console.log(`  caminho dos lotes conferido: ${Object.keys(r.softExato).length} volumes exatos; EFC ${r.iqm.efc}, CNR ${r.iqm.cnr}, CJV ${r.iqm.cjv}, largura das bordas ${r.iqm.bordaMm} mm`)
       }
       return {
-        modelo: 'SynthSeg 1.0 (núcleo do app em Node, TensorFlow nativo)', segKind: 'synthseg', volumeSuave: true,
-        estruturas: Object.fromEntries(Object.keys(r.soft).map(k => [k, { principal: r.soft[k], rigido: r.hard[k] || 0, suave: r.soft[k], metodo: 'suave' }])),
+        modelo: 'SynthSeg 1.0 (núcleo do app em Node, TensorFlow nativo)', segKind: 'synthseg', volumeSuave: true, volumeSuaveMetodo: VOLUME_SUAVE,
+        estruturas: Object.fromEntries(Object.keys(principal).map(k => [k, { principal: principal[k], rigido: r.hard[k] || 0, suave: principal[k], metodo: 'suave' }])),
         agregados: {}, vic: null, segundos: Math.round((Date.now() - t0) / 1000)
       }
     },
@@ -154,6 +160,9 @@ try {
       continue
     }
     const ref = JSON.parse(fs.readFileSync(refP, 'utf8'))
+    // referência gravada antes da 1.12 não traz o método: era top3
+    const metodoRef = ref.volumeSuaveMetodo || (ref.volumeSuave ? 'top3' : null)
+    if (atual.volumeSuave && metodoRef !== atual.volumeSuaveMetodo) console.log(`  ATENÇÃO: a referência foi gravada com o volume suave "${metodoRef}" e este motor mede com "${atual.volumeSuaveMetodo}": a coluna "principal" não é comparável. Regrave com --atualizar (o volume rígido, que decide o teste, não depende disso).`)
     const linhas = comparar(atual, ref)
     const acima = linhas.filter(l => l.dRig == null || Math.abs(l.dRig) > TOL)
     for (const l of linhas.slice(0, 12)) {

@@ -1,0 +1,45 @@
+// Gerador do arquivo de erro de medida medido (tools/erro_medida_gerar.mjs): formato que o app lê
+// (lib/normative.js e lib/longitudinal.js) a partir da tabela combinada de tools/reteste_analise.R.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { gerarErroDeMedida, lerCsv, CONDICAO_INTRA, CONDICAO_ENTRE, CHAVES } from '../../tools/erro_medida_gerar.mjs'
+import { compararExames, FATOR_MDC95 } from '../../lib/longitudinal.js'
+
+const csv = [
+  '"condicao","medida","bases","n_pessoas","n_exames","wsd","wcv_pct","rc","gl","wsd_inf","wsd_sup","wcv_inf","wcv_sup"',
+  `"${CONDICAO_INTRA}","Left.Hippocampus","a+b",20,60,0.0112,1.1234,3.11,40,0.009,0.013,0.9004,1.3009`,
+  `"${CONDICAO_ENTRE}","Left.Hippocampus","a",9,30,0.025,2.5049,6.94,21,0.018,0.031,1.8,3.1`,
+  `"${CONDICAO_INTRA}","Left.Inf.Lat.Vent","a+b",20,60,0.05,5.006,13.9,40,NA,NA,NA,NA`,
+  '"mesma_sessao","Left.Hippocampus","a",5,10,0.005,0.5,1.4,5,0.004,0.006,0.4,0.6',
+  `"${CONDICAO_INTRA}","HOC_E","a+b",20,60,0.004,NA,0.011,40,0.003,0.005,NA,NA`
+].join('\n')
+
+test('erro de medida medido: condições, arredondamento, intervalo e o que fica sem medida', () => {
+  const j = gerarErroDeMedida(lerCsv(csv), { volume: 'exato', resumo: { exames: 500, pessoas: 70 }, gerado: '2026-12-01' })
+  assert.equal(j.versao, '2.0'); assert.equal(j.volumeSuave, 'exato'); assert.equal(j.gerado, '2026-12-01')
+  const h = j.estruturas['Left-Hippocampus']
+  assert.equal(h.intraPct, 1.12); assert.deepEqual(h.intraIc95, [0.9, 1.3]); assert.deepEqual(h.intraN, { pessoas: 20, exames: 60, bases: ['a', 'b'] })
+  assert.equal(h.entrePct, 2.5); assert.deepEqual(h.entreIc95, [1.8, 3.1]); assert.equal(h.entreN.pessoas, 9)
+  assert.equal(h.fonte, 'medido'); assert.equal(h.aproximado, false)
+  // sem intervalo no CSV: fica nulo, o valor entra
+  const c = j.estruturas['Left-Inf-Lat-Vent']
+  assert.equal(c.intraPct, 5.01); assert.equal(c.intraIc95, null); assert.equal(c.entrePct, undefined)
+  // o fator da literatura só aparece porque há estrutura sem erro entre scanners, e diz qual
+  assert.equal(j.fatorEntreSemMedida, 1.77); assert.match(j.notaFatorEntre, /Left-Inf-Lat-Vent/)
+  // medidas que não são volume (HOC, IA) e a condição "mesma sessão" não entram
+  assert.equal(j.estruturas.HOC_E, undefined)
+  assert.ok(j.semMedida.includes('TCV') && j.semMedida.length === CHAVES.length - 2)
+  assert.match(j.fontes.medido, /500 exames de 70 pessoas/)
+  // com todas as estruturas com os dois erros, o fator não vai para o arquivo
+  const so = gerarErroDeMedida(lerCsv(csv.split('\n').slice(0, 3).join('\n')), { volume: 'top3' })
+  assert.equal(so.fatorEntreSemMedida, undefined); assert.equal(so.volumeSuave, 'top3')
+})
+
+test('erro de medida medido: a comparação com exame anterior usa os valores do arquivo gerado', () => {
+  const erro = gerarErroDeMedida(lerCsv(csv), { volume: 'top3' })
+  const ex = (hip, familia) => ({ modelo: 'SynthSeg 1.0', metodoVolume: 'suave', volumeSuave: 'top3', pesos: 'x', protocolo: familia, volumes: { 'Left-Hippocampus': hip }, z: {}, rotulos: {}, idade: 70, sexo: 'F', inspecao: null })
+  const mesmo = compararExames(ex(3600, 'p1'), ex(3500, 'p1'), { intervaloAnos: 1, erro }).linhas.find(l => l.chave === 'Left-Hippocampus')
+  assert.ok(Math.abs(mesmo.mdc95Pct - FATOR_MDC95 * 1.12) < 1e-9); assert.match(mesmo.tipoErro, /mesmo scanner/)
+  const outro = compararExames(ex(3600, 'p1'), ex(3500, 'p2'), { intervaloAnos: 1, erro }).linhas.find(l => l.chave === 'Left-Hippocampus')
+  assert.ok(Math.abs(outro.mdc95Pct - FATOR_MDC95 * 2.5) < 1e-9); assert.match(outro.tipoErro, /entre scanners/)
+})

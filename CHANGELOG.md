@@ -47,6 +47,18 @@ os traz. Eles entram com as normas da 2.0.0 (`docs/roadmap/transicao_v2.md`, ite
   processos pesados em paralelo (os tempos servem só de comparação): 239 s e pico de 2,6 GB com
   o volume em uso; 233 s e pico de 4,2 GB com o exato. No navegador: não medido.
 
+- `tools/reteste_analise.R` passa a dar o intervalo de 95% da combinação entre bases (bootstrap
+  de sujeitos dentro de cada base); as tabelas que já existiam saem idênticas.
+  `tools/erro_medida_gerar.mjs` (nova) monta o arquivo de erro de medida do app a partir dessa
+  combinação, pelas regras do protocolo: mesmo scanner = "outro dia, mesmo scanner"; entre
+  scanners = "outro scanner". Testada com tabela sintética e num ensaio com o lote parcial;
+  nenhum valor foi registrado (`docs/validacao/protocolo_desempenho_tecnico.md`, seção 10,
+  item 7). O arquivo em uso continua o da literatura até o lote terminar.
+- `tests/golden/run.mjs`: o motor em Node passa a medir com o método de volume suave do app
+  (`lib/versao.js`), a referência registra o método e o teste avisa quando a referência é de
+  outro método (o volume rígido, que decide o teste, não depende disso). Hoje nada muda: o
+  método é o top3 e as referências são dele.
+
 ## [1.11.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão: o volume suave continua medido como
