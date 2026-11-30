@@ -20,9 +20,9 @@ Cada um muda volumes ou z. Juntos, mudam uma vez.
 
 | # | Mudança | Depende de | Situação |
 |---|---|---|---|
-| 1 | Motor passa ao volume suave exato (`volume: 'exato'`) no navegador | grafo conferido em WebGL; memória e tempo medidos | motor pronto e conferido no Node; grafo conferido em WebGL por software num bloco de 64³ (29/11/2026: rótulo igual em 99,9996% dos voxels, volume suave sem diferença); memória e tempo do exame inteiro no navegador e GPU física por medir |
+| 1 | Motor passa ao volume suave exato (`volume: 'exato'`) no navegador | grafo conferido em WebGL; memória e tempo medidos | motor pronto e conferido no Node; grafo conferido em WebGL por software num bloco de 64³ (29/11/2026: rótulo igual em 99,9996% dos voxels, volume suave sem diferença); memória e tempo do exame inteiro no navegador e GPU física por medir. No Node, no exame de exemplo: tempo igual (233 s contra 239 s) e pico de memória do processo de 4,2 GB contra 2,6 GB (30/11/2026) |
 | 2 | Normas refeitas com o volume exato (as duas amostras), com validação por sítio deixado de fora e calibração dos centis | lote "normas v2" (1.026 exames) | lote em execução |
-| 3 | Referência de assimetria e ocupação hipocampal refeita com o volume exato | lote "normas v2" | lote em execução |
+| 3 | Referência de assimetria e ocupação hipocampal refeita com o volume exato | lote "normas v2" | lote em execução; `tools/referencia_multissitio.R` já grava o método no arquivo e reproduz o arquivo embarcado com o volume em uso |
 | 4 | Arquivo de normas declara o método do volume; o app recusa norma de método diferente do motor (protege contra cache antigo) | 1 e 2 | mecanismo pronto e testado: normas e recentragem desde a 1.8.1; referência de assimetria e ocupação hipocampal desde a 1.10.1 (campo `volumeSuave` do arquivo; ausente = top3). Falta, na 2.0.0, os arquivos novos declararem `exato` e o motor trocar |
 | 5 | Erro de medida medido (mesmo scanner e entre scanners) substitui o da literatura no intervalo do z e na MDC95 | lote "teste-reteste v2" (1.142 exames) | lote em execução |
 | 6 | Calibração de sítio: média encolhida pela variância entre sítios (gravada no arquivo de normas); correção de escala revista | 2 | código pronto e testado na 1.12.0 (`lib/normative.js`, `tools/normas_variancia_z.mjs`): a regra só vale quando o arquivo de normas traz os componentes de variância do z, o que acontece com as normas novas. A correção de escala deixa de existir nesse caso: na simulação ela aumentou a fração de \|z\| > 1,96 com 10 controles (9,2%) e com 30 (6,3%, contra 5,3% da média encolhida); com 50 controles, só em 2 sítios, ficou em 5,5% contra 5,6% |
@@ -34,6 +34,7 @@ Cada um muda volumes ou z. Juntos, mudam uma vez.
 | 12 | Comparação com exame anterior recusa exames de métodos de volume diferentes; a exportação declara o método (`volume_suave`) | — | feito na 1.11.0 (exportação antiga, sem o campo, é lida como top3) |
 | 13 | Calibração de sítio: controles medidos com o método antigo não calibram exames do novo (`metodo_volume` = `suave` ou `suave-exato`) | — | feito na 1.11.0; falta, na 2.0.0, o aviso na tela de que a calibração precisa ser refeita |
 | 14 | O worker mede com o método de `lib/versao.js` e declara qual usou; trocar o método passa a ser trocar uma constante | 1 | feito na 1.11.0 (constante em `top3`) |
+| 15 | Recentragem pelo método (BrainChart e CentileBrain) refeita com o volume exato | lote "normas v2" (só os 201 exames do DLBS, já medidos) | ferramenta pronta (`tools/recentragem_lote.mjs`); com o volume em uso ela reproduz os coeficientes do arquivo embarcado. Com o exato, o desvio aos 60 anos muda de +0,04 a +0,28 z. O arquivo novo entra na 2.0.0 |
 
 ## O que não muda
 

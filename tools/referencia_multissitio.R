@@ -4,7 +4,10 @@
 # normas SegmentaRM (em vez de um sítio só, o DLBS), com o sítio como efeito aleatório.
 #
 #   node tools/reteste_preparar.mjs dados/normas tabela_ia.csv
-#   Rscript tools/referencia_multissitio.R tabela_ia.csv <saida.json> <validacao.md> <amostra: ampliada|cc0> [referencia atual.json]
+#   Rscript tools/referencia_multissitio.R tabela_ia.csv <saida.json> <validacao.md> <amostra: ampliada|cc0> [referencia atual.json] [volume: top3|exato]
+#
+# volume: como o volume suave da tabela foi medido (tools/reteste_preparar.mjs --volume). Com exato, o
+# arquivo sai com "volumeSuave": "exato": o app só carrega a referência do método com que mede.
 #
 # Modelo por medida: IA em %; HOC na escala −ln(1 − HOC) = ln(1 + V_hipocampo/V_corno temporal),
 # em que a cauda inferior fica calibrada (na escala bruta, 8,6 a 9,4% dos controles de um sítio
@@ -19,6 +22,9 @@ suppressWarnings(library(nlme))
 args <- commandArgs(TRUE)
 if (length(args) < 4) stop("uso: Rscript tools/referencia_multissitio.R tabela.csv saida.json validacao.md ampliada|cc0 [atual.json]")
 AMOSTRA <- args[4]; B <- 2000L; set.seed(20261129)
+VOLUME <- if (length(args) >= 6) args[6] else "top3"
+if (!(VOLUME %in% c("top3", "exato"))) stop("volume deve ser top3 ou exato")
+VS <- if (VOLUME == "exato") "volume suave exato" else "volume suave"
 d <- read.csv(args[1], stringsAsFactors = FALSE)
 if (AMOSTRA == "cc0") d <- d[d$base != "fcon1000", ]
 d <- d[!is.na(d$idade) & d$idade >= 18, ]
@@ -91,14 +97,14 @@ hoc <- paste(sapply(c("E", "D"), function(l) { q <- par[[paste0("HOC_", l)]]
   sprintf('   "%s": {"media0": %s, "media1": %s, "media2": %s, "dp0": %s, "dp1": %s, "dpMin": %s, "dpSitio": %s, "n": %d, "nSitios": %d, "excluidos": %d}', l, r4(q$media[1]), r4(q$media[2]), r4(q$media[3]), r4(q$dp0), r4(q$dp1), r4(q$dpMin), r4(q$dpSitio), q$n, q$nSitios, q$excluidos) }), collapse = ",\n")
 nS <- nlevels(droplevels(d$sitio))
 fonte <- if (AMOSTRA == "ampliada") "Controles das normas SegmentaRM ampliadas: bases CC0 do OpenNeuro e 1000 Functional Connectomes (CC BY-NC, uso não comercial)" else "Controles das normas SegmentaRM, só bases CC0 do OpenNeuro"
-json <- c("{", ' "versao": "2.0",', sprintf(' "gerado": "%s",', format(Sys.Date())), sprintf(' "fonte": "%s; %d adultos saudáveis de %d sítios, medidos com o SynthSeg 1.0 do SegmentaRM (volume suave)",', fonte, nrow(d), nS),
+json <- c("{", sprintf(' "versao": "%s",', if (VOLUME == "exato") "3.0" else "2.0"), if (VOLUME == "exato") ' "volumeSuave": "exato",' else character(0), sprintf(' "gerado": "%s",', format(Sys.Date())), sprintf(' "fonte": "%s; %d adultos saudáveis de %d sítios, medidos com o SynthSeg 1.0 do SegmentaRM (%s)",', fonte, nrow(d), nS, VS),
   sprintf(' "fonteCurta": "normas SegmentaRM %s (n = %d, %d sítios)",', if (AMOSTRA == "ampliada") "ampliadas" else "CC0", nrow(d), nS),
   sprintf(' "amostra": "%s",', AMOSTRA), sprintf(' "licenca": "%s",', if (AMOSTRA == "ampliada") "inclui bases de uso não comercial" else "CC0 (todas as bases)"),
   sprintf(' "n": %d,', nrow(d)), sprintf(' "nSitios": %d,', nS), sprintf(' "idadeRef": %d,', IDADE_REF), sprintf(' "idadeFaixa": [%d, %d],', FAIXA[1], FAIXA[2]),
   sprintf(' "sexo": {"F": %d, "M": %d},', sum(d$sexo == "F"), sum(d$sexo == "M")),
-  ' "metodo": "IA = 200·(E − D)/(E + D) e HOC = V_hipocampo/(V_hipocampo + V_corno temporal), do volume suave do SynthSeg 1.0 do SegmentaRM; média linear na idade (quadrática na HOC) com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",',
+  sprintf(' "metodo": "IA = 200·(E − D)/(E + D) e HOC = V_hipocampo/(V_hipocampo + V_corno temporal), do %s do SynthSeg 1.0 do SegmentaRM; média linear na idade (quadrática na HOC) com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",', VS),
   ' "assimetria": {', '  "estruturas": {', est, "  }", " },",
-  ' "hoc": {', '  "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno_temporal), volume suave; modelada na escala −ln(1 − HOC), com média quadrática e DP linear na idade; sítio como efeito aleatório",', '  "escala": "-ln(1-HOC)",', '  "lados": {', hoc, "  }", " }", "}")
+  ' "hoc": {', sprintf('  "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno_temporal), %s; modelada na escala −ln(1 − HOC), com média quadrática e DP linear na idade; sítio como efeito aleatório",', VS), '  "escala": "-ln(1-HOC)",', '  "lados": {', hoc, "  }", " }", "}")
 writeLines(json, args[2])
 
 # ---------- documento ----------
