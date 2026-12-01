@@ -106,3 +106,6 @@ técnico (`docs/validacao/protocolo_desempenho_tecnico.md`), como análise explo
    sítios. A exibição no app prevista na seção 6 não foi feita; com esse resultado, a posição de
    um exame entre os controles diria mais sobre o equipamento do que sobre o exame.
 
+3. **Resposta a movimento real medida** (01/12/2026). Com o lote de teste-reteste v2 completo,
+   a análise da seção 4 foi feita nos 436 exames do MR-ART (`qualidade_imagem_resposta.md`), sem
+   mudanças no script.

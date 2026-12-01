@@ -1,0 +1,16 @@
+"base","regra","amostra","corte","sensibilidade","especificidade","n_pos","n_neg"
+"ds004173","índice de confiança mínimo < 0,65 (corte embarcado)","todos",0.65,0.0353535353535354,1,198,238
+"ds004173","qc_min ≤ corte de Youden","derivação",0.8104,0.940594059405941,0.724137931034483,101,116
+"ds004173","qc_min ≤ corte de Youden","teste",0.8104,0.907216494845361,0.614754098360656,97,122
+"ds004173","qc_medio ≤ corte de Youden","derivação",0.8628,0.782178217821782,0.887931034482759,101,116
+"ds004173","qc_medio ≤ corte de Youden","teste",0.8628,0.783505154639175,0.860655737704918,97,122
+"ds004173","q_cjv ≥ corte de Youden","derivação",0.714898461564244,0.673267326732673,0.655172413793103,101,116
+"ds004173","q_cjv ≥ corte de Youden","teste",0.714898461564244,0.65979381443299,0.581967213114754,97,122
+"ds004173","iqm_efc ≥ corte de Youden","derivação",0.4433,0.782178217821782,0.551724137931034,101,116
+"ds004173","iqm_efc ≥ corte de Youden","teste",0.4433,0.731958762886598,0.401639344262295,97,122
+"ds004173","iqm_snr_sb ≤ corte de Youden","derivação",7.9594,0.722772277227723,0.724137931034483,101,116
+"ds004173","iqm_snr_sb ≤ corte de Youden","teste",7.9594,0.690721649484536,0.631147540983607,97,122
+"ds004173","iqm_cnr ≤ corte de Youden","derivação",1.7417,0.861386138613861,0.637931034482759,101,116
+"ds004173","iqm_cnr ≤ corte de Youden","teste",1.7417,0.835051546391753,0.483606557377049,97,122
+"ds004173","iqm_cjv ≥ corte de Youden","derivação",0.8116,0.861386138613861,0.637931034482759,101,116
+"ds004173","iqm_cjv ≥ corte de Youden","teste",0.8116,0.835051546391753,0.5,97,122

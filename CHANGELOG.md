@@ -51,6 +51,28 @@ Nenhum volume, z, percentil ou limiar muda nesta versão.
   dos 156 exames dessa base.
 - A constante do VIC fica como está (DEC-19).
 
+### Medido — teste-reteste (sem mudança no app)
+- 1.142 exames repetidos de 222 pessoas em 8 bases abertas, sem falhas (`dados/reteste_v2/`).
+  Análise conforme o protocolo escrito antes dos dados, para os dois volumes:
+  `docs/validacao/desempenho_tecnico.md` (volume exato) e `desempenho_tecnico_top3.md`.
+- **Erro de medida medido** nas 26 medidas, no mesmo scanner em outro dia (35 pessoas) e entre
+  scanners (38 pessoas). Com o volume exato, coeficiente de variação intrassujeito: cérebro
+  total 0,54% e 0,89%; hipocampo esquerdo 1,08% e 2,07%; tálamo esquerdo 1,70% e 3,17%; corno
+  temporal esquerdo 3,87% e 6,04%. No tálamo o erro medido é maior que o da literatura que o
+  app usa (0,99% e 1,75%). O arquivo do app só muda na 2.0.0.
+- **Alerta automático de QC:** contra a nota de especialista do MR-ART, o corte embarcado marca
+  3,5% dos exames inutilizáveis. Os cortes derivados pelo critério do protocolo se mantêm na
+  metade de teste do MR-ART, mas marcam de 0% a 100% dos controles saudáveis conforme o sítio
+  (`docs/validacao/qc_cortes.md`, análise acrescentada depois dos resultados). **Nenhum corte foi
+  mudado** (`docs/roadmap/pendencias_pedro.md`, DEC-20).
+- Robustez: a fração dos exames em que cada degradação passa do RC do teste-reteste entrou em
+  `docs/validacao/robustez.md` e `robustez_exato.md`. A ferramenta procurava a coluna do RC com
+  outro nome; só o nome foi corrigido.
+- Medidas de qualidade da imagem: resposta a movimento real medida no MR-ART
+  (`docs/validacao/qualidade_imagem_resposta.md`).
+- Tolerância do teste de referência no CI: mantida em 0,5%, abaixo do menor RC medido (0,70%),
+  com a regra registrada no protocolo.
+
 ## [1.12.3] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.

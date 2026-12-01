@@ -41,7 +41,9 @@ dif <- function(col, cond, pct) {
   r[is.finite(r)]
 }
 resumo <- function(r) { if (length(r) < 3) return(c(NA, NA, NA, NA, length(r))); bs <- replicate(B, mean(sample(r, length(r), TRUE))); c(mean(r), sd(r), quantile(bs, c(0.025, 0.975)), length(r)) }
-rcDe <- function(col) { if (is.null(RC)) return(NA); r <- RC[RC$medida == col & RC$desenho == "outro_dia", ]; if (nrow(r)) mean(r$rc_pct, na.rm = TRUE) else NA }
+# RC do mesmo scanner (outro dia), em % do volume: média entre as bases do teste-reteste.
+# A coluna da tabela de repetibilidade é "rc", com a unidade em "rc_unidade".
+rcDe <- function(col) { if (is.null(RC)) return(NA); r <- RC[RC$medida == col & RC$desenho == "outro_dia" & RC$rc_unidade == "% do volume", ]; if (nrow(r)) mean(r$rc, na.rm = TRUE) else NA }
 
 w("# Teste de robustez: efeito de degradações controladas da imagem"); w("")
 w("> Gerado por `tools/robustez_analise.R`. Não edite à mão. Protocolo, escrito antes dos dados: `protocolo_robustez.md`."); w("")

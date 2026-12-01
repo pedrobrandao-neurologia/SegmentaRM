@@ -158,3 +158,38 @@ lote inicial foram descartados sem análise).
    quatro medidas (cérebro total, córtex, substância branca e hipocampo esquerdo); nenhuma foi
    registrada, usada para decisão ou levada ao repositório. O protocolo não tem limiar de
    aceite (seção 6, regra 6), então não há decisão que essas estimativas pudessem mudar.
+8. **Reforço do lote na sessão principal** (30/11 e 01/12/2026). Para encurtar o lote, a sessão
+   principal mediu exames do fim do manifesto para o começo, com a mesma ferramenta e as mesmas
+   opções, enquanto a sessão auxiliar seguia na ordem do manifesto. Dos 97 exames medidos pela
+   sessão principal, 54 também foram medidos pela auxiliar: saíram idênticos em todos os dígitos
+   (`soft`, `softExato` e VIC). Nesses, ficou a cópia da auxiliar; os outros 43 estão em
+   `dados/reteste_v2/resultados_reforco.jsonl`. O motor da sessão principal já tinha a correção
+   de memória da versão 1.12.1, que não muda as saídas.
+9. **Relatório** (01/12/2026). `tools/reteste_relatorio.mjs` passou a dizer com que volume suave
+   a análise foi feita (`--volume`) e a comparar com uma cópia guardada do erro da literatura
+   (`dados/reteste/erro_medida_literatura.json`). Nenhuma conta mudou.
+10. **Cortes de QC aplicados aos controles das normas** (01/12/2026, depois dos resultados). A
+    seção 7 deriva o corte numa metade do MR-ART e o testa na outra, as duas do mesmo
+    equipamento. Foi acrescentada uma conferência fora do protocolo: os mesmos cortes aplicados
+    aos 1.026 controles das normas, de 35 sítios (`tools/qc_cortes_controles.mjs`,
+    `qc_cortes.md`). Ela não muda nenhum resultado da seção 7; decide se um corte pode sair do
+    MR-ART.
+
+## 11. Encerramento (01/12/2026)
+
+- Lote completo: 1.142 de 1.142 exames, sem falhas. Resultados em `desempenho_tecnico.md`
+  (volume exato) e `desempenho_tecnico_top3.md` (volume da versão 1.x). A análise foi rodada uma
+  vez para cada volume, com 2.000 reamostragens.
+- **Erro de medida (seção 8):** as 26 medidas têm erro medido nas duas condições (35 pessoas no
+  mesmo scanner em outro dia; 38 entre scanners). O arquivo do app passa a trazê-lo na versão
+  2.0.0, com o volume exato (desvio 1).
+- **Cortes de QC (seção 7):** nenhum corte novo é adotado. O corte embarcado (índice de
+  confiança mínimo abaixo de 0,65) marca 3,5% dos exames de nota 3 do MR-ART. Os cortes de Youden
+  se mantêm na metade de teste do MR-ART (por exemplo, índice de confiança médio até 0,863:
+  sensibilidade de 78% e especificidade de 86%), mas marcam de 23% a 74% dos controles das
+  normas, com a fração variando de 0% a 100% conforme o sítio (`qc_cortes.md`). Um corte único
+  tirado de um equipamento não vale nos outros.
+- **Tolerância do teste de referência no CI (seção 8).** Regra registrada: a tolerância tem de
+  ficar abaixo do menor RC medido, para que uma mudança de código que mova um volume mais do que
+  a repetibilidade da medida não passe. O menor RC medido é de 0,70% (cérebro total, mesma
+  sessão, combinação entre bases). A tolerância de 0,5% cumpre a regra e fica como está.

@@ -1,0 +1,61 @@
+"base","alvo","indice","n_pos","n_neg","auc","auc_inf","auc_sup"
+"ds004173","movimento deliberado × sem movimento","qc_min",288,148,0.211043074324324,0.170242330708267,0.250304578673534
+"ds004173","movimento deliberado × sem movimento","qc_medio",288,148,0.181834177927928,0.150104381481628,0.210601992078285
+"ds004173","movimento deliberado × sem movimento","q_cjv",288,148,0.605081644144144,0.563484671043466,0.647542635347513
+"ds004173","movimento deliberado × sem movimento","q_cnr",288,148,0.413757507507508,0.369955812213598,0.456713715693979
+"ds004173","movimento deliberado × sem movimento","q_pontos",288,148,0.533009572072072,0.503551742532006,0.564073864346038
+"ds004173","movimento deliberado × sem movimento","iqm_efc",288,148,0.659100506756757,0.642138721274751,0.681641206728413
+"ds004173","movimento deliberado × sem movimento","iqm_snr_sb",288,148,0.307174361861862,0.281379500899747,0.328728427980425
+"ds004173","movimento deliberado × sem movimento","iqm_snr_cortex",288,148,0.416901276276276,0.395292099392515,0.432293824748093
+"ds004173","movimento deliberado × sem movimento","iqm_cnr",288,148,0.268862612612613,0.238161227354352,0.293709071830863
+"ds004173","movimento deliberado × sem movimento","iqm_cjv",288,148,0.733448292042042,0.708515725911937,0.763165607178371
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","qc_min",198,238,0.156937017231135,0.120395653201485,0.19227944715303
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","qc_medio",198,238,0.114315423138953,0.0822053522637023,0.149766713649158
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_cjv",198,238,0.656968848145319,0.602855543256724,0.707553881021204
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_cnr",198,238,0.361768950004244,0.307158138186217,0.413299194677871
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_pontos",198,238,0.546855105678635,0.510543937512288,0.584560068750471
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_efc",198,238,0.669319242848655,0.624613084148701,0.716716621363445
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_snr_sb",198,238,0.241373822256175,0.201844839409137,0.285976602616553
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_snr_cortex",198,238,0.369026398438163,0.323671134818347,0.416531779054626
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_cnr",198,238,0.193775995246583,0.158530328941961,0.230453198952554
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_cjv",198,238,0.808526440879382,0.772072379785247,0.8424374538518
+"ds004173","notas 2 e 3 × nota 1 (boa)","qc_min",307,129,0.216928010504255,0.168579485052662,0.265666622450959
+"ds004173","notas 2 e 3 × nota 1 (boa)","qc_medio",307,129,0.181375148347347,0.145812854947355,0.21517980144044
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_cjv",307,129,0.615281670580512,0.564083646837067,0.664353742578456
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_cnr",307,129,0.406459106633336,0.352755158650966,0.461616299924731
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_pontos",307,129,0.534542837663813,0.499236760922199,0.567820519856375
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_efc",307,129,0.651794056005858,0.613063808323992,0.692945560741313
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_snr_sb",307,129,0.302009948741257,0.261682889908615,0.338124406736905
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_snr_cortex",307,129,0.414160543393177,0.372091627197474,0.449941495122523
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_cnr",307,129,0.253288892255637,0.215063887600171,0.291174376020324
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_cjv",307,129,0.748958412241497,0.711223454188711,0.786435433194849
+"ds004173","correlação de postos com a nota","qc_min",436,NA,-0.59405798030981,NA,NA
+"ds004173","correlação de postos com a nota","qc_medio",436,NA,-0.668148673976127,NA,NA
+"ds004173","correlação de postos com a nota","q_cjv",436,NA,0.26136195554775,NA,NA
+"ds004173","correlação de postos com a nota","q_cnr",436,NA,-0.224307833370331,NA,NA
+"ds004173","correlação de postos com a nota","q_pontos",436,NA,0.125451162616918,NA,NA
+"ds004173","correlação de postos com a nota","iqm_efc",436,NA,0.302061996213773,NA,NA
+"ds004173","correlação de postos com a nota","iqm_snr_sb",436,NA,-0.436532814370219,NA,NA
+"ds004173","correlação de postos com a nota","iqm_snr_cortex",436,NA,-0.210483844818436,NA,NA
+"ds004173","correlação de postos com a nota","iqm_cnr",436,NA,-0.525885265015595,NA,NA
+"ds004173","correlação de postos com a nota","iqm_cjv",436,NA,0.530127329007873,NA,NA
+"ds004332","movimento deliberado × sem movimento","qc_min",176,44,0.242639462809917,0.165198863636364,0.312246577995868
+"ds004332","movimento deliberado × sem movimento","qc_medio",176,44,0.113700929752066,0.0612070635330578,0.162643659607438
+"ds004332","movimento deliberado × sem movimento","q_cjv",176,44,0.663868801652893,0.559252324380165,0.762148114669422
+"ds004332","movimento deliberado × sem movimento","q_cnr",176,44,0.397727272727273,0.290676652892562,0.509178073347107
+"ds004332","movimento deliberado × sem movimento","q_pontos",176,44,0.550232438016529,0.51575090392562,0.585227272727273
+"ds004332","movimento deliberado × sem movimento","iqm_efc",176,44,0.801588326446281,0.759549328512397,0.879141916322314
+"ds004332","movimento deliberado × sem movimento","iqm_snr_sb",176,44,0.236763946280992,0.182265302169421,0.281637396694215
+"ds004332","movimento deliberado × sem movimento","iqm_snr_cortex",176,44,0.304558367768595,0.241735537190083,0.347633651859504
+"ds004332","movimento deliberado × sem movimento","iqm_cnr",176,44,0.15779958677686,0.105623708677686,0.193959839876033
+"ds004332","movimento deliberado × sem movimento","iqm_cjv",176,44,0.841619318181818,0.803523695764463,0.893341619318182
+"ds004332","correlação de postos com a nota","qc_min",220,NA,0.711301501696136,NA,NA
+"ds004332","correlação de postos com a nota","qc_medio",220,NA,0.860558905015885,NA,NA
+"ds004332","correlação de postos com a nota","q_cjv",220,NA,-0.288080647158169,NA,NA
+"ds004332","correlação de postos com a nota","q_cnr",220,NA,0.188487608937679,NA,NA
+"ds004332","correlação de postos com a nota","q_pontos",220,NA,-0.154825079973359,NA,NA
+"ds004332","correlação de postos com a nota","iqm_efc",220,NA,-0.451481491990029,NA,NA
+"ds004332","correlação de postos com a nota","iqm_snr_sb",220,NA,0.66910043799048,NA,NA
+"ds004332","correlação de postos com a nota","iqm_snr_cortex",220,NA,0.433387092944234,NA,NA
+"ds004332","correlação de postos com a nota","iqm_cnr",220,NA,0.780465065545675,NA,NA
+"ds004332","correlação de postos com a nota","iqm_cjv",220,NA,-0.781720293214038,NA,NA
