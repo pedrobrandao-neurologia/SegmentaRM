@@ -69,24 +69,25 @@ O efeito disso: voxels mais claros que o máximo do bloco central (gordura do co
 por exemplo) não entram no cálculo do branco da escala como entrariam com os extremos da imagem
 inteira.
 
-**Medido num exame** (`tools/conformacao_extremos.mjs`; DLBS, sub-155, onda 1, público). Nele o
-máximo da imagem inteira é 1,36 vez o do bloco central. O exame foi conformado das duas formas,
-segmentado uma vez e parcelado com a mesma máscara de córtex:
+**Medido em dois exames públicos** (`tools/conformacao_extremos.mjs`). Cada um foi conformado
+das duas formas, segmentado uma vez e parcelado com a mesma máscara de córtex. A tabela diz o
+que muda com os extremos da imagem inteira no lugar dos do bloco central:
 
-| O que muda com os extremos da imagem inteira no lugar dos do bloco central | Valor |
-|---|---|
-| Fator da escala de intensidade | 0,14% maior |
-| Voxels não nulos da imagem conformada com valor diferente | 438.383 de 4.251.170 (10,3%), todos por 1 nível de cinza |
-| Voxels de córtex com outra parcela | 2.175 de 637.334 (0,34%) |
-| Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior diferença de 0,41% (cuneus direito) |
-| Espessura média por parcela | mediana de 0,001 mm; maior diferença de 0,006 mm |
+| | DLBS, sub-155 | ds007522, sub-HML0982 |
+|---|---|---|
+| Máximo da imagem inteira ÷ máximo do bloco central | 1,36 | 2,68 (o maior entre os 383 exames já medidos) |
+| Fator da escala de intensidade | 0,14% maior | 0,34% maior |
+| Voxels não nulos da imagem conformada com outro valor | 10,3%, todos por 1 nível de cinza | 23,1%, todos por 1 nível de cinza |
+| Voxels de córtex com outra parcela | 0,34% (2.175 de 637.334) | 0,48% (1.955 de 405.541) |
+| Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior de 0,41% (cuneus direito) | mediana de 0,16%; maior de 0,96% (pars orbitalis esquerda) |
+| Espessura média por parcela | mediana de 0,001 mm; maior de 0,006 mm | mediana de 0,001 mm; maior de 0,013 mm |
 
-Nos 19 primeiros exames do lote das normas (todos do DLBS), o máximo da imagem inteira é maior
-que o do bloco central em 14; a razão entre os dois vai de 1,00 a 1,51 (mediana 1,07). O
-mínimo é o mesmo nos 19.
+**Frequência, parcial** (383 dos 1.026 controles, lote em andamento em 01/12/2026, 13:10 UTC):
+o máximo da imagem inteira é maior que o do bloco central em 283 exames (74%); o mínimo é o
+mesmo em todos. A razão entre os máximos tem mediana de 1,03 a 1,56 conforme a base.
 
-**Não medido:** a frequência nas outras bases (o lote grava os dois pares de extremos em cada
-exame, em `dkt.escala`) e o efeito em outros exames além deste.
+**Não medido:** a frequência no lote completo e nos exames do teste-reteste, e o efeito em
+outros exames além desses dois.
 
 ## 4. Rede de parcelação: Node contra o navegador
 
