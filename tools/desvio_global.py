@@ -19,7 +19,7 @@ Validação: para cada sítio, M é estimada só com os outros sítios e o D² d
 é calculado com ela. Resultado de 29/11/2026: o D² não é estável em sítio não visto e não foi
 embarcado no app (docs/validacao/desvio_global.md). --saida grava a matriz só para estudo.
 
-  python3 -I tools/desvio_global.py [--doc docs/validacao/desvio_global.md] [--saida arquivo.json]
+  python3 -I tools/desvio_global.py [--loso arquivo.csv.gz] [--doc docs/validacao/desvio_global.md] [--saida arquivo.json]
 """
 import csv, gzip, json, sys, datetime
 import numpy as np
@@ -110,7 +110,9 @@ def tabela_sitios(r, minimo=20):
 
 def main():
     arg = lambda nome: sys.argv[sys.argv.index(nome) + 1] if nome in sys.argv else None
-    ids, sitios, Z, incompletos = ler()
+    global FONTE
+    if arg('--loso'): FONTE = arg('--loso')   # z de outra versão das normas (por exemplo dados/normas_v2/)
+    ids, sitios, Z, incompletos = ler(FONTE)
     idade = idades(ids)
     p = Z.shape[1]
     num = lambda x, d=2: f'{x:.{d}f}'.replace('.', ',')

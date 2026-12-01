@@ -10,38 +10,38 @@ Dados: z das normas com o sítio deixado de fora (`loso_z_ampliadas.csv.gz`). Ca
 
 | n de controles | Método | Sítios | Viés | \|z\| > 1,96 (%) | z < −1,645 (%) | DP |
 |---|---|---|---|---|---|---|
-| 5 | sem calibração | 9 | 0,31 | 6,2 | 5,6 | 1,00 |
-| 5 | média local (app, n ≥ 10) | 9 | 0,38 | 7,5 | 6,8 | 1,00 |
+| 5 | sem calibração | 9 | 0,30 | 6,1 | 5,6 | 1,00 |
+| 5 | média local (app, n ≥ 10) | 9 | 0,38 | 7,5 | 6,9 | 1,00 |
 | 5 | média e DP locais (app, n ≥ 30) | 9 | 0,47 | 14,9 | 10,7 | 1,25 |
-| 5 | média encolhida | 9 | 0,23 | 5,7 | 5,5 | 1,00 |
-| 10 | sem calibração | 9 | 0,31 | 6,2 | 5,6 | 0,99 |
-| 10 | média local (app, n ≥ 10) | 9 | 0,28 | 6,3 | 6,0 | 0,99 |
-| 10 | média e DP locais (app, n ≥ 30) | 9 | 0,31 | 9,2 | 7,6 | 1,08 |
-| 10 | média encolhida | 9 | 0,21 | 5,5 | 5,5 | 0,99 |
-| 15 | sem calibração | 9 | 0,31 | 6,2 | 5,6 | 1,00 |
+| 5 | média encolhida | 9 | 0,23 | 5,8 | 5,6 | 1,00 |
+| 10 | sem calibração | 9 | 0,31 | 6,1 | 5,6 | 1,00 |
+| 10 | média local (app, n ≥ 10) | 9 | 0,28 | 6,3 | 6,0 | 1,00 |
+| 10 | média e DP locais (app, n ≥ 30) | 9 | 0,31 | 9,2 | 7,7 | 1,08 |
+| 10 | média encolhida | 9 | 0,21 | 5,6 | 5,5 | 1,00 |
+| 15 | sem calibração | 9 | 0,31 | 6,1 | 5,6 | 1,00 |
 | 15 | média local (app, n ≥ 10) | 9 | 0,24 | 5,9 | 5,7 | 1,00 |
 | 15 | média e DP locais (app, n ≥ 30) | 9 | 0,26 | 7,8 | 6,8 | 1,05 |
 | 15 | média encolhida | 9 | 0,20 | 5,5 | 5,4 | 1,00 |
-| 20 | sem calibração | 9 | 0,32 | 6,2 | 5,5 | 0,99 |
-| 20 | média local (app, n ≥ 10) | 9 | 0,23 | 5,7 | 5,5 | 0,99 |
+| 20 | sem calibração | 9 | 0,32 | 6,1 | 5,5 | 0,99 |
+| 20 | média local (app, n ≥ 10) | 9 | 0,23 | 5,7 | 5,6 | 0,99 |
 | 20 | média e DP locais (app, n ≥ 30) | 9 | 0,24 | 6,9 | 6,3 | 1,03 |
-| 20 | média encolhida | 9 | 0,20 | 5,4 | 5,3 | 0,99 |
-| 30 | sem calibração | 9 | 0,34 | 6,2 | 5,6 | 0,99 |
-| 30 | média local (app, n ≥ 10) | 9 | 0,23 | 5,5 | 5,4 | 0,99 |
+| 20 | média encolhida | 9 | 0,20 | 5,4 | 5,4 | 0,99 |
+| 30 | sem calibração | 9 | 0,34 | 6,1 | 5,6 | 0,99 |
+| 30 | média local (app, n ≥ 10) | 9 | 0,23 | 5,6 | 5,4 | 0,99 |
 | 30 | média e DP locais (app, n ≥ 30) | 9 | 0,24 | 6,3 | 5,9 | 1,01 |
-| 30 | média encolhida | 9 | 0,21 | 5,3 | 5,3 | 0,99 |
-| 50 | sem calibração | 2 | 0,38 | 7,7 | 7,8 | 1,02 |
-| 50 | média local (app, n ≥ 10) | 2 | 0,16 | 5,7 | 5,6 | 1,02 |
+| 30 | média encolhida | 9 | 0,21 | 5,4 | 5,3 | 0,99 |
+| 50 | sem calibração | 2 | 0,36 | 7,3 | 7,5 | 1,02 |
+| 50 | média local (app, n ≥ 10) | 2 | 0,16 | 5,6 | 5,6 | 1,02 |
 | 50 | média e DP locais (app, n ≥ 30) | 2 | 0,16 | 5,5 | 5,6 | 1,01 |
-| 50 | média encolhida | 2 | 0,15 | 5,6 | 5,6 | 1,02 |
+| 50 | média encolhida | 2 | 0,14 | 5,4 | 5,6 | 1,02 |
 
 ## Leitura
 
-- Sem calibração, o viés médio de um sítio novo é de 0,31 z e 6,2% dos controles saem com |z| > 1,96.
-- Com 5 controles: viés de 0,38 (média local) e 0,23 (média encolhida); |z| > 1,96 em 7,5% e 5,7%.
-- Com 10 controles: viés de 0,28 (média local) e 0,21 (média encolhida); |z| > 1,96 em 6,3% e 5,5%.
+- Sem calibração, o viés médio de um sítio novo é de 0,31 z e 6,1% dos controles saem com |z| > 1,96.
+- Com 5 controles: viés de 0,38 (média local) e 0,23 (média encolhida); |z| > 1,96 em 7,5% e 5,8%.
+- Com 10 controles: viés de 0,28 (média local) e 0,21 (média encolhida); |z| > 1,96 em 6,3% e 5,6%.
 - Com 20 controles: viés de 0,23 (média local) e 0,20 (média encolhida); |z| > 1,96 em 5,7% e 5,4%.
-- Com 30 controles: viés de 0,23 (média local) e 0,21 (média encolhida); |z| > 1,96 em 5,5% e 5,3%.
+- Com 30 controles: viés de 0,23 (média local) e 0,21 (média encolhida); |z| > 1,96 em 5,6% e 5,4%.
 - Corrigir também a escala (média e DP locais): com 30 controles, |z| > 1,96 em 6,3% e DP de 1,01; com 10, 9,2% e DP de 1,08.
 
 ## Limites

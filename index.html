@@ -377,8 +377,8 @@
         </div>
         <p class="note" id="long-nota">Abra o JSON que o SegmentaRM exportou no exame anterior da mesma pessoa: o arquivo é lido
         aqui e não é guardado. A variação é comparada à mínima mudança detectável (MDC95 = 2,77 × erro de
-        medida): abaixo dela, a diferença não se distingue do erro de medida. <span id="long-nota-erro">O erro usado hoje vem da
-        literatura do SynthSeg 1.0, não foi medido com este app.</span> Não é conclusão diagnóstica.</p>
+        medida): abaixo dela, a diferença não se distingue do erro de medida. <span id="long-nota-erro">O erro usado foi medido pelo projeto em exames
+        repetidos de voluntários saudáveis de bases abertas (docs/validacao/desempenho_tecnico.md).</span> Não é conclusão diagnóstica.</p>
       </section>
 
       <section class="panel">
@@ -434,12 +434,14 @@
       <h3 style="margin-top:14px">Calibração do sítio</h3>
       <p class="note" id="calib-status">Sem exame carregado.</p>
       <div class="btn-row wrap">
-        <button class="btn sm" id="calib-calcular" disabled title="Estima, por estrutura, o desvio médio (e o DP, com ≥ 30) do z dos controles deste protocolo">Calcular calibração</button>
+        <button class="btn sm" id="calib-calcular" disabled title="Estima, por estrutura, o desvio médio do z dos controles deste protocolo">Calcular calibração</button>
         <button class="btn sm ghost" id="calib-exportar" disabled title="Só estatísticas agregadas (n, média, DP, IC) — nenhum volume individual">Exportar</button>
         <label class="btn sm ghost" style="cursor:pointer">Importar<input type="file" id="calib-importar" accept=".json,application/json" hidden></label>
       </div>
-      <p class="note">≥ 10 controles: corrige o deslocamento; ≥ 30: também a escala. Use só controles do mesmo
-      equipamento e protocolo — calibração com outro sítio não se transfere.</p>
+      <p class="note">Com 10 controles ou mais. Normas SegmentaRM: o z é corrigido pela média dos controles,
+      encolhida conforme o número deles; a escala não é corrigida. Normas de literatura: corrige o
+      deslocamento e, com 30 ou mais, também a escala. Use só controles do mesmo equipamento e protocolo,
+      medidos nesta versão — calibração com outro sítio não se transfere.</p>
     </section>
     </div>
   </aside>

@@ -7,25 +7,28 @@ import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const rodar = (...args) => execFileSync(process.execPath, [path.join(RAIZ, 'tools/recentragem_lote.mjs'), ...args], { cwd: RAIZ, encoding: 'utf8' })
 
-test('recentragem pelo lote: com o volume em uso, reproduz os coeficientes do arquivo embarcado', () => {
+test('recentragem pelo lote: refeita com os registros do repositório, reproduz o arquivo embarcado', () => {
+  const emUso = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/recentragem_synthseg.json'), 'utf8'))
+  const metodo = emUso.volumeSuave || 'top3'
+  assert.equal(metodo, VOLUME_SUAVE, 'a recentragem embarcada é a do método de volume do app')
+  // top3: dados/normas (o lote original); exato: dados/normas_v2 (o mesmo lote, com os dois volumes)
+  const pasta = metodo === 'exato' ? 'dados/normas_v2' : 'dados/normas'
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rec-'))
   const saida = path.join(tmp, 'rec.json')
-  const txt = rodar('dados/normas', '--volume', 'top3', '--bootstrap', '50', '--saida', saida, '--doc', path.join(tmp, 'rec.md'))
-  assert.match(txt, /201 exames de ds004856, volume top3; 19 estruturas/)
+  const txt = rodar(pasta, '--volume', metodo, '--bootstrap', '50', '--saida', saida, '--doc', path.join(tmp, 'rec.md'))
+  assert.match(txt, new RegExp(`201 exames de ds004856, volume ${metodo}; 19 estruturas`))
   assert.match(txt, /maior \|Δ\| em a ou e = 0\.0000 z; em c ou d = 0\.00e\+0/)
   const novo = JSON.parse(fs.readFileSync(saida, 'utf8'))
-  const emUso = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/recentragem_synthseg.json'), 'utf8'))
-  assert.equal(novo.volumeSuave, undefined, 'arquivo top3 não declara o campo (ausente = top3)')
+  assert.equal(novo.volumeSuave, emUso.volumeSuave, 'o arquivo declara o método (ausente = top3)')
   assert.deepEqual(novo.idadeFaixa, emUso.idadeFaixa); assert.deepEqual(novo.sexo, emUso.sexo); assert.equal(novo.n, emUso.n)
   for (const [k, e] of Object.entries(emUso.estruturas)) {
-    for (const c of ['a', 'c', 'd', 'e', 'n', 'excluidos']) assert.equal(novo.estruturas[k][c], e[c], `${k}.${c}`)
-    // o DP do resíduo vem de uma validação cruzada cujas partes dependem da ordem dos sujeitos
-    // (a do arquivo em uso não ficou registrada): confere só de perto
-    assert.ok(Math.abs(novo.estruturas[k].dpResiduo - e.dpResiduo) < 0.03, `${k}.dpResiduo`)
+    // tudo igual, menos a covariância, que depende do número de reamostragens (aqui 50, para o teste ser rápido)
+    for (const c of Object.keys(e).filter(c => c !== 'cov')) assert.deepEqual(novo.estruturas[k][c], e[c], `${k}.${c}`)
   }
   assert.match(fs.readFileSync(path.join(tmp, 'rec.md'), 'utf8'), /não refaz/)
   fs.rmSync(tmp, { recursive: true })

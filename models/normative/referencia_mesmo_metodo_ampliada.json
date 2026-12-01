@@ -1,7 +1,8 @@
 {
- "versao": "2.0",
- "gerado": "2026-11-29",
- "fonte": "Controles das normas SegmentaRM ampliadas: bases CC0 do OpenNeuro e 1000 Functional Connectomes (CC BY-NC, uso não comercial); 1026 adultos saudáveis de 35 sítios, medidos com o SynthSeg 1.0 do SegmentaRM (volume suave)",
+ "versao": "3.0",
+ "volumeSuave": "exato",
+ "gerado": "2026-11-30",
+ "fonte": "Controles das normas SegmentaRM ampliadas: bases CC0 do OpenNeuro e 1000 Functional Connectomes (CC BY-NC, uso não comercial); 1026 adultos saudáveis de 35 sítios, medidos com o SynthSeg 1.0 do SegmentaRM (volume suave exato)",
  "fonteCurta": "normas SegmentaRM ampliadas (n = 1026, 35 sítios)",
  "amostra": "ampliada",
  "licenca": "inclui bases de uso não comercial",
@@ -10,31 +11,31 @@
  "idadeRef": 60,
  "idadeFaixa": [18, 89],
  "sexo": {"F": 548, "M": 478},
- "metodo": "IA = 200·(E − D)/(E + D) e HOC = V_hipocampo/(V_hipocampo + V_corno temporal), do volume suave do SynthSeg 1.0 do SegmentaRM; média linear na idade (quadrática na HOC) com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",
+ "metodo": "IA = 200·(E − D)/(E + D) e HOC = V_hipocampo/(V_hipocampo + V_corno temporal), do volume suave exato do SynthSeg 1.0 do SegmentaRM; média linear na idade (quadrática na HOC) com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",
  "assimetria": {
   "estruturas": {
-   "Thalamus": {"media0": 2.7461, "media1": -0.070041, "dp0": 4.3009, "dp1": 0.0099125, "dpMin": 2.2338, "dpSitio": 1.8796, "n": 1026, "nSitios": 35, "excluidos": 0},
-   "Caudate": {"media0": -1.9055, "media1": 0.0059527, "dp0": 3.5192, "dp1": 0.029119, "dpMin": 1.6707, "dpSitio": 1.1465, "n": 1025, "nSitios": 35, "excluidos": 1},
-   "Putamen": {"media0": 4.9608, "media1": 0.032974, "dp0": 4.2269, "dp1": 0.03957, "dpMin": 2.0056, "dpSitio": 1.0296, "n": 1021, "nSitios": 35, "excluidos": 5},
-   "Pallidum": {"media0": -0.077375, "media1": 0.10304, "dp0": 9.9194, "dp1": 0.10466, "dpMin": 4.7772, "dpSitio": 4.2526, "n": 1014, "nSitios": 35, "excluidos": 12},
-   "Hippocampus": {"media0": -2.9405, "media1": -0.0033482, "dp0": 5.5316, "dp1": 0.036963, "dpMin": 2.7307, "dpSitio": 0.13235, "n": 1018, "nSitios": 35, "excluidos": 8},
-   "Amygdala": {"media0": -4.1684, "media1": -0.0075331, "dp0": 8.0598, "dp1": 0.055442, "dpMin": 3.8806, "dpSitio": 0.4854, "n": 1023, "nSitios": 35, "excluidos": 3},
-   "Accumbens-area": {"media0": 0.62722, "media1": -0.016489, "dp0": 9.7678, "dp1": 0.055746, "dpMin": 4.655, "dpSitio": 0.78287, "n": 1024, "nSitios": 35, "excluidos": 2},
-   "VentralDC": {"media0": 1.7586, "media1": 0.024627, "dp0": 4.3045, "dp1": 0.029511, "dpMin": 2.0732, "dpSitio": 0.35201, "n": 1026, "nSitios": 35, "excluidos": 0},
-   "Inf-Lat-Vent": {"media0": 0.35304, "media1": 0.017017, "dp0": 19.729, "dp1": 0.082377, "dpMin": 9.8384, "dpSitio": 0.48513, "n": 1026, "nSitios": 35, "excluidos": 0},
-   "Lateral-Ventricle": {"media0": 7.0932, "media1": 0.07363, "dp0": 17.174, "dp1": -0.039993, "dpMin": 9.2254, "dpSitio": 0.079126, "n": 1026, "nSitios": 35, "excluidos": 0},
-   "Cerebral-Cortex": {"media0": -0.21534, "media1": -4.3664e-05, "dp0": 1.0238, "dp1": 0.0023892, "dpMin": 0.50809, "dpSitio": 0.027738, "n": 1025, "nSitios": 35, "excluidos": 1},
-   "Cerebral-White-Matter": {"media0": -0.0011422, "media1": 0.0043104, "dp0": 1.101, "dp1": 0.0053713, "dpMin": 0.53536, "dpSitio": 0.14812, "n": 1023, "nSitios": 35, "excluidos": 3},
-   "Cerebellum-Cortex": {"media0": 0.63241, "media1": 0.007853, "dp0": 2.9944, "dp1": 0.0062897, "dpMin": 1.4808, "dpSitio": 0.58498, "n": 1025, "nSitios": 35, "excluidos": 1},
-   "Cerebellum-White-Matter": {"media0": 0.44897, "media1": -0.0024543, "dp0": 2.9629, "dp1": 0.0052859, "dpMin": 1.4691, "dpSitio": 0.21959, "n": 1023, "nSitios": 35, "excluidos": 3}
+   "Thalamus": {"media0": 2.7402, "media1": -0.069225, "dp0": 4.2677, "dp1": 0.0098091, "dpMin": 2.2151, "dpSitio": 1.8625, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Caudate": {"media0": -1.9047, "media1": 0.0057841, "dp0": 3.5174, "dp1": 0.02925, "dpMin": 1.666, "dpSitio": 1.1476, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Putamen": {"media0": 4.9363, "media1": 0.031705, "dp0": 4.2493, "dp1": 0.040456, "dpMin": 2.0206, "dpSitio": 1.0147, "n": 1022, "nSitios": 35, "excluidos": 4},
+   "Pallidum": {"media0": -0.0097576, "media1": 0.10037, "dp0": 9.8302, "dp1": 0.10477, "dpMin": 4.7306, "dpSitio": 4.1811, "n": 1016, "nSitios": 35, "excluidos": 10},
+   "Hippocampus": {"media0": -2.8263, "media1": -0.0012139, "dp0": 5.4629, "dp1": 0.034634, "dpMin": 2.7072, "dpSitio": 0.1312, "n": 1019, "nSitios": 35, "excluidos": 7},
+   "Amygdala": {"media0": -4.0141, "media1": -0.0053369, "dp0": 8.0307, "dp1": 0.058467, "dpMin": 3.8785, "dpSitio": 0.28781, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Accumbens-area": {"media0": 0.44148, "media1": -0.02162, "dp0": 9.6828, "dp1": 0.05622, "dpMin": 4.6231, "dpSitio": 0.87939, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "VentralDC": {"media0": 1.7917, "media1": 0.025443, "dp0": 4.23, "dp1": 0.029072, "dpMin": 2.0353, "dpSitio": 0.33271, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Inf-Lat-Vent": {"media0": 0.9031, "media1": 0.015154, "dp0": 17.89, "dp1": 0.083899, "dpMin": 8.9306, "dpSitio": 0.79016, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Lateral-Ventricle": {"media0": 7.0327, "media1": 0.072933, "dp0": 16.947, "dp1": -0.034464, "dpMin": 9.0797, "dpSitio": 0.07919, "n": 1026, "nSitios": 35, "excluidos": 0},
+   "Cerebral-Cortex": {"media0": -0.20963, "media1": -2.8906e-05, "dp0": 1.0227, "dp1": 0.0023968, "dpMin": 0.50742, "dpSitio": 0.026235, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Cerebral-White-Matter": {"media0": 0.007345, "media1": 0.0043344, "dp0": 1.1005, "dp1": 0.0053684, "dpMin": 0.53521, "dpSitio": 0.14993, "n": 1023, "nSitios": 35, "excluidos": 3},
+   "Cerebellum-Cortex": {"media0": 0.61395, "media1": 0.0080185, "dp0": 2.9844, "dp1": 0.006108, "dpMin": 1.4715, "dpSitio": 0.57115, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "Cerebellum-White-Matter": {"media0": 0.45894, "media1": -0.0015332, "dp0": 2.9544, "dp1": 0.0063516, "dpMin": 1.4556, "dpSitio": 0.28656, "n": 1023, "nSitios": 35, "excluidos": 3}
   }
  },
  "hoc": {
-  "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno_temporal), volume suave; modelada na escala −ln(1 − HOC), com média quadrática e DP linear na idade; sítio como efeito aleatório",
+  "definicao": "HOC = V_hipocampo / (V_hipocampo + V_corno_temporal), volume suave exato; modelada na escala −ln(1 − HOC), com média quadrática e DP linear na idade; sítio como efeito aleatório",
   "escala": "-ln(1-HOC)",
   "lados": {
-   "E": {"media0": 1.9826, "media1": -0.014198, "media2": -0.00029824, "dp0": 0.24507, "dp1": 0.0023845, "dpMin": 0.11474, "dpSitio": 0.065853, "n": 1025, "nSitios": 35, "excluidos": 1},
-   "D": {"media0": 2.0184, "media1": -0.013822, "media2": -0.00029433, "dp0": 0.25414, "dp1": 0.0021646, "dpMin": 0.11936, "dpSitio": 0.066873, "n": 1026, "nSitios": 35, "excluidos": 0}
+   "E": {"media0": 1.9033, "media1": -0.013071, "media2": -0.00028022, "dp0": 0.22493, "dp1": 0.0023113, "dpMin": 0.10525, "dpSitio": 0.061486, "n": 1025, "nSitios": 35, "excluidos": 1},
+   "D": {"media0": 1.941, "media1": -0.012799, "media2": -0.00027782, "dp0": 0.23374, "dp1": 0.0021259, "dpMin": 0.10964, "dpSitio": 0.063766, "n": 1026, "nSitios": 35, "excluidos": 0}
   }
  }
 }

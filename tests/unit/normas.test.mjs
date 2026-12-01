@@ -102,11 +102,12 @@ test('intervalo de 90% do z: erro entre scanners sem calibração; ausente sem m
   const h = n.subcorticais.find(s => s.hemi === 'E')
   assert.ok(h.ic90[0] < h.z && h.ic90[1] > h.z)
   assert.equal(h.incerteza.entreScanners, true)
-  // hipocampo E: CV entre sessões 2,2% ÷ DP normativo (~10%) → meia-largura ≈ 1,645·0,2
+  // hipocampo E: CV entre scanners de cerca de 2% ÷ DP normativo (~10%) → meia-largura ≈ 1,645·0,2
   const meia = (h.ic90[1] - h.ic90[0]) / 2
   assert.ok(meia > 0.15 && meia < 0.8, `meia-largura ${meia}`)
+  // a fonte do erro declarada no z é a do arquivo embarcado (literatura até a 1.x; medido desde a 2.0.0)
   const g = n.globals.find(x => x.pheno === 'GMV')
-  assert.ok(g.ic90 && g.incerteza.fonteMedida === 'vanNederpelt2023')
+  assert.ok(g.ic90 && g.incerteza.fonteMedida === N.erroMedida().estruturas.CortexVol.fonte)
   const sem = N.compareToNorms(stats, { age: 70, sex: 'F' }, { erroMedida: null })
   assert.ok(sem.globals.every(x => x.ic90 === undefined))
 })

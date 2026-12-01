@@ -84,3 +84,25 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
   // sem norma do mesmo método (parcelas corticais, espessura), o critério nunca é cumprido
   for (const m of reg.medidas.filter(x => x.norma !== 'segmentarm' && x.norma !== 'referencia_mesmo_metodo')) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })
+
+test('critério de desempenho técnico segue o erro medido (arquivo do app e teste-reteste)', async () => {
+  const { VOLUME_SUAVE } = await import('../../lib/versao.js')
+  const erro = JSON.parse(ler('models/normative/erro_medida.json'))
+  const medido = !!(erro.fontes && erro.fontes.medido)
+  const temErro = (k) => { const e = erro.estruturas[k]; return !!(e && e.fonte === 'medido' && e.intraPct != null && e.entrePct != null) }
+  // volumes e VIC: cumprido só com o erro medido nas duas condições para todas as chaves
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm')) {
+    assert.equal(m.criterios.desempenhoTecnico, medido && m.chaves.every(temErro), `${m.id}: o registro diverge do erro medido`)
+  }
+  // ocupação hipocampal e assimetria: repetibilidade medida na análise do teste-reteste do método do app
+  const arq = `dados/reteste_v2/analise_${VOLUME_SUAVE}/combinado.csv`
+  const derivadas = new Set()
+  if (medido && fs.existsSync(new URL('../../' + arq, import.meta.url))) for (const l of ler(arq).trim().split('\n').slice(1)) { const c = l.replace(/"/g, '').split(','); if (c[0] === 'mesmo_scanner_outro_dia' && /^(HOC_|IA_)/.test(c[1])) derivadas.add(c[1]) }
+  assert.equal(reg.medidas.find(x => x.id === 'hoc').criterios.desempenhoTecnico, derivadas.has('HOC_E') && derivadas.has('HOC_D'), 'hoc')
+  assert.equal(reg.medidas.find(x => x.id === 'assimetria').criterios.desempenhoTecnico, [...derivadas].filter(k => k.startsWith('IA_')).length >= 14, 'assimetria')
+  // variação entre exames: em parte (usa o erro medido; a própria variação não tem repetibilidade medida); sem medida no lote: não cumprido
+  assert.equal(reg.medidas.find(x => x.id === 'variacao-longitudinal').criterios.desempenhoTecnico, medido ? 'parcial' : false)
+  for (const id of ['parcelas-corticais', 'espessura-cortical']) assert.equal(reg.medidas.find(x => x.id === id).criterios.desempenhoTecnico, false, id)
+  // nenhuma medida é "validada": o gate de QC segue parcial
+  assert.ok(reg.medidas.every(m => m.criterios.gateQC !== true))
+})

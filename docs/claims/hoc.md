@@ -1,8 +1,8 @@
 # Ocupação hipocampal (HOC), por lado
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.4.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.5.0, 2026-12-01). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
+**Situação: experimental.** Falta: Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
 ## (a) Definição operacional
 
@@ -18,12 +18,19 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): cognição e doença
 ## (c) População e aquisições em que foi avaliada
 
 - Referência do mesmo método: normas SegmentaRM ampliadas (n = 1026, 35 sítios), 18 a 89 anos, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`).
-- `HOC_E`, em sítio não visto: 5,6% abaixo do P5 (IC 95% 3,8 a 7,2) e 5,6% acima do P95 (IC 95% 3,5 a 7,8); o esperado é 5%.
-- `HOC_D`, em sítio não visto: 7,0% abaixo do P5 (IC 95% 4,6 a 9,2) e 4,7% acima do P95 (IC 95% 2,8 a 6,4); o esperado é 5%.
+- `HOC_E`, em sítio não visto: 5,9% abaixo do P5 (IC 95% 3,8 a 7,7) e 5,4% acima do P95 (IC 95% 3,3 a 7,7); o esperado é 5%.
+- `HOC_D`, em sítio não visto: 7,2% abaixo do P5 (IC 95% 4,7 a 9,4) e 4,5% acima do P95 (IC 95% 2,8 a 6,1); o esperado é 5%.
 
 ## (d) Desempenho técnico medido
 
-**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.
+**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico.md`). Desvio-padrão intrassujeito (wSD) na unidade da medida (razão); RC = 2,77 × wSD:
+
+| Medida | Mesma sessão | Mesmo scanner, outro dia | Entre scanners |
+|---|---|---|---|
+| `HOC_E` | 0,005 (RC 0,013; 50 pessoas) | 0,005 (RC 0,013; 35 pessoas) | 0,008 (RC 0,023; 38 pessoas) |
+| `HOC_D` | 0,005 (RC 0,015; 50 pessoas) | 0,004 (RC 0,011; 35 pessoas) | 0,008 (RC 0,021; 38 pessoas) |
+
+O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.
 
 ## (e) Fase do roteiro
 
@@ -32,7 +39,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Critério | Situação |
 |---|---|
 | Claim documentada em docs/claims/. | cumprido |
-| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
+| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | cumprido |
 | Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | cumprido |
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |

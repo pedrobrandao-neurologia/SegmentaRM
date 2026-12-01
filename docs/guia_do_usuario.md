@@ -1,6 +1,6 @@
 # SegmentaRM: guia rápido para quem usa
 
-Escrito para a versão 1.10.0 (30/11/2026). Este guia resume o uso; os detalhes de método estão no
+Escrito para a versão 2.0.0 (01/12/2026). Este guia resume o uso; os detalhes de método estão no
 `README.md` e em `docs/validacao/`.
 
 **Antes de tudo:** o SegmentaRM é de uso em pesquisa e ensino. Não é dispositivo médico, não tem
@@ -8,6 +8,26 @@ registro na Anvisa e não substitui a leitura radiológica. Nenhuma medida do ap
 clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
+
+## O que mudou na versão 2.0.0
+
+- **Os volumes ficaram um pouco maiores.** O app passou a fazer a mesma conta do SynthSeg
+  oficial. Para um mesmo exame, o volume sobe de 0,3% (córtex) a 12,6% (corno temporal).
+- **O z muda pouco**, porque as normas foram refeitas com a conta nova: em média a mudança
+  fica entre −0,01 e 0,01, e exame a exame o desvio-padrão da mudança vai de 0,01 a 0,12
+  (a maior mudança vista num exame foi de 0,69, no corno temporal).
+- **Não misture exames das duas versões.** Um JSON exportado na 1.x não é comparado a um exame
+  da 2.0.0, e controles medidos na 1.x não entram na calibração de sítio: o app recusa e diz
+  o motivo. Refaça a calibração com controles medidos na 2.0.0.
+- **A calibração de sítio mudou de regra:** usa a média dos seus controles, encolhida conforme
+  o número deles, e não corrige mais a escala.
+
+- **O intervalo do z e a mínima mudança detectável usam o erro medido com o próprio app**, e
+  não mais o da literatura. Em algumas estruturas ele é maior que o que se usava (tálamo: 1,7%
+  no mesmo scanner, contra 1,0%), e o intervalo fica mais largo.
+
+Os números estão em `docs/validacao/versao_2_mudanca.md` e em
+`docs/validacao/desempenho_tecnico.md`.
 
 ## 1. Passo a passo
 
@@ -72,8 +92,9 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
   não classifica o exame. Também lista o que a literatura usa e o app não calcula.
 - A **comparação com exame anterior** mostra a variação de cada medida e a mínima mudança
   detectável (MDC95). Variação menor que a MDC95 não se distingue do erro de medida. O erro
-  usado hoje vem da literatura, não foi medido com este app; para várias estruturas a MDC95
-  ainda está "a definir". O app recusa a comparação quando os dois exames não foram medidos do
+  usado foi medido com este app em exames repetidos de voluntários saudáveis (hipocampo: 1,1%
+  no mesmo scanner e 2,1% entre scanners); em exames clínicos com lesões ou atrofia acentuada
+  ele não foi medido. O app recusa a comparação quando os dois exames não foram medidos do
   mesmo jeito (outra rede, outros pesos ou outra conta do volume) e diz o motivo.
 
 ## 6. O que fazer quando algo parece errado
@@ -95,5 +116,5 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 
 ## 7. O que ainda não foi medido
 
-Repetibilidade com este app, acurácia contra traçado manual e validade clínica em qualquer
-doença. A exibição do DICOM SEG e do SR em visualizador ou PACS também não foi conferida. O andamento está em `docs/roadmap/01_plano.md` (seção 7).
+Acurácia contra traçado manual e validade clínica em qualquer doença. A repetibilidade foi
+medida só em voluntários saudáveis, em 3 T, e não no seu equipamento. A exibição do DICOM SEG e do SR em visualizador ou PACS também não foi conferida. O andamento está em `docs/roadmap/01_plano.md` (seção 7).

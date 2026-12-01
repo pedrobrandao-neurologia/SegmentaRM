@@ -1,5 +1,5 @@
 {
- "gerado": "2026-11-30",
+ "gerado": "2026-12-01",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -149,61 +149,61 @@
   },
   "normas_segmentarm": {
    "descricao": "Normas SegmentaRM: GAMLSS (SHASHo, sítio aleatório) em volumes do mesmo SynthSeg, bases abertas CC0",
-   "sha256": "073333b117c24a3fb7f2873bd8e6d9c26f478ddd0b9388a938f0a09cc9829082",
+   "sha256": "9cc54ad78a67874b11293cb088c5029bc2aae54a1a7ccac830ab73b3e0cab94c",
    "arquivos": [
     {
      "arquivo": "models/normative/normas_segmentarm.json",
-     "sha256": "0089eb289386be579a18f540cb424b532ee690b616fb2866af5a3b7ca8b543b4"
+     "sha256": "3c966b2acf676446b52a92b4d8a02b1c8e3ea8323ddb66ad257e367075db38c8"
     }
    ]
   },
   "normas_segmentarm_ampliadas": {
    "descricao": "Normas SegmentaRM ampliadas: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
-   "sha256": "ae6b9b386aa25f64ef69ce10c97b702b80dd6936356ad5dccad3531ae36e0ebf",
+   "sha256": "f718da26f315285e889c847c26a6b2293333c5866409c40d4ce2080e4d5eafe5",
    "arquivos": [
     {
      "arquivo": "models/normative/normas_segmentarm_ampliadas.json",
-     "sha256": "b5f2ab818ad4f4d51b4377459f1a7d829f62779067456a8bcae59a07f477f083"
+     "sha256": "fea9ea069e67c411c0afd23068f5ee76264f0426bfdea41d936bbab5ffb9df2c"
     }
    ]
   },
   "recentragem": {
    "descricao": "Recentragem pelo método (nível A): desvio do z de controles do DLBS medidos com o mesmo SynthSeg",
-   "sha256": "18e90c587aa2e771cde70ba0bbea0424df7125cf03e8069d3ccf25626c32d85a",
+   "sha256": "4fe3604a5167bb63cbf088b35dacf4c392a55443618312e9ef85f3e59b68db85",
    "arquivos": [
     {
      "arquivo": "models/normative/recentragem_synthseg.json",
-     "sha256": "9b029fc3ce5e506fe99eb7de039f1b11a9f8c7929a8994af5539a4940e1a8230"
+     "sha256": "02c2563661119d3053646689cdb1631093abcc5e354046371b63577a076d1c25"
     }
    ]
   },
   "referencia_mesmo_metodo": {
    "descricao": "Assimetria e HOC por idade — SynthSeg 1.0 do SegmentaRM nos controles das normas, só bases CC0 (multissítio)",
-   "sha256": "8062eb980b33842a0085903f913987237a8681218944a007c730159e953be889",
+   "sha256": "54bb2bd411cc473874d0846217c8fc91ec10f8ba6494c5e533846a9570a6ecf6",
    "arquivos": [
     {
      "arquivo": "models/normative/referencia_mesmo_metodo.json",
-     "sha256": "832d9e9a42811996669a9c8da80b93dbd9b73e62b428775adae714522eeda311"
+     "sha256": "290fc5b5225c4f0c427aff4cf85880e9626c5282fa985f926ea5057140866fe9"
     }
    ]
   },
   "referencia_mesmo_metodo_ampliada": {
    "descricao": "Assimetria e HOC por idade — idem, amostra ampliada (uso não comercial)",
-   "sha256": "273e0334f97ac67e9722983e8dfcde60827748526118b341d0da883d78ae969c",
+   "sha256": "1cff9c9b2dc6db4e3b8bc0c837fae81a5a8d7985270748a09925aa9ed0a69f2c",
    "arquivos": [
     {
      "arquivo": "models/normative/referencia_mesmo_metodo_ampliada.json",
-     "sha256": "9091689f4139fdee5f48f3c2432618229ad0796c19dfebda9645b2f403b8fcd5"
+     "sha256": "edd0635278da33787ca33d40717996a91dd50d83aa74dce3707dc4c402587743"
     }
    ]
   },
   "erro_medida": {
    "descricao": "Erro de medida teste-reteste por estrutura (intervalo de 90% do z)",
-   "sha256": "60ba6149da6191b9fba4688b46c97c1a7c42134addac02a05ba80b9becf80b80",
+   "sha256": "87d86b0cbea4e1c10bf94d02492539ac0e73e0506978f707205468ae84662c1b",
    "arquivos": [
     {
      "arquivo": "models/normative/erro_medida.json",
-     "sha256": "4b7dd7b0f1567d6d49ab417adcd531088b3ad07cb4519083d09af14e6d4a158e"
+     "sha256": "cffcd698dbde7d3a82302e68f977cc65c982ea373aa0124dbb013366862a759e"
     }
    ]
   },
@@ -239,11 +239,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "6276799363be623cd613c7505b2a8fe8aedd2bf602583d9cadfe38edf5549060",
+   "sha256": "11f80b6fa7e05c720f98e7611075e28470d7666177ce680a1be0cb9359a7fb8e",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "d56c8cd790520e25467f98e7d51ecde802a47cd56e1778b044f0d7ff229334cb"
+     "sha256": "7bf4f025710c98c0cefa374786701484163857ebde1c64295a5b50a326d0fc48"
     }
    ]
   },

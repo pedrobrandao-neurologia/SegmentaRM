@@ -1,6 +1,6 @@
 {
- "versao": "1.4.0",
- "atualizado": "2026-11-29",
+ "versao": "1.5.0",
+ "atualizado": "2026-12-01",
  "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
   "claim": "Claim documentada em docs/claims/.",
@@ -26,7 +26,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -48,8 +48,8 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
-    "normaMesmoMetodo": "parcial",
+    "desempenhoTecnico": true,
+    "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
    },
@@ -69,7 +69,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
@@ -90,7 +90,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -111,7 +111,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
@@ -130,7 +130,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
@@ -149,7 +149,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -170,7 +170,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
@@ -191,7 +191,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -212,7 +212,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -232,7 +232,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -250,7 +250,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -268,8 +268,8 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
-    "normaMesmoMetodo": true,
+    "desempenhoTecnico": true,
+    "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
    },
@@ -288,7 +288,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -308,7 +308,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
@@ -329,7 +329,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -349,7 +349,7 @@
    "norma": "segmentarm",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -369,7 +369,7 @@
    "norma": "referencia_mesmo_metodo",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": true,
     "gateQC": "parcial",
     "rastreavel": true
@@ -390,12 +390,12 @@
    "norma": "referencia_mesmo_metodo",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 9 dos 14 pares estão calibrados. As parcelas corticais não têm referência para o IA."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. As parcelas corticais não têm referência para o IA."
   },
   {
    "id": "parcelas-corticais",
@@ -451,12 +451,12 @@
    "norma": null,
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": "parcial",
     "normaMesmoMetodo": false,
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Não há norma da variação anual. O erro de medida usado na MDC95 vem da literatura do SynthSeg 1.0 (models/normative/erro_medida.json), medido em outra população e com outra implementação; não foi medido com o método do app. Estruturas sem erro em % ficam com a MDC95 a definir."
+   "notaNorma": "Não há norma da variação anual. O erro de medida usado na MDC95 foi medido com o método do app em exames repetidos de voluntários saudáveis (docs/validacao/desempenho_tecnico.md), para as 26 medidas. A mudança anual em adultos saudáveis de um sítio está descrita em docs/validacao/longitudinal_exato.md e não é usada como norma. Não medido: a repetibilidade da própria variação em pacientes."
   }
  ]
 }

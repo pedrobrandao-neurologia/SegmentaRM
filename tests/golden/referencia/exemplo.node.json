@@ -2,195 +2,196 @@
  "modelo": "SynthSeg 1.0 (núcleo do app em Node, TensorFlow nativo)",
  "segKind": "synthseg",
  "volumeSuave": true,
+ "volumeSuaveMetodo": "exato",
  "estruturas": {
   "Left-Cerebral-White-Matter": {
-   "principal": 236816.4212647924,
+   "principal": 237731.8864359277,
    "rigido": 232682,
-   "suave": 236816.4212647924,
+   "suave": 237731.8864359277,
    "metodo": "suave"
   },
   "Left-Cerebral-Cortex": {
-   "principal": 291713.9204273309,
+   "principal": 292848.15874700935,
    "rigido": 310951,
-   "suave": 291713.9204273309,
+   "suave": 292848.15874700935,
    "metodo": "suave"
   },
   "Left-Lateral-Ventricle": {
-   "principal": 9912.105999940115,
+   "principal": 10133.430535366982,
    "rigido": 9839,
-   "suave": 9912.105999940115,
+   "suave": 10133.430535366982,
    "metodo": "suave"
   },
   "Left-Inf-Lat-Vent": {
-   "principal": 383.7583529748506,
+   "principal": 475.1912825769453,
    "rigido": 349,
-   "suave": 383.7583529748506,
+   "suave": 475.1912825769453,
    "metodo": "suave"
   },
   "Left-Cerebellum-White-Matter": {
-   "principal": 16084.56145858695,
+   "principal": 16405.041497250168,
    "rigido": 14192,
-   "suave": 16084.56145858695,
+   "suave": 16405.041497250168,
    "metodo": "suave"
   },
   "Left-Cerebellum-Cortex": {
-   "principal": 53774.36115390217,
+   "principal": 54559.75665070669,
    "rigido": 58713,
-   "suave": 53774.36115390217,
+   "suave": 54559.75665070669,
    "metodo": "suave"
   },
   "Left-Thalamus": {
-   "principal": 7665.791039469579,
+   "principal": 7743.107902525267,
    "rigido": 7823,
-   "suave": 7665.791039469579,
+   "suave": 7743.107902525267,
    "metodo": "suave"
   },
   "Left-Caudate": {
-   "principal": 3853.3272251385697,
+   "principal": 3877.742868906766,
    "rigido": 3883,
-   "suave": 3853.3272251385697,
+   "suave": 3877.742868906766,
    "metodo": "suave"
   },
   "Left-Putamen": {
-   "principal": 5070.075137299482,
+   "principal": 5097.432461824992,
    "rigido": 5100,
-   "suave": 5070.075137299482,
+   "suave": 5097.432461824992,
    "metodo": "suave"
   },
   "Left-Pallidum": {
-   "principal": 1617.211943801947,
+   "principal": 1633.1184226462133,
    "rigido": 1613,
-   "suave": 1617.211943801947,
+   "suave": 1633.1184226462133,
    "metodo": "suave"
   },
   "3rd-Ventricle": {
-   "principal": 1042.7587645658268,
+   "principal": 1095.9713163901931,
    "rigido": 1117,
-   "suave": 1042.7587645658268,
+   "suave": 1095.9713163901931,
    "metodo": "suave"
   },
   "4th-Ventricle": {
-   "principal": 1471.4095201684588,
+   "principal": 1538.7109843143912,
    "rigido": 1555,
-   "suave": 1471.4095201684588,
+   "suave": 1538.7109843143912,
    "metodo": "suave"
   },
   "Brain-Stem": {
-   "principal": 22309.292423035364,
+   "principal": 22677.68741111987,
    "rigido": 23154,
-   "suave": 22309.292423035364,
+   "suave": 22677.68741111987,
    "metodo": "suave"
   },
   "Left-Hippocampus": {
-   "principal": 4536.652892070609,
+   "principal": 4623.852990582508,
    "rigido": 4727,
-   "suave": 4536.652892070609,
+   "suave": 4623.852990582508,
    "metodo": "suave"
   },
   "Left-Amygdala": {
-   "principal": 1885.3354081579612,
+   "principal": 1927.9455629216704,
    "rigido": 1969,
-   "suave": 1885.3354081579612,
+   "suave": 1927.9455629216704,
    "metodo": "suave"
   },
   "Left-Accumbens-area": {
-   "principal": 784.5946157741103,
+   "principal": 803.7449484303855,
    "rigido": 814,
-   "suave": 784.5946157741103,
+   "suave": 803.7449484303855,
    "metodo": "suave"
   },
   "Left-VentralDC": {
-   "principal": 4021.196503107602,
+   "principal": 4127.90467714642,
    "rigido": 4198,
-   "suave": 4021.196503107602,
+   "suave": 4127.90467714642,
    "metodo": "suave"
   },
   "Right-Cerebral-White-Matter": {
-   "principal": 236589.22615308975,
+   "principal": 237494.3331956046,
    "rigido": 232108,
-   "suave": 236589.22615308975,
+   "suave": 237494.3331956046,
    "metodo": "suave"
   },
   "Right-Cerebral-Cortex": {
-   "principal": 290116.28318469564,
+   "principal": 291245.3868715569,
    "rigido": 309382,
-   "suave": 290116.28318469564,
+   "suave": 291245.3868715569,
    "metodo": "suave"
   },
   "Right-Lateral-Ventricle": {
-   "principal": 8935.563550261295,
+   "principal": 9155.862858376517,
    "rigido": 8837,
-   "suave": 8935.563550261295,
+   "suave": 9155.862858376517,
    "metodo": "suave"
   },
   "Right-Inf-Lat-Vent": {
-   "principal": 357.13635063529614,
+   "principal": 451.3631748358678,
    "rigido": 323,
-   "suave": 357.13635063529614,
+   "suave": 451.3631748358678,
    "metodo": "suave"
   },
   "Right-Cerebellum-White-Matter": {
-   "principal": 16072.125195918166,
+   "principal": 16388.684279796205,
    "rigido": 14227,
-   "suave": 16072.125195918166,
+   "suave": 16388.684279796205,
    "metodo": "suave"
   },
   "Right-Cerebellum-Cortex": {
-   "principal": 52840.51899651774,
+   "principal": 53644.81228951935,
    "rigido": 57430,
-   "suave": 52840.51899651774,
+   "suave": 53644.81228951935,
    "metodo": "suave"
   },
   "Right-Thalamus": {
-   "principal": 7382.32707147824,
+   "principal": 7454.188887272806,
    "rigido": 7531,
-   "suave": 7382.32707147824,
+   "suave": 7454.188887272806,
    "metodo": "suave"
   },
   "Right-Caudate": {
-   "principal": 3986.268772626014,
+   "principal": 4007.9929314673523,
    "rigido": 4020,
-   "suave": 3986.268772626014,
+   "suave": 4007.9929314673523,
    "metodo": "suave"
   },
   "Right-Putamen": {
-   "principal": 5103.968096250062,
+   "principal": 5131.280384137642,
    "rigido": 5121,
-   "suave": 5103.968096250062,
+   "suave": 5131.280384137642,
    "metodo": "suave"
   },
   "Right-Pallidum": {
-   "principal": 1605.1425316289844,
+   "principal": 1618.9288715275322,
    "rigido": 1604,
-   "suave": 1605.1425316289844,
+   "suave": 1618.9288715275322,
    "metodo": "suave"
   },
   "Right-Hippocampus": {
-   "principal": 4611.329908456931,
+   "principal": 4708.059981066082,
    "rigido": 4809,
-   "suave": 4611.329908456931,
+   "suave": 4708.059981066082,
    "metodo": "suave"
   },
   "Right-Amygdala": {
-   "principal": 1908.944046376124,
+   "principal": 1953.7830923224064,
    "rigido": 2033,
-   "suave": 1908.944046376124,
+   "suave": 1953.7830923224064,
    "metodo": "suave"
   },
   "Right-Accumbens-area": {
-   "principal": 733.4855200623778,
+   "principal": 753.057349355583,
    "rigido": 777,
-   "suave": 733.4855200623778,
+   "suave": 753.057349355583,
    "metodo": "suave"
   },
   "Right-VentralDC": {
-   "principal": 3895.0107215120875,
+   "principal": 3995.7468839010376,
    "rigido": 4051,
-   "suave": 3895.0107215120875,
+   "suave": 3995.7468839010376,
    "metodo": "suave"
   }
  },
  "agregados": {},
  "vic": null,
- "segundos": 285
+ "segundos": 226
 }

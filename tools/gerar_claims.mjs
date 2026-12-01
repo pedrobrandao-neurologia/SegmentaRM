@@ -8,6 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { statusDaMedida, CRITERIOS } from '../lib/claims.js'
 import { camposDosSitios, textoCamposDosSitios } from '../lib/normative.js'
+import { VOLUME_SUAVE } from '../lib/versao.js'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ler = (p) => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'))
@@ -24,6 +25,16 @@ const calRef = new Map()
   if (fs.existsSync(arq)) {
     const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
     for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); calRef.set(o.medida, o) }
+  }
+}
+// repetibilidade das medidas derivadas (ocupação hipocampal e assimetria) no teste-reteste, com o
+// volume suave que o app usa (tools/reteste_analise.R → combinado.csv)
+const derivadas = new Map()
+{
+  const arq = path.join(RAIZ, `dados/reteste_v2/analise_${VOLUME_SUAVE}/combinado.csv`)
+  if (fs.existsSync(arq)) {
+    const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+    for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); if (/^(HOC_|IA_)/.test(o.medida)) derivadas.set(`${o.medida}|${o.condicao}`, o) }
   }
 }
 const DIR = path.join(RAIZ, 'docs/claims')
@@ -77,6 +88,28 @@ function populacao (m) {
 }
 
 function desempenho (m) {
+  // ocupação hipocampal e assimetria: desvio-padrão intrassujeito (wSD) na unidade da medida
+  if (m.id === 'hoc' || m.id === 'assimetria') {
+    const quais = [...new Set([...derivadas.keys()].map(k => k.split('|')[0]))].filter(k => (m.id === 'hoc' ? k.startsWith('HOC_') : k.startsWith('IA_')))
+    if (!quais.length) return ['**Não medido.** Não há repetibilidade medida para esta medida.']
+    const cel = (k, c) => { const r = derivadas.get(`${k}|${c}`); return r ? `${v(+r.wsd, 3)} (RC ${v(+r.rc, 3)}; ${r.n_pessoas} pessoas)` : '—' }
+    return [
+      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`docs/validacao/desempenho_tecnico.md\`). Desvio-padrão intrassujeito (wSD) na unidade da medida (${m.id === 'hoc' ? 'razão' : 'pontos percentuais do índice de assimetria'}); RC = 2,77 × wSD:`,
+      '',
+      '| Medida | Mesma sessão | Mesmo scanner, outro dia | Entre scanners |',
+      '|---|---|---|---|',
+      ...quais.map(k => `| \`${k}\` | ${cel(k, 'mesma_sessao')} | ${cel(k, 'mesmo_scanner_outro_dia')} | ${cel(k, 'entre_scanners')} |`),
+      '',
+      'O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.'
+    ]
+  }
+  // variação entre dois exames: não tem erro próprio; a MDC95 usa o erro de medida de cada volume
+  if (m.id === 'variacao-longitudinal') {
+    const n = Object.values(erro.estruturas).filter(e => e.intraPct != null && e.entrePct != null).length
+    return MEDIDO
+      ? [`**Em parte.** A MDC95 usa o erro de medida medido pelo projeto (\`docs/validacao/desempenho_tecnico.md\`): ${n} medidas com o erro do mesmo scanner em outro dia e o entre scanners, em % do volume. A mudança anual de cada medida em adultos saudáveis de um sítio está descrita em \`docs/validacao/longitudinal${VOLUME_SUAVE === 'exato' ? '_exato' : ''}.md\`. Não medido: a repetibilidade da variação em pacientes e em exames clínicos de rotina.`]
+      : ['**Não medido pelo projeto.** A MDC95 usa hoje erro de medida tomado da literatura (`models/normative/erro_medida.json`), e não repetibilidade medida com o método do app.']
+  }
   const linhas = []
   for (const k of m.chaves) {
     const e = erro.estruturas[k]

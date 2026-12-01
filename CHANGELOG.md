@@ -4,6 +4,86 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.0.0] — 2026-12-01
+
+**Esta versão muda os números exibidos**, uma vez só: a conta do volume suave, as normas e
+referências medidas com ela, a regra da calibração de sítio e o erro de medida. O registro
+item a item, com a evidência de cada um, está em `docs/validacao/versao_2.md`.
+
+### Mudou — volume suave pela conta do SynthSeg oficial
+- O motor passou a somar os posteriores pela conta exata (registro por classes candidatas), a
+  mesma da opção `--vol` do SynthSeg oficial. Até a 1.x somava só os 3 maiores de cada voxel e
+  ficava abaixo dele (`docs/validacao/volume_suave_exato.md`).
+- Contra o SynthSeg oficial, em 24 exames: mediana do viés absoluto por estrutura de 0,25%,
+  maior viés de −1,15% (córtex cerebelar esquerdo) e nenhuma das 31 estruturas acima de 2%
+  (`docs/validacao/equivalencia_synthseg.md`).
+- A segmentação é a mesma: nos quatro exames de referência o volume rígido não mudou em
+  nenhuma estrutura.
+
+### Mudou — normas, recentragem e referências refeitas com a conta nova
+- `normas_segmentarm.json` v2.0 (só CC0, 641 exames, 14 sítios) e
+  `normas_segmentarm_ampliadas.json` v3.0 (1.026 exames, 35 sítios, uso não comercial), a
+  partir dos mesmos exames, medidos de novo uma vez (`dados/normas_v2/`). Mesmo modelo, mesma
+  validação: `docs/validacao/normas*.md` e `docs/normas-proprias.md`, seção 8.
+- Calibração dos centis em sítio não visto: 19 das 26 medidas com os intervalos de P5 e P95
+  contendo 5% (eram 18).
+- `recentragem_synthseg.json` v2.0 e as duas referências de assimetria e ocupação hipocampal
+  (v3.0) também foram refeitas. Todos os arquivos declaram `volumeSuave: "exato"`.
+
+### Mudou — calibração de sítio pela média encolhida
+- Com as normas novas, que trazem a variância do z entre sítios e dentro do sítio, a calibração
+  subtrai a média dos controles locais encolhida pelo número deles e **não corrige mais a
+  escala**. Na simulação, a correção de escala aumentava a fração de |z| > 1,96 com poucos
+  controles (`docs/validacao/calibracao_simulacao.md`, refeita com as normas novas). O mínimo
+  de 10 controles não muda.
+
+### Mudou — erro de medida medido com o próprio app
+- `erro_medida.json` v2.0 traz o erro medido no teste-reteste do app com a conta exata, e não
+  mais o da literatura: 26 medidas, no mesmo scanner em outro dia (35 pessoas) e entre scanners
+  (38 pessoas), com intervalo (`docs/validacao/desempenho_tecnico.md`). Ele entra no intervalo de
+  90% do z e na mínima mudança detectável (MDC95) da comparação com exame anterior.
+- O intervalo fica mais largo onde o erro medido é maior que o da literatura (tálamo esquerdo:
+  1,70% no mesmo scanner e 3,17% entre scanners, contra 0,99% e 1,75%) e mais estreito onde é
+  menor (cérebro total entre scanners: 0,89% contra 1,98%).
+- Todas as 26 medidas passam a ter MDC95; antes várias ficavam "a definir". O VIC também.
+- A tela, o relatório e o JSON passam a dizer que o erro foi medido pelo projeto.
+
+### O que muda para um mesmo exame (`docs/validacao/versao_2_mudanca.md`)
+- Volume: sobe em todas as medidas, de 0,34% (córtex cerebral) a 12,56% (corno temporal
+  esquerdo), na mediana dos 1.026 controles.
+- z: a mudança média fica entre −0,01 e 0,01 em todas as medidas; exame a exame, o DP da mudança
+  vai de 0,01 a 0,12, e a maior mudança individual é de 0,69. Em 104 de 25.650 pares exame ×
+  medida o z passa para dentro ou para fora de |z| ≥ 1,96.
+
+### Dados guardados da 1.x
+- Exames exportados, controles da coorte e calibrações da 1.x foram medidos com a conta antiga.
+  O app não os mistura com os novos: recusa a comparação com exame anterior de outro método,
+  não usa controles de outro método na calibração e pede para recalcular a calibração guardada
+  com outra versão das normas. **Para voltar a ter calibração ou comparação com exame anterior,
+  meça os exames de novo na 2.0.0.**
+
+### Não verificado
+- Exame inteiro no navegador com a conta exata e **GPU física**. O pipeline real foi conferido
+  num recorte de 64³ voxels em WebGL por software (mesmo volume do motor em Node nos 28 rótulos
+  com mais de 100 mm³); o pico de memória de tensores por bloco é o mesmo da conta antiga.
+  Falta rodar um exame real num computador com GPU.
+- O erro de medida foi medido só em voluntários saudáveis, em 3 T, em protocolos de pesquisa.
+  Em exames clínicos de rotina, com lesões ou com atrofia acentuada, e no equipamento de quem
+  usa o app, ele não foi medido.
+
+### Outras mudanças
+- Registro de claims 1.5.0: o critério "norma do mesmo método" segue a calibração das normas
+  novas (a amígdala passa a cumprir; a cinzenta subcortical deixa de cumprir), e o critério "RC e
+  ICC medidos" passa a cumprido nas 17 medidas com norma própria, na ocupação hipocampal e na
+  assimetria. Nenhuma medida passa a "validada": o gate de QC segue parcial em todas.
+- Índice global de desvios reavaliado com as normas novas: mesma conclusão, segue fora do app
+  (`docs/validacao/desvio_global.md`).
+- Exames de referência (golden) regravados com a conta exata (`tests/golden/README.md`). A tolerância
+  fica em 0,5%, abaixo do menor RC medido (0,70%).
+- O parágrafo de método do PDF sobre o intervalo do z passou a acompanhar a origem do erro de
+  medida; na 1.12.3 esse trecho tinha ficado com o texto fixo da literatura.
+- `tools/v2_comparacao.mjs` (o que muda para um mesmo exame) e `tools/desvio_global.py --loso`.
+
 ## [1.13.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.
