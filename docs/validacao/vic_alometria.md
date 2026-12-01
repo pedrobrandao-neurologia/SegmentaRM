@@ -38,5 +38,5 @@ VIC e idade (transversal, com sexo e sítio no modelo): −0,13% por década (IC
 
 - Expoente alométrico: variação percentual do volume para 1% de variação do VIC. Abaixo de 1, a estrutura cresce menos que proporcionalmente ao tamanho da cabeça; dividir o volume pelo VIC (normalização proporcional) introduz viés nesses casos.
 - A redução do DP residual indica quanto o z ficaria mais estreito se a norma fosse condicionada ao VIC.
-- **Não verificado:** se o VIC do app (registro afim) encolhe quando o cérebro atrofia. Se encolher, condicionar o z ao VIC esconderia parte da atrofia. O teste é longitudinal: o VIC da mesma pessoa deve ficar estável enquanto o cérebro muda.
+- O VIC do app (registro afim) encolhe um pouco quando o cérebro atrofia: no lote longitudinal (`longitudinal.md`, seção 1), o critério de estabilidade fixado antes dos dados não foi cumprido. Por isso ln(VIC) **não entra nas normas** com este estimador do VIC: condicionar o z a ele esconderia parte da atrofia.
 - O VIC do app difere do eTIV do FreeSurfer com DP de 5,9% e comprime a faixa (`vic.md`); o erro do VIC atenua o expoente estimado.
