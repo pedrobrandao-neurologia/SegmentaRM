@@ -120,6 +120,10 @@ feita pelo NiiVue em Node foi igual à do porte (0 voxels diferentes), e o regis
 - Tempo, numa máquina de 4 núcleos sem GPU: SynthSeg 130 s, parcelação 113 s, espessura 13 s;
   256 s no total numa execução e 267 s em outra.
 
+- Repetição (`node tests/golden/determinismo.mjs --n 3 --dkt`): 3 repetições do exame inteiro
+  com resultado idêntico nas 91 estruturas e parcelas (volume principal, volume rígido e
+  espessura média por parcela); 286 a 305 s por repetição.
+
 O exame de exemplo com parcelação e espessura entrou no teste de exames de referência do CI
 (`tests/golden/run.mjs --motor node --dkt --so exemplo`), com a referência em
 `tests/golden/referencia/exemplo_dkt.node.json`.
