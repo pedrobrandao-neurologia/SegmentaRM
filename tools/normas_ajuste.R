@@ -57,6 +57,15 @@ FEN <- c("CortexVol", "CerebralWhiteMatterVol", "SubCortGrayVol", "VentricleVol"
                                                   "Amygdala", "Accumbens-area", "Inf-Lat-Vent", "Lateral-Ventricle"), paste0)),
          "CerebellumVol", "BrainStemVol", "vic")
 FEN <- FEN[FEN %in% names(d0)]
+# Outra família de medidas (parcelas corticais, espessura): NORMAS_FENOTIPOS = expressão regular
+# das colunas da tabela que são fenótipos (por exemplo "^(ctx|lobo)-" com a tabela de
+# tools/parcelas_preparar.mjs). O modelo é o mesmo; NORMAS_FONTE e NORMAS_GERADOR descrevem a
+# medida e a cadeia de ferramentas no arquivo de saída.
+FEN_RE <- Sys.getenv("NORMAS_FENOTIPOS", "")
+if (nzchar(FEN_RE)) {
+  FEN <- grep(FEN_RE, names(d0), value = TRUE)
+  if (!length(FEN)) stop("NORMAS_FENOTIPOS não casa com nenhuma coluna da tabela")
+}
 IDADES <- 18:90
 CTRL <- gamlss.control(n.cyc = 200, trace = FALSE)
 
@@ -197,8 +206,8 @@ out <- list(
   licenca = if (all(vapply(bs, function(b) identical((BASES[[b]] %||% list(licenca = "?"))$licenca, "CC0"), TRUE))) "CC0 (todas as bases)" else "inclui bases de uso não comercial (ver bases): uso não comercial",
   bases = lapply(setNames(bs, bs), function(b) c(BASES[[b]] %||% list(nome = b, licenca = "uso local"), list(n = sum(d0$base == b)))),
   faixa = range(d0$idade),
-  fonte = paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
-  gerador = "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
+  fonte = if (nzchar(Sys.getenv("NORMAS_FONTE", ""))) Sys.getenv("NORMAS_FONTE") else paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
+  gerador = if (nzchar(Sys.getenv("NORMAS_GERADOR", ""))) Sys.getenv("NORMAS_GERADOR") else "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
   modelo = "log V ~ SHASHo (ou normal, pelo BIC); mu = pb(idade) + sexo + random(sitio); sigma = pb(idade) + sexo; nu, tau constantes. Curva populacional com efeito de sítio = 0.",
   z = "z = sinh(tau * asinh((ln V - mu) / sigma) - nu)",
   idades = IDADES, n = nrow(d0), nSitios = nlevels(d0$sitio),
