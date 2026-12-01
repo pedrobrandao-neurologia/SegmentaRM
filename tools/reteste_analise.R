@@ -173,7 +173,7 @@ auc_boot <- function(x, score, pos) { # bootstrap por pessoa
 # índices automáticos: os do protocolo e as medidas de qualidade da imagem dos lotes com --ambos
 # (acrescentadas antes de qualquer resultado; ver "Desvios do protocolo")
 INDICES <- intersect(c("qc_min", "qc_medio", "q_cjv", "q_cnr", "q_pontos", "iqm_efc", "iqm_snr_sb", "iqm_snr_cortex", "iqm_cnr", "iqm_cjv"), names(d))
-qc_tab <- NULL; corte_tab <- NULL; mov_tab <- NULL
+qc_tab <- NULL; corte_tab <- NULL; mov_tab <- NULL; mov_der <- NULL
 for (b in sort(unique(d$base[!is.na(d$nota_qualidade)]))) {
   x <- d[d$base == b, ]
   alvos <- list()
@@ -204,12 +204,27 @@ for (b in sort(unique(d$base[!is.na(d$nota_qualidade)]))) {
       sinal <- if (isTRUE(auc(x[[s]][treino], pos[treino]) < 0.5)) -1 else 1 # índice que cai com a piora: inverte
       v <- sinal * x[[s]]
       cand <- sort(unique(v[treino & !is.na(v)]))
+      if (!length(cand) || !any(treino & pos, na.rm = TRUE)) next # lote parcial: metade de derivação sem o índice ou sem nota 3
       j <- sapply(cand, function(c0) mean(v[treino & pos] >= c0, na.rm = TRUE) + mean(v[treino & !pos] < c0, na.rm = TRUE) - 1)
       c0 <- cand[which.max(j)]
+      if (!length(c0)) next # lote parcial: a metade de derivação não tem os dois grupos
       for (am in c("derivação", "teste")) {
         i <- if (am == "derivação") treino else !treino
         corte_tab <- rbind(corte_tab, data.frame(base = b, regra = paste0(s, if (sinal < 0) " ≤ " else " ≥ ", "corte de Youden"), amostra = am, corte = sinal * c0,
           sensibilidade = mean(v[i & pos] >= c0, na.rm = TRUE), especificidade = mean(v[i & !pos] < c0, na.rm = TRUE), n_pos = sum(i & pos, na.rm = TRUE), n_neg = sum(i & !pos, na.rm = TRUE)))
+      }
+    }
+  }
+  # com RETESTE_FENOTIPOS (parcelas): o mesmo efeito nas medidas da escala original (espessura em
+  # mm, índices de assimetria), como diferença na unidade da medida → movimento_derivadas.csv
+  if (nzchar(Sys.getenv("RETESTE_FENOTIPOS", ""))) {
+    ref0 <- x[is.na(x$condicao) | x$condicao != "movimento", ]; ref0 <- ref0[!duplicated(ref0$pessoa), ]
+    mv0 <- x[!is.na(x$condicao) & x$condicao == "movimento", ]
+    if (nrow(ref0) && nrow(mv0)) for (m in DERIV) {
+      dif <- mv0[[m]] - ref0[[m]][match(mv0$pessoa, ref0$pessoa)]
+      for (nt in sort(unique(mv0$nota_qualidade))) {
+        v <- dif[mv0$nota_qualidade == nt & is.finite(dif)]
+        if (length(v) >= 5) mov_der <- rbind(mov_der, data.frame(base = b, medida = m, nota = nt, n = length(v), dif_media = mean(v), dif_dp = sd(v), dif_abs_mediana = median(abs(v)), dif_abs_p95 = as.numeric(quantile(abs(v), 0.95))))
       }
     }
   }
@@ -225,6 +240,7 @@ for (b in sort(unique(d$base[!is.na(d$nota_qualidade)]))) {
   }
 }
 if (!is.null(qc_tab)) write.csv(qc_tab, file.path(args[2], "qc_auc.csv"), row.names = FALSE)
+if (!is.null(mov_der)) write.csv(mov_der, file.path(args[2], "movimento_derivadas.csv"), row.names = FALSE)
 if (!is.null(corte_tab)) write.csv(corte_tab, file.path(args[2], "qc_corte.csv"), row.names = FALSE)
 if (!is.null(mov_tab)) write.csv(mov_tab, file.path(args[2], "movimento.csv"), row.names = FALSE)
 
