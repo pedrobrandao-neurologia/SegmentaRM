@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-1.12.3'
+const CACHE = 'segmentarm-1.13.0'
 const SHELL = [
   './',
   './index.html',
@@ -18,7 +18,7 @@ const SHELL = [
   './lib/surfaces.js', './lib/synthsr-core.js', './lib/sdf-surface.js', './lib/segqc.js', './lib/thickness.js',
   './lib/synthseg-core.js', './lib/tfjs-upsampling3d.js', './lib/fastsurfer-core.js',
   './lib/dkt-fusion.js', './lib/normative.js', './lib/fsl-prep.js', './lib/n4.js', './lib/icv.js',
-  './fonts/inter/Inter-400.ttf', './fonts/inter/Inter-600.ttf', './fonts/inter/Inter-700.ttf', './fonts/inter/kern.json', './lib/dicom-scan.js',
+  './fonts/inter/Inter-400.ttf', './fonts/inter/Inter-600.ttf', './fonts/inter/Inter-700.ttf', './fonts/inter/kern.json', './lib/dicom-scan.js', './lib/dicom-escrita.js', './lib/dicom-codigos.js', './lib/dicom-seg.js', './lib/dicom-sr.js',
   './lib/protocolo.js', './lib/qcrules.js', './lib/calibracao.js', './lib/assimetria.js',
   './models/qc_rules.json', './models/claims.json', './models/paineis.json', './models/normative/vic_validacao.json', './models/manifest-sha256.json',
   './models/normative/brainchart.json',

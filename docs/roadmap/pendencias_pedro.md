@@ -52,7 +52,7 @@ de cada cancelamento estão na seção 6 do plano.
 | 14 | Coortes clínicas e CEP | Validade clínica local (fases 2 e 3) |
 | 15 | Acesso ao repositório ataxia-rm | Integração do módulo de ataxias |
 | 16 | Processamento no Mac Studio | Tudo roda no ambiente de nuvem |
-| 17 | Visualizador ou PACS de teste | Conferência visual de DICOM SEG e SR |
+| 17 | Visualizador ou PACS de teste | Conferência visual de DICOM SEG e SR. A exportação existe desde a 1.13.0 e foi conferida só por validadores e por leitura com biblioteca de terceiros (`docs/validacao/dicom_seg_sr.md`): como um visualizador ou PACS a exibe, e se a aceita, segue não verificado |
 | 19 | Revisão sua de cada documento de `docs/biomarcadores/` | Os documentos ficam marcados "não revisado por especialista" |
 
 Se alguma dessas atividades voltar a ser possível, basta dizer: o item correspondente do plano
