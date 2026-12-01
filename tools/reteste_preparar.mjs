@@ -7,7 +7,7 @@
 //   node tools/reteste_preparar.mjs dados/reteste <tabela.csv> [--volume top3|exato]
 //
 // --volume: qual volume suave vira a tabela. top3 (padrão) = `soft`, os 3 maiores posteriores por
-//   voxel, o das normas em uso; exato = `softExato`, a conta do --vol oficial (lotes com --ambos).
+//   voxel, o das normas 1.x; exato = `softExato`, a conta do --vol oficial (lotes com --ambos).
 //   Com exato, exames sem `softExato` ficam fora e são contados.
 import fs from 'node:fs'
 import path from 'node:path'

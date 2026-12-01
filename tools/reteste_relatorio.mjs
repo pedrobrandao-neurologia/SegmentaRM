@@ -130,7 +130,7 @@ if (vies.length) {
 // ---------- combinação e comparação com o erro emprestado ----------
 if (comb.length) {
   w(); w('## 5. Combinação entre bases e comparação com o erro da literatura'); w()
-  w('Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). As colunas "literatura" trazem o erro tomado da literatura (`dados/reteste/erro_medida_literatura.json`, versão 1.0 de `models/normative/erro_medida.json`), ' + (LITERATURA_EM_USO ? 'que é o que o app usa hoje no intervalo do z e na MDC95' : 'que o app usou no intervalo do z e na MDC95 até a versão 1.12; o arquivo em uso traz o erro medido aqui') + '. Estruturas cujo erro da literatura está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.')
+  w('Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). As colunas "literatura" trazem o erro tomado da literatura (`dados/reteste/erro_medida_literatura.json`, versão 1.0 de `models/normative/erro_medida.json`), ' + (LITERATURA_EM_USO ? 'que é o que o app usa hoje no intervalo do z e na MDC95' : 'que o app usou no intervalo do z e na MDC95 nas versões 1.x; o arquivo em uso traz o erro medido ' + (!VOLUME || !emUso.volumeSuave || emUso.volumeSuave === VOLUME ? 'aqui' : `com o outro volume (\`${VOLUME === 'exato' ? 'desempenho_tecnico_top3.md' : 'desempenho_tecnico.md'}\`)`)) + '. Estruturas cujo erro da literatura está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.')
   w()
   w('| Medida | Mesma sessão, wCV % | Mesmo scanner, outro dia, wCV % | Entre scanners, wCV % | Literatura: mesmo scanner | Literatura: entre scanners |')
   w('|---|---|---|---|---|---|')
@@ -148,6 +148,25 @@ if (comb.length) {
     w('| Medida derivada | ' + Object.values(COND).map(c => c + ', wSD') .join(' | ') + ' |')
     w('|---|---|---|---|')
     for (const m of [...new Set(der.map(r => r.medida))]) w(`| ${nome(m)} | ${Object.keys(COND).map(c => { const r = der.find(q => q.medida === m && q.condicao === c); return r ? `${n(r.wsd, 3)} (${r.n_pessoas})` : '—' }).join(' | ')} |`)
+  }
+  // resumo do ICC das tabelas das seções 2 e 3: só ordena e conta o que já está nelas
+  const comIcc = rep.filter(r => r.escala === 'ln' && r.icc != null && isFinite(+r.icc))
+  if (comIcc.length) {
+    w()
+    w('### ICC dos volumes, por base e desenho')
+    w()
+    w('Resumo das tabelas das seções 2 e 3 (volumes e VIC; as medidas derivadas ficam nelas). O ICC não é combinado entre bases: depende de quanto as pessoas de cada base diferem entre si (ver Limites).')
+    w()
+    w('| Base | Desenho | Pessoas | Medidas | ICC mínimo (medida) | ICC mediano | ICC máximo |')
+    w('|---|---|---|---|---|---|---|')
+    for (const b of [...new Set(comIcc.map(r => r.base))]) {
+      for (const dsg of Object.keys(DES)) {
+        const x = comIcc.filter(r => r.base === b && r.desenho === dsg).sort((p, q) => +p.icc - +q.icc)
+        if (!x.length) continue
+        const meio = x.length % 2 ? +x[(x.length - 1) / 2].icc : (+x[x.length / 2 - 1].icc + +x[x.length / 2].icc) / 2
+        w(`| ${BASES[b] || b} | ${DES[dsg]} | ${Math.max(...x.map(r => +r.n_pessoas))} | ${x.length} | ${n(x[0].icc, 3)} (${nome(x[0].medida)}) | ${n(meio, 3)} | ${n(x[x.length - 1].icc, 3)} |`)
+      }
+    }
   }
 }
 

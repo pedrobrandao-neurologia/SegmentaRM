@@ -2,7 +2,7 @@
 
 > Gerado por `tools/robustez_extra.py`. Não edite à mão. **Análises não previstas no protocolo** (`protocolo_robustez.md`), feitas depois de ver os resultados; só descrevem e não sustentam limiar.
 
-Exames: 24. Volume: o das normas em uso.
+Exames: 24. Volume: o das versões 1.x do app (3 maiores posteriores por voxel).
 
 ## Quando o cérebro total muda, o que o app acusa
 

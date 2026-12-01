@@ -6,15 +6,15 @@ Exames analisados no bloco 128: **24**.
 
 ## Resumo
 
-- **Volume suave em uso no app (3 maiores posteriores)**: mediana do \|viés\| por estrutura 2.10%; 16 de 31 estruturas com \|viés\| acima de 2% e 3 acima de 5%; maior viés -11.72% (Right-Inf-Lat-Vent); menor ICC(A,1) 0.934 (Right-Hippocampus).
-- **Volume suave exato**: mediana do \|viés\| por estrutura 0.25%; 0 de 31 estruturas com \|viés\| acima de 2% e 0 acima de 5%; maior viés -1.15% (Left-Cerebellum-Cortex); menor ICC(A,1) 0.969 (Left-Cerebellum-Cortex).
+- **Volume suave com os 3 maiores posteriores (o do app nas versões 1.x)**: mediana do \|viés\| por estrutura 2.10%; 16 de 31 estruturas com \|viés\| acima de 2% e 3 acima de 5%; maior viés -11.72% (Right-Inf-Lat-Vent); menor ICC(A,1) 0.934 (Right-Hippocampus).
+- **Volume suave exato (em uso no app desde a versão 2.0.0)**: mediana do \|viés\| por estrutura 0.25%; 0 de 31 estruturas com \|viés\| acima de 2% e 0 acima de 5%; maior viés -1.15% (Left-Cerebellum-Cortex); menor ICC(A,1) 0.969 (Left-Cerebellum-Cortex).
 - **Rótulos**: menor Dice médio por estrutura 0.9746 (Left-Pallidum); menor Dice num exame 0.8540 (Left-Pallidum).
 
-O viés do volume em uso não afeta o z do app, porque as normas foram medidas com o mesmo volume; ele impede a comparação do volume absoluto com valores do SynthSeg oficial.
+O viés do volume das versões 1.x não afetava o z daquelas versões, porque as normas delas foram medidas com o mesmo volume; ele impedia a comparação do volume absoluto com valores do SynthSeg oficial. As normas da versão 2.0.0 foram refeitas com o volume exato.
 
-## Por estrutura: volume suave das normas em uso (3 maiores posteriores por voxel)
+## Por estrutura: volume suave com os 3 maiores posteriores por voxel (o do app nas versões 1.x)
 
-Volume oficial = linha do `--vol` do oficial (soma dos posteriores depois do pós-processamento). Volume do app = o que o aplicativo usa hoje e com que as normas foram feitas: a mesma soma, guardando só os 3 maiores posteriores de cada voxel. Viés e limites de concordância sobre a diferença percentual (app − oficial)/oficial. Dice e HD95 sobre os rótulos duros na mesma grade (1 mm, vizinho mais próximo).
+Volume oficial = linha do `--vol` do oficial (soma dos posteriores depois do pós-processamento). Volume do app = a mesma soma, guardando só os 3 maiores posteriores de cada voxel; é o que o aplicativo usou nas versões 1.x, com as normas daquelas versões. Viés e limites de concordância sobre a diferença percentual (app − oficial)/oficial. Dice e HD95 sobre os rótulos duros na mesma grade (1 mm, vizinho mais próximo).
 
 | Estrutura | n | Viés % (app suave − oficial) | Limites de concordância 95% (%) | Inclinação do viés proporcional (IC95%) | ICC(A,1) (IC95% bootstrap) | Dice médio | Dice mín. | HD95 mediano (mm) | HD95 máx. (mm) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Volume oficial = linha do `--vol` do oficial (soma dos posteriores depois do pó
 | Right-Accumbens-area | 24 | -3.01 | -7.18 a +1.15 | -0.006 (-0.064; +0.052) | 0.973 (0.939; 0.986) | 0.9794 | 0.9304 | 0.00 | 1.00 |
 | Right-VentralDC | 24 | -2.47 | -4.08 a -0.87 | -0.057 (-0.100; -0.013) | 0.946 (0.897; 0.965) | 0.9833 | 0.9579 | 1.00 | 1.00 |
 
-## Por estrutura: volume suave exato (registro por classes candidatas)
+## Por estrutura: volume suave exato (registro por classes candidatas; o do app a partir da versão 2.0.0)
 
 Mesma inferência, com o registro que preserva o que o pós-processamento oficial preserva (`docs/validacao/volume_suave_exato.md`). Exames com esse volume: 24. Dice e HD95 são os mesmos da tabela acima (os rótulos duros não mudam).
 
@@ -121,7 +121,7 @@ Mesma inferência, com o registro que preserva o que o pós-processamento oficia
 
 - n = 24 exame(s) no bloco 128; com n < 3 não há limites de concordância, inclinação nem ICC, e com n < 5 não há IC bootstrap. Intervalos de confiança com n pequeno são pouco informativos.
 - O oficial não coube na memória de 15 GB sem recorte nem com 4 threads; foi rodado com `--crop 192` e 1 thread(s). O recorte é centrado no volume: exames cujo cérebro excede a caixa são marcados e excluídos acima, mas a posição do recorte pode alterar levemente o oficial perto da borda.
-- A diferença entre o volume suave das normas em uso e o oficial vem do corte nos 3 maiores posteriores por voxel (medido em `docs/validacao/volume_suave_exato.md`). O que resta no volume exato não foi separado por causa: o oficial roda em float32 e recortado; o app usa pesos em float16 (convertidos do mesmo h5) e blocos com sobreposição.
+- A diferença entre o volume suave das versões 1.x e o oficial vem do corte nos 3 maiores posteriores por voxel (medido em `docs/validacao/volume_suave_exato.md`). O que resta no volume exato não foi separado por causa: o oficial roda em float32 e recortado; o app usa pesos em float16 (convertidos do mesmo h5) e blocos com sobreposição.
 - O volume rígido do app (contagem de voxels) é registrado nos dados; a comparação usa os volumes suaves.
 - Dice e HD95 usam a grade de saída do oficial e rótulos reamostrados por vizinho mais próximo a partir da grade da rede do app (ambas de 1 mm).
 - Os exames são de bancos públicos CC0 dos manifestos do projeto; não representam a população clínica.

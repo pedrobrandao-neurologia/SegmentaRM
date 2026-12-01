@@ -7,7 +7,7 @@
 //   1. o exame passa pelo pré-processamento oficial do núcleo (lib/synthseg-core.js), e o bloco
 //      central da grade que o app usaria nesta GPU (o tamanho sai do limite de textura, como no
 //      workers/synthseg.worker.js; sobreposição como no runSynthSeg) vai, idêntico, aos motores;
-//   2. cada motor roda a rede, a suavização σ = 0,5 e o top-3 do app (makeTilePredictor, sem o
+//   2. cada motor roda a rede, a suavização σ = 0,5 e o registro do app (makeTilePredictor, sem o
 //      espelhamento, que só reordena), quantizados como no app;
 //   3. compara o rótulo (argmax), a posterior máxima e o volume suave e rígido por estrutura
 //      depois do pós-processamento do app, dentro do bloco.
@@ -23,14 +23,16 @@
 // --repeticoes 3 determinismo: cada motor roda o MESMO bloco N vezes e as saídas (rótulos do
 //                top-K e posteriores em float32) são comparadas bit a bit com a primeira
 //
-// --registro classes  usa o registro por classes candidatas (volume suave exato,
-//                docs/validacao/volume_suave_exato.md) nos dois motores, em vez do top-3 do app
+// --registro classes|topk  registro dos posteriores nos dois motores: por classes candidatas
+//                (volume suave exato, docs/validacao/volume_suave_exato.md) ou os 3 maiores por
+//                voxel (o das versões 1.x). O padrão é o do app (VOLUME_SUAVE em lib/versao.js).
 //
 // Requer o @tensorflow/tfjs-node 4.22.0 (npm i --no-save, ou NODE_PATH apontando para ele).
 import fs from 'node:fs'
 import path from 'node:path'
 import { RAIZ, servidor, navegador } from '../browser/comum.mjs'
 import { carregarSynthSeg, lerNifti, segmentar } from '../../tools/synthseg_node.mjs'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 import {
   officialPreprocess, robustRescale, boundingBox, alignBoxToGrid, extractBox, tileGrid,
   makeTilePredictor, postprocessSegmentation
@@ -47,8 +49,8 @@ if (!ex) throw new Error('exame desconhecido: ' + val('--so'))
 const arq = ex.caminho ? path.join(RAIZ, ex.caminho) : path.join(CACHE, ex.id + '.nii.gz')
 if (!fs.existsSync(arq)) throw new Error(`${arq} ausente: rode antes node tests/golden/run.mjs --motor node --so ${ex.id}`)
 const labels = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/synthseg1/labels.json'), 'utf8'))
-// registro do app (3 maiores posteriores) ou por classes candidatas (8 entradas, volume exato)
-const REGISTRO = val('--registro', 'topk') === 'classes' ? 'classes' : 'topk'
+// registro por classes candidatas (8 entradas, volume exato) ou dos 3 maiores posteriores (1.x)
+const REGISTRO = val('--registro', VOLUME_SUAVE === 'exato' ? 'classes' : 'topk') === 'classes' ? 'classes' : 'topk'
 const K = REGISTRO === 'classes' ? 8 : 3, QMAX = 65535
 const pct = (x, d = 2) => (x >= 0 ? '+' : '') + x.toFixed(d) + '%'
 const saida = { exame: ex.id }
