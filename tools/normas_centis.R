@@ -26,7 +26,19 @@ ORDEM <- c(intersect(ORDEM, unique(d$fenotipo)), setdiff(unique(d$fenotipo), ORD
 PT <- c(CortexVol = "Córtex cerebral", CerebralWhiteMatterVol = "Substância branca", SubCortGrayVol = "Cinzenta subcortical", TCV = "Cérebro total", VentricleVol = "Ventrículos (total)",
   CerebellumVol = "Cerebelo", BrainStemVol = "Tronco", vic = "VIC (eTIV)", Thalamus = "Tálamo", Caudate = "Caudado", Putamen = "Putâmen", Pallidum = "Pálido", Hippocampus = "Hipocampo",
   Amygdala = "Amígdala", `Accumbens-area` = "Accumbens", `Inf-Lat-Vent` = "Corno temporal", `Lateral-Ventricle` = "Ventrículo lateral")
-nome <- function(f) { m <- regmatches(f, regexec("^(Left|Right)-(.+)$", f))[[1]]; if (length(m)) paste(PT[[m[3]]], if (m[2] == "Left") "E" else "D") else PT[[f]] }
+nome <- function(f) {
+  m <- regmatches(f, regexec("^(Left|Right)-(.+)$", f))[[1]]
+  if (length(m) && m[3] %in% names(PT)) return(paste(PT[[m[3]]], if (m[2] == "Left") "E" else "D"))
+  if (f %in% names(PT)) return(PT[[f]])
+  # parcelas, lobos e espessura (tools/parcelas_preparar.mjs): ctx-lh-<parcela>, lobo-lh-<lobo>,
+  # esp-lh-<parcela> e esp-lh; os nomes das parcelas ficam como no atlas
+  m <- regmatches(f, regexec("^(ctx|lobo|esp)-(lh|rh)(-(.+))?$", f))[[1]]
+  if (length(m)) {
+    lado <- if (m[3] == "lh") "E" else "D"; base <- if (nzchar(m[5])) m[5] else "hemisfério"
+    return(paste0(c(ctx = "", lobo = "Lobo ", esp = "Espessura: ")[[m[2]]], base, " ", lado))
+  }
+  f
+}
 fmt <- function(x, k = 1) gsub("-", "−", gsub(".", ",", formatC(x, format = "f", digits = k), fixed = TRUE), fixed = TRUE)
 
 # proporção abaixo de cada centil nominal, com IC por bootstrap de sítios
@@ -62,7 +74,7 @@ if (length(args) >= 4 && file.exists(args[4])) {
 
 # ---------- figura: proporção observada nas duas caudas, por medida ----------
 dir.create(dirname(args[3]), recursive = TRUE, showWarnings = FALSE)
-svg(args[3], width = 9, height = 7.6, family = "sans")
+svg(args[3], width = 9, height = max(7.6, 7.6 * length(ORDEM) / 26), family = "sans")  # 7,6 pol. até 26 medidas; cresce com a lista
 AZUL <- "#257de0"; TEXTO <- "#191919"; SEC <- "#666666"; GRADE <- "#e6e6e6"
 nf <- length(ORDEM); yy <- rev(seq_len(nf))
 par(mfrow = c(1, 2), oma = c(0, 9.5, 2.6, 0.5), mar = c(3.6, 0.6, 1.6, 0.8), col.axis = SEC, col.lab = SEC, fg = SEC, cex.axis = 0.8)
