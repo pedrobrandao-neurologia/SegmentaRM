@@ -75,18 +75,19 @@ que muda com os extremos da imagem inteira no lugar dos do bloco central:
 
 | | DLBS, sub-155 | ds007522, sub-HML0982 |
 |---|---|---|
-| Máximo da imagem inteira ÷ máximo do bloco central | 1,36 | 2,68 (o maior entre os 383 exames já medidos) |
+| Máximo da imagem inteira ÷ máximo do bloco central | 1,36 | 2,68 (o segundo maior do lote das normas; o maior é 2,77) |
 | Fator da escala de intensidade | 0,14% maior | 0,34% maior |
 | Voxels não nulos da imagem conformada com outro valor | 10,3%, todos por 1 nível de cinza | 23,1%, todos por 1 nível de cinza |
 | Voxels de córtex com outra parcela | 0,34% (2.175 de 637.334) | 0,48% (1.955 de 405.541) |
 | Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior de 0,41% (cuneus direito) | mediana de 0,16%; maior de 0,96% (pars orbitalis esquerda) |
 | Espessura média por parcela | mediana de 0,001 mm; maior de 0,006 mm | mediana de 0,001 mm; maior de 0,013 mm |
 
-**Frequência, parcial** (383 dos 1.026 controles, lote em andamento em 01/12/2026, 13:10 UTC):
-o máximo da imagem inteira é maior que o do bloco central em 283 exames (74%); o mínimo é o
-mesmo em todos. A razão entre os máximos tem mediana de 1,03 a 1,56 conforme a base.
+**Frequência no lote das normas** (os 1.026 controles, `dados/parcelas/README.md`): o máximo
+da imagem inteira é maior que o do bloco central em 689 exames (67%); o mínimo é o mesmo em
+todos. A razão entre os máximos tem mediana de 1,08 no lote e de 1,00 a 1,51 conforme a base;
+passa de 1,5 em 77 exames e de 2 em 18; a maior é 2,77.
 
-**Não medido:** a frequência no lote completo e nos exames do teste-reteste, e o efeito em
+**Não medido:** a frequência nos exames do teste-reteste (lote em andamento), e o efeito em
 outros exames além desses dois.
 
 ## 4. Rede de parcelação: Node contra o navegador
@@ -156,7 +157,8 @@ O exame de exemplo com parcelação e espessura entrou no teste de exames de ref
 - **FastSurfer oficial nos mesmos exames.** Não executado (o Docker do ambiente não tem daemon).
   A paridade citada no README é da conversão dos pesos, por vista, e não tem script versionado.
 - **Espessura contra o FreeSurfer.** Não medida; a espessura do app é volumétrica.
-- **Efeito da escala de intensidade pelo bloco central na parcelação** (seção 3).
+- **Efeito da escala de intensidade pelo bloco central na parcelação em mais exames.** Medido
+  em dois (seção 3).
 - **GPU física e texturas de 16 bits.**
 
 ## 8. Como refazer
