@@ -69,9 +69,24 @@ O efeito disso: voxels mais claros que o máximo do bloco central (gordura do co
 por exemplo) não entram no cálculo do branco da escala como entrariam com os extremos da imagem
 inteira.
 
-**Não medido:** em quantos exames reais os extremos do bloco central diferem dos da imagem
-inteira, e quanto isso muda a parcelação. O lote grava os dois pares de extremos em cada exame
-(`dkt.escala`), o que responde à primeira pergunta. A segunda fica para depois do lote.
+**Medido num exame** (`tools/conformacao_extremos.mjs`; DLBS, sub-155, onda 1, público). Nele o
+máximo da imagem inteira é 1,36 vez o do bloco central. O exame foi conformado das duas formas,
+segmentado uma vez e parcelado com a mesma máscara de córtex:
+
+| O que muda com os extremos da imagem inteira no lugar dos do bloco central | Valor |
+|---|---|
+| Fator da escala de intensidade | 0,14% maior |
+| Voxels não nulos da imagem conformada com valor diferente | 438.383 de 4.251.170 (10,3%), todos por 1 nível de cinza |
+| Voxels de córtex com outra parcela | 2.175 de 637.334 (0,34%) |
+| Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior diferença de 0,41% (cuneus direito) |
+| Espessura média por parcela | mediana de 0,001 mm; maior diferença de 0,006 mm |
+
+Nos 19 primeiros exames do lote das normas (todos do DLBS), os dois pares de extremos diferem
+em todos: o máximo da imagem inteira vai de 1,00 a 1,36 vez o do bloco central nos 8 conferidos
+um a um.
+
+**Não medido:** a frequência nas outras bases (o lote grava os dois pares de extremos em cada
+exame, em `dkt.escala`) e o efeito em outros exames além deste.
 
 ## 4. Rede de parcelação: Node contra o navegador
 
@@ -154,6 +169,8 @@ node tests/browser/run.mjs conformacao
 NODE_PATH=<pasta do tfjs-node> node tests/golden/parcelacao.mjs
 # um exame inteiro, com parcelas e espessura
 NODE_PATH=<pasta do tfjs-node> node tools/fastsurfer_node.mjs exame.nii.gz --saida resultado.json
+# efeito da regra do bloco central num exame (conforma das duas formas e parcela as duas)
+NODE_PATH=<pasta do tfjs-node> node tools/conformacao_extremos.mjs exame.nii.gz
 # lote (acrescenta parcelas e espessura a cada registro)
 NODE_PATH=<pasta do tfjs-node> node tools/normas_lote.mjs manifesto.json <saída> --ambos --dkt --jsonl <pasta>
 ```
