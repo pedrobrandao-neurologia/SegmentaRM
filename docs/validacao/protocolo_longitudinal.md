@@ -80,3 +80,8 @@ Registrado em 29/11/2026, antes de qualquer resultado do lote.
    conferido por comparação de arquivos. Os resultados dela são os do lote. Uma segunda sessão,
    lançada às 22:00 UTC para o mesmo lote, foi parada para não haver dois escritores no mesmo
    ramo. Nada foi analisado.
+
+4. **Lote completo e analisado em 30/11/2026.** 963 de 963 exames, sem falhas e sem repetidos
+   (`dados/longitudinal/README.md`). A análise seguiu a seção 4 sem mudanças, para os dois
+   volumes: `longitudinal.md` (volume em uso) e `longitudinal_exato.md`. O critério do VIC foi
+   avaliado uma vez, com o resultado que saiu: não cumprido.

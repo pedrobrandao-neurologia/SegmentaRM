@@ -40,7 +40,7 @@ w(sprintf("VIC e idade (transversal, com sexo e sítio no modelo): %s%% por déc
 w("## O que isto mostra, e o que falta"); w("")
 w("- Expoente alométrico: variação percentual do volume para 1% de variação do VIC. Abaixo de 1, a estrutura cresce menos que proporcionalmente ao tamanho da cabeça; dividir o volume pelo VIC (normalização proporcional) introduz viés nesses casos.")
 w("- A redução do DP residual indica quanto o z ficaria mais estreito se a norma fosse condicionada ao VIC.")
-w("- **Não verificado:** se o VIC do app (registro afim) encolhe quando o cérebro atrofia. Se encolher, condicionar o z ao VIC esconderia parte da atrofia. O teste é longitudinal: o VIC da mesma pessoa deve ficar estável enquanto o cérebro muda.")
+w("- O VIC do app (registro afim) encolhe um pouco quando o cérebro atrofia: no lote longitudinal (`longitudinal.md`, seção 1), o critério de estabilidade fixado antes dos dados não foi cumprido. Por isso ln(VIC) **não entra nas normas** com este estimador do VIC: condicionar o z a ele esconderia parte da atrofia.")
 w("- O VIC do app difere do eTIV do FreeSurfer com DP de 5,9% e comprime a faixa (`vic.md`); o erro do VIC atenua o expoente estimado.")
 writeLines(L, args[2])
 cat(sprintf("%d exames; %d medidas → %s\n", nrow(d), length(FEN), args[2]))

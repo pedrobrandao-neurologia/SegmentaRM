@@ -36,6 +36,21 @@ Nenhum volume, z, percentil ou limiar muda nesta versão.
   verificações com uma série DICOM sintética no app real).
 
 
+### Medido — lote longitudinal (sem mudança no app)
+- 963 exames de adultos saudáveis medidos mais de uma vez (DLBS, 314 pessoas, 2 ou 3 ondas;
+  QTIM, 78 pessoas, 2 sessões), sem falhas: `dados/longitudinal/`. Análise conforme o protocolo
+  escrito antes dos dados: `docs/validacao/longitudinal.md` (volume em uso) e
+  `longitudinal_exato.md`.
+- **O VIC do app não é estável o bastante para entrar nas normas.** Ele muda −0,100% ao ano (IC
+  95% −0,117 a −0,083; 310 pessoas), um quinto da mudança do cérebro total (−0,50% ao ano). O
+  critério fixado antes dos dados não foi cumprido; ln(VIC) não entra nas normas com este
+  estimador (`docs/validacao/vic_alometria.md`; `docs/roadmap/pendencias_pedro.md`, DEC-18).
+- Mudança anual de cada medida por faixa de idade, descritiva: não vira norma.
+- Intervalo curto (QTIM, 4 T), com o volume em uso: wCV de 2,1% (cerebelo) a 8,4% (pálido
+  esquerdo). O VIC só pôde ser avaliado em 24 das 78 pessoas, porque o registro deu aviso em 100
+  dos 156 exames dessa base.
+- A constante do VIC fica como está (DEC-19).
+
 ## [1.12.3] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.

@@ -27,6 +27,15 @@ test('CHANGELOG registra a versão atual no topo', () => {
   assert.equal(m[1], VERSION)
 })
 
+test('CHANGELOG: nenhuma versão publicada some ao entrar uma nova', () => {
+  // dentro de cada série MAIOR.MENOR, as correções vão da última até a .0 sem saltos nem repetição
+  const vs = [...ler('CHANGELOG.md').matchAll(/^## \[(\d+)\.(\d+)\.(\d+)\]/gm)].map(m => m.slice(1).map(Number))
+  assert.equal(new Set(vs.map(v => v.join('.'))).size, vs.length, 'versão repetida')
+  const series = {}
+  for (const [a, b, c] of vs) (series[`${a}.${b}`] = series[`${a}.${b}`] || []).push(c)
+  for (const [k, p] of Object.entries(series)) assert.ok(p.every((x, i) => x === p[0] - i) && p[p.length - 1] === 0, `série ${k}: ${p.join(', ')}`)
+})
+
 test('todo módulo importado pelo app está no pré-cache do service worker', () => {
   const sw = ler('sw.js')
   const faltam = []
