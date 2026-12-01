@@ -11,6 +11,7 @@
 // Requer o @tensorflow/tfjs-node 4.22.0 (npm i --no-save, ou NODE_PATH apontando para ele).
 import fs from 'node:fs'
 import path from 'node:path'
+import crypto from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import { RAIZ, lerNifti, carregarSynthSeg, segmentar } from './synthseg_node.mjs'
 import { conformar } from '../lib/conform.js'
@@ -35,7 +36,10 @@ export function carregarFastSurfer (vistas = VISTAS) {
     bins[v] = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)
   }
   const rotulos = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/synthseg1/labels_dkt.json'), 'utf8'))
-  return { manifest, bins, rotulos, vistas }
+  // resumo dos pesos e do manifesto, para o registro dos lotes dizer com que rede mediu
+  const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, 'manifest.json')))
+  for (const v of vistas) h.update(Buffer.from(bins[v]))
+  return { manifest, bins, rotulos, vistas, sha256: h.digest('hex') }
 }
 
 /**
@@ -106,7 +110,7 @@ export async function parcelar (rede, fsurf, arquivo, { volume = VOLUME_SUAVE, a
     estruturas: linhas,
     fusao: fused.stats,
     rede: { voxelsParcelados: redeStats.ctxVox, fatias: redeStats.slices, vistas: redeStats.views, cortexNoArgmaxDaRede: redeStats.netCortexVox },
-    ...(esp ? { espessura: { regioes: esp.regioes.map(r => ({ nome: r.name, hemi: r.hemi, mediaMm: r.espessura_media_mm, medianaMm: r.espessura_mediana_mm, dpMm: r.espessura_dp_mm, voxels: r.voxels })), hemisferios: esp.hemisferios, metodo: esp.metodo } } : {}),
+    ...(esp ? { espessura: { regioes: esp.regioes.map(r => ({ nome: r.name, hemi: r.hemi, mediaMm: r.espessura_media_mm, medianaMm: r.espessura_mediana_mm, dpMm: r.espessura_dp_mm, voxels: r.voxels, areaMm2: r.area_superficie_media_mm2 })), hemisferios: esp.hemisferios, metodo: esp.metodo } } : {}),
     conformacao: { escala: conf.escala, avisos: conf.avisos, ...(conformado ? { porteIgual, voxelsDiferentes } : {}) },
     segundos: { conformacao: (t1 - t0) / 1000, synthseg: (t2 - t1) / 1000, fastsurfer: (t3 - t2) / 1000, fusao: (t4 - t3) / 1000, espessura: (t5 - t4) / 1000, total: (t5 - t0) / 1000 },
     ...(mapas ? { seg: fused.seg, parc, mascara: mask, conformado: conf.img, dims: conf.dims, affine: conf.affine, synthsegSeg: s.seg, synthsegConf: s.conf } : {})

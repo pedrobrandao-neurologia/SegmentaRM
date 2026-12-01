@@ -27,9 +27,11 @@
 //   --dkt:     mede também a parcelação cortical DKT (FastSurferCNN restrito à fita cortical, com
 //              o córtex suave redistribuído entre as parcelas) e a espessura por parcela, como o
 //              app com o passo DKT (tools/fastsurfer_node.mjs). Grava `parcelas` (rígido e
-//              principal por parcela, mm³), `espessura` (média por parcela, mm), `fusao` e se a
-//              conformação do NiiVue foi igual à do porte (lib/conform.js). Cerca de 2 min a mais
-//              por exame. Com --dkt, só conta como feito o registro que já tem `parcelas`.
+//              principal por parcela, mm³), `espessura` (por parcela: média, mediana e DP em mm,
+//              voxels e área da superfície média em mm²), `fusao`, e em `dkt` a versão do app, o
+//              resumo dos pesos da rede, os extremos da escala de intensidade e se a conformação
+//              do NiiVue foi igual à do porte (lib/conform.js). Cerca de 2 min a mais por exame.
+//              Com --dkt, só conta como feito o registro que já tem `parcelas`.
 // Teste de robustez: uma entrada do manifesto com `degradacao: { tipo, nivel }` (tools/degradar.mjs)
 // tem a imagem degradada depois do download e antes de qualquer medida; o campo vai para o registro.
 // Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
@@ -41,6 +43,7 @@ import { spawn } from 'node:child_process'
 import { carregarSynthSeg, segmentar, lerNifti, RAIZ } from './synthseg_node.mjs'
 import { degradar } from './degradar.mjs'
 import { writeNifti } from '../lib/nifti-writer.js'
+import { VERSION } from '../lib/versao.js'
 
 const args = process.argv.slice(2)
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
@@ -163,10 +166,10 @@ for (let i = 0; i < todo.length; i++) {
         ...p.synthseg,
         parcelas: Object.fromEntries(Object.entries(p.estruturas).filter(([k]) => /^ctx-/.test(k)).map(([k, e]) => [k, { r: e.rigidoMm3, p: e.principalMm3 }])),
         cortexSemParcela: Object.fromEntries(Object.entries(p.estruturas).filter(([k]) => /Cerebral-Cortex$/.test(k)).map(([k, e]) => [k, { r: e.rigidoMm3, p: e.principalMm3 }])),
-        espessura: Object.fromEntries(p.espessura.regioes.map(x => [x.nome, x.mediaMm])),
+        espessura: Object.fromEntries(p.espessura.regioes.map(x => [x.nome, [x.mediaMm, x.medianaMm, x.dpMm, x.voxels, x.areaMm2]])),
         espessuraHemisferios: p.espessura.hemisferios,
         fusao: p.fusao,
-        dkt: { vistas: p.rede.vistas, voxels: p.rede.voxelsParcelados, volumeSuave: p.volumeSuave, conformacaoPorteIgual: p.conformacao.porteIgual, conformacaoVoxelsDiferentes: p.conformacao.voxelsDiferentes, escala: p.conformacao.escala, segundos: p.segundos },
+        dkt: { versao: VERSION, pesosFastSurfer: fsurf.sha256.slice(0, 12), vistas: p.rede.vistas, voxels: p.rede.voxelsParcelados, cortexNoArgmaxDaRede: p.rede.cortexNoArgmaxDaRede, volumeSuave: p.volumeSuave, conformacaoPorteIgual: p.conformacao.porteIgual, conformacaoVoxelsDiferentes: p.conformacao.voxelsDiferentes, escala: p.conformacao.escala, segundos: p.segundos },
         ...(QC ? { seg: p.synthsegSeg, conf: p.synthsegConf, dims: p.dims } : {}),
         vicJaMedido: vicDkt
       }
