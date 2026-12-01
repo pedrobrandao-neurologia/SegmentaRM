@@ -1,0 +1,147 @@
+// Normas das parcelas (mesmo método): z do volume por parcela DKT e por lobo e da espessura por
+// parcela e por hemisfério, com norma sintética. Confere as chaves, a substituição do BrainChart
+// nas parcelas, o intervalo (sítio não calibrado, erro de medida próprio) e que nada muda sem o
+// arquivo das parcelas.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import * as N from '../../lib/normative.js'
+import { medidasDasParcelas } from '../../tools/parcelas_preparar.mjs'
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const ler = (p) => JSON.parse(fs.readFileSync(path.join(RAIZ, p), 'utf8'))
+globalThis.fetch = async (u) => ({ ok: true, json: async () => ler(String(u).replace(/^\.\//, '')) })
+await N.loadNorms()
+
+const IDADES = Array.from({ length: 73 }, (_, i) => 18 + i)
+const fen = (mu0, s0, nu = 0, tau = 1, sig = 0.04) => ({
+  familia: nu || tau !== 1 ? 'SHASHo' : 'NO', nu, tau, sigmaSitio: sig, n: 600, nSitios: 12, excluidos: 0, faixa: [18, 89],
+  nPorDecada: { '[18,30)': 120, '[30,40)': 60, '[40,50)': 60, '[50,60)': 120, '[60,70)': 120, '[70,80)': 100, '[80,90)': 20, '[90,200)': 0 },
+  F: { mu: IDADES.map(() => mu0), sigma: IDADES.map(() => s0) },
+  M: { mu: IDADES.map(() => mu0 + 0.05), sigma: IDADES.map(() => s0) },
+  epMuZ: { F: IDADES.map(() => 0.05), M: IDADES.map(() => 0.05) }
+})
+const NPP = {
+  versao: 'teste', n: 600, nSitios: 12, idades: IDADES, faixa: [18, 89], volumeSuave: 'exato',
+  fenotipos: {
+    'ctx-lh-entorhinal': fen(Math.log(1800), 0.15, 0.1, 1.2),
+    'ctx-rh-entorhinal': fen(Math.log(1700), 0.15),
+    'ctx-lh-superiortemporal': fen(Math.log(12000), 0.1),
+    'lobo-lh-temporal': fen(Math.log(52000), 0.08),
+    'lobo-rh-insula': fen(Math.log(7000), 0.08),
+    'esp-lh-entorhinal': fen(Math.log(3.3), 0.07),
+    'esp-lh': fen(Math.log(2.7), 0.04),
+    'esp-rh': fen(Math.log(2.7), 0.04)
+  }
+}
+const stats = {
+  composites: [{ id: 'CortexVol', volMm3: 4.6e5 }],
+  rows: [
+    { name: 'ctx-lh-entorhinal', ptName: 'Entorrinal — esquerdo', volMm3: 1500, group: 'cortex', hemi: 'E' },
+    { name: 'ctx-rh-entorhinal', ptName: 'Entorrinal — direito', volMm3: 1700, group: 'cortex', hemi: 'D' },
+    { name: 'ctx-lh-superiortemporal', ptName: 'Temporal superior — esquerdo', volMm3: 11000, group: 'cortex', hemi: 'E' },
+    { name: 'ctx-lh-precuneus', ptName: 'Pré-cúneo — esquerdo', volMm3: 9000, group: 'cortex', hemi: 'E' }
+  ],
+  lobes: [
+    { id: 'Lobe_temporal_L', ptName: 'Lobo temporal — esquerdo', lobe: 'temporal', hemi: 'E', volMm3: 50000 },
+    { id: 'Lobe_insula_R', ptName: 'Ínsula — direito', lobe: 'ínsula', hemi: 'D', volMm3: 7000 },
+    { id: 'Lobe_frontal_L', ptName: 'Lobo frontal — esquerdo', lobe: 'frontal', hemi: 'E', volMm3: 80000 }
+  ]
+}
+const espessura = {
+  hemisferios: { lh: { espessura_media_mm: 2.6 }, rh: { espessura_media_mm: 2.7 } },
+  regioes: [
+    { name: 'ctx-lh-entorhinal', hemi: 'lh', parcela: 'entorhinal', pt: 'Entorrinal — esquerdo', espessura_media_mm: 3.0 },
+    { name: 'ctx-rh-entorhinal', hemi: 'rh', parcela: 'entorhinal', pt: 'Entorrinal — direito', espessura_media_mm: 3.2 }
+  ]
+}
+
+test('chaves: lobo e espessura do app → colunas da tabela das normas', () => {
+  assert.equal(N.chaveDoLobo({ id: 'Lobe_frontal_L' }), 'lobo-lh-frontal')
+  assert.equal(N.chaveDoLobo({ id: 'Lobe_insula_R' }), 'lobo-rh-insula')
+  assert.equal(N.chaveDoLobo({ id: 'Lobe_frontal' }), null, 'lobo sem hemisfério não tem norma')
+  assert.equal(N.chaveDoLobo({ id: 'Lobe_cingulado_L' }), null)
+  assert.equal(N.chaveDaEspessura({ name: 'ctx-rh-superiorfrontal', hemi: 'rh', parcela: 'superiorfrontal' }), 'esp-rh-superiorfrontal')
+  assert.equal(N.chaveDaEspessura({ name: 'Left-Cerebral-Cortex' }), null)
+  // as mesmas chaves que a tabela do ajuste escreve a partir de um registro do lote
+  const m = medidasDasParcelas({
+    parcelas: { 'ctx-lh-insula': { r: 1, p: 6900 }, 'ctx-lh-superiorfrontal': { r: 1, p: 30000 } },
+    espessura: { 'ctx-lh-insula': [3.1, 3.1, 0.5, 10, 10] },
+    espessuraHemisferios: { lh: { espessura_media_mm: 2.7 } }
+  })
+  assert.ok('lobo-lh-insula' in m && 'lobo-lh-frontal' in m && 'esp-lh-insula' in m && 'esp-lh' in m)
+  assert.equal(N.chaveDoLobo({ id: 'Lobe_insula_L' }), 'lobo-lh-insula')
+  assert.equal(N.chaveDaEspessura({ name: 'ctx-lh-insula' }), 'esp-lh-insula')
+})
+
+test('a norma das parcelas só vale para a parcelação com que foi medida', () => {
+  assert.equal(N.parcelacaoDasNormas('SynthSeg 1.0 + parcelação DKT (FastSurfer (3 vistas))'), true)
+  assert.equal(N.parcelacaoDasNormas('SynthSeg 1.0 + parcelação DKT (FastSurfer (2 vistas))'), false)
+  assert.equal(N.parcelacaoDasNormas('SynthSeg 1.0 + parcelação DKT (rede brainchop)'), false)
+  assert.equal(N.parcelacaoDasNormas('SynthSeg 1.0'), false)
+  assert.equal(N.parcelacaoDasNormas(null), false)
+})
+
+test('sem o arquivo das parcelas nada muda: parcelas pelo BrainChart, sem z de lobo nem de espessura', () => {
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { espessura })
+  assert.equal(n.lobes.length, 0)
+  assert.equal(n.espessura, undefined)
+  assert.equal(n.proveniencia.parcelas, null)
+  assert.ok(n.parcels.every(p => p.familia === undefined), 'itens do BrainChart não ganham família nova')
+  assert.equal(N.indiceNormativo(n).has('ctx-lh-entorhinal'), false, 'o z exploratório do BrainChart não entra nas exportações')
+})
+
+test('com o arquivo: z do mesmo método para parcelas, lobos e espessura', () => {
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  // parcelas: só as que têm norma; o BrainChart sai
+  assert.deepEqual(n.parcels.map(p => p.chave), ['ctx-lh-entorhinal', 'ctx-rh-entorhinal', 'ctx-lh-superiortemporal'])
+  assert.ok(n.parcels.every(p => p.familia === 'segmentarm-parcelas' && p.medida === 'volume'))
+  assert.equal(n.notaDKT, undefined)
+  assert.equal(n.parcelasSemNorma, undefined)
+  const e = n.parcels[0]
+  const zr = Math.sinh(1.2 * Math.asinh((Math.log(1500) - Math.log(1800)) / 0.15) - 0.1)
+  assert.ok(Math.abs(e.z - zr) < 1e-12, 'z = SHASHo em forma fechada')
+  assert.equal(e.hemi, 'E')
+  assert.equal(e.pheno, 'entorhinal')
+  assert.ok(Math.abs(n.parcels[1].z) < 1e-12, 'volume igual à mediana dá z = 0')
+  // lobos: os que têm norma
+  assert.deepEqual(n.lobes.map(l => l.chave), ['lobo-lh-temporal', 'lobo-rh-insula'])
+  assert.ok(Math.abs(n.lobes[0].z - (Math.log(50000) - Math.log(52000)) / 0.08) < 1e-12)
+  // espessura: hemisférios e parcelas, em mm
+  assert.deepEqual(n.espessura.map(l => l.chave), ['esp-lh', 'esp-rh', 'esp-lh-entorhinal'])
+  assert.ok(n.espessura.every(l => l.unidade === 'mm' && l.medida === 'espessura'))
+  assert.ok(Math.abs(n.espessura[0].z - (Math.log(2.6) - Math.log(2.7)) / 0.04) < 1e-12)
+  assert.ok(Math.abs(n.espessura[0].median - 2.7) < 1e-12, 'mediana esperada na unidade da medida')
+  assert.equal(n.espessura[0].nivel, 'hemisferio')
+  // proveniência e índice das exportações
+  assert.equal(n.proveniencia.parcelas.id, 'segmentarm-parcelas')
+  assert.match(N.seloNorma(n.proveniencia.parcelas, n.proveniencia), /NÃO calibrado para este sítio/)
+  const idx = N.indiceNormativo(n)
+  for (const k of ['ctx-lh-entorhinal', 'lobo-lh-temporal', 'esp-lh', 'esp-lh-entorhinal']) assert.ok(idx.has(k), k)
+  assert.equal(N.normaDoItem(idx.get('esp-lh')), 'SegmentaRM (parcelas)')
+  // bandeiras e multiplicidade do laudo não mudam; a família tem a sua multiplicidade
+  assert.equal(n.flags.length, 0)
+  assert.equal(n.multiplicidadeParcelas.m, 8)
+})
+
+test('intervalo de 90%: sítio e curva sempre; erro de medida só com o arquivo das parcelas', () => {
+  const semErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  const a = semErro.lobes[0]
+  assert.ok(a.ic90 && a.incerteza.sitio > 0 && a.incerteza.curva > 0)
+  assert.equal(a.incerteza.medida, null, 'o erro de medida das 26 medidas não se aplica às parcelas')
+  assert.ok(Math.abs(a.incerteza.sitio - 0.04 / 0.08) < 1e-6, 'sítio = σ_sítio em unidades de z')
+  const erro = { versao: 'teste', fontes: { medido: 'x' }, estruturas: { 'lobo-lh-temporal': { intraPct: 1.6, fonte: 'medido' }, 'esp-lh': { intraPct: 0.8, fonte: 'medido' } } }
+  const comErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, erroMedidaParcelas: erro })
+  const b = comErro.lobes[0]
+  assert.ok(Math.abs(b.incerteza.medida - 0.016 / 0.08) < 1e-6, 'erro de medida em z = CV / σ')
+  assert.ok(b.ic90[1] - b.ic90[0] > a.ic90[1] - a.ic90[0])
+  assert.ok(Math.abs(comErro.espessura[0].incerteza.medida - 0.008 / 0.04) < 1e-6)
+  assert.equal(comErro.proveniencia.parcelas.erroMedida.medido, true)
+  // a calibração de sítio das 26 medidas não toca as parcelas
+  const cal = { n: 20, estruturas: { CortexVol: { n: 20, media: 0.5, dp: 1, ep: 0.2 } } }
+  const c = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, calibracao: cal })
+  assert.equal(c.lobes[0].calibrado, undefined)
+  assert.ok(Math.abs(c.lobes[0].z - a.z) < 1e-12)
+})
