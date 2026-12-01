@@ -87,3 +87,8 @@ A análise é feita para os dois volumes (o das normas em uso e o exato).
    saltos do volume intracraniano. Não estavam na seção 5; não sustentam limiar.
 3. **Comparação com o RC não feita** (30/11/2026): o teste-reteste ainda não terminou. A coluna
    fica para quando o RC existir, com o mesmo script (argumento `rc.csv`).
+4. **Comparação com o RC feita** (01/12/2026), com o mesmo script e a tabela de repetibilidade do
+   teste-reteste (`dados/reteste_v2/analise_*/repetibilidade.csv`): RC do mesmo scanner em outro
+   dia, média entre as bases, como o script já previa. O script procurava a coluna do RC com
+   outro nome (`rc_pct` em vez de `rc`) e por isso a tabela saiu vazia na primeira execução; só o
+   nome da coluna foi corrigido.

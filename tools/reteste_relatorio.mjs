@@ -2,9 +2,11 @@
 // Monta docs/validacao/desempenho_tecnico.md a partir das tabelas de tools/reteste_analise.R.
 // Só formata o que foi medido: nenhuma conta é feita aqui além de arredondar e ordenar.
 //
-//   node tools/reteste_relatorio.mjs <pasta com os CSV da análise> <saida.md> [--parcial]
+//   node tools/reteste_relatorio.mjs <pasta com os CSV da análise> <saida.md> [--parcial] [--volume top3|exato]
 //
 // --parcial marca o documento como resultado parcial (lote ainda em execução).
+// --volume diz com que volume suave a tabela da análise foi feita (tools/reteste_preparar.mjs
+//   --volume) e escreve isso no documento; não muda nenhum número.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,6 +14,8 @@ import { fileURLToPath } from 'node:url'
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const PARCIAL = args.includes('--parcial')
+const iv = args.indexOf('--volume'); const VOLUME = iv >= 0 ? args.splice(iv, 2)[1] : null
+if (VOLUME && !['top3', 'exato'].includes(VOLUME)) { console.error('--volume deve ser top3 ou exato'); process.exit(2) }
 const [DIR, SAIDA] = args.filter(a => !a.startsWith('--'))
 if (!DIR || !SAIDA) { console.error('uso: node tools/reteste_relatorio.mjs <pasta dos CSV> <saida.md> [--parcial]'); process.exit(2) }
 
@@ -60,6 +64,7 @@ w()
 w('> Gerado por `tools/reteste_relatorio.mjs` a partir das tabelas de `tools/reteste_analise.R`. Não edite à mão.')
 w('> Protocolo, escrito antes dos dados: `protocolo_desempenho_tecnico.md`.')
 w()
+if (VOLUME) { w(`Volume suave analisado: ${VOLUME === 'exato' ? '**conta exata** (a do app a partir da versão 2.0.0; `volume_suave_exato.md`)' : '**3 maiores posteriores por voxel** (a do app até a versão 1.x)'}. O lote mediu os dois volumes em cada exame; a análise do outro está em \`${VOLUME === 'exato' ? 'desempenho_tecnico_top3.md' : 'desempenho_tecnico.md'}\`.`); w() }
 if (PARCIAL) { w(`**RESULTADO PARCIAL.** O lote ainda está em execução: ${resumo.exames} de ${manifesto.length} exames processados. Os números mudam até o lote terminar.`); w() }
 w(`Análise de ${resumo.gerado}. Exames: ${resumo.exames} (${resumo.exames_principais} sem movimento deliberado), de ${resumo.pessoas} pessoas. VIC com aviso do registro, fora da análise do VIC: ${resumo.vic_com_aviso}. Intervalos de 95% por bootstrap de pessoas (${resumo.bootstrap} reamostragens).`)
 w()
