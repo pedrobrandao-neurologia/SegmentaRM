@@ -24,6 +24,14 @@
 //              em uso) e `softExato` (registro por classes candidatas, a conta do --vol oficial), e
 //              as medidas de qualidade da imagem (`iqm`). Com --ambos, só conta como feito o
 //              registro que já tem `softExato`.
+//   --dkt:     mede também a parcelação cortical DKT (FastSurferCNN restrito à fita cortical, com
+//              o córtex suave redistribuído entre as parcelas) e a espessura por parcela, como o
+//              app com o passo DKT (tools/fastsurfer_node.mjs). Grava `parcelas` (rígido e
+//              principal por parcela, mm³), `espessura` (por parcela: média, mediana e DP em mm,
+//              voxels e área da superfície média em mm²), `fusao`, e em `dkt` a versão do app, o
+//              resumo dos pesos da rede, os extremos da escala de intensidade e se a conformação
+//              do NiiVue foi igual à do porte (lib/conform.js). Cerca de 2 min a mais por exame.
+//              Com --dkt, só conta como feito o registro que já tem `parcelas`.
 // Teste de robustez: uma entrada do manifesto com `degradacao: { tipo, nivel }` (tools/degradar.mjs)
 // tem a imagem degradada depois do download e antes de qualquer medida; o campo vai para o registro.
 // Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
@@ -35,6 +43,7 @@ import { spawn } from 'node:child_process'
 import { carregarSynthSeg, segmentar, lerNifti, RAIZ } from './synthseg_node.mjs'
 import { degradar } from './degradar.mjs'
 import { writeNifti } from '../lib/nifti-writer.js'
+import { VERSION } from '../lib/versao.js'
 
 const args = process.argv.slice(2)
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
@@ -43,7 +52,8 @@ const [FK, FN] = (opt('--fatia') || '0/1').split('/').map(Number)
 const JSONL = opt('--jsonl')
 const QC = (() => { const i = args.indexOf('--qc'); if (i < 0) return false; args.splice(i, 1); return true })()
 const AMBOS = (() => { const i = args.indexOf('--ambos'); if (i < 0) return false; args.splice(i, 1); return true })()
-const feito = (o) => !!(o && o.soft && (!AMBOS || o.softExato))
+const DKT = (() => { const i = args.indexOf('--dkt'); if (i < 0) return false; args.splice(i, 1); return true })()
+const feito = (o) => !!(o && o.soft && (!AMBOS || o.softExato) && (!DKT || o.parcelas))
 const [MAN, RES] = args
 if (!MAN || !RES) { console.error('uso: node tools/normas_lote.mjs manifesto.json <saída> [--previos dir] [--t1 dir]'); process.exit(2) }
 fs.mkdirSync(RES, { recursive: true })
@@ -90,6 +100,8 @@ async function medirVIC (arq) {
     const c = await Niivue.prototype.conform.call(Object.create(Niivue.prototype), v, false, true, false, false)
     const r = estimaVIC({ img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine, tpl })
     const saida = { vic: r.vic_mm3, vicAviso: r.aviso || null }
+    // a parcelação DKT roda na imagem conformada do app: a do NiiVue, que já está aqui
+    if (DKT) saida.conformado = { img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine }
     if (QC) {
       // qualidade da entrada, como o app a avalia: na imagem bruta, com o voxel do cabeçalho
       const q = assessQuality({ dims: v.hdr.dims.slice(1, 4), pixDims: v.hdr.pixDims.slice(1, 4) }, v.img, null)
@@ -100,6 +112,9 @@ async function medirVIC (arq) {
 }
 
 const rede = await carregarSynthSeg()
+const dkt = DKT ? await import('./fastsurfer_node.mjs') : null
+const fsurf = DKT ? dkt.carregarFastSurfer() : null
+if (DKT && PREVIOS) { console.error('--dkt não combina com --previos: a parcelação precisa da segmentação do próprio exame'); process.exit(2) }
 // feito = linha válida no registro durável (qualquer fatia) ou <id>.json íntegro; um JSON truncado
 // por queda no meio da escrita NÃO conta (antes a retomada o pulava e a tabela quebrava depois)
 const feitos = new Set()
@@ -142,6 +157,22 @@ for (let i = 0; i < todo.length; i++) {
     if (prev && fs.existsSync(prev)) {
       const p = JSON.parse(fs.readFileSync(prev, 'utf8'))
       r = { soft: p.soft, hard: p.hard, voxGrid: p.voxGrid, dimsNat: p.dimsNat, nTiles: p.nTiles, reaproveitado: true }
+    } else if (DKT) {
+      // VIC primeiro: a conformação do NiiVue que ele faz é a entrada da parcelação
+      const vicDkt = await medirVIC(arq)
+      const p = await dkt.parcelar(rede, fsurf, arq, { ambos: AMBOS, volume: AMBOS ? undefined : 'top3', espessura: true, mapas: QC, conformado: vicDkt.conformado })
+      delete vicDkt.conformado
+      r = {
+        ...p.synthseg,
+        parcelas: Object.fromEntries(Object.entries(p.estruturas).filter(([k]) => /^ctx-/.test(k)).map(([k, e]) => [k, { r: e.rigidoMm3, p: e.principalMm3 }])),
+        cortexSemParcela: Object.fromEntries(Object.entries(p.estruturas).filter(([k]) => /Cerebral-Cortex$/.test(k)).map(([k, e]) => [k, { r: e.rigidoMm3, p: e.principalMm3 }])),
+        espessura: Object.fromEntries(p.espessura.regioes.map(x => [x.nome, [x.mediaMm, x.medianaMm, x.dpMm, x.voxels, x.areaMm2]])),
+        espessuraHemisferios: p.espessura.hemisferios,
+        fusao: p.fusao,
+        dkt: { versao: VERSION, pesosFastSurfer: fsurf.sha256.slice(0, 12), vistas: p.rede.vistas, voxels: p.rede.voxelsParcelados, cortexNoArgmaxDaRede: p.rede.cortexNoArgmaxDaRede, volumeSuave: p.volumeSuave, conformacaoPorteIgual: p.conformacao.porteIgual, conformacaoVoxelsDiferentes: p.conformacao.voxelsDiferentes, escala: p.conformacao.escala, segundos: p.segundos },
+        ...(QC ? { seg: p.synthsegSeg, conf: p.synthsegConf, dims: p.dims } : {}),
+        vicJaMedido: vicDkt
+      }
     } else r = await segmentar(rede, arq, { tile: 128, mapas: QC, volume: AMBOS ? 'ambos' : 'top3', imagem: AMBOS })
     let qc = null
     if (QC && r.seg) {
@@ -149,7 +180,8 @@ for (let i = 0; i < todo.length; i++) {
       qc = { escoreMinimo: q.resumo.escoreMinimo, escoreMedio: q.resumo.escoreMedio, gruposEmAlerta: q.resumo.gruposEmAlerta, grupos: q.grupos.map(g => ({ grupo: g.grupo, voxels: g.voxels, confianca: g.confianca, coesao: g.coesao, simetria: g.simetria, escore: g.escore })) }
     }
     delete r.seg; delete r.conf; delete r.dims
-    const vic = await medirVIC(arq)
+    const vic = r.vicJaMedido || await medirVIC(arq)
+    delete r.vicJaMedido
     // campos próprios do manifesto (reteste: sessao, run, condicao, nota_qualidade…) vão junto
     const { id: _id, url: _url, arquivo: _arq, bytes: _bytes, licenca: _lic, escala_nota: _esc, ...extras } = e
     const meta = { ...extras, base: e.base, sujeito: e.sujeito, sitio: e.sitio, idade: e.idade, sexo: e.sexo, fabricante: e.fabricante, modelo: e.modelo, campo: e.campo }

@@ -105,6 +105,25 @@ item a item, com a evidência de cada um, está em `docs/validacao/versao_2.md`.
   medido" e cita o resultado (`docs/validacao/desempenho_tecnico.md`, seção 7).
 - `tools/qmd_copia_md.mjs` e o teste `unit/documentos_quarto`.
 
+### Ferramentas — parcelação DKT e espessura fora do navegador (sem mudança no app)
+Preparo das normas e do erro de medida das parcelas corticais (itens B2 e B3 do roteiro).
+- **`tools/fastsurfer_node.mjs`**: o exame inteiro com parcelação DKT e espessura, em Node, com
+  os mesmos módulos do app. `tools/normas_lote.mjs --dkt` grava parcelas e espessura em cada
+  registro do lote.
+- **`lib/conform.js`**: porte da conformação do app (NiiVue). Igual a ela voxel a voxel em 4
+  exames reais e 3 sintéticos; a suíte de navegador `conformacao` repete a comparação no CI.
+- **Conferido** (`docs/validacao/parcelacao_node.md`): a rede de parcelação dá a mesma parcela
+  no Node e no WebGL nos 9.421 voxels comparados; os volumes do SynthSeg não mudam com a grade
+  conformada. O exame de exemplo com parcelas e espessura entrou no teste de exames de
+  referência do CI.
+- **Achado:** a escala de intensidade da conformação do app usa o mínimo e o máximo do bloco
+  central da imagem, não os da imagem inteira. Coincidem nos 4 exames de referência. Em
+  quantos exames reais diferem, e o efeito na parcelação, **não foram medidos** (RK-036).
+- **Não conferido:** exame inteiro com parcelação no navegador; parcelação contra rótulos
+  manuais (os endereços do Mindboggle-101 estão bloqueados no ambiente).
+- Testes novos: `unit/conformacao`, `unit/fusao_dkt`; `tests/golden/conformacao.mjs` e
+  `tests/golden/parcelacao.mjs` (fora do CI).
+
 ## [1.13.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.

@@ -181,3 +181,20 @@ Volume principal antes (3 maiores posteriores) → depois (conta exata), E / D:
 | Tronco | +1,7% | +1,5% | +1,6% | +1,6% |
 
 O mesmo, nos 1.026 controles das normas: `docs/validacao/versao_2_mudanca.md`.
+
+## Parcelação DKT e espessura no motor em Node (01/12/2026)
+
+`node tests/golden/run.mjs --motor node --dkt --so exemplo` roda o exame de exemplo inteiro com
+a parcelação DKT e a espessura (`tools/fastsurfer_node.mjs`, o motor dos lotes de parcelas) e
+compara com `referencia/exemplo_dkt.node.json`: volume rígido de cada estrutura e de cada uma
+das 62 parcelas (tolerância de 0,5%) e espessura média por parcela (0,01 mm). Entra no CI,
+depois dos quatro exames do SynthSeg.
+
+Dois scripts conferem o motor contra o app e ficam fora do CI
+(`docs/validacao/parcelacao_node.md`):
+
+- `conformacao.mjs`: a conformação do porte (`lib/conform.js`) contra a do app real, voxel a
+  voxel, nos exames de referência ou em `--exame arquivo.nii.gz`;
+- `parcelacao.mjs`: a rede de parcelação no Node contra a do navegador (WebGL), com a mesma
+  entrada. Sem GPU, compara um cubo de 24 voxels de lado (cerca de 35 min); `--inteiro` compara
+  a fita cortical inteira.

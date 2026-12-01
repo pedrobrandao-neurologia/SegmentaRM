@@ -1,0 +1,627 @@
+{
+ "modelo": "SynthSeg 1.0 + parcelação DKT (FastSurferCNN, 3 vistas; núcleo do app em Node, TensorFlow nativo)",
+ "segKind": "synthseg-dkt",
+ "volumeSuave": true,
+ "volumeSuaveMetodo": "exato",
+ "estruturas": {
+  "Left-Cerebellum-Cortex": {
+   "principal": 54559.75665070669,
+   "rigido": 58713,
+   "suave": 54559.75665070669,
+   "metodo": "suave"
+  },
+  "Right-Cerebellum-Cortex": {
+   "principal": 53644.81228951935,
+   "rigido": 57430,
+   "suave": 53644.81228951935,
+   "metodo": "suave"
+  },
+  "Left-Cerebellum-White-Matter": {
+   "principal": 16405.041497250168,
+   "rigido": 14192,
+   "suave": 16405.041497250168,
+   "metodo": "suave"
+  },
+  "Right-Cerebellum-White-Matter": {
+   "principal": 16388.684279796205,
+   "rigido": 14227,
+   "suave": 16388.684279796205,
+   "metodo": "suave"
+  },
+  "ctx-rh-superiorfrontal": {
+   "principal": 31073.002727554773,
+   "rigido": 33008,
+   "suave": 31073.002727554773,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-superiorfrontal": {
+   "principal": 27625.30122278438,
+   "rigido": 29333,
+   "suave": 27625.30122278438,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-superiortemporal": {
+   "principal": 20504.484990367895,
+   "rigido": 21772,
+   "suave": 20504.484990367895,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-superiortemporal": {
+   "principal": 20338.47018688866,
+   "rigido": 21605,
+   "suave": 20338.47018688866,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-lateraloccipital": {
+   "principal": 19119.385766984895,
+   "rigido": 20310,
+   "suave": 19119.385766984895,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-middletemporal": {
+   "principal": 18027.59745019393,
+   "rigido": 19142,
+   "suave": 18027.59745019393,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-lateraloccipital": {
+   "principal": 17826.99781290988,
+   "rigido": 18929,
+   "suave": 17826.99781290988,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-inferiorparietal": {
+   "principal": 17670.605132056793,
+   "rigido": 18771,
+   "suave": 17670.605132056793,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-rostralmiddlefrontal": {
+   "principal": 17384.360115616433,
+   "rigido": 18459,
+   "suave": 17384.360115616433,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-middletemporal": {
+   "principal": 17019.171604200885,
+   "rigido": 18079,
+   "suave": 17019.171604200885,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-rostralmiddlefrontal": {
+   "principal": 15711.597658836923,
+   "rigido": 16690,
+   "suave": 15711.597658836923,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-inferiorparietal": {
+   "principal": 15177.764105491871,
+   "rigido": 16116,
+   "suave": 15177.764105491871,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-inferiortemporal": {
+   "principal": 14353.704562658328,
+   "rigido": 15241,
+   "suave": 14353.704562658328,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-inferiortemporal": {
+   "principal": 14112.196555040402,
+   "rigido": 14991,
+   "suave": 14112.196555040402,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-precentral": {
+   "principal": 13986.409452138234,
+   "rigido": 14851,
+   "suave": 13986.409452138234,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-precuneus": {
+   "principal": 13867.438293129222,
+   "rigido": 14731,
+   "suave": 13867.438293129222,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-precentral": {
+   "principal": 13403.338973428406,
+   "rigido": 14238,
+   "suave": 13403.338973428406,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-postcentral": {
+   "principal": 12317.571155108475,
+   "rigido": 13079,
+   "suave": 12317.571155108475,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-precuneus": {
+   "principal": 12061.406360079076,
+   "rigido": 12807,
+   "suave": 12061.406360079076,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-supramarginal": {
+   "principal": 11672.14495937202,
+   "rigido": 12399,
+   "suave": 11672.14495937202,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-superiorparietal": {
+   "principal": 11563.203505040283,
+   "rigido": 12278,
+   "suave": 11563.203505040283,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-superiorparietal": {
+   "principal": 11312.53858994867,
+   "rigido": 12017,
+   "suave": 11312.53858994867,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-supramarginal": {
+   "principal": 10757.03782656541,
+   "rigido": 11422,
+   "suave": 10757.03782656541,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-lingual": {
+   "principal": 10157.122479382591,
+   "rigido": 10785,
+   "suave": 10157.122479382591,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-lateralorbitofrontal": {
+   "principal": 10038.854250080105,
+   "rigido": 10664,
+   "suave": 10038.854250080105,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-lateralorbitofrontal": {
+   "principal": 9961.231753771874,
+   "rigido": 10577,
+   "suave": 9961.231753771874,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-fusiform": {
+   "principal": 9852.461419855437,
+   "rigido": 10466,
+   "suave": 9852.461419855437,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-fusiform": {
+   "principal": 9758.74855181849,
+   "rigido": 10362,
+   "suave": 9758.74855181849,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-postcentral": {
+   "principal": 9698.075439265307,
+   "rigido": 10302,
+   "suave": 9698.075439265307,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-lingual": {
+   "principal": 9329.99666846811,
+   "rigido": 9911,
+   "suave": 9329.99666846811,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-caudalmiddlefrontal": {
+   "principal": 7826.211201081996,
+   "rigido": 8310,
+   "suave": 7826.211201081996,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-cuneus": {
+   "principal": 6937.168677156436,
+   "rigido": 7366,
+   "suave": 6937.168677156436,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-insula": {
+   "principal": 6936.07259139068,
+   "rigido": 7368,
+   "suave": 6936.07259139068,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-caudalmiddlefrontal": {
+   "principal": 6640.479921236409,
+   "rigido": 7054,
+   "suave": 6640.479921236409,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-insula": {
+   "principal": 6551.037919943004,
+   "rigido": 6956,
+   "suave": 6551.037919943004,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-parstriangularis": {
+   "principal": 6438.083666194471,
+   "rigido": 6839,
+   "suave": 6438.083666194471,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-medialorbitofrontal": {
+   "principal": 6111.2255696535585,
+   "rigido": 6489,
+   "suave": 6111.2255696535585,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-cuneus": {
+   "principal": 5931.622339624413,
+   "rigido": 6301,
+   "suave": 5931.622339624413,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-parstriangularis": {
+   "principal": 5653.519355005442,
+   "rigido": 6003,
+   "suave": 5653.519355005442,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-paracentral": {
+   "principal": 5551.8068628614155,
+   "rigido": 5895,
+   "suave": 5551.8068628614155,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-medialorbitofrontal": {
+   "principal": 5468.464397854025,
+   "rigido": 5809,
+   "suave": 5468.464397854025,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-paracentral": {
+   "principal": 5381.857628254685,
+   "rigido": 5717,
+   "suave": 5381.857628254685,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-parsopercularis": {
+   "principal": 5344.202511037581,
+   "rigido": 5677,
+   "suave": 5344.202511037581,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-rostralanteriorcingulate": {
+   "principal": 5281.515332812014,
+   "rigido": 5608,
+   "suave": 5281.515332812014,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-caudalanteriorcingulate": {
+   "principal": 4393.414591221121,
+   "rigido": 4665,
+   "suave": 4393.414591221121,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-parsopercularis": {
+   "principal": 3914.047382875665,
+   "rigido": 4156,
+   "suave": 3914.047382875665,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-pericalcarine": {
+   "principal": 3863.415026474939,
+   "rigido": 4104,
+   "suave": 3863.415026474939,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-pericalcarine": {
+   "principal": 3837.7630137676456,
+   "rigido": 4075,
+   "suave": 3837.7630137676456,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-rostralanteriorcingulate": {
+   "principal": 3836.115066492538,
+   "rigido": 4075,
+   "suave": 3836.115066492538,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-posteriorcingulate": {
+   "principal": 3603.2592124355856,
+   "rigido": 3826,
+   "suave": 3603.2592124355856,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-posteriorcingulate": {
+   "principal": 3432.2639343390906,
+   "rigido": 3646,
+   "suave": 3432.2639343390906,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-isthmuscingulate": {
+   "principal": 3075.861105022118,
+   "rigido": 3266,
+   "suave": 3075.861105022118,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-caudalanteriorcingulate": {
+   "principal": 2911.6819388126187,
+   "rigido": 3093,
+   "suave": 2911.6819388126187,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-isthmuscingulate": {
+   "principal": 2756.3545802920617,
+   "rigido": 2928,
+   "suave": 2756.3545802920617,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-parsorbitalis": {
+   "principal": 2727.401641195362,
+   "rigido": 2896,
+   "suave": 2727.401641195362,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-parsorbitalis": {
+   "principal": 2569.020372136966,
+   "rigido": 2729,
+   "suave": 2569.020372136966,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-entorhinal": {
+   "principal": 2442.9833761259565,
+   "rigido": 2594,
+   "suave": 2442.9833761259565,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-parahippocampal": {
+   "principal": 2240.5001741725714,
+   "rigido": 2379,
+   "suave": 2240.5001741725714,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-entorhinal": {
+   "principal": 2216.9450261570373,
+   "rigido": 2355,
+   "suave": 2216.9450261570373,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-parahippocampal": {
+   "principal": 2179.289908939933,
+   "rigido": 2315,
+   "suave": 2179.289908939933,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-lh-transversetemporal": {
+   "principal": 1237.5019877523157,
+   "rigido": 1314,
+   "suave": 1237.5019877523157,
+   "metodo": "suave-redistribuido"
+  },
+  "ctx-rh-transversetemporal": {
+   "principal": 1120.239737208864,
+   "rigido": 1190,
+   "suave": 1120.239737208864,
+   "metodo": "suave-redistribuido"
+  },
+  "Left-Thalamus": {
+   "principal": 7743.107902525267,
+   "rigido": 7823,
+   "suave": 7743.107902525267,
+   "metodo": "suave"
+  },
+  "Right-Thalamus": {
+   "principal": 7454.188887272806,
+   "rigido": 7531,
+   "suave": 7454.188887272806,
+   "metodo": "suave"
+  },
+  "Right-Putamen": {
+   "principal": 5131.280384137642,
+   "rigido": 5121,
+   "suave": 5131.280384137642,
+   "metodo": "suave"
+  },
+  "Left-Putamen": {
+   "principal": 5097.432461824992,
+   "rigido": 5100,
+   "suave": 5097.432461824992,
+   "metodo": "suave"
+  },
+  "Right-Hippocampus": {
+   "principal": 4708.059981066082,
+   "rigido": 4809,
+   "suave": 4708.059981066082,
+   "metodo": "suave"
+  },
+  "Left-Hippocampus": {
+   "principal": 4623.852990582508,
+   "rigido": 4727,
+   "suave": 4623.852990582508,
+   "metodo": "suave"
+  },
+  "Left-VentralDC": {
+   "principal": 4127.90467714642,
+   "rigido": 4198,
+   "suave": 4127.90467714642,
+   "metodo": "suave"
+  },
+  "Right-Caudate": {
+   "principal": 4007.9929314673523,
+   "rigido": 4020,
+   "suave": 4007.9929314673523,
+   "metodo": "suave"
+  },
+  "Right-VentralDC": {
+   "principal": 3995.7468839010376,
+   "rigido": 4051,
+   "suave": 3995.7468839010376,
+   "metodo": "suave"
+  },
+  "Left-Caudate": {
+   "principal": 3877.742868906766,
+   "rigido": 3883,
+   "suave": 3877.742868906766,
+   "metodo": "suave"
+  },
+  "Right-Amygdala": {
+   "principal": 1953.7830923224064,
+   "rigido": 2033,
+   "suave": 1953.7830923224064,
+   "metodo": "suave"
+  },
+  "Left-Amygdala": {
+   "principal": 1927.9455629216704,
+   "rigido": 1969,
+   "suave": 1927.9455629216704,
+   "metodo": "suave"
+  },
+  "Left-Pallidum": {
+   "principal": 1633.1184226462133,
+   "rigido": 1613,
+   "suave": 1633.1184226462133,
+   "metodo": "suave"
+  },
+  "Right-Pallidum": {
+   "principal": 1618.9288715275322,
+   "rigido": 1604,
+   "suave": 1618.9288715275322,
+   "metodo": "suave"
+  },
+  "Left-Accumbens-area": {
+   "principal": 803.7449484303855,
+   "rigido": 814,
+   "suave": 803.7449484303855,
+   "metodo": "suave"
+  },
+  "Right-Accumbens-area": {
+   "principal": 753.057349355583,
+   "rigido": 777,
+   "suave": 753.057349355583,
+   "metodo": "suave"
+  },
+  "Left-Cerebral-White-Matter": {
+   "principal": 237731.8864359277,
+   "rigido": 232682,
+   "suave": 237731.8864359277,
+   "metodo": "suave"
+  },
+  "Right-Cerebral-White-Matter": {
+   "principal": 237494.3331956046,
+   "rigido": 232108,
+   "suave": 237494.3331956046,
+   "metodo": "suave"
+  },
+  "Brain-Stem": {
+   "principal": 22677.68741111987,
+   "rigido": 23154,
+   "suave": 22677.68741111987,
+   "metodo": "suave"
+  },
+  "Left-Lateral-Ventricle": {
+   "principal": 10133.430535366982,
+   "rigido": 9839,
+   "suave": 10133.430535366982,
+   "metodo": "suave"
+  },
+  "Right-Lateral-Ventricle": {
+   "principal": 9155.862858376517,
+   "rigido": 8837,
+   "suave": 9155.862858376517,
+   "metodo": "suave"
+  },
+  "4th-Ventricle": {
+   "principal": 1538.7109843143912,
+   "rigido": 1555,
+   "suave": 1538.7109843143912,
+   "metodo": "suave"
+  },
+  "3rd-Ventricle": {
+   "principal": 1095.9713163901931,
+   "rigido": 1117,
+   "suave": 1095.9713163901931,
+   "metodo": "suave"
+  },
+  "Left-Inf-Lat-Vent": {
+   "principal": 475.1912825769453,
+   "rigido": 349,
+   "suave": 475.1912825769453,
+   "metodo": "suave"
+  },
+  "Right-Inf-Lat-Vent": {
+   "principal": 451.3631748358678,
+   "rigido": 323,
+   "suave": 451.3631748358678,
+   "metodo": "suave"
+  }
+ },
+ "agregados": {},
+ "vic": null,
+ "espessuraMm": {
+  "ctx-lh-caudalanteriorcingulate": 2.849,
+  "ctx-lh-caudalmiddlefrontal": 2.87,
+  "ctx-lh-cuneus": 2.44,
+  "ctx-lh-entorhinal": 3.767,
+  "ctx-lh-fusiform": 2.978,
+  "ctx-lh-inferiorparietal": 2.83,
+  "ctx-lh-inferiortemporal": 3.161,
+  "ctx-lh-isthmuscingulate": 2.771,
+  "ctx-lh-lateraloccipital": 2.705,
+  "ctx-lh-lateralorbitofrontal": 2.983,
+  "ctx-lh-lingual": 2.51,
+  "ctx-lh-medialorbitofrontal": 2.825,
+  "ctx-lh-middletemporal": 3.218,
+  "ctx-lh-parahippocampal": 2.77,
+  "ctx-lh-paracentral": 2.769,
+  "ctx-lh-parsopercularis": 3.103,
+  "ctx-lh-parsorbitalis": 3.013,
+  "ctx-lh-parstriangularis": 2.95,
+  "ctx-lh-pericalcarine": 2.133,
+  "ctx-lh-postcentral": 2.492,
+  "ctx-lh-posteriorcingulate": 2.635,
+  "ctx-lh-precentral": 2.888,
+  "ctx-lh-precuneus": 2.765,
+  "ctx-lh-rostralanteriorcingulate": 2.877,
+  "ctx-lh-rostralmiddlefrontal": 2.921,
+  "ctx-lh-superiorfrontal": 3.017,
+  "ctx-lh-superiorparietal": 2.579,
+  "ctx-lh-superiortemporal": 3.303,
+  "ctx-lh-supramarginal": 2.966,
+  "ctx-lh-transversetemporal": 2.829,
+  "ctx-lh-insula": 3.234,
+  "ctx-rh-caudalanteriorcingulate": 2.8,
+  "ctx-rh-caudalmiddlefrontal": 2.895,
+  "ctx-rh-cuneus": 2.366,
+  "ctx-rh-entorhinal": 3.499,
+  "ctx-rh-fusiform": 3.099,
+  "ctx-rh-inferiorparietal": 2.812,
+  "ctx-rh-inferiortemporal": 3.186,
+  "ctx-rh-isthmuscingulate": 2.594,
+  "ctx-rh-lateraloccipital": 2.671,
+  "ctx-rh-lateralorbitofrontal": 2.993,
+  "ctx-rh-lingual": 2.484,
+  "ctx-rh-medialorbitofrontal": 2.866,
+  "ctx-rh-middletemporal": 3.288,
+  "ctx-rh-parahippocampal": 2.793,
+  "ctx-rh-paracentral": 2.897,
+  "ctx-rh-parsopercularis": 3.047,
+  "ctx-rh-parsorbitalis": 3.215,
+  "ctx-rh-parstriangularis": 2.843,
+  "ctx-rh-pericalcarine": 2.099,
+  "ctx-rh-postcentral": 2.231,
+  "ctx-rh-posteriorcingulate": 2.785,
+  "ctx-rh-precentral": 2.668,
+  "ctx-rh-precuneus": 2.776,
+  "ctx-rh-rostralanteriorcingulate": 2.823,
+  "ctx-rh-rostralmiddlefrontal": 2.832,
+  "ctx-rh-superiorfrontal": 3.004,
+  "ctx-rh-superiorparietal": 2.464,
+  "ctx-rh-superiortemporal": 3.322,
+  "ctx-rh-supramarginal": 2.886,
+  "ctx-rh-transversetemporal": 2.935,
+  "ctx-rh-insula": 3.386
+ },
+ "fusao": {
+  "cortexVox": 620333,
+  "direct": 620333,
+  "filled": 0,
+  "residual": 0
+ },
+ "segundos": 267
+}

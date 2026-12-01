@@ -126,9 +126,26 @@ if (NODE) {
     console.log(`pico de memória de tensores por bloco de 64³: ${mb(pico.topk)} (registro em uso) e ${mb(pico.classes)} (registro por classes)`)
     if (!(pico.classes <= 1.2 * pico.topk)) throw new Error(`o registro por classes passou a custar ${(pico.classes / pico.topk).toFixed(1)} vezes a memória do registro em uso por bloco`)
   }
+  // --dkt no motor Node: o exame inteiro com a parcelação DKT e a espessura (tools/fastsurfer_node.mjs,
+  // o motor dos lotes de parcelas), contra a referência <id>_dkt.node.json
+  const dkt = flag('--dkt') ? await import('../../tools/fastsurfer_node.mjs') : null
+  const fsurf = dkt ? dkt.carregarFastSurfer() : null
+  async function rodarDkt (arq) {
+    const t0 = Date.now()
+    const r = await dkt.parcelar(rede, fsurf, arq, { espessura: true })
+    return {
+      modelo: `SynthSeg 1.0 + parcelação DKT (FastSurferCNN, ${fsurf.vistas.length} vistas; núcleo do app em Node, TensorFlow nativo)`,
+      segKind: 'synthseg-dkt', volumeSuave: true, volumeSuaveMetodo: VOLUME_SUAVE,
+      estruturas: Object.fromEntries(Object.entries(r.estruturas).map(([k, e]) => [k, { principal: e.principalMm3, rigido: e.rigidoMm3, suave: e.principalMm3, metodo: e.metodo }])),
+      agregados: {}, vic: null,
+      espessuraMm: Object.fromEntries(r.espessura.regioes.map(x => [x.nome, x.mediaMm])),
+      fusao: r.fusao, segundos: Math.round((Date.now() - t0) / 1000)
+    }
+  }
   let primeiro = true
   motor = {
     async rodar (arq) {
+      if (dkt) return rodarDkt(arq)
       const t0 = Date.now()
       // O primeiro exame roda como os lotes (tools/normas_lote.mjs --ambos): dois volumes suaves e
       // medidas de qualidade da imagem. Em 29/11/2026 esse caminho falhou em todo exame de quatro
@@ -190,6 +207,19 @@ try {
     }
     console.log(acima.length ? `  ${acima.length} estrutura(s) com |Δ rígido| > ${TOL}%` : `  segmentação estável (todas as estruturas com |Δ rígido| ≤ ${TOL}%)`)
     falhas += acima.length
+    // espessura por parcela (motor Node com --dkt): a referência é do mesmo motor, então a
+    // diferença esperada é zero; 0,01 mm é só a folga para outra CPU
+    if (atual.espessuraMm && ref.espessuraMm) {
+      const nomes = new Set([...Object.keys(atual.espessuraMm), ...Object.keys(ref.espessuraMm)])
+      let maior = 0; let fora = 0
+      for (const k of nomes) {
+        const d = Math.abs((atual.espessuraMm[k] ?? NaN) - (ref.espessuraMm[k] ?? NaN))
+        if (!(d <= 0.01)) fora++
+        if (d > maior) maior = d
+      }
+      console.log(fora ? `  ${fora} parcela(s) com |Δ espessura| > 0,01 mm` : `  espessura estável nas ${nomes.size} parcelas (maior |Δ| ${maior.toFixed(4)} mm)`)
+      falhas += fora
+    }
   }
 } finally {
   await motor.fechar()
