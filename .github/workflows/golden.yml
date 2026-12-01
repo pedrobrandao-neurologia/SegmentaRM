@@ -56,3 +56,5 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm install --no-save --no-audit --no-fund @tensorflow/tfjs-node@4.22.0
       - run: node tests/golden/run.mjs --motor node
+      # parcelação DKT e espessura no motor em Node (o dos lotes de parcelas), no exame de exemplo
+      - run: node tests/golden/run.mjs --motor node --dkt --so exemplo

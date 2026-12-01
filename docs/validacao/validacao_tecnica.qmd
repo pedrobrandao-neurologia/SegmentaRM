@@ -271,6 +271,7 @@ manual. Para verificar falta acesso a uma base com rótulos manuais e licença c
 | Volume intracraniano | `vic.md`, `vic_alometria.md` |
 | Inspeção visual | `inspecao_visual.md` |
 | Exportação DICOM SEG e SR | `dicom_seg_sr.md` |
+| Parcelação DKT e espessura fora do navegador (motor dos lotes) | `parcelacao_node.md` |
 | O que cada medida exibida pode afirmar | `docs/claims/` |
 
 ## 9. Como refazer

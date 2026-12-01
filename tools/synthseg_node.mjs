@@ -29,8 +29,11 @@ export async function carregarSynthSeg () {
   return { tf, model, labels, runSynthSeg }
 }
 
-// NIfTI-1 (gz ou não); afim como o nibabel: sform se sform_code > 0, senão qform
-export function lerNifti (arquivo) {
+// NIfTI-1 (gz ou não); afim como o nibabel: sform se sform_code > 0, senão qform.
+// Devolve os valores já escalados (valor·scl_slope + scl_inter) em `data`, o código do tipo em
+// `datatype` e a escala em `slope` e `inter`; com `cru`, quando há escala, também os valores
+// sem escala em `raw` (a conformação do app mede o mínimo e o máximo neles: lib/conform.js).
+export function lerNifti (arquivo, { cru = false } = {}) {
   let b = fs.readFileSync(arquivo)
   if (b[0] === 0x1f && b[1] === 0x8b) b = zlib.gunzipSync(b)
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength)
@@ -68,8 +71,9 @@ export function lerNifti (arquivo) {
   const rd = { 2: (o) => dv.getUint8(o), 4: (o) => dv.getInt16(o, le), 8: (o) => dv.getInt32(o, le), 16: (o) => dv.getFloat32(o, le), 64: (o) => dv.getFloat64(o, le), 256: (o) => dv.getInt8(o), 512: (o) => dv.getUint16(o, le), 768: (o) => dv.getUint32(o, le) }[datatype]
   if (!rd) throw new Error('datatype ' + datatype)
   const bs = bitpix / 8
-  for (let i = 0; i < n; i++) out[i] = rd(off + i * bs) * slope + inter
-  return { dims: [nx, ny, nz], affine: A, data: out }
+  const raw = cru && (slope !== 1 || inter !== 0) ? new Float32Array(n) : null
+  for (let i = 0; i < n; i++) { const v = rd(off + i * bs); if (raw) raw[i] = v; out[i] = v * slope + inter }
+  return { dims: [nx, ny, nz], affine: A, data: out, datatype, slope, inter, ...(raw ? { raw } : {}) }
 }
 
 
@@ -86,14 +90,17 @@ export { medidasDeImagem }
 /** segmenta um arquivo → { soft, hard, voxGrid, dimsNat, nTiles } (mm³ por estrutura);
  *  mapas = true devolve também seg (canal por voxel) e conf (posterior máxima, 0–255) na grade
  *  conformada de 256³, para o QC da segmentação (lib/segqc.js);
- *  tile = 96 reproduz o app na variante "memória baixa" ou em GPUs com texturas de até 8192² */
-export async function segmentar (rede, arquivo, { tile = 128, mapas = false, volume = 'top3', imagem = false } = {}) {
+ *  tile = 96 reproduz o app na variante "memória baixa" ou em GPUs com texturas de até 8192²;
+ *  grade = afim 4×4 da grade conformada em que `seg` e `conf` são amostrados (padrão: centrada no
+ *  volume; a parcelação DKT passa a do app, lib/conform.js). Os volumes não dependem dela: são
+ *  medidos na grade da rede. nat = arquivo já lido por lerNifti (evita ler duas vezes) */
+export async function segmentar (rede, arquivo, { tile = 128, mapas = false, volume = 'top3', imagem = false, grade = null, nat: natLido = null } = {}) {
   const { tf, model, labels, runSynthSeg } = rede
-  const nat = lerNifti(arquivo)
+  const nat = natLido || lerNifti(arquivo)
   const A = nat.affine
   const c = [0, 1, 2].map(r => A[r][0] * (nat.dims[0] - 1) / 2 + A[r][1] * (nat.dims[1] - 1) / 2 + A[r][2] * (nat.dims[2] - 1) / 2 + A[r][3])
   // grade de saída conformada 256³ LIA 1 mm centrada no volume (como o mri_convert --conform)
-  const C = [[-1, 0, 0, c[0] + 127.5], [0, 0, 1, c[1] - 127.5], [0, -1, 0, c[2] + 127.5], [0, 0, 0, 1]]
+  const C = grade || [[-1, 0, 0, c[0] + 127.5], [0, 0, 1, c[1] - 127.5], [0, -1, 0, c[2] + 127.5], [0, 0, 0, 1]]
   // volume: 'top3' (o das normas 1.x), 'exato' (conta do --vol oficial; o do app desde a 2.0.0) ou 'ambos' (soft = top3, softExato)
   const r = await runSynthSeg({ tf, model, img: null, dims: [256, 256, 256], affine: C, tile, overlap: 64, flip: true, native: nat, volume, medirImagem: imagem })
   const cnt = new Float64Array(256)
@@ -105,5 +112,5 @@ export async function segmentar (rede, arquivo, { tile = 128, mapas = false, vol
   if (r.volumesExato) { softExato = {}; for (let k = 1; k < r.volumesExato.length; k++) if (labels[k]) softExato[labels[k]] = r.volumesExato[k] }
   for (let k = 1; k < 256; k++) if (cnt[k] && labels[k]) hard[labels[k]] = cnt[k] * det
   const iqm = r.imagem ? medidasDeImagem(r.imagem, labels) : null
-  return { soft, softExato, volumeModo: r.volumeModo, ...(iqm ? { iqm } : {}), hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles, ...(mapas ? { seg: r.seg, conf: r.conf, dims: [256, 256, 256] } : {}) }
+  return { soft, softExato, volumeModo: r.volumeModo, ...(iqm ? { iqm } : {}), hard, voxGrid: det, dimsNat: nat.dims, nTiles: r.nTiles, ...(mapas ? { seg: r.seg, conf: r.conf, dims: [256, 256, 256], affine: C } : {}) }
 }
