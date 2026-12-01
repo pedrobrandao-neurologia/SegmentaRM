@@ -190,6 +190,22 @@ comCache <- function(f) {
   if (file.exists(arq)) return(readRDS(arq))
   r <- umFenotipo(f); saveRDS(r, arq); r
 }
+# NORMAS_PARTE = "k/n": ajusta só os fenótipos de posição ≡ k (mod n) na lista e para, deixando o
+# resultado de cada um no cache. Serve para repartir um ajuste longo entre máquinas: cada uma roda
+# uma parte com a MESMA tabela, os arquivos do cache são reunidos numa pasta e uma última execução,
+# sem NORMAS_PARTE, monta o arquivo de normas sem refazer nada. A semente de cada fenótipo depende
+# só da posição dele na lista completa, então o resultado não depende de quem ajustou.
+PARTE <- Sys.getenv("NORMAS_PARTE", "")
+if (nzchar(PARTE)) {
+  kn <- as.integer(strsplit(PARTE, "/")[[1]])
+  meus <- FEN[(seq_along(FEN) - 1) %% kn[2] == kn[1]]
+  cat(sprintf("parte %s: %d de %d fenótipos\n", PARTE, length(meus), length(FEN)))
+  ok <- parallel::mclapply(meus, function(f) tryCatch({ comCache(f); TRUE }, error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); FALSE }),
+                           mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
+  feitos <- sum(vapply(ok, isTRUE, TRUE))
+  cat(sprintf("ESTADO: %s parte=%s feitos=%d de %d\n", if (feitos == length(meus)) "COMPLETO" else "INCOMPLETO", PARTE, feitos, length(meus)))
+  quit(status = if (feitos == length(meus)) 0 else 1)
+}
 res <- parallel::mclapply(FEN, function(f) tryCatch(comCache(f), error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); NULL }),
                           mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
 names(res) <- FEN
