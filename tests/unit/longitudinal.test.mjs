@@ -52,7 +52,10 @@ test('variação, taxa anual e MDC95 com o erro do mesmo scanner quando o protoc
   // medida sem mudança e medida sem erro em %: MDC "a definir"
   const tcv = c.linhas.find(x => x.chave === 'TCV'); assert.equal(tcv.deltaPct, 0)
   if (erro.estruturas.TCV && erro.estruturas.TCV.intraPct != null) assert.equal(tcv.acimaDaMdc, false)
-  const vic = c.linhas.find(x => x.chave === 'vic'); assert.deepEqual([vic.deltaPct, vic.mdc95Pct, vic.acimaDaMdc], [0, null, null])
+  // VIC: sem erro em % no arquivo, a MDC fica "a definir"; com erro medido, segue o arquivo
+  const vic = c.linhas.find(x => x.chave === 'vic'); const ev = erro.estruturas.vic
+  assert.equal(vic.deltaPct, 0)
+  if (ev && ev.intraPct != null) { assert.ok(Math.abs(vic.mdc95Pct - FATOR_MDC95 * ev.intraPct) < 1e-9); assert.equal(vic.acimaDaMdc, false) } else assert.deepEqual([vic.mdc95Pct, vic.acimaDaMdc], [null, null])
   assert.ok(c.linhas.every(x => CHAVES_LONGITUDINAIS.includes(x.chave)))
   assert.ok(c.avisos.some(x => x.id === 'inspecao'), 'avisa que não há inspeção registrada')
 })
@@ -63,9 +66,10 @@ test('protocolo diferente ou desconhecido: MDC95 com o erro entre scanners, e av
   assert.equal(c.mesmoProtocolo, false); assert.ok(c.avisos.some(x => x.id === 'protocolo'))
   const tcv = c.linhas.find(x => x.chave === 'TCV'); const e = erro.estruturas.TCV
   assert.ok(Math.abs(tcv.mdc95Pct - FATOR_MDC95 * e.entrePct) < 1e-9); assert.equal(tcv.tipoErro, 'entre scanners')
-  // estrutura cujo erro no mesmo scanner só existe em unidades de z: entre scanners há %, no mesmo scanner fica a definir
-  const hipEntre = c.linhas.find(x => x.chave === 'Left-Hippocampus')
-  assert.ok(hipEntre.mdc95Pct > 0 && /aproximado/.test(hipEntre.tipoErro))
+  // hipocampo: usa o erro entre scanners do arquivo; "aproximado" só quando o arquivo diz que o valor é aproximado
+  const hipEntre = c.linhas.find(x => x.chave === 'Left-Hippocampus'); const eh = erro.estruturas['Left-Hippocampus']
+  assert.ok(Math.abs(hipEntre.mdc95Pct - FATOR_MDC95 * eh.entrePct) < 1e-9)
+  assert.equal(/aproximado/.test(hipEntre.tipoErro), !!eh.aproximado)
   const semProt = compararExames(lerExame(exame({ familia: null })), d, { intervaloAnos: 1, erro })
   assert.equal(semProt.mesmoProtocolo, false); assert.ok(semProt.avisos.some(x => x.id === 'protocolo_desconhecido'))
   const semErro = compararExames(a, d, { intervaloAnos: 1, erro: null })

@@ -153,3 +153,31 @@ amígdala, accumbens: os voxels de fronteira contam só a fração da posterior)
 cerebelar e cerebral, que recebem as frações das vizinhas. É a convenção oficial do
 SynthSeg; o viés que sobra em relação às normas (medidas com o FreeSurfer) é o que a
 recentragem pelo método corrige (`docs/validacao/dlbs.md`).
+
+## Versão 2.0.0: volume suave pela conta exata
+
+As referências do motor Node foram regravadas em 01/12/2026 com `VOLUME_SUAVE = 'exato'`
+(`node tests/golden/run.mjs --motor node --atualizar`). O volume **rígido não mudou em nenhuma
+estrutura dos quatro exames** (diferença de 0 mm³): a segmentação é a mesma. Só o volume
+principal mudou, porque a soma dos posteriores deixou de ser cortada nos 3 maiores de cada
+voxel (`docs/validacao/volume_suave_exato.md`). Cada referência registra o método
+(`volumeSuaveMetodo`), e o teste avisa quando a referência é de outro método.
+
+Volume principal antes (3 maiores posteriores) → depois (conta exata), E / D:
+
+| Estrutura | exemplo | ds000001 sub-01 | DLBS sub-1225 | DLBS sub-2054 |
+|---|---|---|---|---|
+| Córtex cerebral | +0,4% / +0,4% | +0,3% / +0,3% | +0,4% / +0,4% | +0,4% / +0,4% |
+| Substância branca cerebral | +0,4% / +0,4% | +0,3% / +0,3% | +0,5% / +0,5% | +0,5% / +0,5% |
+| Hipocampo | +1,9% / +2,1% | +2,8% / +2,4% | +2,7% / +3,1% | +3,3% / +3,9% |
+| Amígdala | +2,3% / +2,3% | +2,9% / +2,7% | +3,6% / +3,7% | +3,8% / +3,5% |
+| Tálamo | +1,0% / +1,0% | +1,3% / +1,2% | +2,0% / +1,6% | +1,7% / +1,6% |
+| Putâmen | +0,5% / +0,5% | +0,4% / +0,5% | +1,1% / +1,4% | +1,1% / +1,0% |
+| Pálido | +1,0% / +0,9% | +0,6% / +0,6% | +3,8% / +4,0% | +5,2% / +4,5% |
+| Corno temporal | +23,8% / +26,4% | +15,1% / +13,5% | +10,4% / +9,8% | +9,9% / +9,3% |
+| Ventrículo lateral | +2,2% / +2,5% | +3,7% / +3,3% | +1,7% / +1,4% | +1,5% / +1,5% |
+| 3º ventrículo | +5,1% | +6,8% | +6,8% | +8,2% |
+| 4º ventrículo | +4,6% | +2,7% | +4,2% | +5,0% |
+| Tronco | +1,7% | +1,5% | +1,6% | +1,6% |
+
+O mesmo, nos 1.026 controles das normas: `docs/validacao/versao_2_mudanca.md`.

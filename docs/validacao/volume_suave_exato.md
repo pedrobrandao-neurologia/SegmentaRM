@@ -119,3 +119,23 @@ Implementação: `lib/synthseg-core.js` (`makeTilePredictor` com `registro: 'cla
   o volume exato e o app troca de método numa versão nova, com hashes e exames de referência
   novos. Até lá nada muda para quem usa.
 - O lote de teste-reteste que estava em andamento (só K = 3) é reiniciado para gravar os dois.
+
+## 5. Troca feita na versão 2.0.0 (01/12/2026)
+
+- O app passou a medir o volume suave pela conta exata da seção 3 (`VOLUME_SUAVE = 'exato'` em
+  `lib/versao.js`). As normas, a recentragem pelo método e a referência de assimetria e ocupação
+  hipocampal foram refeitas com ela, a partir dos mesmos 1.026 exames (`dados/normas_v2/`).
+- O que a troca muda para um mesmo exame está em `versao_2_mudanca.md`: o volume sobe de 0,3%
+  (córtex) a 12,6% (corno temporal esquerdo, mediana), e o z muda pouco (mudança média entre
+  −0,01 e 0,01; DP da mudança de 0,01 a 0,12).
+- Exames, controles e calibrações guardados da 1.x foram medidos com a conta antiga. O app não
+  os mistura com os novos: recusa a comparação com exame anterior de outro método e não usa
+  controles de outro método na calibração de sítio.
+- Custo no motor em Node, exame de exemplo inteiro, sem outros processos: 133 s e 2,87 GB com a
+  conta exata, contra 123 s e 2,65 GB com a antiga. O pico de memória de tensores por bloco é o
+  mesmo nas duas (288 MB num bloco de 64³).
+- No navegador, o pipeline real com a conta exata foi conferido num recorte de 64³ voxels do
+  exame de exemplo, em WebGL por software: os 28 rótulos com mais de 100 mm³ deram o mesmo volume
+  que o motor em Node. **Não verificado:** exame inteiro no navegador (em WebGL por software, um
+  bloco de 64³ levou 374 s; um exame inteiro usa blocos de 128³, 18 deles num exame do DLBS) e GPU física. Falta rodar um
+  exame real num computador com GPU.

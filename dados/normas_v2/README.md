@@ -9,6 +9,11 @@ Os exames são os de `dados/normas/manifesto.json`, medidos de novo em 29 e 30/1
   começo, para encurtar o lote. Dois exames foram medidos nos dois lados, com resultado idêntico;
   ficou a cópia da sessão auxiliar.
 
+- `loso_z_ampliadas.csv.gz`, `loso_z_cc0.csv.gz` — z de cada controle com a norma da versão
+  2.0.0 ajustada **sem** o sítio dele (`tools/v2_reajuste.sh`), para as duas amostras. São a
+  entrada de `tools/normas_centis.R`, `tools/calibracao_simulacao.R`, `tools/desvio_global.py`
+  e `tools/normas_variancia_z.mjs`. Os de `dados/normas/` são os das normas da 1.x.
+
 Cada linha traz, além dos campos de `dados/normas`:
 
 - `soft` — volume suave com os 3 maiores posteriores por voxel (o das normas até a versão 1.x);

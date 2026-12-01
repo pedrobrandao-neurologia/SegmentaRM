@@ -279,3 +279,48 @@ Médias das 19 medidas comuns: |média| · DP · |z| > 1,96 · RMS das médias p
    e sexo só no NITRC.
 5. **VIC:** 915 exames de 33 sítios (111 com aviso no registro ficaram fora da norma do VIC).
 
+
+## 8. Reajuste com o volume exato (dez/2026, versão 2.0.0 do app)
+
+### O que mudou
+
+- **A conta do volume.** Até a 1.x o app somava só os 3 maiores posteriores de cada voxel, e o
+  volume ficava abaixo do `--vol` do SynthSeg oficial (`docs/validacao/volume_suave_exato.md`).
+  Na 2.0.0 o motor faz a conta exata, e as normas foram refeitas com ela. Os 1.026 exames foram
+  medidos de novo, uma vez, com as duas contas (`dados/normas_v2/`); a conta antiga saiu
+  idêntica, em todos os dígitos, à do lote original.
+- **Os arquivos.** `normas_segmentarm.json` passa a v2.0 (só CC0, 641 exames, 14 sítios) e
+  `normas_segmentarm_ampliadas.json` a v3.0 (1.026 exames, 35 sítios, uso não comercial). Os dois
+  declaram `volumeSuave: "exato"`, e o app recusa norma de método diferente do motor.
+- **O mesmo modelo.** Forma do GAMLSS, seleção por BIC, validação com sítio deixado de fora e
+  bootstrap não mudaram (`tools/v2_reajuste.sh`). Na ampliada, duas medidas trocaram de família
+  pelo BIC (de 16 SHASHo e 10 normais para 14 e 12).
+- **Componentes de variância do z.** Cada medida ganha `calibracao` (variância entre sítios e
+  dentro do sítio do z em sítio não visto), que a calibração de sítio usa para encolher a média
+  dos controles locais (`docs/validacao/calibracao_simulacao.md`).
+- Recentragem pelo método e referência de assimetria e ocupação hipocampal também foram
+  refeitas com o volume exato (`docs/validacao/recentragem_exato.md`, `assimetria_hoc*.md`).
+
+### O que a validação mostrou
+
+Médias das 19 medidas comuns: |média| · DP · |z| > 1,96 · RMS das médias por sítio.
+
+| Cenário | Normas SegmentaRM | Pipeline anterior (recentrado) |
+|---|---|---|
+| CC0, sítio deixado de fora (14 sítios) | 0,11 · 1,10 · 7,5% · 0,38 | 0,30 · 1,02 · 7,2% · 0,58 |
+| CC0 aplicada aos 385 exames do FCON (21 sítios nunca vistos) | 0,24 · 1,09 · 7,7% · 0,59 | 0,34 · 0,99 · 8,3% · 0,62 |
+| Ampliada, sítio deixado de fora (35 sítios) | 0,07 · 1,12 · 7,5% · 0,49 | 0,30 · 1,02 · 7,6% · 0,61 |
+
+1. Os números ficaram perto dos da seção 7: a troca da conta do volume não mudou o
+   comportamento das normas em sítio não visto.
+2. O DP do efeito de sítio, em ln V, na média das medidas: 0,0325 na ampliada (antes 0,0333) e
+   0,0265 na CC0 (antes 0,0272). No hipocampo esquerdo: 0,0348 (antes 0,0354) e 0,0246 (antes
+   0,0253).
+3. Calibração dos centis em sítio não visto (`docs/validacao/normas_centis.md`): 19 das 26
+   medidas têm os intervalos de P5 e de P95 contendo 5% (eram 18). Com a regra do registro de
+   claims, que também exige intervalo informativo, são 17.
+4. Para um mesmo exame, o z muda pouco (`docs/validacao/versao_2_mudanca.md`): a mudança média
+   fica entre −0,01 e 0,01 em todas as medidas, e o DP da mudança vai de 0,01 (córtex) a 0,12
+   (corno temporal esquerdo). O volume sobe de 0,3% (córtex) a 12,6% (corno temporal esquerdo).
+
+As limitações das seções 6 e 7 continuam valendo: a amostra é a mesma.

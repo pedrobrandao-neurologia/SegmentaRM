@@ -1,128 +1,948 @@
 {
-  "versao": "1.0",
-  "descricao": "Erro de medida (teste-reteste) do SynthSeg 1.0 por estrutura, usado no intervalo de 90% do z. 'Intra' = mesmo scanner (sítio calibrado); 'entre' = entre scanners (sítio NÃO calibrado: o deslocamento do scanner entra como erro aleatório). Em % do volume (convertido para z pela inclinação local da norma) ou diretamente em unidades de z (EPM_z = √(1 − ICC), supondo variância da coorte ≈ variância normativa condicional — provavelmente SUBESTIMA o erro, porque a coorte do estudo tinha idades e graus de atrofia heterogêneos).",
-  "fontes": {
-    "vanNederpelt2023": "van Nederpelt DR, Amiri H, Brouwer I, et al. Reliability of brain atrophy measurements in multiple sclerosis using MRI: an assessment of six freely available software packages for cross-sectional analyses. Neuroradiology 2023;65(10):1459-1472. doi:10.1007/s00234-023-03189-8 (CC BY). SynthSeg 1.0, 21 pacientes com EM, 3 scanners 3T (GE, Philips, Toshiba), scan-rescan com reposicionamento. Tabela 3 (EPM intra e entre scanners, % da média); ICC de concordância absoluta por scanner (média dos 3 scanners usada aqui).",
-    "kondrateva": "Kondrateva E, Barg S, Vasiliev M. Benchmarking the Reproducibility of Brain MRI Segmentation Across Scanners and Time. arXiv:2504.15931 (2025; preprint, não revisado por pares), seção 4.1. SynthSeg do FreeSurfer 8.0.0 (versão robusta, não a 1.0) em 73 sessões de um mesmo sujeito, em vários scanners ao longo de 17 anos: hipocampo E 5,10 ± 0,11 e D 5,18 ± 0,12 cm³; amígdala E 2,13 ± 0,07 e D 2,22 ± 0,07 cm³; variação média das estruturas subcorticais 3,1%. O CV inclui o envelhecimento de 17 anos e outra versão do SynthSeg — usado como estimativa CONSERVADORA (maior) do erro entre scanners.",
-    "estimativa": "Sem medida publicada para o SynthSeg 1.0: valor conservador escolhido para não esconder a incerteza (marcado como aproximado)."
+ "versao": "2.0",
+ "gerado": "2026-12-01",
+ "volumeSuave": "exato",
+ "descricao": "Erro de medida do SegmentaRM medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = o mesmo entre scanners. Combinação entre bases pela variância intrassujeito agrupada, ponderada pelos graus de liberdade. IC de 95% por bootstrap de sujeitos.",
+ "fontes": {
+  "medido": "Teste-reteste do SegmentaRM em bases abertas (1142 exames de 222 pessoas na análise); tools/reteste_analise.R → tools/erro_medida_gerar.mjs"
+ },
+ "semMedida": [],
+ "estruturas": {
+  "TCV": {
+   "intraPct": 0.542,
+   "intraIc95": [
+    0.3,
+    0.818
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 0.894,
+   "entreIc95": [
+    0.842,
+    0.948
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
   },
-  "fatorEntreSemMedida": 1.77,
-  "notaFatorEntre": "Quando só há o erro intra-scanner, o entre scanners é estimado × 1,77 (razão EPM entre/intra do tálamo no SynthSeg 1.0, van Nederpelt 2023: 1,75 / 0,99).",
-  "estruturas": {
-    "TCV": {
-      "intraPct": 0.45,
-      "entrePct": 1.98,
-      "fonte": "vanNederpelt2023",
-      "nota": "cérebro total"
-    },
-    "CortexVol": {
-      "intraPct": 0.45,
-      "entrePct": 1.9,
-      "fonte": "vanNederpelt2023",
-      "nota": "cinzenta total como aproximação do córtex",
-      "aproximado": true
-    },
-    "CerebralWhiteMatterVol": {
-      "intraPct": 0.6,
-      "entrePct": 2.38,
-      "fonte": "vanNederpelt2023"
-    },
-    "SubCortGrayVol": {
-      "intraPct": 0.99,
-      "entrePct": 1.75,
-      "fonte": "vanNederpelt2023",
-      "nota": "valores do tálamo (≈ 40% da cinzenta subcortical) como aproximação conservadora da soma",
-      "aproximado": true
-    },
-    "VentricleVol": {
-      "intraPct": 2.0,
-      "entrePct": 4.0,
-      "fonte": "estimativa",
-      "aproximado": true
-    },
-    "Left-Thalamus": {
-      "intraPct": 0.99,
-      "entrePct": 1.75,
-      "fonte": "vanNederpelt2023",
-      "nota": "a tabela não separa hemisférios"
-    },
-    "Right-Thalamus": {
-      "intraPct": 0.99,
-      "entrePct": 1.75,
-      "fonte": "vanNederpelt2023",
-      "nota": "a tabela não separa hemisférios"
-    },
-    "Left-Hippocampus": {
-      "intraZ": 0.143,
-      "entrePct": 2.2,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,980) + kondrateva (entre: CV 2,2%)",
-      "aproximado": true
-    },
-    "Right-Hippocampus": {
-      "intraZ": 0.183,
-      "entrePct": 2.3,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,967) + kondrateva (entre: CV 2,3%)",
-      "aproximado": true
-    },
-    "Left-Amygdala": {
-      "intraZ": 0.221,
-      "entrePct": 3.3,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,951) + kondrateva (entre: CV 3,3%)",
-      "aproximado": true
-    },
-    "Right-Amygdala": {
-      "intraZ": 0.305,
-      "entrePct": 3.2,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,907) + kondrateva (entre: CV 3,2%)",
-      "aproximado": true
-    },
-    "Left-Caudate": {
-      "intraZ": 0.058,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,997) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Right-Caudate": {
-      "intraZ": 0.063,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,996) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Left-Putamen": {
-      "intraZ": 0.103,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,989) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Right-Putamen": {
-      "intraZ": 0.108,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,988) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Left-Pallidum": {
-      "intraZ": 0.264,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,930) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Right-Pallidum": {
-      "intraZ": 0.163,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,973) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Left-Accumbens-area": {
-      "intraZ": 0.228,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,948) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    },
-    "Right-Accumbens-area": {
-      "intraZ": 0.342,
-      "entrePct": 3.1,
-      "fonte": "vanNederpelt2023 (intra: ICC 0,883) + kondrateva (entre: média subcortical 3,1%)",
-      "aproximado": true
-    }
+  "CortexVol": {
+   "intraPct": 0.646,
+   "intraIc95": [
+    0.363,
+    0.955
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 0.98,
+   "entreIc95": [
+    0.912,
+    1.05
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "CerebralWhiteMatterVol": {
+   "intraPct": 0.484,
+   "intraIc95": [
+    0.312,
+    0.692
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 0.941,
+   "entreIc95": [
+    0.87,
+    1.01
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "SubCortGrayVol": {
+   "intraPct": 0.676,
+   "intraIc95": [
+    0.509,
+    0.855
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.39,
+   "entreIc95": [
+    1.24,
+    1.55
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "VentricleVol": {
+   "intraPct": 2.2,
+   "intraIc95": [
+    1.63,
+    2.76
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.78,
+   "entreIc95": [
+    2.3,
+    3.26
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "CerebellumVol": {
+   "intraPct": 1.23,
+   "intraIc95": [
+    0.684,
+    1.71
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.41,
+   "entreIc95": [
+    1.28,
+    1.54
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "BrainStemVol": {
+   "intraPct": 0.846,
+   "intraIc95": [
+    0.773,
+    0.925
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.33,
+   "entreIc95": [
+    1.15,
+    1.5
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Thalamus": {
+   "intraPct": 1.7,
+   "intraIc95": [
+    1.5,
+    1.86
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.17,
+   "entreIc95": [
+    2.86,
+    3.49
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Thalamus": {
+   "intraPct": 1.53,
+   "intraIc95": [
+    1.32,
+    1.74
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.66,
+   "entreIc95": [
+    3.27,
+    4.09
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Caudate": {
+   "intraPct": 1.19,
+   "intraIc95": [
+    0.838,
+    1.66
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.38,
+   "entreIc95": [
+    1.22,
+    1.53
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Caudate": {
+   "intraPct": 0.955,
+   "intraIc95": [
+    0.864,
+    1.05
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.49,
+   "entreIc95": [
+    1.32,
+    1.65
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Putamen": {
+   "intraPct": 1.51,
+   "intraIc95": [
+    1.05,
+    1.9
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.73,
+   "entreIc95": [
+    1.53,
+    1.93
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Putamen": {
+   "intraPct": 1.52,
+   "intraIc95": [
+    1.13,
+    1.95
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.75,
+   "entreIc95": [
+    1.57,
+    1.92
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Pallidum": {
+   "intraPct": 3.13,
+   "intraIc95": [
+    2.79,
+    3.48
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.18,
+   "entreIc95": [
+    4.44,
+    5.9
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Pallidum": {
+   "intraPct": 2.66,
+   "intraIc95": [
+    2.21,
+    3.07
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.81,
+   "entreIc95": [
+    3.29,
+    4.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Hippocampus": {
+   "intraPct": 1.08,
+   "intraIc95": [
+    0.966,
+    1.19
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.07,
+   "entreIc95": [
+    1.8,
+    2.35
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Hippocampus": {
+   "intraPct": 1.09,
+   "intraIc95": [
+    0.995,
+    1.21
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.94,
+   "entreIc95": [
+    1.71,
+    2.16
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Amygdala": {
+   "intraPct": 3.09,
+   "intraIc95": [
+    2.75,
+    3.47
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.8,
+   "entreIc95": [
+    3.14,
+    4.45
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Amygdala": {
+   "intraPct": 2.76,
+   "intraIc95": [
+    2.49,
+    3.05
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.86,
+   "entreIc95": [
+    3.12,
+    4.65
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Accumbens-area": {
+   "intraPct": 2.83,
+   "intraIc95": [
+    2.4,
+    3.27
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.54,
+   "entreIc95": [
+    3.18,
+    3.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Accumbens-area": {
+   "intraPct": 3.24,
+   "intraIc95": [
+    2.7,
+    3.66
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.58,
+   "entreIc95": [
+    3.1,
+    4.06
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Inf-Lat-Vent": {
+   "intraPct": 3.87,
+   "intraIc95": [
+    3.45,
+    4.29
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 6.04,
+   "entreIc95": [
+    5.42,
+    6.59
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Inf-Lat-Vent": {
+   "intraPct": 3.41,
+   "intraIc95": [
+    2.95,
+    3.88
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.63,
+   "entreIc95": [
+    4.66,
+    6.66
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Left-Lateral-Ventricle": {
+   "intraPct": 2.67,
+   "intraIc95": [
+    2,
+    3.24
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.96,
+   "entreIc95": [
+    2.44,
+    3.46
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "Right-Lateral-Ventricle": {
+   "intraPct": 2.88,
+   "intraIc95": [
+    1.75,
+    4.08
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.87,
+   "entreIc95": [
+    2.37,
+    3.35
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "vic": {
+   "intraPct": 0.507,
+   "intraIc95": [
+    0.301,
+    0.714
+   ],
+   "intraN": {
+    "pessoas": 31,
+    "exames": 195,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.36,
+   "entreIc95": [
+    1.09,
+    1.65
+   ],
+   "entreN": {
+    "pessoas": 33,
+    "exames": 161,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
   }
+ }
 }

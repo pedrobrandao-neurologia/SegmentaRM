@@ -1,8 +1,8 @@
 # Volume do hipocampo (esquerdo e direito)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.4.0, 2026-11-29). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.5.0, 2026-12-01). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
+**Situação: experimental.** Falta: Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
 ## (a) Definição operacional
 
@@ -17,21 +17,21 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): cognição e doença
 
 ## (c) População e aquisições em que foi avaliada
 
-- Normas SegmentaRM v2.0: 1026 adultos saudáveis de 35 sítios, 18 a 89 anos, de bases públicas; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
+- Normas SegmentaRM v3.0: 1026 adultos saudáveis de 35 sítios, 18 a 89 anos, de bases públicas; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
 - Campo magnético informado em 14 dos 35 sítios da norma (3 T); nos outros 21 não é informado nas planilhas públicas. Nenhum sítio brasileiro.
 - Controles por década: [18,30): 311; [30,40): 101; [40,50): 89; [50,60): 160; [60,70): 156; [70,80): 146; [80,90): 63.
 - Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.
 
 ## (d) Desempenho técnico medido
 
-**Não medido pelo projeto.** O intervalo de 90% do z usa hoje erro de medida tomado da literatura (`models/normative/erro_medida.json`), e não repetibilidade medida com o método do app:
+**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) do volume, usado no intervalo de 90% do z e na MDC95 (`models/normative/erro_medida.json`, versão 2.0):
 
-| Chave | Erro no mesmo scanner | Erro entre scanners | Fonte |
-|---|---|---|---|
-| Left-Hippocampus | 0,143 z | 2,20% do volume | vanNederpelt2023 (intra: ICC 0,980) + kondrateva (entre: CV 2,2%) (aproximação) |
-| Right-Hippocampus | 0,183 z | 2,30% do volume | vanNederpelt2023 (intra: ICC 0,967) + kondrateva (entre: CV 2,3%) (aproximação) |
+| Chave | Mesmo scanner, outro dia | Entre scanners |
+|---|---|---|
+| Left-Hippocampus | 1,08% (IC 95% 0,97 a 1,19); 35 pessoas, 223 exames | 2,07% (IC 95% 1,80 a 2,35); 38 pessoas, 197 exames |
+| Right-Hippocampus | 1,09% (IC 95% 0,99 a 1,21); 35 pessoas, 223 exames | 1,94% (IC 95% 1,71 a 2,16); 38 pessoas, 197 exames |
 
-O próprio arquivo registra que esses valores provavelmente subestimam o erro. A medição própria (wSD, wCV, RC, ICC) é o item A10 do roteiro.
+RC = 2,77 × wCV. O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.
 
 ## (e) Fase do roteiro
 
@@ -40,7 +40,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Critério | Situação |
 |---|---|
 | Claim documentada em docs/claims/. | cumprido |
-| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
+| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | cumprido |
 | Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | cumprido |
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
@@ -49,8 +49,8 @@ Norma pelo mesmo método: sim (normas SegmentaRM).
 
 Calibração dos centis (`docs/validacao/normas_centis.md`):
 
-- `Left-Hippocampus`, em sítio não visto (1006 controles de 32 sítios): 6,7% abaixo do P5 (IC 95% 3,8 a 9,3) e 6,9% acima do P95 (IC 95% 4,5 a 9,4); o esperado é 5%.
-- `Right-Hippocampus`, em sítio não visto (1006 controles de 32 sítios): 7,2% abaixo do P5 (IC 95% 3,8 a 9,9) e 7,2% acima do P95 (IC 95% 4,4 a 10,9); o esperado é 5%.
+- `Left-Hippocampus`, em sítio não visto (1006 controles de 32 sítios): 6,4% abaixo do P5 (IC 95% 3,8 a 8,9) e 6,9% acima do P95 (IC 95% 4,8 a 9,0); o esperado é 5%.
+- `Right-Hippocampus`, em sítio não visto (1006 controles de 32 sítios): 7,4% abaixo do P5 (IC 95% 4,0 a 10,2) e 6,0% acima do P95 (IC 95% 3,8 a 8,9); o esperado é 5%.
 
 ## (f) Evidência da literatura
 

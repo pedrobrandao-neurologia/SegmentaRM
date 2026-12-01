@@ -111,7 +111,9 @@ Keras). O pipeline reproduz o `predict_synthseg.py` oficial passo a passo
   suavização σ = 0,5 dos posteriores e **pós-processamento topológico** (maior componente
   global e por classe);
 - **volumes "soft"** (soma dos posteriores, a convenção do `--vol`) exportados em
-  `volume_soft_mm3`, além da contagem de voxels;
+  `volume_soft_mm3`, além da contagem de voxels. Desde a 2.0.0 a conta é a mesma do oficial
+  (registro por classes candidatas); até a 1.x o app somava só os 3 maiores posteriores de cada
+  voxel e ficava abaixo dele (`docs/validacao/volume_suave_exato.md`);
 - a única diferença que resta é a inferência em **blocos com sobreposição de 64** sobre a
   caixa do tecido (o volume inteiro não cabe na GPU de um navegador comum), com os blocos
   na mesma fase dos max-poolings do volume inteiro. O tamanho do bloco é escolhido pelo
@@ -125,8 +127,8 @@ Keras). O pipeline reproduz o `predict_synthseg.py` oficial passo a passo
   recentragem foi medida com 128³, o laudo registra o bloco usado e avisa quando ele é
   menor (regra `bloco_reduzido`);
 - robustez na GPU: o espelhamento é feito em JavaScript (a WebGL não tem `reverse` de
-  tensor 5D), os 3 maiores posteriores são calculados na GPU (só 6 números por voxel descem
-  da placa), a perda do contexto WebGL vira erro claro em vez de espera infinita, e o
+  tensor 5D), o registro de posteriores de cada voxel é montado na GPU (só os índices e os
+  valores das classes candidatas descem da placa, e não os 32 canais), a perda do contexto WebGL vira erro claro em vez de espera infinita, e o
   aplicativo encerra a etapa se a GPU ficar 8 min sem responder.
 
 **Paridade medida contra o SynthSeg 1.0 oficial** (Python/Keras, `--v1`, mesma rede),
@@ -527,9 +529,11 @@ ventrículos). Muitos desvios no mesmo sentido disparam o alerta de **desvios em
 **Intervalo de 90% do z (normas de literatura).** Cada z vem com um IC 90% que soma, em
 quadratura, três fontes:
 
-- o **erro de medida** publicado para o SynthSeg (`models/normative/erro_medida.json`):
-  - van Nederpelt et al., *Neuroradiology* 2023 — EPM intra e entre scanners do SynthSeg 1.0 e ICC por estrutura;
-  - Kondrateva et al., arXiv 2025 — variação entre scanners, conservadora;
+- o **erro de medida** (`models/normative/erro_medida.json`). Desde a 2.0.0 é o medido pelo
+  projeto em exames repetidos de voluntários saudáveis de bases abertas, com o próprio app
+  (`docs/validacao/desempenho_tecnico.md`): 26 medidas, no mesmo scanner em outro dia (35
+  pessoas) e entre scanners (38 pessoas). Até a 1.x vinha da literatura do SynthSeg 1.0 (van
+  Nederpelt et al., *Neuroradiology* 2023; Kondrateva et al., arXiv 2025).
   - vale o erro **entre scanners enquanto o sítio não estiver calibrado**;
 - a incerteza da **recentragem pelo método**;
 - a incerteza da **calibração**.
@@ -578,11 +582,18 @@ MPRAGE), o laudo recomenda a calibração local.
 
 **Calibração do sítio (nível C).** Exames marcados como **controle** na coorte, do mesmo
 protocolo, calibram os z daquele protocolo. A família de protocolo é um SHA-256 dos campos
-técnicos do DICOM, sem identificadores. A regra depende do número de controles:
+técnicos do DICOM, sem identificadores. Com menos de 10 controles a calibração não é aplicada.
+A regra depende da norma:
 
-- com ≥ 30, desloca e reescala (escala limitada a 0,5–2);
-- com 10–29, só desloca;
-- com menos de 10, não aplica.
+- **normas SegmentaRM (desde a 2.0.0):** o z é corrigido pela média dos controles, encolhida
+  pela variância do z entre sítios e dentro do sítio que o arquivo de normas traz (peso maior
+  com mais controles); a escala não é corrigida. Na simulação com os sítios das normas, a
+  correção de escala aumentava a fração de |z| > 1,96 com poucos controles
+  (`docs/validacao/calibracao_simulacao.md`);
+- **normas de literatura:** com 10 a 29 controles, só desloca; com 30 ou mais, desloca e
+  reescala (escala limitada a 0,5–2).
+
+Controles medidos na 1.x (outra conta do volume) não entram na calibração da 2.0.0.
 
 O painel mostra, **antes do ajuste**, a média e o DP dos z dos controles e a correlação com
 a idade. A calibração fica no navegador e pode ser exportada e importada em JSON. Sem ela,
@@ -635,13 +646,14 @@ distingue do erro de medida.
 
 - O intervalo vem da diferença das idades informadas nos dois exames e pode ser corrigido.
 - A MDC95 usa o erro do mesmo scanner quando o protocolo de aquisição é o mesmo, e o erro entre
-  scanners quando não é. Onde não há erro de medida em %, ela fica "a definir".
+  scanners quando não é. As 26 medidas com norma têm os dois erros medidos.
 - A comparação não é feita se os exames diferem no modelo, nos pesos da rede ou na medida de
   volume, ou se a inspeção visual reprovou um deles. Outras diferenças (versão do app,
   pré-processamento, bloco, qualidade) viram avisos.
-- O erro de medida usado hoje vem da literatura do SynthSeg 1.0 e não foi medido com este app;
-  por isso a medida é experimental. Cada exame é medido de forma independente, sem registro
-  entre os exames. A página não classifica o exame.
+- O erro de medida foi medido com este app em voluntários saudáveis, em protocolos de pesquisa
+  (`docs/validacao/desempenho_tecnico.md`). Em exames clínicos de rotina, com lesões ou com
+  atrofia acentuada ele não foi medido, e a medida segue experimental. Cada exame é medido de
+  forma independente, sem registro entre os exames. A página não classifica o exame.
 
 ### Convenções dos números exportados
 

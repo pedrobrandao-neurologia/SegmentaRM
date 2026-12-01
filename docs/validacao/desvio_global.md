@@ -1,6 +1,6 @@
 # Índice global de desvios: avaliação nos controles
 
-Gerado por `tools/desvio_global.py` em 2026-11-29, a partir de `dados/normas/loso_z_ampliadas.csv.gz` (z de cada controle calculado com a norma ajustada sem o sítio dele) e das idades de `dados/normas/manifesto.json`.
+Gerado por `tools/desvio_global.py` em 2026-12-01, a partir de `dados/normas_v2/loso_z_ampliadas.csv.gz` (z de cada controle calculado com a norma ajustada sem o sítio dele) e das idades de `dados/normas/manifesto.json`.
 
 **Resultado em uma frase:** a distância multivariada (D²) não se mantém estável em sítio não visto (2 de 16 sítios fora da regra abaixo), e por isso **não entra no app**. A contagem simples de medidas fora de P5 a P95 varia menos entre sítios e fica descrita aqui, também sem entrar no app.
 
@@ -20,72 +20,71 @@ A mesma da validação dos centis (`docs/validacao/normas_centis.md`): em cada s
 
 | Percentil | D² observado | Qui-quadrado teórica |
 |---|---|---|
-| P1 | 7,7 | 9,5 |
+| P1 | 7,8 | 9,5 |
 | P5 | 10,6 | 12,4 |
 | P10 | 12,6 | 14,1 |
 | P25 | 15,9 | 17,2 |
-| P50 | 20,9 | 21,4 |
-| P75 | 28,5 | 26,0 |
+| P50 | 21,0 | 21,4 |
+| P75 | 28,3 | 26,0 |
 | P90 | 36,5 | 30,8 |
-| P95 | 44,0 | 34,0 |
-| P99 | 59,0 | 40,3 |
+| P95 | 43,2 | 34,0 |
+| P99 | 58,1 | 40,3 |
 
 Média observada: 23,3 (teórica: 22). As caudas são mais pesadas que as da qui-quadrado.
 
 | Sítio | n | Mediana do D² | Acima do P95 dos outros | IC 95% | IC contém 5%? | Sem o pálido: acima do P95 |
 |---|---|---|---|---|---|---|
-| dlbs | 144 | 29,0 | 26,4% (38) | 19,4% a 34,4% | **não** | 11,8% |
-| fcon_icbm | 85 | 22,6 | 1,2% (1) | 0,0% a 6,4% | sim | 3,5% |
-| pan_atlanta | 50 | 18,0 | 2,0% (1) | 0,1% a 10,6% | sim | 2,0% |
-| pan_baltimore | 50 | 20,0 | 4,0% (2) | 0,5% a 13,7% | sim | 6,0% |
-| pan_miami | 50 | 17,0 | 6,0% (3) | 1,3% a 16,5% | sim | 6,0% |
-| pan_tucson | 50 | 17,5 | 2,0% (1) | 0,1% a 10,6% | sim | 4,0% |
-| fcon_milwaukee_b | 46 | 18,9 | 2,2% (1) | 0,1% a 11,5% | sim | 4,3% |
+| dlbs | 144 | 28,9 | 24,3% (35) | 17,6% a 32,1% | **não** | 11,8% |
+| fcon_icbm | 85 | 22,0 | 1,2% (1) | 0,0% a 6,4% | sim | 3,5% |
+| pan_atlanta | 50 | 18,1 | 2,0% (1) | 0,1% a 10,6% | sim | 2,0% |
+| pan_baltimore | 50 | 20,3 | 6,0% (3) | 1,3% a 16,5% | sim | 6,0% |
+| pan_miami | 50 | 17,1 | 4,0% (2) | 0,5% a 13,7% | sim | 6,0% |
+| pan_tucson | 50 | 17,4 | 2,0% (1) | 0,1% a 10,6% | sim | 4,0% |
+| fcon_milwaukee_b | 46 | 19,2 | 2,2% (1) | 0,1% a 11,5% | sim | 4,3% |
 | mrart | 40 | 17,4 | 0,0% (0) | 0,0% a 8,8% | sim | 0,0% |
-| nimh_mprage | 40 | 19,6 | 0,0% (0) | 0,0% a 8,8% | sim | 7,5% |
-| ds3592_s1 | 34 | 17,7 | 0,0% (0) | 0,0% a 10,3% | sim | 0,0% |
-| la5c | 30 | 20,9 | 3,3% (1) | 0,1% a 17,2% | sim | 3,3% |
-| fcon_annarbor_b | 29 | 28,0 | 17,2% (5) | 5,8% a 35,8% | **não** | 20,7% |
-| fcon_beijing_zang | 25 | 17,2 | 0,0% (0) | 0,0% a 13,7% | sim | 0,0% |
+| nimh_mprage | 40 | 19,4 | 0,0% (0) | 0,0% a 8,8% | sim | 7,5% |
+| ds3592_s1 | 34 | 17,5 | 0,0% (0) | 0,0% a 10,3% | sim | 0,0% |
+| la5c | 30 | 21,1 | 3,3% (1) | 0,1% a 17,2% | sim | 3,3% |
+| fcon_annarbor_b | 29 | 28,6 | 17,2% (5) | 5,8% a 35,8% | **não** | 24,1% |
+| fcon_beijing_zang | 25 | 16,3 | 0,0% (0) | 0,0% a 13,7% | sim | 0,0% |
 | ds3592_s2 | 22 | 17,4 | 0,0% (0) | 0,0% a 15,4% | sim | 0,0% |
-| aomic_id1000 | 20 | 22,9 | 5,0% (1) | 0,1% a 24,9% | sim | 10,0% |
-| fcon_atlanta | 20 | 23,7 | 0,0% (0) | 0,0% a 16,8% | sim | 0,0% |
+| aomic_id1000 | 20 | 23,6 | 5,0% (1) | 0,1% a 24,9% | sim | 10,0% |
+| fcon_atlanta | 20 | 23,3 | 0,0% (0) | 0,0% a 16,8% | sim | 0,0% |
 
-A fração acima do P95 vai de 0,0% a 26,4% entre os sítios. Sítios fora da regra: dlbs (26,4%), fcon_annarbor_b (17,2%).
-Sem o pálido (medida com diferença conhecida entre equipamentos), sítios fora da regra: dlbs (11,8%), fcon_annarbor_b (20,7%).
+A fração acima do P95 vai de 0,0% a 24,3% entre os sítios. Sítios fora da regra: dlbs (24,3%), fcon_annarbor_b (17,2%).
+Sem o pálido (medida com diferença conhecida entre equipamentos), sítios fora da regra: dlbs (11,8%), fcon_annarbor_b (24,1%).
 
 Leitura: num sítio novo, a fração de pessoas saudáveis acima do "P95" pode ficar longe de 5%. O D² responde ao padrão de diferenças do equipamento entre estruturas, e não só ao exame.
 
 ## Contagem de medidas fora de P5 a P95, menos de 80 anos
 
-Média: 2,86 medidas por controle (com centis calibrados seriam 2,2). Mediana 2; P90 7; P95 9; P99 13.
-Média por sítio (n ≥ 20): de 1,9 a 3,6.
+Média: 2,83 medidas por controle (com centis calibrados seriam 2,2). Mediana 2; P90 7; P95 9; P99 13.
+Média por sítio (n ≥ 20): de 1,9 a 3,5.
 
 | Medidas fora | Fração dos controles |
 |---|---|
-| 0 | 22,2% |
-| 1 | 19,5% |
-| 2 | 17,3% |
+| 0 | 22,4% |
+| 1 | 19,4% |
+| 2 | 17,5% |
 | 3 | 10,8% |
-| 4 | 8,5% |
+| 4 | 8,4% |
 | 5 | 5,2% |
-| 6 | 5,2% |
-| 7 | 2,8% |
-| 8 | 2,3% |
-| 9 | 1,7% |
-| 10 | 1,1% |
-| 11 | 0,8% |
-| 12 | 1,2% |
+| 6 | 5,1% |
+| 7 | 3,1% |
+| 8 | 2,0% |
+| 9 | 1,5% |
+| 10 | 1,5% |
+| 11 | 1,0% |
+| 12 | 0,7% |
 | 13 | 0,5% |
-| 14 | 0,1% |
-| 15 | 0,1% |
-| 16 | 0,4% |
-| 17 | 0,1% |
-| 18 | 0,1% |
+| 14 | 0,2% |
+| 15 | 0,0% |
+| 16 | 0,2% |
+| 17 | 0,4% |
 
 ## 80 anos ou mais
 
-63 controles. Mediana do D²: 36,6; 34,9% acima do P95 de toda a amostra. 57 são de um sítio (dlbs); com esse sítio fora, restam 6 controles dessa idade para ajustar a norma. O D² alto nessa faixa não separa o limite da norma de uma diferença real desses controles.
+63 controles. Mediana do D²: 35,1; 36,5% acima do P95 de toda a amostra. 57 são de um sítio (dlbs); com esse sítio fora, restam 6 controles dessa idade para ajustar a norma. O D² alto nessa faixa não separa o limite da norma de uma diferença real desses controles.
 
 ## O que fica decidido e o que não foi feito
 
