@@ -20,6 +20,15 @@ import numpy as np
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TILE_PRINCIPAL = 128
+
+
+def volume_suave_do_app():
+    """O volume suave que o app usa (lib/versao.js): 'top3' nas versões 1.x, 'exato' a partir da 2.0.0.
+    Só muda os textos do relatório, para ele não chamar de "em uso" o volume que deixou de ser."""
+    import re
+    m = re.search(r"export const VOLUME_SUAVE = '(\w+)'", open(os.path.join(RAIZ, 'lib/versao.js'), encoding='utf8').read())
+    if not m: raise SystemExit('lib/versao.js sem VOLUME_SUAVE')
+    return m.group(1)
 SEMENTE = 20260102
 N_BOOT = 2000
 
@@ -165,29 +174,34 @@ def main():
     if not validos: raise SystemExit('sem exames válidos no bloco %d' % TILE_PRINCIPAL)
     crops = sorted({l.get('crop_oficial') for l in validos if l.get('crop_oficial')})
     thr = sorted({(l.get('oficial') or {}).get('threads') for l in validos if (l.get('oficial') or {}).get('threads')})
+    em_uso = volume_suave_do_app()
+    titulo3 = '## Por estrutura: volume suave com os 3 maiores posteriores por voxel ' + ('(o do app e das normas em uso)' if em_uso == 'top3' else '(o do app nas versões 1.x)')
     md = ['# Equivalência do SynthSeg do app com o SynthSeg 1.0 oficial', '',
           'Gerado por `tools/equivalencia_analise.py` a partir de `dados/equivalencia/resultados.jsonl` '
           '(`tools/equivalencia_lote.sh`). Referência: SynthSeg 1.0 oficial (Python/Keras, `--v1`, CPU, float32, '
           'pesos `synthseg_1.0.h5`). App: o mesmo núcleo do aplicativo (`lib/synthseg-core.js`) em TensorFlow nativo, '
           f'pesos convertidos em float16, blocos de {TILE_PRINCIPAL}³ com sobreposição de 64.', '',
           f'Exames analisados no bloco {TILE_PRINCIPAL}: **{len(validos)}**' + (f' (excluídos por o `--crop` do oficial truncar o cérebro: {len(truncados)} — {", ".join(truncados)})' if truncados else '') + '.', '',
-          '## Por estrutura: volume suave das normas em uso (3 maiores posteriores por voxel)', '',
-          'Volume oficial = linha do `--vol` do oficial (soma dos posteriores depois do pós-processamento). Volume do app = o que o aplicativo usa hoje e com que as normas foram feitas: a mesma soma, guardando só os 3 maiores posteriores de cada voxel. '
+          titulo3, '',
+          'Volume oficial = linha do `--vol` do oficial (soma dos posteriores depois do pós-processamento). Volume do app = a mesma soma, guardando só os 3 maiores posteriores de cada voxel'
+          + ('; é o que o aplicativo usa e com que as normas foram feitas. ' if em_uso == 'top3' else '; é o que o aplicativo usou nas versões 1.x, com as normas daquelas versões. ') +
           'Viés e limites de concordância sobre a diferença percentual (app − oficial)/oficial. Dice e HD95 sobre os rótulos duros na mesma grade (1 mm, vizinho mais próximo).', '',
           tabela_principal(validos), '']
     com_exato = [l for l in validos if any(e.get('vol_app_exato') is not None for e in l['estruturas'].values())]
     if com_exato:
-        md += ['## Por estrutura: volume suave exato (registro por classes candidatas)', '',
+        md += ['## Por estrutura: volume suave exato (registro por classes candidatas' + ('; o do app a partir da versão 2.0.0)' if em_uso == 'exato' else ')'), '',
                f'Mesma inferência, com o registro que preserva o que o pós-processamento oficial preserva (`docs/validacao/volume_suave_exato.md`). Exames com esse volume: {len(com_exato)}. Dice e HD95 são os mesmos da tabela acima (os rótulos duros não mudam).', '',
                tabela_principal(com_exato, 'vol_app_exato', 'app exato'), '']
     r3 = resumo_da_tabela(tabela_principal(validos))
     rex = resumo_da_tabela(tabela_principal(com_exato, 'vol_app_exato', 'app exato')) if com_exato else None
     resumo = ['## Resumo', '']
-    if r3: resumo.append(linha_resumo('Volume suave em uso no app (3 maiores posteriores)', r3))
-    if rex: resumo.append(linha_resumo('Volume suave exato', rex))
+    if r3: resumo.append(linha_resumo('Volume suave com os 3 maiores posteriores' + (' (em uso no app)' if em_uso == 'top3' else ' (o do app nas versões 1.x)'), r3))
+    if rex: resumo.append(linha_resumo('Volume suave exato' + (' (em uso no app desde a versão 2.0.0)' if em_uso == 'exato' else ''), rex))
     if r3: resumo.append(f'- **Rótulos**: menor Dice médio por estrutura {r3["dice_medio_min"][1]:.4f} ({r3["dice_medio_min"][0]}); menor Dice num exame {r3["dice_min"][1]:.4f} ({r3["dice_min"][0]}).')
-    resumo += ['', 'O viés do volume em uso não afeta o z do app, porque as normas foram medidas com o mesmo volume; ele impede a comparação do volume absoluto com valores do SynthSeg oficial.', '']
-    i_res = md.index('## Por estrutura: volume suave das normas em uso (3 maiores posteriores por voxel)')
+    resumo += ['', ('O viés do volume em uso não afeta o z do app, porque as normas foram medidas com o mesmo volume; ele impede a comparação do volume absoluto com valores do SynthSeg oficial.'
+                    if em_uso == 'top3' else
+                    'O viés do volume das versões 1.x não afetava o z daquelas versões, porque as normas delas foram medidas com o mesmo volume; ele impedia a comparação do volume absoluto com valores do SynthSeg oficial. As normas da versão 2.0.0 foram refeitas com o volume exato.'), '']
+    i_res = md.index(titulo3)
     md[i_res:i_res] = resumo
     md += ['## Por exame', '', tabela_exames(validos), '']
     ab = tabela_ablacao({i: d for i, d in por_id.items() if not d.get(TILE_PRINCIPAL, {}).get('crop_truncou')})
@@ -195,7 +209,7 @@ def main():
     md += ['## Limitações', '',
            f'- n = {len(validos)} exame(s) no bloco {TILE_PRINCIPAL}; com n < 3 não há limites de concordância, inclinação nem ICC, e com n < 5 não há IC bootstrap. Intervalos de confiança com n pequeno são pouco informativos.',
            f'- O oficial não coube na memória de 15 GB sem recorte nem com 4 threads; foi rodado com `--crop {", ".join(map(str, crops)) or "?"}`' + (f' e {", ".join(map(str, thr))} thread(s)' if thr else '') + '. O recorte é centrado no volume: exames cujo cérebro excede a caixa são marcados e excluídos acima, mas a posição do recorte pode alterar levemente o oficial perto da borda.',
-           '- A diferença entre o volume suave das normas em uso e o oficial vem do corte nos 3 maiores posteriores por voxel (medido em `docs/validacao/volume_suave_exato.md`). O que resta no volume exato não foi separado por causa: o oficial roda em float32 e recortado; o app usa pesos em float16 (convertidos do mesmo h5) e blocos com sobreposição.',
+           '- A diferença entre o volume suave das versões 1.x e o oficial vem do corte nos 3 maiores posteriores por voxel (medido em `docs/validacao/volume_suave_exato.md`). O que resta no volume exato não foi separado por causa: o oficial roda em float32 e recortado; o app usa pesos em float16 (convertidos do mesmo h5) e blocos com sobreposição.',
            '- O volume rígido do app (contagem de voxels) é registrado nos dados; a comparação usa os volumes suaves.',
            '- Dice e HD95 usam a grade de saída do oficial e rótulos reamostrados por vizinho mais próximo a partir da grade da rede do app (ambas de 1 mm).',
            '- Os exames são de bancos públicos CC0 dos manifestos do projeto; não representam a população clínica.', '']

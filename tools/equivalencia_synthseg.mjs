@@ -2,7 +2,7 @@
 // Equivalência SynthSeg do app × SynthSeg 1.0 oficial — lado do APP.
 // Roda o motor do app (lib/synthseg-core.js › runSynthSeg, o mesmo de tools/synthseg_node.mjs)
 // em UM exame e grava:
-//   <prefixo>.json         volumes suaves (soft = 3 maiores posteriores por voxel, o das normas em uso;
+//   <prefixo>.json         volumes suaves (soft = 3 maiores posteriores por voxel, o das normas 1.x;
 //                          softExato = registro por classes candidatas, a conta do --vol oficial)
 //                          e rígidos por estrutura (mm³), blocos, tempo, memória
 //   <prefixo>_grade.nii.gz rótulos (canal 0–31) NA GRADE DA REDE (gridSeg + grid.affine, 1 mm RAS)

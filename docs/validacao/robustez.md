@@ -2,7 +2,7 @@
 
 > Gerado por `tools/robustez_analise.R`. Não edite à mão. Protocolo, escrito antes dos dados: `protocolo_robustez.md`.
 
-Volume suave desta tabela: **o das normas em uso (3 maiores posteriores por voxel)**.
+Volume suave desta tabela: **o das versões 1.x do app (3 maiores posteriores por voxel)**.
 
 Exames com linha de base: 24. Medidas processadas: 240 de 240 previstas. Exames sem linha de base válida, fora da análise: 0. Intervalos de 95% por bootstrap de exames (2000).
 

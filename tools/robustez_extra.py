@@ -36,7 +36,7 @@ def main():
     n = len(por)
     L = ['# Teste de robustez: descrições complementares', '',
          '> Gerado por `tools/robustez_extra.py`. Não edite à mão. **Análises não previstas no protocolo** (`protocolo_robustez.md`), feitas depois de ver os resultados; só descrevem e não sustentam limiar.', '',
-         f'Exames: {n}. Volume: o das normas em uso.', '',
+         f'Exames: {n}. Volume: o das versões 1.x do app (3 maiores posteriores por voxel).', '',
          '## Quando o cérebro total muda, o que o app acusa', '',
          f'Cérebro total = córtex + substância branca cerebrais. "Alerta" = índice de confiança mínimo abaixo de {num(ALERTA, 2)}, o alerta atual do app. Nível = nível de qualidade da entrada (A a D).', '',
          '| Condição | Exames com \\|Δ\\| acima de 5% | Acima de 10% | Alerta, entre os acima de 5% | Alertas no total | Nível da entrada (exames) |', '|---|---|---|---|---|---|']

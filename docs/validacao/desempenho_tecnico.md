@@ -828,7 +828,7 @@ Desvio médio do scanner em relação à média da pessoa nos scanners em que fo
 
 ## 5. Combinação entre bases e comparação com o erro da literatura
 
-Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). As colunas "literatura" trazem o erro tomado da literatura (`dados/reteste/erro_medida_literatura.json`, versão 1.0 de `models/normative/erro_medida.json`), que é o que o app usa hoje no intervalo do z e na MDC95. Estruturas cujo erro da literatura está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.
+Combinação secundária (variância intrassujeito agrupada pelos graus de liberdade). As colunas "literatura" trazem o erro tomado da literatura (`dados/reteste/erro_medida_literatura.json`, versão 1.0 de `models/normative/erro_medida.json`), que o app usou no intervalo do z e na MDC95 nas versões 1.x; o arquivo em uso traz o erro medido aqui. Estruturas cujo erro da literatura está em unidades de z (hipocampo, amígdala e outras) aparecem como "em z" e não são comparáveis diretamente.
 
 | Medida | Mesma sessão, wCV % | Mesmo scanner, outro dia, wCV % | Entre scanners, wCV % | Literatura: mesmo scanner | Literatura: entre scanners |
 |---|---|---|---|---|---|
@@ -879,6 +879,28 @@ Entre parênteses, o número de pessoas que sustentam cada valor.
 | Assimetria: Substância branca cerebral | 0,218 (50) | 0,293 (35) | 0,336 (38) |
 | Assimetria: Córtex cerebelar | 1,081 (50) | 1,436 (35) | 1,552 (38) |
 | Assimetria: Substância branca cerebelar | 1,166 (50) | 1,263 (35) | 1,313 (38) |
+
+### ICC dos volumes, por base e desenho
+
+Resumo das tabelas das seções 2 e 3 (volumes e VIC; as medidas derivadas ficam nelas). O ICC não é combinado entre bases: depende de quanto as pessoas de cada base diferem entre si (ver Limites).
+
+| Base | Desenho | Pessoas | Medidas | ICC mínimo (medida) | ICC mediano | ICC máximo |
+|---|---|---|---|---|---|---|
+| THP | mesma sessão | 5 | 26 | 0,323 (Tálamo E) | 0,943 | 0,998 |
+| THP | outro dia, mesmo scanner | 4 | 26 | 0,191 (Putâmen D) | 0,869 | 0,975 |
+| THP | outro scanner | 5 | 26 | 0,555 (Tálamo D) | 0,934 | 0,995 |
+| MSC | mesma sessão | 10 | 26 | 0,879 (Pálido D) | 0,986 | 1,000 |
+| MSC | outro dia, mesmo scanner | 10 | 26 | 0,857 (Corno temporal E) | 0,986 | 1,000 |
+| Maclaren | repetições no mesmo scanner (sessão e dia não informados) | 3 | 26 | 0,431 (Corno temporal E) | 0,979 | 0,998 |
+| SPINS THP | mesma sessão | 4 | 25 | 0,837 (Accumbens D) | 0,998 | 1,000 |
+| SPINS THP | outro dia, mesmo scanner | 3 | 26 | 0,526 (Accumbens D) | 0,995 | 1,000 |
+| SPINS THP | outro scanner | 4 | 26 | 0,688 (Pálido E) | 0,982 | 1,000 |
+| ds004332 | mesma sessão | 22 | 26 | 0,929 (Pálido E) | 0,996 | 1,000 |
+| ON-Harmony | outro dia, mesmo scanner | 9 | 26 | 0,871 (Pálido D) | 0,992 | 0,999 |
+| ON-Harmony | outro scanner | 20 | 26 | 0,854 (Amígdala D) | 0,983 | 0,996 |
+| SDSU-TS | mesma sessão | 9 | 26 | 0,818 (Corno temporal D) | 0,983 | 1,000 |
+| SDSU-TS | outro dia, mesmo scanner | 6 | 26 | 0,773 (Accumbens D) | 0,995 | 1,000 |
+| SDSU-TS | outro scanner | 9 | 26 | 0,553 (Tálamo D) | 0,922 | 0,999 |
 
 ## 6. Controle de qualidade contra a nota do especialista e o movimento deliberado
 

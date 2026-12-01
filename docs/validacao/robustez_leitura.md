@@ -6,6 +6,13 @@ Escrito em 30/11/2026, depois do lote. Os números vêm dos relatórios gerados 
 (descrições que não estavam no protocolo). Protocolo, escrito antes dos dados:
 `protocolo_robustez.md`.
 
+> Atualização de 01/12/2026. (1) A comparação com o RC, que faltava quando este texto foi
+> escrito, foi feita depois do teste-reteste: está em `robustez.md` e `robustez_exato.md`
+> (fração dos exames em que a diferença passa do RC). (2) "Volume em uso no app", abaixo, é o
+> das versões 1.x (3 maiores posteriores por voxel); a versão 2.0.0 usa o volume exato, cujos
+> números estão em `robustez_exato.md`. (3) O resumo das frentes de validação técnica está em
+> `validacao_tecnica.md`. O texto abaixo fica como foi escrito.
+
 **O que foi feito.** 24 exames T1 públicos, cada um medido na forma original e em 9 degradações
 sintéticas: 240 medidas, todas processadas, nenhuma falha. Cada diferença é contra a imagem
 original do mesmo exame. Salvo indicação, os números abaixo são a média dos 24 exames com o

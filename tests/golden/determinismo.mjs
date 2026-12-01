@@ -13,6 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { carregarSynthSeg, segmentar, RAIZ } from '../../tools/synthseg_node.mjs'
+import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 const args = process.argv.slice(2)
 const val = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] ? args[i + 1] : d }
@@ -29,7 +30,8 @@ const rede = await carregarSynthSeg()
 const rodadas = []
 for (let r = 0; r < N; r++) {
   const t0 = Date.now()
-  const s = await segmentar(rede, arq, { tile: BLOCO })
+  // o volume suave é o do app (lib/versao.js): a repetição mede a conta que o usuário vê
+  const s = await segmentar(rede, arq, { tile: BLOCO, volume: VOLUME_SUAVE })
   rodadas.push({ soft: s.soft, hard: s.hard, segundos: Math.round((Date.now() - t0) / 1000) })
   console.log(`  repetição ${r + 1}/${N}: ${rodadas[r].segundos} s`)
 }
@@ -45,7 +47,7 @@ for (let r = 1; r < N; r++) {
 }
 const maxAbs = difs.reduce((m, d) => Math.max(m, Math.abs(d.difPct || 0)), 0)
 const saida = {
-  exame: ex.id, motor: 'Node (TensorFlow nativo)', bloco: BLOCO, repeticoes: N,
+  exame: ex.id, motor: 'Node (TensorFlow nativo)', bloco: BLOCO, repeticoes: N, volumeSuave: VOLUME_SUAVE,
   estruturas: Object.keys(base.soft).length, identico: difs.length === 0,
   diferencas: difs.length, maiorDifPct: maxAbs, segundos: rodadas.map(r => r.segundos), detalhes: difs.slice(0, 50)
 }
@@ -53,5 +55,5 @@ fs.mkdirSync(path.join(DIR, 'resultados'), { recursive: true })
 fs.writeFileSync(path.join(DIR, 'resultados', `determinismo-${ex.id}.json`), JSON.stringify(saida, null, 1))
 console.log(difs.length
   ? `NÃO determinístico: ${difs.length} valor(es) diferem da 1ª repetição (maior |Δ| ${maxAbs.toExponential(2)}%)`
-  : `determinístico: ${N} repetições idênticas em ${saida.estruturas} estruturas (volumes suave e rígido)`)
+  : `determinístico: ${N} repetições idênticas em ${saida.estruturas} estruturas (volumes suave [${VOLUME_SUAVE}] e rígido)`)
 process.exit(difs.length ? 1 : 0)

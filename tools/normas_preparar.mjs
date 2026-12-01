@@ -16,7 +16,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-// --volume top3|exato: qual volume suave vira a tabela (top3 = `soft`, o das normas em uso;
+// --volume top3|exato: qual volume suave vira a tabela (top3 = `soft`, o das normas 1.x;
 // exato = `softExato`, dos lotes com --ambos). Com exato, exames sem `softExato` ficam fora.
 const argv = process.argv.slice(2)
 const iVol = argv.indexOf('--volume')

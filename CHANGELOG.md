@@ -84,6 +84,27 @@ item a item, com a evidência de cada um, está em `docs/validacao/versao_2.md`.
   medida; na 1.12.3 esse trecho tinha ficado com o texto fixo da literatura.
 - `tools/v2_comparacao.mjs` (o que muda para um mesmo exame) e `tools/desvio_global.py --loso`.
 
+### Documentação e conferência depois da publicação (sem mudança no app)
+- **Relatório consolidado de validação técnica** (item A13 do roteiro):
+  `docs/validacao/validacao_tecnica.qmd`, com cópia em Markdown ao lado. Reúne a repetição do
+  mesmo exame, a equivalência com o SynthSeg oficial, o erro de medida, a robustez a imagem
+  degradada e a movimento, e a acurácia contra traçado manual (não executada), com o que não
+  foi verificado e o que falta para cada item. O Quarto não está instalado no ambiente de
+  construção: a renderização do `.qmd` **não foi verificada**.
+- **Repetição do mesmo exame com a conta exata.** `tests/golden/determinismo.mjs` e
+  `tests/golden/motores.mjs` passaram a usar a conta do app e foram repetidos: 3 repetições
+  idênticas no motor em Node (exame de exemplo inteiro, 31 estruturas) e, num bloco de 64³,
+  no WebGL de 32 bits e na CPU do navegador; entre motores, 0,0000% de diferença no volume
+  suave do bloco (`docs/validacao/determinismo.md`, seção 4). GPU física segue não verificada.
+- O relatório do teste-reteste ganhou o resumo do ICC por base e desenho (seção 5), que só
+  ordena o que já estava nas tabelas por base.
+- Os relatórios gerados de equivalência, robustez e teste-reteste chamavam de "em uso" o
+  volume das versões 1.x e o erro de medida da literatura. Os geradores passaram a ler o
+  método do app e o arquivo de erro embarcado; os números não mudaram.
+- Guia do usuário: o efeito do movimento real nos volumes deixou de constar como "ainda sendo
+  medido" e cita o resultado (`docs/validacao/desempenho_tecnico.md`, seção 7).
+- `tools/qmd_copia_md.mjs` e o teste `unit/documentos_quarto`.
+
 ## [1.13.0] — 2026-11-30
 
 Nenhum volume, z, percentil ou limiar muda nesta versão.
