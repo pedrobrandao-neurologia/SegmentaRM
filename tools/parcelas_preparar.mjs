@@ -41,7 +41,11 @@ export function medidasDasParcelas (r) {
   const d = r.dkt || {}
   o.porteIgual = d.conformacaoPorteIgual == null ? null : (d.conformacaoPorteIgual ? 1 : 0)
   const e = d.escala
-  o.extremosDiferem = e && e.minimoImagem != null ? ((e.minimoImagem !== e.minimoBloco || e.maximoImagem !== e.maximoBloco) ? 1 : 0) : null
+  // tolerância relativa de 1e-6: nos registros dos primeiros lotes os extremos da imagem inteira
+  // foram medidos em precisão simples e os do bloco, em dupla; iguais a menos do arredondamento
+  const dif = (a, b) => Math.abs(a - b) > 1e-6 * Math.max(Math.abs(a), Math.abs(b), 1)
+  o.extremosDiferem = e && e.minimoImagem != null ? ((dif(e.minimoImagem, e.minimoBloco) || dif(e.maximoImagem, e.maximoBloco)) ? 1 : 0) : null
+  o.razaoMaximos = e && e.maximoImagem != null && e.maximoBloco ? e.maximoImagem / e.maximoBloco : null
   return o
 }
 

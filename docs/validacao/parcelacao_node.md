@@ -81,9 +81,9 @@ segmentado uma vez e parcelado com a mesma máscara de córtex:
 | Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior diferença de 0,41% (cuneus direito) |
 | Espessura média por parcela | mediana de 0,001 mm; maior diferença de 0,006 mm |
 
-Nos 19 primeiros exames do lote das normas (todos do DLBS), os dois pares de extremos diferem
-em todos: o máximo da imagem inteira vai de 1,00 a 1,36 vez o do bloco central nos 8 conferidos
-um a um.
+Nos 19 primeiros exames do lote das normas (todos do DLBS), o máximo da imagem inteira é maior
+que o do bloco central em 14; a razão entre os dois vai de 1,00 a 1,51 (mediana 1,07). O
+mínimo é o mesmo nos 19.
 
 **Não medido:** a frequência nas outras bases (o lote grava os dois pares de extremos em cada
 exame, em `dkt.escala`) e o efeito em outros exames além deste.

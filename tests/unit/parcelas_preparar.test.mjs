@@ -41,6 +41,10 @@ test('conferências: córtex sem parcela, porte diferente e extremos do bloco ce
   })
   const l = tabelaDasParcelas([r]).linhas[0]
   assert.deepEqual([l.cortexSemParcela, l.porteIgual, l.extremosDiferem], [37.5, 0, 1])
+  assert.equal(l.razaoMaximos, 2400 / 900)
+  // iguais a menos do arredondamento de precisão simples: não contam como diferentes
+  const quase = registro('b_5', { dkt: { conformacaoPorteIgual: true, escala: { minimoBloco: 0, maximoBloco: 2193420.8265, minimoImagem: 0, maximoImagem: 2193420.75 } } })
+  assert.equal(tabelaDasParcelas([quase]).linhas[0].extremosDiferem, 0)
 })
 
 test('registro sem parcelas, sem idade ou repetido fica fora e é contado', () => {
