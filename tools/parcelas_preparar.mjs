@@ -21,6 +21,30 @@ import { lobeOf } from '../lib/labels.js'
 
 const SEM_ACENTO = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
 
+/** medidas de um registro do lote com --dkt: volume principal por parcela, soma por lobo,
+ *  espessura por parcela e por hemisfério, e as colunas de conferência */
+export function medidasDasParcelas (r) {
+  const o = {}
+  const lobos = {}
+  for (const [nome, v] of Object.entries(r.parcelas)) {
+    o[nome] = v.p
+    const m = nome.match(/^ctx-(lh|rh)-/)
+    const lobo = m && lobeOf(nome)
+    if (lobo) { const k = `lobo-${m[1]}-${SEM_ACENTO(lobo)}`; lobos[k] = (lobos[k] || 0) + v.p }
+  }
+  Object.assign(o, lobos)
+  for (const [nome, e] of Object.entries(r.espessura || {})) o[nome.replace(/^ctx-/, 'esp-')] = Array.isArray(e) ? e[0] : e
+  const h = r.espessuraHemisferios || {}
+  if (h.lh) o['esp-lh'] = h.lh.espessura_media_mm
+  if (h.rh) o['esp-rh'] = h.rh.espessura_media_mm
+  o.cortexSemParcela = Object.values(r.cortexSemParcela || {}).reduce((a, e) => a + (e.p || 0), 0)
+  const d = r.dkt || {}
+  o.porteIgual = d.conformacaoPorteIgual == null ? null : (d.conformacaoPorteIgual ? 1 : 0)
+  const e = d.escala
+  o.extremosDiferem = e && e.minimoImagem != null ? ((e.minimoImagem !== e.minimoBloco || e.maximoImagem !== e.maximoBloco) ? 1 : 0) : null
+  return o
+}
+
 /** registros do lote → linhas da tabela (objetos) e contagens */
 export function tabelaDasParcelas (registros) {
   const linhas = []; const vistos = new Set(); let semParcelas = 0; let repetidos = 0
@@ -29,25 +53,7 @@ export function tabelaDasParcelas (registros) {
     if (!r.parcelas || !(r.idade > 0)) { semParcelas++; continue }
     if (vistos.has(r.id)) { repetidos++; continue }
     vistos.add(r.id)
-    const o = { id: r.id, base: r.base, sitio: r.sitio, idade: r.idade, sexo: r.sexo, fabricante: r.fabricante, modelo: r.modelo, campo: r.campo }
-    const lobos = {}
-    for (const [nome, v] of Object.entries(r.parcelas)) {
-      o[nome] = v.p
-      const m = nome.match(/^ctx-(lh|rh)-/)
-      const lobo = m && lobeOf(nome)
-      if (lobo) { const k = `lobo-${m[1]}-${SEM_ACENTO(lobo)}`; lobos[k] = (lobos[k] || 0) + v.p }
-    }
-    Object.assign(o, lobos)
-    for (const [nome, e] of Object.entries(r.espessura || {})) o[nome.replace(/^ctx-/, 'esp-')] = Array.isArray(e) ? e[0] : e
-    const h = r.espessuraHemisferios || {}
-    if (h.lh) o['esp-lh'] = h.lh.espessura_media_mm
-    if (h.rh) o['esp-rh'] = h.rh.espessura_media_mm
-    o.cortexSemParcela = Object.values(r.cortexSemParcela || {}).reduce((a, e) => a + (e.p || 0), 0)
-    const d = r.dkt || {}
-    o.porteIgual = d.conformacaoPorteIgual == null ? null : (d.conformacaoPorteIgual ? 1 : 0)
-    const e = d.escala
-    o.extremosDiferem = e && e.minimoImagem != null ? ((e.minimoImagem !== e.minimoBloco || e.maximoImagem !== e.maximoBloco) ? 1 : 0) : null
-    linhas.push(o)
+    linhas.push({ id: r.id, base: r.base, sitio: r.sitio, idade: r.idade, sexo: r.sexo, fabricante: r.fabricante, modelo: r.modelo, campo: r.campo, ...medidasDasParcelas(r) })
   }
   return { linhas, semParcelas, repetidos }
 }

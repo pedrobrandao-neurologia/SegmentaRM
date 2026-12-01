@@ -22,6 +22,15 @@ FEN <- c("CortexVol", "CerebralWhiteMatterVol", "SubCortGrayVol", "VentricleVol"
     "Accumbens.area", "Inf.Lat.Vent", "Lateral.Ventricle"), paste, sep = ".")), "CerebellumVol", "BrainStemVol", "vic")
 FEN <- intersect(FEN, names(d))
 DERIV <- grep("^(HOC_|IA_)", names(d), value = TRUE)
+# Outra família de medidas (tools/reteste_preparar.mjs --parcelas): RETESTE_FENOTIPOS = expressão
+# regular das colunas analisadas na escala logarítmica (volumes: wCV e RC em % do volume) e
+# RETESTE_DERIVADAS, das analisadas na escala original (espessura em mm, índices de assimetria).
+# Os nomes são os que o R dá às colunas (hífen vira ponto): por exemplo "^(ctx|lobo)\\." e "^(esp\\.|IA_)".
+if (nzchar(Sys.getenv("RETESTE_FENOTIPOS", ""))) {
+  FEN <- grep(Sys.getenv("RETESTE_FENOTIPOS"), names(d), value = TRUE)
+  DERIV <- if (nzchar(Sys.getenv("RETESTE_DERIVADAS", ""))) grep(Sys.getenv("RETESTE_DERIVADAS"), names(d), value = TRUE) else character(0)
+  if (!length(FEN)) stop("RETESTE_FENOTIPOS não casa com nenhuma coluna da tabela")
+}
 # VIC com aviso do registro fica fora da análise do VIC (regra 3 do protocolo)
 if ("vic" %in% names(d)) d$vic[!is.na(d$vicAviso) & d$vicAviso == 1] <- NA
 d$pessoa <- paste(d$base, d$sujeito)
