@@ -20,6 +20,41 @@ const ref = {
   hoc: { lados: { E: { media0: 0.95, media1: -0.002, media2: 0, dp0: 0.02, dp1: 0, dpMin: 0.005, n: 100 } } }
 }
 
+test('assimetria dos lobos e das parcelas: z só pela referência medida com o passo DKT; pares fora dos alertas', async () => {
+  const A = await import('../../lib/assimetria.js')
+  const dkt = JSON.parse(fs.readFileSync(new URL('../../models/normative/referencia_assimetria_parcelas_ampliada.json', import.meta.url), 'utf8'))
+  // formato: 4 lobos + ínsula e 31 parcelas, com a marca da calibração em sítio não visto
+  const ks = Object.keys(dkt.assimetria.estruturas)
+  assert.equal(ks.filter(k => /^lobo-/.test(k)).length, 5); assert.equal(ks.filter(k => /^ctx-/.test(k)).length, 31)
+  for (const k of ks) { const e = dkt.assimetria.estruturas[k]; assert.ok(e.dp0 > 0 && e.dpMin > 0 && e.dpSitio >= 0 && e.n > 900 && typeof e.calibrada === 'boolean', k) }
+  assert.deepEqual(dkt.assimetria.estruturas['lobo-insula'], dkt.assimetria.estruturas['ctx-insula'], 'o lobo da ínsula é a própria parcela')
+  assert.equal(dkt.volumeSuave, 'exato'); assert.match(dkt.validacao, /^docs\/validacao\/assimetria_parcelas_ampliada\.md$/)
+  const cc0 = JSON.parse(fs.readFileSync(new URL('../../models/normative/referencia_assimetria_parcelas.json', import.meta.url), 'utf8'))
+  assert.match(cc0.licenca, /^CC0/); assert.match(dkt.licenca, /não comercial/); assert.deepEqual(Object.keys(cc0.assimetria.estruturas), ks)
+  const pares = [
+    { base: 'lobo-frontal', group: 'lobos', ptName: 'Lobo frontal', left: 81000, right: 80000, ai: 200 * 1000 / 161000 },
+    { base: 'entorhinal', group: 'cortex', ptName: 'Córtex entorrinal', left: 1800, right: 1700, ai: 200 * 100 / 3500 },
+    { base: 'Cerebral-Cortex', group: 'córtex', ptName: 'Córtex cerebral (total)', left: 240000, right: 238000, ai: 200 * 2000 / 478000 },
+    { base: 'Hippocampus', group: 'subcortical', ptName: 'Hipocampo', left: 4000, right: 4400, ai: 200 * (4000 - 4400) / 8400 }
+  ]
+  assert.equal(A.chaveDkt(pares[0]), 'lobo-frontal'); assert.equal(A.chaveDkt(pares[1]), 'ctx-entorhinal'); assert.equal(A.chaveDkt(pares[2]), null); assert.equal(A.chaveDkt(pares[3]), null)
+  // sem a referência DKT: lobos e parcelas sem z, mesmo com a referência do SynthSeg
+  const sem = A.anotarAssimetria(pares, 60, ref, null)
+  assert.equal(sem[0].zIA, undefined); assert.equal(sem[1].zIA, undefined); assert.ok(isFinite(sem[3].zIA)); assert.equal(sem[3].familiaRef, undefined)
+  // com ela: z pela conta da referência, marcado como da família DKT
+  const com = A.anotarAssimetria(pares, 60, ref, dkt)
+  const e = dkt.assimetria.estruturas['lobo-frontal']
+  const dp = Math.hypot(Math.max(e.dpMin, e.dp0), e.dpSitio)
+  assert.ok(Math.abs(com[0].zIA - (pares[0].ai - e.media0) / dp) < 1e-9, 'aos 60 anos (idade de referência), z = (IA − média0) / DP')
+  assert.equal(com[0].familiaRef, 'dkt'); assert.equal(com[0].refAssimetria.calibrada, e.calibrada); assert.equal(com[0].nomeE, 'lobo-frontal')
+  assert.equal(com[1].familiaRef, 'dkt'); assert.equal(com[1].nomeE, 'ctx-lh-entorhinal'); assert.ok(isFinite(com[1].zIA))
+  assert.equal(com[3].familiaRef, undefined); assert.equal(com[3].zIA, sem[3].zIA, 'os pares do SynthSeg não mudam')
+  assert.equal(A.claimDoPar(com[0]), 'IA_DKT'); assert.equal(A.claimDoPar(com[3]), 'IA'); assert.equal(A.claimDoPar(pares[1]), 'IA_DKT')
+  // arquivo de outro método de volume não é usado
+  assert.equal(A.definirAssimetriaDkt({ ...dkt, volumeSuave: 'top3' }), null); assert.equal(A.referenciaAssimetriaDkt(), null)
+  assert.equal(A.definirAssimetriaDkt(dkt), dkt); assert.equal(A.definirAssimetriaDkt(null), null)
+})
+
 test('assimetria: z só com referência do mesmo método; parcelas corticais sem z', () => {
   const pares = [
     { base: 'Hippocampus', group: 'subcortical', ptName: 'Hipocampo', left: 4000, right: 4400, ai: 200 * (4000 - 4400) / 8400 },

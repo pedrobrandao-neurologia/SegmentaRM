@@ -1,5 +1,5 @@
 {
- "versao": "1.6.0",
+ "versao": "1.7.0",
  "atualizado": "2026-12-02",
  "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
@@ -395,7 +395,27 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. As parcelas corticais não têm referência para o IA."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. Os lobos e as parcelas corticais têm referência própria, medida com o passo DKT (medida assimetria-cortical)."
+  },
+  {
+   "id": "assimetria-cortical",
+   "nome": "Índice de assimetria (IA) dos lobos e das parcelas corticais",
+   "chaves": [
+    "IA_DKT"
+   ],
+   "definicao": "IA = 200 · (E − D) / (E + D), em %, do volume de cada lobo e de cada parcela DKT por hemisfério; positivo = esquerda maior.",
+   "contextosCandidatos": [
+    "degeneração lobar frontotemporal e afasias progressivas (módulo 3)"
+   ],
+   "norma": "referencia_assimetria_parcelas",
+   "criterios": {
+    "claim": true,
+    "desempenhoTecnico": true,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": "parcial",
+    "rastreavel": true
+   },
+   "notaNorma": "Referência do mesmo método, multissítio, medida com o passo DKT do app (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 4 dos 5 lobos e 28 das 31 parcelas estão calibrados (amostra ampliada; docs/validacao/assimetria_parcelas_ampliada.md). O z destes pares não tem intervalo e não gera alerta. A parcelação não foi comparada com rótulos manuais."
   },
   {
    "id": "parcelas-corticais",

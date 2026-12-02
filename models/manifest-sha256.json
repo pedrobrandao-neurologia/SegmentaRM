@@ -187,6 +187,26 @@
     }
    ]
   },
+  "referencia_assimetria_parcelas": {
+   "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
+   "sha256": "6b37db91ad6427d2074173071fd0eb48b86d778cedcc6f5a7e19f670f3510c82",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/referencia_assimetria_parcelas.json",
+     "sha256": "a53d3e36579c7f965790919f9c599921c59a621ccd52ec9cbe3c0fc04c5cbdd6"
+    }
+   ]
+  },
+  "referencia_assimetria_parcelas_ampliada": {
+   "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
+   "sha256": "d10c91351e96c050a542cf8da7a110ad329b69f2a128465707d32e31617fafb6",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/referencia_assimetria_parcelas_ampliada.json",
+     "sha256": "760291ec2d63438788499473b72f884fbd26e264edc36289bb2666624135bb2e"
+    }
+   ]
+  },
   "erro_medida_parcelas": {
    "descricao": "Erro de medida teste-reteste das medidas do passo DKT: parcelas, lobos e espessura (intervalo de 90% do z)",
    "sha256": "7e9c925c2452c2ba42d4a85fdb0b42cfbe23ac75718adcd663ee3d1f5c78942b",
@@ -269,21 +289,21 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "5bddf42272faac4298ab2c58cebba5ab753354cbf125ad60dec9c49387c4495c",
+   "sha256": "940fd4b3f7c4aa14a30815bf5ae981d368444101fefb706812ec2edb8227d6ed",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "446e4416abbd30e402c4f1e8c813b2231c57673201516819a9f4c2db15875c71"
+     "sha256": "5b845be22578b0cb689474d8556bb343b95106c1d7e274020fb048008321d846"
     }
    ]
   },
   "paineis": {
    "descricao": "Painéis por contexto clínico: medidas reunidas a partir das revisões de literatura (sem limiar)",
-   "sha256": "b16e82a223db3cb4cb4248daeee937bb2d879be81ddf80c7300acffb9187020f",
+   "sha256": "9556b66743153568e1aec5fdc833a6aa465d51f154641c09a37a39c29f5ce8a8",
    "arquivos": [
     {
      "arquivo": "models/paineis.json",
-     "sha256": "a592241cd00c1870dac166509a58aca5b86a922ba24f92f205ec109e2934a2f1"
+     "sha256": "6b11edc609f0a2dfabdddfb0b2ac0c2957db9b2caeb6ea85dc84127cfbceedfc"
     }
    ]
   }

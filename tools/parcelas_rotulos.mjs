@@ -4,6 +4,10 @@
 // Os nomes saem de lib/labels.js, os mesmos da tela do app.
 //
 //   node tools/parcelas_rotulos.mjs <normas das parcelas .json> > rotulos.csv
+//   node tools/parcelas_rotulos.mjs --assimetria <tabela.csv de reteste_preparar --parcelas> > rotulos_ia.csv
+//
+// Com --assimetria, rotula as colunas IA_lobo_* e IA_ctx_* da tabela (sem lado), para
+// tools/referencia_assimetria_dkt.R (variável REF_ROTULOS).
 //
 // Saída: CSV com as colunas chave e rotulo, na ordem: lobos, espessura por hemisfério, volume
 // das parcelas (por lobo, E e D juntos) e espessura das parcelas (na mesma ordem).
@@ -28,10 +32,23 @@ export function rotulosDasParcelas (chaves) {
   return out
 }
 
+/** colunas IA_lobo_<lobo> e IA_ctx_<parcela> → [[coluna, rótulo sem lado]], lobos antes das parcelas */
+export function rotulosDaAssimetria (colunas) {
+  const semLado = (s) => s.replace(/ — (esquerdo|direito)$/, '')
+  const nomeLobo = (l) => LOBE_PT[l] || LOBE_PT[l === 'insula' ? 'ínsula' : l] || l
+  const lobos = colunas.filter(c => /^IA_lobo_/.test(c)).sort()
+  const parcelas = colunas.filter(c => /^IA_ctx_/.test(c)).sort((a, b) => { const pa = a.slice(7); const pb = b.slice(7); return (lobeOf('ctx-lh-' + pa) + pa).localeCompare(lobeOf('ctx-lh-' + pb) + pb) })
+  return [...lobos.map(c => [c, nomeLobo(c.slice(8))]), ...parcelas.map(c => [c, semLado(ptNameOf('ctx-lh-' + c.slice(7)))])]
+}
+
 if (process.argv[1] && process.argv[1].endsWith('parcelas_rotulos.mjs')) {
-  const arq = process.argv[2]
-  if (!arq) { console.error('uso: node tools/parcelas_rotulos.mjs <normas das parcelas .json>'); process.exit(2) }
-  const chaves = Object.keys(JSON.parse(fs.readFileSync(arq, 'utf8')).fenotipos)
+  const args = process.argv.slice(2)
+  const ia = args[0] === '--assimetria'
+  const arq = ia ? args[1] : args[0]
+  if (!arq) { console.error('uso: node tools/parcelas_rotulos.mjs <normas das parcelas .json> | --assimetria <tabela.csv>'); process.exit(2) }
   const esc = (s) => /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
-  console.log(['chave,rotulo', ...rotulosDasParcelas(chaves).map(([k, r]) => `${esc(k)},${esc(r)}`)].join('\n'))
+  const pares = ia
+    ? rotulosDaAssimetria(fs.readFileSync(arq, 'utf8').split(/\r?\n/, 1)[0].split(',').map(c => c.replace(/"/g, '')))
+    : rotulosDasParcelas(Object.keys(JSON.parse(fs.readFileSync(arq, 'utf8')).fenotipos))
+  console.log(['chave,rotulo', ...pares.map(([k, r]) => `${esc(k)},${esc(r)}`)].join('\n'))
 }

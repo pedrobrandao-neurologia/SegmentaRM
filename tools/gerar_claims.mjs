@@ -37,6 +37,18 @@ const derivadas = new Map()
     for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); if (/^(HOC_|IA_)/.test(o.medida)) derivadas.set(`${o.medida}|${o.condicao}`, o) }
   }
 }
+// assimetria dos lobos e das parcelas: referência, calibração em sítio não visto e repetibilidade,
+// medidas com o passo DKT (tools/referencia_assimetria_dkt.R; teste-reteste das parcelas)
+const refDkt = fs.existsSync(path.join(RAIZ, 'models/normative/referencia_assimetria_parcelas_ampliada.json')) ? ler('models/normative/referencia_assimetria_parcelas_ampliada.json') : null
+const lerCsv = (rel) => {
+  const arq = path.join(RAIZ, rel)
+  if (!fs.existsSync(arq)) return []
+  const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+  return ls.map(l => Object.fromEntries(h.map((k, i) => [k, l[i]])))
+}
+const calDkt = new Map(lerCsv('docs/validacao/assimetria_parcelas_ampliada.csv').map(o => [o.medida, o]))
+const retDkt = new Map(lerCsv('dados/parcelas_reteste/analise/combinado.csv').filter(o => /^IA_(lobo|ctx)_/.test(o.medida)).map(o => [`${o.medida}|${o.condicao}`, o]))
+const NOME_LOBO = { frontal: 'Lobo frontal', insula: 'Ínsula', occipital: 'Lobo occipital', parietal: 'Lobo parietal', temporal: 'Lobo temporal' }
 // normas e erro de medida das medidas do passo DKT (parcelas, lobos, espessura), quando embarcados
 const lerSeHouver = (p) => fs.existsSync(path.join(RAIZ, p)) ? ler(p) : null
 const npp = lerSeHouver('models/normative/normas_parcelas_ampliadas.json')
@@ -98,6 +110,17 @@ function populacao (m) {
     }
     return L
   }
+  if (m.norma === 'referencia_assimetria_parcelas' && refDkt) {
+    const cv = refDkt.centisSitioNaoVisto
+    const L = [`Referência do mesmo método: ${refDkt.fonteCurta}, ${refDkt.idadeFaixa[0]} a ${refDkt.idadeFaixa[1]} anos, com o sítio como efeito aleatório (\`${refDkt.validacao}\`). Validação com o sítio deixado de fora: ${cv.controles} controles de ${cv.sitios} sítios.`]
+    for (const [k, c] of calDkt) {
+      if (!/^lobo-/.test(k)) continue
+      L.push(`${NOME_LOBO[k.slice(5)] || k} (\`${k}\`), em sítio não visto: ${v(c.baixo, 1)}% abaixo do P5 (IC 95% ${v(c.baixo_inf, 1)} a ${v(c.baixo_sup, 1)}) e ${v(c.alto, 1)}% acima do P95 (IC 95% ${v(c.alto_inf, 1)} a ${v(c.alto_sup, 1)}); o esperado é 5%; pela regra: ${c.calibrada === 'TRUE' ? 'calibrado' : 'fora'}.`)
+    }
+    L.push(`Parcelas: ${cv.familias.parcelas.calibradas} das ${cv.familias.parcelas.medidas} calibradas pela regra; a tabela por parcela está em \`${refDkt.validacao}\`, seção 2.`)
+    L.push('A referência vale só para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg). Controles de pesquisa, sem pacientes nem exames clínicos de rotina.')
+    return L
+  }
   if (m.norma === 'brainchart') return ['BrainChart (Bethlehem et al., Nature 2022): curvas populacionais de volumes medidos com o FreeSurfer, não com o método do app.']
   return ['Nenhuma população de referência.']
 }
@@ -116,6 +139,25 @@ function desempenho (m) {
       ...quais.map(k => `| \`${k}\` | ${cel(k, 'mesma_sessao')} | ${cel(k, 'mesmo_scanner_outro_dia')} | ${cel(k, 'entre_scanners')} |`),
       '',
       'O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.'
+    ]
+  }
+  // assimetria dos lobos e das parcelas: wSD medido no teste-reteste das parcelas
+  if (m.id === 'assimetria-cortical') {
+    const lobos = [...new Set([...retDkt.keys()].map(k => k.split('|')[0]))].filter(k => /^IA_lobo_/.test(k)).sort()
+    const parcelas = [...new Set([...retDkt.keys()].map(k => k.split('|')[0]))].filter(k => /^IA_ctx_/.test(k))
+    if (!lobos.length) return ['**Não medido.** Não há repetibilidade medida para esta medida.']
+    const cel = (k, c) => { const r = retDkt.get(`${k}|${c}`); return r ? `${v(+r.wsd, 2)} (RC ${v(+r.rc, 2)}; ${r.n_pessoas} pessoas)` : '—' }
+    const mediana = (xs) => { const s = [...xs].sort((a, b) => a - b); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 }
+    const resumo = (c) => { const xs = parcelas.map(k => retDkt.get(`${k}|${c}`)).filter(Boolean).map(r => +r.wsd); return xs.length ? `${v(mediana(xs), 2)} (${v(Math.min(...xs), 2)} a ${v(Math.max(...xs), 2)})` : '—' }
+    return [
+      '**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_parcelas.md`). Desvio-padrão intrassujeito (wSD) em pontos percentuais do índice de assimetria; RC = 2,77 × wSD:',
+      '',
+      '| Medida | Mesma sessão | Mesmo scanner, outro dia | Entre scanners |',
+      '|---|---|---|---|',
+      ...lobos.map(k => `| ${NOME_LOBO[k.slice(8)] || k} (\`${k}\`) | ${cel(k, 'mesma_sessao')} | ${cel(k, 'mesmo_scanner_outro_dia')} | ${cel(k, 'entre_scanners')} |`),
+      `| ${parcelas.length} parcelas: mediana (mínimo a máximo) | ${resumo('mesma_sessao')} | ${resumo('mesmo_scanner_outro_dia')} | ${resumo('entre_scanners')} |`,
+      '',
+      'O z do IA não tem intervalo: esse erro de medida não entra no z. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.'
     ]
   }
   // variação entre dois exames: não tem erro próprio; a MDC95 usa o erro de medida de cada volume

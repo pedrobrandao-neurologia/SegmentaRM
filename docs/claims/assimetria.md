@@ -1,6 +1,6 @@
 # Índice de assimetria (IA) dos pares esquerdo e direito
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.6.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.7.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -68,7 +68,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. As parcelas corticais não têm referência para o IA.
+Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. Os lobos e as parcelas corticais têm referência própria, medida com o passo DKT (medida assimetria-cortical).
 
 ## (f) Evidência da literatura
 
