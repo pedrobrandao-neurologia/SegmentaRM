@@ -111,6 +111,10 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
   hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e
   afasias, parkinsonismos atípicos, esclerose múltipla e ataxias. Ele organiza, não conclui: não tem limiar e
   não classifica o exame. Também lista o que a literatura usa e o app não calcula.
+- Desde a 2.2.0, o painel de cognição inclui o córtex entorrinal e o giro para-hipocampal, e o de
+  demência frontotemporal, os lobos frontal e temporal e a ínsula. Essas linhas só têm número
+  depois do passo de parcelação DKT (sem ele, aparece "passo DKT"), e o z só aparece no modo
+  pesquisa.
 - A **comparação com exame anterior** mostra a variação de cada medida e a mínima mudança
   detectável (MDC95). Variação menor que a MDC95 não se distingue do erro de medida. O erro
   usado foi medido com este app em exames repetidos de voluntários saudáveis (hipocampo: 1,1%

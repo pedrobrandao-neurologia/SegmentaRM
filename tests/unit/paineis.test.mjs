@@ -4,14 +4,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { montarPainel, definicaoDoPainel, chaveDaClaim, resumoDoPainel, rotuloPadrao } from '../../lib/paineis.js'
+import { montarPainel, definicaoDoPainel, chaveDaClaim, resumoDoPainel, rotuloPadrao, requerDkt } from '../../lib/paineis.js'
 
 const texto = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
 const reg = JSON.parse(texto('models/paineis.json'))
 const claims = JSON.parse(texto('models/claims.json'))
 const PARES = ['Thalamus', 'Caudate', 'Putamen', 'Pallidum', 'Hippocampus', 'Amygdala', 'Accumbens-area', 'Inf-Lat-Vent', 'Lateral-Ventricle']
 const CHAVES = new Set(['CortexVol', 'CerebralWhiteMatterVol', 'SubCortGrayVol', 'TCV', 'VentricleVol', 'CerebellumVol', 'BrainStemVol', 'vic', 'HOC_E', 'HOC_D',
-  ...PARES.flatMap(p => [`Left-${p}`, `Right-${p}`, `IA_${p.replace(/-/g, '_')}`])])
+  ...PARES.flatMap(p => [`Left-${p}`, `Right-${p}`, `IA_${p.replace(/-/g, '_')}`]),
+  // volume das parcelas DKT e dos lobos: só as chaves que têm norma pelo mesmo método
+  ...Object.keys(JSON.parse(texto('models/normative/normas_parcelas_ampliadas.json')).fenotipos).filter(k => /^(ctx|lobo)-/.test(k))])
 const PROIBIDOS = /sugere|sugerem|compatível com|provável|provavelmente|suspeit|quase sempre|diagnóstico de|indica doença/i
 
 test('definições dos painéis: campos, chaves que o app calcula e documento existente', () => {
@@ -20,7 +22,7 @@ test('definições dos painéis: campos, chaves que o app calcula e documento ex
   assert.equal(new Set(reg.paineis.map(p => p.id)).size, reg.paineis.length, 'ids únicos')
   for (const p of reg.paineis) {
     assert.ok(p.nome && p.documento && fs.existsSync(new URL('../../' + p.documento, import.meta.url)), p.id)
-    assert.ok(p.medidas.length >= 3 && p.medidas.length <= 12, `${p.id}: ${p.medidas.length} medidas`)
+    assert.ok(p.medidas.length >= 3 && p.medidas.length <= 16, `${p.id}: ${p.medidas.length} medidas`)
     for (const m of p.medidas) {
       assert.ok(CHAVES.has(m.chave), `${p.id}: chave desconhecida ${m.chave}`)
       assert.ok(m.papel && Array.isArray(m.referencias), `${p.id}.${m.chave}`)
@@ -30,6 +32,10 @@ test('definições dos painéis: campos, chaves que o app calcula e documento ex
     for (const m of p.medidas) {
       const par = m.chave.match(/^(Left|Right)-(.+)$/)
       if (par) assert.ok(p.medidas.some(x => x.chave === `${par[1] === 'Left' ? 'Right' : 'Left'}-${par[2]}`), `${p.id}: falta o outro lado de ${m.chave}`)
+      const parDkt = m.chave.match(/^(ctx|lobo)-(lh|rh)-(.+)$/)
+      if (parDkt) assert.ok(p.medidas.some(x => x.chave === `${parDkt[1]}-${parDkt[2] === 'lh' ? 'rh' : 'lh'}-${parDkt[3]}`), `${p.id}: falta o outro lado de ${m.chave}`)
+      // a espessura não entra em painel: depende muito do equipamento (docs/validacao/versao_2_1.md)
+      assert.ok(!/^esp-/.test(m.chave), `${p.id}: espessura em painel`)
     }
     assert.ok(p.limites.includes('Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.'), `${p.id}: frase de limite obrigatória`)
   }
@@ -81,6 +87,45 @@ test('painel montado: números do exame, medida ausente fica sem valor, nada al�
   const r = resumoDoPainel(p, reg.versao)
   assert.equal(r.id, 'huntington'); assert.equal(r.medidas.length, def.medidas.length); assert.match(r.aviso, /não é conclusão diagnóstica/)
   assert.equal(montarPainel(null, {}), null); assert.equal(definicaoDoPainel(reg, 'inexistente'), null); assert.equal(resumoDoPainel(null), null)
+})
+
+test('parcelas e lobos no painel: z só pelas normas das parcelas; sem o passo DKT, a linha diz o que falta', () => {
+  const cog = definicaoDoPainel(reg, 'cognicao_alzheimer'); const dft = definicaoDoPainel(reg, 'dft_afasias')
+  for (const k of ['ctx-lh-entorhinal', 'ctx-rh-entorhinal', 'ctx-lh-parahippocampal', 'ctx-rh-parahippocampal']) assert.ok(cog.medidas.some(m => m.chave === k), k)
+  for (const k of ['lobo-lh-frontal', 'lobo-rh-frontal', 'lobo-lh-temporal', 'lobo-rh-temporal', 'lobo-lh-insula', 'lobo-rh-insula']) assert.ok(dft.medidas.some(m => m.chave === k), k)
+  assert.ok(requerDkt('ctx-lh-entorhinal') && requerDkt('lobo-rh-insula') && !requerDkt('Left-Hippocampus') && !requerDkt('HOC_E'))
+  assert.equal(rotuloPadrao('lobo-lh-frontal'), 'Lobo frontal — esquerdo'); assert.equal(rotuloPadrao('lobo-rh-insula'), 'Ínsula — direito')
+  // sem o passo DKT: sem valor, e a linha diz por quê
+  const semDkt = montarPainel(cog, { norms: { available: true, globals: [], subcorticais: [], parcels: [], lobes: [] }, stats: { rows: [], composites: [], lobes: [] } })
+  const e0 = semDkt.linhas.find(x => x.chave === 'ctx-lh-entorhinal')
+  assert.deepEqual([e0.valor, e0.z, e0.requer, e0.rotulo], [null, null, 'dkt', rotuloPadrao('ctx-lh-entorhinal')])
+  assert.equal(semDkt.linhas.find(x => x.chave === 'Left-Hippocampus').requer, null)
+  assert.equal(resumoDoPainel(semDkt, reg.versao).medidas.find(m => m.chave === 'ctx-lh-entorhinal').ausente, 'requer o passo de parcelação DKT')
+  // com o passo DKT e as normas das parcelas: valor em cm³, z, percentil e intervalo
+  const it = (chave, pt, value, z, familia = 'segmentarm-parcelas') => ({ chave, pt, value, z, percentile: 30, ic90: [z - 1, z + 1], familia })
+  const stats = {
+    rows: [{ name: 'ctx-lh-entorhinal', ptName: 'Córtex entorrinal — esquerdo', volMm3: 1800 }, { name: 'ctx-rh-entorhinal', ptName: 'Córtex entorrinal — direito', volMm3: 1700 }, { name: 'ctx-lh-parahippocampal', ptName: 'Giro para-hipocampal — esquerdo', volMm3: 2100 }],
+    composites: [],
+    lobes: [{ id: 'Lobe_frontal_L', ptName: 'Lobo frontal — esquerdo', volMm3: 81000 }, { id: 'Lobe_temporal_R', ptName: 'Lobo temporal — direito', volMm3: 52000 }, { id: 'Lobe_frontal', ptName: 'Lobo frontal', volMm3: 160000 }]
+  }
+  const norms = {
+    available: true, globals: [], subcorticais: [],
+    parcels: [it('ctx-lh-entorhinal', 'Córtex entorrinal — esquerdo', 1800, -0.5), it('ctx-rh-entorhinal', 'Córtex entorrinal — direito', 1700, -2.4, 'brainchart')],
+    lobes: [it('lobo-lh-frontal', 'Lobo frontal — esquerdo', 81000, 0.3)]
+  }
+  const pc = montarPainel(cog, { norms, stats }); const l = (p, c) => p.linhas.find(x => x.chave === c)
+  assert.deepEqual([l(pc, 'ctx-lh-entorhinal').valor, l(pc, 'ctx-lh-entorhinal').z, l(pc, 'ctx-lh-entorhinal').percentil, l(pc, 'ctx-lh-entorhinal').ic90], [1.8, -0.5, 30, [-1.5, 0.5]])
+  assert.deepEqual([l(pc, 'ctx-rh-entorhinal').valor, l(pc, 'ctx-rh-entorhinal').z], [1.7, null], 'z de outra ferramenta (BrainChart) não entra no painel')
+  assert.deepEqual([l(pc, 'ctx-lh-parahippocampal').valor, l(pc, 'ctx-lh-parahippocampal').z], [2.1, null], 'parcela medida, sem norma ativa: valor sem z')
+  assert.deepEqual([l(pc, 'ctx-rh-parahippocampal').valor, l(pc, 'ctx-rh-parahippocampal').requer], [null, 'dkt'])
+  const pd = montarPainel(dft, { norms, stats })
+  assert.deepEqual([l(pd, 'lobo-lh-frontal').valor, l(pd, 'lobo-lh-frontal').z, l(pd, 'lobo-lh-frontal').rotulo], [81, 0.3, 'Lobo frontal — esquerdo'])
+  assert.deepEqual([l(pd, 'lobo-rh-temporal').valor, l(pd, 'lobo-rh-temporal').z], [52, null], 'lobo medido, sem norma ativa: valor da soma das parcelas, sem z')
+  assert.deepEqual([l(pd, 'lobo-rh-frontal').valor, l(pd, 'lobo-rh-frontal').rotulo], [null, 'Lobo frontal — direito'], 'o lobo sem hemisfério não serve')
+  // a exibição do z segue a claim: parcelas e lobos são experimentais
+  assert.equal(chaveDaClaim('ctx-lh-entorhinal'), 'ctx-lh-entorhinal')
+  const porChave = new Map(claims.medidas.flatMap(m => m.chaves.map(k => [k, m.id])))
+  assert.equal(porChave.get('ctx-lh-entorhinal'), 'parcelas-corticais'); assert.equal(porChave.get('lobo-lh-frontal'), 'lobos-corticais')
 })
 
 // ---------- página do painel no PDF ----------

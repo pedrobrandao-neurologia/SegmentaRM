@@ -2,7 +2,7 @@
 
 > **Atualização (versão 1.5.0 do app, 29/11/2026).** Este documento foi escrito com a versão 1.4.0. Onde ele diz que a assimetria (IA) ou a ocupação hipocampal (HOC) do app usam referência de sítio único (DLBS, n = 201), vale desde a 1.5.0 a referência multissítio: todos os controles das normas, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`). O restante do texto não foi alterado.
 
-> **Atualização de 02/12/2026 (versão 2.1.0 do app).** Desde esta versão, o volume das parcelas DKT e dos lobos e a espessura cortical têm norma pelo mesmo método e erro de medida medido pelo projeto, como medidas experimentais (`docs/validacao/versao_2_1.md`). As linhas abaixo que dizem "sem norma do mesmo método", "sem norma própria" ou que citam as normas das parcelas como pendência descrevem a situação de 29/11/2026. Essas medidas ainda não entram no painel deste contexto.
+> **Atualização de 02/12/2026 (versão 2.1.0 do app).** Desde esta versão, o volume das parcelas DKT e dos lobos e a espessura cortical têm norma pelo mesmo método e erro de medida medido pelo projeto, como medidas experimentais (`docs/validacao/versao_2_1.md`). As linhas abaixo que dizem "sem norma do mesmo método", "sem norma própria" ou que citam as normas das parcelas como pendência descrevem a situação de 29/11/2026. Desde a 2.2.0, o córtex entorrinal e o giro para-hipocampal constam do painel deste contexto (seção 10).
 
 ## 0. Cabeçalho
 
@@ -146,3 +146,50 @@ Do diagnóstico (módulo 1, "Em parte"; esforço M a G).
 12. Clerx L, et al. Measurements of medial temporal lobe atrophy for prediction of Alzheimer's disease in subjects with mild cognitive impairment. Neurobiol Aging 2013 (ago). PMID 23540941. DOI 10.1016/j.neurobiolaging.2013.02.002.
 13. Wittens MMJ, et al. Towards validation in clinical routine: a comparative analysis of visual MTA ratings versus the automated ratio between inferior lateral ventricle and hippocampal volumes in Alzheimer's disease diagnosis. Neuroradiology 2024 (abr). PMID 38240767. DOI 10.1007/s00234-024-03280-8. PMCID PMC10937807 (texto completo não lido).
 14. Pepe MS, Etzioni R, Feng Z, et al. Phases of biomarker development for early detection of cancer. J Natl Cancer Inst 2001;93(14):1054-1061. PMID 11459866. DOI 10.1093/jnci/93.14.1054. Resumo indisponível no PubMed; citado apenas como fonte do roteiro de 5 fases.
+
+## 10. Atualização de 02/12/2026: córtex entorrinal e giro para-hipocampal
+
+**Não revisado por especialista.** Busca no PubMed (servidor MCP) em 02/12/2026, feita depois que
+as parcelas DKT ganharam norma pelo mesmo método (versão 2.1.0 do app). Termos: "entorhinal cortex
+volume MRI mild cognitive impairment conversion Alzheimer hippocampus" (24 resultados; 8 listados)
+e "entorhinal cortex MRI Alzheimer meta-analysis volume" (6 resultados). Foram lidos os resumos de
+cinco artigos; quatro entram abaixo. Nenhum texto completo foi lido.
+
+### O que os resumos lidos dizem
+
+| Estudo | Amostra | Medida | Resultado relatado no resumo | PMID / DOI |
+|---|---|---|---|---|
+| Devanand et al., Neurology 2007 | 139 pessoas com comprometimento cognitivo leve (CCL) e 63 controles, seguidos por 5 anos em média; 37 converteram a doença de Alzheimer (DA) | Volume do hipocampo e do córtex entorrinal no exame inicial; modelos de Cox, com o volume intracraniano como covariável | Volumes maiores nos controles, intermediários no CCL que não converteu e menores no que converteu. Menor volume entorrinal: razão de risco 2,43 (IC 95% 1,56 a 3,79) para o tempo até a conversão; hipocampo: 3,62 (1,93 a 6,80). No modelo com os dois volumes, sexo, MEEM, escolaridade e volume intracraniano: entorrinal 2,48 (1,54 a 3,97), hipocampo 2,21 (1,14 a 4,29). Com especificidade fixada em 80% na amostra de 3 anos, sensibilidade de 66,7% para hipocampo e entorrinal juntos. Os autores escrevem que o valor acrescentado pelos dois volumes à idade e às medidas cognitivas é pequeno | 17353470 / 10.1212/01.wnl.0000256697.20968.d7 |
+| Devanand et al., NeuroImage 2012 | 130 pessoas com CCL e 61 controles, um só sítio, 4 anos em média; 31 converteram | Morfometria de superfície (deformações locais) do hipocampo, do giro para-hipocampal e do córtex entorrinal | O CCL diferiu dos controles em regiões do hipocampo e do córtex entorrinal e, em menor grau, no giro para-hipocampal. Com as distâncias locais e o volume da estrutura no mesmo modelo, as distâncias permaneceram significativas e os volumes ficaram marginais ou não significativos | 22289801 / 10.1016/j.neuroimage.2012.01.075 |
+| Tabatabaei-Jafari et al., Alzheimers Dement (Amst) 2015 | Revisão sistemática com metanálise de estudos longitudinais em CCL | Perda de volume ao longo do tempo | Perda 2,2 vezes maior no hipocampo, 1,8 vez no cérebro inteiro e 1,5 vez no córtex entorrinal no CCL | 27239527 / 10.1016/j.dadm.2015.11.002 |
+| Seo et al., Psychiatry Investig 2017 | Metanálise: 24 estudos de RM estrutural e 8 de PET amiloide; 674 de 1.741 participantes com CCL evoluíram para DA | Tamanho de efeito (g de Hedges) do marcador no exame inicial para a conversão | RM em conjunto: 0,770 (IC 95% 0,607 a 0,934); volume do córtex entorrinal: 1,256 (0,902 a 1,609) | 28326120 / 10.4306/pi.2017.14.2.205 |
+
+O quinto resumo lido (Anstey e Maller 2003, PMID 12888435, DOI 10.1080/1360786031000120732) é
+uma revisão de 19 estudos de volumetria em CCL que relata tamanhos de efeito só para o hipocampo;
+não traz número para o córtex entorrinal e não foi usado.
+
+### O que isso muda no painel
+
+- O córtex entorrinal e o giro para-hipocampal (parcelas DKT, por hemisfério) passam a constar do
+  painel deste contexto, com o z das normas das parcelas quando o passo DKT foi aplicado.
+- A seção 3 dizia "nenhum estudo encontrado" para essas duas regiões; os quatro estudos acima
+  substituem essa linha para o córtex entorrinal. Para o giro para-hipocampal há só o estudo de
+  morfometria de superfície, que não mede volume.
+
+### Não verificado
+
+- Como cada estudo delimitou o córtex entorrinal (traçado manual ou automático, protocolo): os
+  resumos não dizem. A parcela entorrinal do atlas DKT do app não foi comparada com nenhum deles.
+- Nenhum estudo com o método do app (parcela DKT por FastSurferCNN sobre a fita cortical do
+  SynthSeg) em CCL ou DA.
+- Acurácia do volume entorrinal isolado (AUC, sensibilidade, especificidade): os resumos lidos
+  não trazem.
+- A parcelação do app contra rótulos manuais, em qualquer região.
+- As razões de risco de Devanand 2007 são por unidade não informada no resumo.
+
+### Referências desta atualização (lidas no PubMed em 02/12/2026, só o resumo)
+
+15. Devanand DP, Pradhaban G, Liu X, et al. Hippocampal and entorhinal atrophy in mild cognitive impairment: prediction of Alzheimer disease. Neurology 2007;68(11):828-836. PMID 17353470. DOI 10.1212/01.wnl.0000256697.20968.d7.
+16. Devanand DP, Bansal R, Liu J, et al. MRI hippocampal and entorhinal cortex mapping in predicting conversion to Alzheimer's disease. Neuroimage 2012;60(3):1622-1629. PMID 22289801. DOI 10.1016/j.neuroimage.2012.01.075.
+17. Tabatabaei-Jafari H, Shaw ME, Cherbuin N. Cerebral atrophy in mild cognitive impairment: a systematic review with meta-analysis. Alzheimers Dement (Amst) 2015;1(4):487-504. PMID 27239527. DOI 10.1016/j.dadm.2015.11.002.
+18. Seo EH, Park WY, Choo IH. Structural MRI and amyloid PET imaging for prediction of conversion to Alzheimer's disease in patients with mild cognitive impairment: a meta-analysis. Psychiatry Investig 2017;14(2):205-215. PMID 28326120. DOI 10.4306/pi.2017.14.2.205.
