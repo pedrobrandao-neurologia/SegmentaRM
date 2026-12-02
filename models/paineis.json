@@ -1,5 +1,5 @@
 {
- "versao": "1.3.0",
+ "versao": "1.3.1",
  "atualizado": "2026-12-02",
  "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
  "paineis": [
@@ -641,7 +641,7 @@
     },
     {
      "nome": "Espessura cortical com norma",
-     "motivo": "Desde a 2.1.0 o app tem norma pelo mesmo método para a espessura por parcela e por hemisfério, como medida experimental. A espessura depende muito do equipamento (docs/validacao/versao_2_1.md) e não entra neste painel.",
+     "motivo": "O app mede a espessura por parcela e por hemisfério e a mostra só em mm, sem z: ela depende muito do equipamento e não há calibração de sítio para ela (docs/validacao/versao_2_1.md). Não entra neste painel.",
      "referencias": [
       "10.1093/brain/aww313",
       "10.1111/ene.70275"
