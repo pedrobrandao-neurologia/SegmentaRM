@@ -8,7 +8,12 @@
 // com o intervalo de 95% (bootstrap de sujeitos), o número de pessoas e de exames e as bases de
 // cada um. Entrada: a pasta que tools/reteste_analise.R escreve (combinado.csv e resumo.json).
 //
-//   node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json]
+//   node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json] [--parcelas]
+//
+// --parcelas gera o arquivo das medidas do passo DKT (models/normative/erro_medida_parcelas.json):
+// volume por parcela e por lobo e espessura por parcela e por hemisfério, a partir da análise feita
+// com RETESTE_FENOTIPOS='^(ctx|lobo|esp)\.' sobre a tabela de tools/reteste_preparar.mjs --parcelas.
+// As chaves são todas as medidas ctx-, lobo- e esp- que a análise traz.
 //
 // --volume diz com que volume suave a tabela da análise foi feita (tools/reteste_preparar.mjs
 // --volume); vai para o campo volumeSuave do arquivo. Sem --saida, só imprime a tabela.
@@ -40,7 +45,7 @@ const s3 = (x) => (x == null || !isFinite(x) ? null : +x.toPrecision(3))
  * @param opts       { volume: 'top3'|'exato', resumo: conteúdo de resumo.json, gerado: 'aaaa-mm-dd' }
  * @returns conteúdo do arquivo de erro de medida
  */
-export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, gerado = new Date().toISOString().slice(0, 10) } = {}) {
+export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, gerado = new Date().toISOString().slice(0, 10), parcelas = false } = {}) {
   // a análise em R troca "-" por "." no nome das colunas: Left.Inf.Lat.Vent → Left-Inf-Lat-Vent
   const chaveDe = (m) => String(m).replace(/\./g, '-')
   const por = {}
@@ -52,7 +57,12 @@ export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, 
     ? { pct: s3(num(l.wcv_pct)), ic95: num(l.wcv_inf) != null && num(l.wcv_sup) != null ? [s3(num(l.wcv_inf)), s3(num(l.wcv_sup))] : null, pessoas: num(l.n_pessoas), exames: num(l.n_exames), bases: String(l.bases || '').split('+').filter(Boolean) }
     : null
   const estruturas = {}; const semMedida = []
-  for (const k of CHAVES) {
+  // medidas do passo DKT: as que a análise traz, na ordem volume por parcela, lobo, espessura
+  const ordemP = (k) => (/^ctx-/.test(k) ? 0 : /^lobo-/.test(k) ? 1 : 2)
+  const chaves = parcelas
+    ? Object.keys(por).filter(k => /^(ctx|lobo|esp)-/.test(k)).sort((x, y) => ordemP(x) - ordemP(y) || x.localeCompare(y))
+    : CHAVES
+  for (const k of chaves) {
     const intra = lado(por[k] && por[k][CONDICAO_INTRA]); const entre = lado(por[k] && por[k][CONDICAO_ENTRE])
     if (!intra && !entre) { semMedida.push(k); continue }
     estruturas[k] = {
@@ -63,6 +73,17 @@ export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, 
     }
   }
   const semEntre = Object.keys(estruturas).filter(k => estruturas[k].intraPct != null && estruturas[k].entrePct == null)
+  if (parcelas) {
+    return {
+      versao: '1.0',
+      gerado,
+      volumeSuave: volume,
+      descricao: 'Erro de medida das medidas do passo DKT do SegmentaRM (volume por parcela cortical e por lobo, espessura por parcela e por hemisfério), medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico_parcelas.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = o mesmo entre scanners. Para a espessura, o coeficiente é o da espessura em mm, na escala do logaritmo. Combinação entre bases pela variância intrassujeito agrupada, ponderada pelos graus de liberdade. IC de 95% por bootstrap de sujeitos.',
+      fontes: { medido: `Teste-reteste do SegmentaRM com o passo DKT em bases abertas${resumo ? ` (${resumo.exames} exames de ${resumo.pessoas} pessoas na análise)` : ''}; tools/normas_lote.mjs --dkt → tools/reteste_preparar.mjs --parcelas → tools/reteste_analise.R → tools/erro_medida_gerar.mjs --parcelas` },
+      semMedida,
+      estruturas
+    }
+  }
   return {
     versao: '2.0',
     gerado,
@@ -81,11 +102,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const args = process.argv.slice(2)
   const opc = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
   const volume = opc('--volume'); const saida = opc('--saida')
+  const parcelas = args.includes('--parcelas'); if (parcelas) args.splice(args.indexOf('--parcelas'), 1)
   const [pasta] = args
-  if (!pasta || !['top3', 'exato'].includes(volume)) { console.error('uso: node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json]'); process.exit(2) }
+  if (!pasta || !['top3', 'exato'].includes(volume)) { console.error('uso: node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json] [--parcelas]'); process.exit(2) }
   const comb = lerCsv(fs.readFileSync(path.join(pasta, 'combinado.csv'), 'utf8'))
   const resumo = fs.existsSync(path.join(pasta, 'resumo.json')) ? JSON.parse(fs.readFileSync(path.join(pasta, 'resumo.json'), 'utf8')) : null
-  const j = gerarErroDeMedida(comb, { volume, resumo })
+  const j = gerarErroDeMedida(comb, { volume, resumo, parcelas })
   if (saida) fs.writeFileSync(saida, JSON.stringify(j, null, 1) + '\n')
   const f = (x) => (x == null ? '—' : String(x).replace('.', ','))
   console.log(`volume ${volume}: ${Object.keys(j.estruturas).length} estruturas com erro medido${j.semMedida.length ? `; sem medida: ${j.semMedida.join(', ')}` : ''}${saida ? ' → ' + saida : ''}`)

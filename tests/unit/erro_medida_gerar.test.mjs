@@ -64,3 +64,27 @@ test('origem do erro de medida: os textos acompanham o arquivo (literatura ou me
   assert.ok(frase, 'index.html tem a frase da origem do erro de medida')
   assert.equal(frase.replace(/\s+/g, ' ').trim(), textoDoErroDeMedida(embarcado))
 })
+
+test('--parcelas: só as medidas do passo DKT que a análise traz, na ordem parcela, lobo, espessura', () => {
+  const linhas = lerCsv([
+    '"condicao","medida","bases","n_pessoas","n_exames","wsd","wcv_pct","rc","gl","wsd_inf","wsd_sup","wcv_inf","wcv_sup"',
+    `"${CONDICAO_INTRA}","esp.lh","a+b",20,60,0.008,0.8012,2.2,40,0.006,0.01,0.6,1.0`,
+    `"${CONDICAO_INTRA}","esp.lh.entorhinal","a+b",20,60,0.03,3.004,8.3,40,0.02,0.04,2.4,3.6`,
+    `"${CONDICAO_INTRA}","lobo.rh.insula","a+b",20,60,0.012,1.2,3.3,40,0.01,0.014,1.0,1.4`,
+    `"${CONDICAO_INTRA}","ctx.lh.entorhinal","a+b",20,60,0.05,5.0,13.9,40,0.04,0.06,4.0,6.0`,
+    `"${CONDICAO_ENTRE}","ctx.lh.entorhinal","a",9,30,0.08,8.0,22,21,0.06,0.1,6,10`,
+    `"${CONDICAO_INTRA}","CortexVol","a+b",20,60,0.008,0.8,2.2,40,0.006,0.01,0.6,1.0`,
+    `"${CONDICAO_INTRA}","IA_ctx_entorhinal","a+b",20,60,2.1,NA,5.8,40,1.8,2.4,NA,NA`
+  ].join('\n'))
+  const j = gerarErroDeMedida(linhas, { volume: 'exato', resumo: { exames: 1142, pessoas: 170 }, gerado: '2026-12-02', parcelas: true })
+  assert.equal(j.versao, '1.0'); assert.equal(j.volumeSuave, 'exato')
+  assert.deepEqual(Object.keys(j.estruturas), ['ctx-lh-entorhinal', 'lobo-rh-insula', 'esp-lh', 'esp-lh-entorhinal'])
+  assert.equal(j.estruturas['ctx-lh-entorhinal'].intraPct, 5); assert.equal(j.estruturas['ctx-lh-entorhinal'].entrePct, 8)
+  assert.equal(j.estruturas['esp-lh'].intraPct, 0.801); assert.deepEqual(j.estruturas['esp-lh'].intraIc95, [0.6, 1])
+  assert.equal(j.estruturas.CortexVol, undefined, 'as 26 medidas ficam no outro arquivo')
+  assert.equal(j.fatorEntreSemMedida, undefined, 'sem fator da literatura: essas medidas só usam o erro do mesmo scanner')
+  assert.match(j.descricao, /passo DKT/); assert.match(j.fontes.medido, /1142 exames de 170 pessoas/)
+  // sem --parcelas, o mesmo CSV dá o arquivo das 26 medidas, sem as do passo DKT
+  const k = gerarErroDeMedida(linhas, { volume: 'exato' })
+  assert.deepEqual(Object.keys(k.estruturas), ['CortexVol'])
+})

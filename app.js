@@ -15,7 +15,7 @@ import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida } from './lib/normative.js'
+import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas } from './lib/normative.js'
 import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
@@ -80,6 +80,8 @@ const state = {
   segVolSoft: null,    // Float64Array — volume soft por canal do SynthSeg (voxels; soma dos posteriors, como o --vol oficial)
   normasAmostras: null,        // { cc0, ampliada } — arquivos de normas próprias carregados
   normasProprias: null,        // models/normative/normas_segmentarm.json (normas do mesmo método)
+  normasParcelas: null,        // { cc0, ampliada, erro }: normas das parcelas (parcelas DKT, lobos, espessura), carregadas só com o passo DKT
+  normGruposAbertos: {},       // grupos longos do painel normativo abertos pelo usuário (parcelas, espessura por parcela)
   normasPropriasPreferidas: false,
   normasPropriasAtivas: false,
   vicValidacao: null,  // concordância medida do VIC com o eTIV do FreeSurfer (números citados no relatório)
@@ -1572,6 +1574,7 @@ async function runSurfStep () {
     const t0 = performance.now()
     state.thick = await runThicknessWorker()
     renderThick()
+    await updateNorms() // a espessura entra na comparação com as normas das parcelas
     const h = state.thick.hemisferios || {}
     const f = (x) => x == null ? '—' : x.toFixed(2)
     log(`Espessura volumétrica pronta em ${((performance.now() - t0) / 1000).toFixed(0)} s: média E ${f(h.lh && h.lh.espessura_media_mm)} · D ${f(h.rh && h.rh.espessura_media_mm)} mm (${state.thick.regioes.length} regiões).`, 'ok')
@@ -2375,6 +2378,7 @@ async function updateNorms () {
     await loadNorms()
     atualizarRecentragem()
     atualizarCalibracao() // a calibração depende do modo (com/sem recentragem)
+    if (state.normasPropriasAtivas && parcelacaoDasNormas(state.modelUsed)) await carregarNormasDasParcelas()
     state.norms = compareToNorms(state.stats, { age, sex }, normOpts())
     renderNorms()
     if (state.norms.flags.length) {
@@ -2486,6 +2490,27 @@ async function capturarCortes (alvos) {
   return out
 }
 
+// normas das parcelas (models/normative/normas_parcelas*.json): mesma amostra das normas SegmentaRM em
+// uso; carregadas na primeira vez em que o exame tem a parcelação com que elas foram medidas
+let normasParcelasP = null
+function carregarNormasDasParcelas () {
+  if (!normasParcelasP) {
+    const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
+    normasParcelasP = Promise.all([ler('normas_parcelas.json'), ler('normas_parcelas_ampliadas.json'), ler('erro_medida_parcelas.json')])
+      .then(([cc0, ampliada, erro]) => { state.normasParcelas = { cc0, ampliada, erro }; return state.normasParcelas })
+  }
+  return normasParcelasP
+}
+const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
+function normasDasParcelasAtivas () {
+  const np = state.normasParcelas
+  if (!np || !state.normasPropriasAtivas || !parcelacaoDasNormas(state.modelUsed)) return {}
+  const medido = (state.stats && state.stats.volumeSoft && state.stats.volumeSuave) || VOLUME_SUAVE
+  const arq = np[amostraDasNormas()]
+  if (!arq || metodoDoVolumeDaNorma(arq) !== medido) return {}
+  return { normasParcelas: arq, erroMedidaParcelas: np.erro && metodoDoVolumeDaNorma(np.erro) === medido ? np.erro : null }
+}
+
 // opções da comparação normativa: proveniência da medida do paciente, recentragem pelo método
 // (nível A, se ligada) e calibração de sítio (nível C, se houver para o protocolo do exame)
 function normOpts () {
@@ -2494,6 +2519,9 @@ function normOpts () {
     metodoVolume: state.stats && state.stats.volumeSoft ? 'suave' : 'rígido',
     recentragem: state.recentragemAtiva ? state.recentragem : null,
     normasProprias: state.normasPropriasAtivas ? state.normasProprias : null,
+    // parcelas DKT, lobos e espessura: norma do mesmo método, só para a parcelação com que foi medida
+    ...normasDasParcelasAtivas(),
+    espessura: state.thick || null,
     // o VIC só entra na comparação com as normas próprias (é o mesmo eTIV afim dos controles)
     vic: state.icv && state.icv.vic_mm3 > 0 && !state.icv.aviso ? state.icv.vic_mm3 : null,
     calibracao: state.calibracao || null
@@ -2518,6 +2546,20 @@ function renderNorms () {
   const np = pv.segmentarm
   const todas = [{ sep: np ? 'Globais — normas SegmentaRM (mesmo método)' : 'Globais — BrainChart', selo: seloNorma(np || pv.brainchart, pv) }, ...n.globals,
     ...(sub.length ? [{ sep: np ? 'Subcorticais e ventrículos — normas SegmentaRM (por hemisfério)' : 'Subcorticais — CentileBrain (por hemisfério)', selo: seloNorma(np || pv.centilebrain, pv) }] : []), ...sub]
+  // parcelas DKT, lobos e espessura (normas das parcelas): lobos e hemisférios sempre à vista; as
+  // 62 parcelas e as 62 espessuras ficam em grupos que abrem com um clique no título
+  const ppv = pv.parcelas
+  if (ppv) {
+    const seloP = seloNorma(ppv, pv)
+    const porNome = (a, b) => String(a.pt).replace(/ — (esquerd|direit)[oa]$/, '').localeCompare(String(b.pt).replace(/ — (esquerd|direit)[oa]$/, ''), 'pt-BR') || (a.hemi === 'E' ? -1 : 1) - (b.hemi === 'E' ? -1 : 1)
+    const esp = n.espessura || []
+    const grupo = (id, titulo, itens) => itens.length ? [{ sep: `${titulo} (${itens.length})`, selo: seloP, grupo: id }, ...itens.slice().sort(porNome).map(g => ({ ...g, grupo: id }))] : []
+    if (n.lobes.length) todas.push({ sep: 'Lobos corticais — normas SegmentaRM das parcelas (mesmo método)', selo: seloP }, ...n.lobes)
+    const espH = esp.filter(g => g.nivel === 'hemisferio')
+    if (espH.length) todas.push({ sep: 'Espessura cortical média — normas SegmentaRM das parcelas', selo: seloP }, ...espH)
+    todas.push(...grupo('parcelas', 'Volume das parcelas corticais — normas SegmentaRM das parcelas', n.parcels))
+    todas.push(...grupo('espessura', 'Espessura por parcela — normas SegmentaRM das parcelas', esp.filter(g => g.nivel === 'parcela')))
+  }
   // estado do QC antes dos números
   const qs = $('norm-qc-status')
   if (qs) {
@@ -2535,7 +2577,8 @@ function renderNorms () {
   const rows = []
   for (let i = 0; i < todas.length; i++) {
     const g = todas[i]
-    if (!g.sep) { if (visivel(g)) rows.push(g); continue }
+    // grupo longo fechado: só o título
+    if (!g.sep) { if (visivel(g) && (!g.grupo || state.normGruposAbertos[g.grupo])) rows.push(g); continue }
     let tem = false
     for (let j = i + 1; j < todas.length && !todas[j].sep; j++) if (visivel(todas[j])) { tem = true; break }
     if (tem) rows.push(g)
@@ -2548,7 +2591,12 @@ function renderNorms () {
   for (const g of rows) {
     const tr = document.createElement('tr')
     if (g.sep) {
-      tr.innerHTML = `<td colspan="6" style="color:var(--muted);font-family:var(--mono);font-size:10.5px;padding-top:8px" title="${g.selo || ''}">${g.sep}</td>`
+      const aberto = g.grupo && state.normGruposAbertos[g.grupo]
+      tr.innerHTML = `<td colspan="6" style="color:var(--muted);font-family:var(--mono);font-size:10.5px;padding-top:8px${g.grupo ? ';cursor:pointer' : ''}" title="${g.selo || ''}">${g.grupo ? (aberto ? '▾ ' : '▸ ') : ''}${g.sep}${g.grupo && !aberto ? ' — clique para abrir' : ''}</td>`
+      if (g.grupo) {
+        tr.dataset.grupo = g.grupo
+        tr.onclick = () => { state.normGruposAbertos[g.grupo] = !state.normGruposAbertos[g.grupo]; renderNorms() }
+      }
       tbody.appendChild(tr)
       continue
     }
@@ -2563,7 +2611,7 @@ function renderNorms () {
     const s = sit(g)
     const tagExp = s.status !== 'validada' ? ` <span class="tag-exp" title="Medida experimental — ainda falta: ${s.faltam.map(k => NOME_CRITERIO[k] || k).join('; ')}">exp.</span>` : ''
     tr.innerHTML = `<td>${g.pt}${marca}${tagExp}</td>` +
-      `<td class="num">${(g.value / 1000).toFixed(1)}</td>` +
+      `<td class="num">${g.unidade === 'mm' ? g.value.toFixed(2) + ' mm' : (g.value / 1000).toFixed(1)}</td>` +
       `<td class="num" style="${cinza}">${formatPercentil(g.percentile)}</td>` +
       `<td class="num" style="${cinza}">${g.z != null ? fmtZs(g.z) : '—'}</td>` +
       `<td class="num" style="color:var(--muted);font-size:10.5px">${g.ic90 ? `${fmtZs(g.ic90[0], 1)} a ${fmtZs(g.ic90[1], 1)}` : '—'}</td>` +
@@ -2581,7 +2629,12 @@ function renderNorms () {
       }
     }
     if (nExp) partes.push(`${nExp} de ${medidas.length} medidas são experimentais (exp.): ainda não cumprem os cinco critérios de validação; o z serve a pesquisa e controle de qualidade.`)
-    if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles. Parcelas corticais continuam no BrainChart.`)
+    if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles.${ppv ? '' : ' Parcelas corticais continuam no BrainChart.'}`)
+    if (ppv) {
+      const mp = n.multiplicidadeParcelas
+      partes.push(`Parcelas, lobos e espessura: controles das mesmas bases, medidos com a mesma parcelação DKT, o mesmo volume e a mesma espessura do app (validação em ${ppv.validacao}); sem calibração de sítio para essas medidas, o IC 90% inclui a variância entre sítios.` +
+        (mp && mp.m ? ` ${mp.m} medidas nessa família: por acaso, espera-se ~${mp.esperadoAbs2.toFixed(1).replace('.', ',')} com |z| > 2; observadas ${mp.observadoAbs2}. Elas não entram nas bandeiras do exame.` : ''))
+    }
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
     note.hidden = false
     note.textContent = partes.join(' ')
@@ -2637,8 +2690,13 @@ function reprodutibilidadeMeta () {
   if (state.norms && state.norms.available) {
     const pv = state.norms.proveniencia || {}
     if (pv.segmentarm) add(state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'normas_segmentarm_ampliadas' : 'normas_segmentarm')
-    // com as normas próprias, o BrainChart fica só nas parcelas corticais
-    if (!pv.segmentarm || (state.norms.parcels && state.norms.parcels.length)) add('normas_brainchart')
+    // normas das parcelas (parcelas DKT, lobos, espessura) e o erro de medida delas
+    if (pv.parcelas) {
+      add(amostraDasNormas() === 'ampliada' ? 'normas_parcelas_ampliadas' : 'normas_parcelas')
+      if ([...state.norms.parcels, ...state.norms.lobes, ...(state.norms.espessura || [])].some(g => g.incerteza && g.incerteza.medida != null)) add('erro_medida_parcelas')
+    }
+    // com as normas próprias, o BrainChart fica só nas parcelas corticais sem norma do mesmo método
+    if (!pv.segmentarm || (!pv.parcelas && state.norms.parcels && state.norms.parcels.length)) add('normas_brainchart')
     if (pv.centilebrain) add('normas_centilebrain')
   }
   if (state.icv) add('vic_template')
