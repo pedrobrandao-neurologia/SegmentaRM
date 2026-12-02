@@ -34,6 +34,15 @@ test('CHANGELOG: nenhuma versão publicada some ao entrar uma nova', () => {
   const series = {}
   for (const [a, b, c] of vs) (series[`${a}.${b}`] = series[`${a}.${b}`] || []).push(c)
   for (const [k, p] of Object.entries(series)) assert.ok(p.every((x, i) => x === p[0] - i) && p[p.length - 1] === 0, `série ${k}: ${p.join(', ')}`)
+  // dentro de cada versão MAIOR, as séries MENORES também vão da última até a primeira sem saltos:
+  // o título de uma versão inteira não pode sumir (aconteceu com a 2.1.0 e a 2.2.0 em 02/12/2026)
+  const menores = {}
+  for (const [a, b] of vs) { menores[a] = menores[a] || []; if (!menores[a].includes(b)) menores[a].push(b) }
+  for (const [a, ms] of Object.entries(menores)) assert.ok(ms.every((x, i) => x === ms[0] - i), `versão ${a}: séries menores ${ms.join(', ')}`)
+  // toda seção de versão tem texto antes da seguinte, e nenhuma data volta no tempo
+  const datas = [...ler('CHANGELOG.md').matchAll(/^## \[\d+\.\d+\.\d+\] — (?:até )?(\d{4}-\d{2}-\d{2})/gm)].map(m => m[1])
+  assert.equal(datas.length, vs.length, 'toda versão tem data no título')
+  assert.ok(datas.every((d, i) => i === 0 || d <= datas[i - 1]), 'datas em ordem decrescente')
 })
 
 test('todo módulo importado pelo app está no pré-cache do service worker', () => {

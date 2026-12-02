@@ -4,6 +4,42 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.3.0] — 2026-12-02
+
+Assimetria dos lobos e das parcelas corticais com referência multissítio (resto do item C5 do
+roteiro). **Nenhum número exibido pela 2.2.0 muda.** O registro item a item está em
+`docs/validacao/versao_2_3.md`.
+
+### Novo — referência do índice de assimetria (IA) de lobos e parcelas
+- `models/normative/referencia_assimetria_parcelas.json` (só CC0: 641 controles, 14 sítios) e
+  `referencia_assimetria_parcelas_ampliada.json` (1.026 controles, 35 sítios, uso não
+  comercial): os controles das normas, medidos com o passo DKT. Modelo igual ao da referência dos
+  pares do SynthSeg (média linear na idade, sítio aleatório, DP entre sítios somado).
+- Validação com o sítio deixado de fora, amostra ampliada: DP do z de 1,01 a 1,06 nos lobos e de
+  1,00 a 1,08 nas parcelas; centis P5 e P95 calibrados pela regra em 4 dos 5 lobos e em 28 das 31
+  parcelas (`docs/validacao/assimetria_parcelas_ampliada.md`). Na amostra só CC0: 5 de 5 e 29 de
+  31. O lobo frontal fica fora na ampliada por 0,01 ponto percentual do limite do intervalo, do
+  lado de menos controles na cauda do que o nominal.
+- Nos 35 pares, um controle em sítio não visto tem mediana de 1 par com |z| > 2 (95% têm até 5),
+  e 14,6% têm ao menos um com |z| ≥ 3.
+
+### Novo — o que o app mostra (modo pesquisa, com o passo DKT)
+- z do IA dos lobos e das parcelas no gráfico de assimetria, na página "Volumes por região" do
+  PDF, no CSV, no JSON e na planilha larga. Os lobos ganham linha de assimetria nas exportações.
+- Esses pares aparecem **sem cor de destaque** e **não entram no alerta de assimetria**: são 35
+  pares a mais e não há limiar com base para eles.
+- Painéis por contexto 1.3.0: o de demência frontotemporal passa a trazer a assimetria do córtex
+  inteiro e a dos lobos frontal, temporal e parietal.
+- Registro de claims 1.7.0: `assimetria-cortical` é nova, experimental.
+
+### Ferramentas
+- `tools/referencia_assimetria_dkt.R`; `tools/parcelas_rotulos.mjs --assimetria`.
+
+### Não verificado
+- Parcelação contra rótulos manuais; a referência em pacientes e em exames clínicos.
+- A origem do efeito de sítio que resta no IA (equipamento, amostra ou lateralidade manual).
+
+
 ## [2.2.0] — 2026-12-02
 
 Parcelas e lobos nos painéis por contexto (itens C2 e C5 do roteiro, em parte). Nenhuma norma,
@@ -28,6 +64,8 @@ z, intervalo ou limiar muda.
 - Como cada estudo citado delimitou o córtex entorrinal; nenhum usou o método do app.
 - Qualquer desempenho dessas medidas em pacientes com o método do app.
 
+
+## [2.1.0] — 2026-12-02
 
 **Esta versão acrescenta números; não muda nenhum dos que a 2.0.0 exibia.** Com o passo de
 parcelação DKT aplicado, o volume das parcelas e dos lobos e a espessura cortical passam a ter z

@@ -13,7 +13,10 @@ const PARES = ['Thalamus', 'Caudate', 'Putamen', 'Pallidum', 'Hippocampus', 'Amy
 const CHAVES = new Set(['CortexVol', 'CerebralWhiteMatterVol', 'SubCortGrayVol', 'TCV', 'VentricleVol', 'CerebellumVol', 'BrainStemVol', 'vic', 'HOC_E', 'HOC_D',
   ...PARES.flatMap(p => [`Left-${p}`, `Right-${p}`, `IA_${p.replace(/-/g, '_')}`]),
   // volume das parcelas DKT e dos lobos: só as chaves que têm norma pelo mesmo método
-  ...Object.keys(JSON.parse(texto('models/normative/normas_parcelas_ampliadas.json')).fenotipos).filter(k => /^(ctx|lobo)-/.test(k))])
+  ...Object.keys(JSON.parse(texto('models/normative/normas_parcelas_ampliadas.json')).fenotipos).filter(k => /^(ctx|lobo)-/.test(k)),
+  // assimetria do córtex inteiro (referência do SynthSeg) e dos lobos (referência medida com o passo DKT)
+  'IA_Cerebral_Cortex',
+  ...Object.keys(JSON.parse(texto('models/normative/referencia_assimetria_parcelas_ampliada.json')).assimetria.estruturas).filter(k => /^lobo-/.test(k) && k !== 'lobo-insula').map(k => 'IA_' + k.replace('-', '_'))])
 const PROIBIDOS = /sugere|sugerem|compatível com|provável|provavelmente|suspeit|quase sempre|diagnóstico de|indica doença/i
 
 test('definições dos painéis: campos, chaves que o app calcula e documento existente', () => {
@@ -22,7 +25,7 @@ test('definições dos painéis: campos, chaves que o app calcula e documento ex
   assert.equal(new Set(reg.paineis.map(p => p.id)).size, reg.paineis.length, 'ids únicos')
   for (const p of reg.paineis) {
     assert.ok(p.nome && p.documento && fs.existsSync(new URL('../../' + p.documento, import.meta.url)), p.id)
-    assert.ok(p.medidas.length >= 3 && p.medidas.length <= 16, `${p.id}: ${p.medidas.length} medidas`)
+    assert.ok(p.medidas.length >= 3 && p.medidas.length <= 20, `${p.id}: ${p.medidas.length} medidas`)
     for (const m of p.medidas) {
       assert.ok(CHAVES.has(m.chave), `${p.id}: chave desconhecida ${m.chave}`)
       assert.ok(m.papel && Array.isArray(m.referencias), `${p.id}.${m.chave}`)
@@ -65,6 +68,8 @@ test('toda medida de painel tem claim que rege a exibição do z', () => {
   const comClaim = new Set(claims.medidas.flatMap(m => m.chaves))
   for (const p of reg.paineis) for (const m of p.medidas) assert.ok(comClaim.has(chaveDaClaim(m.chave)), `${p.id}: ${m.chave} sem claim (${chaveDaClaim(m.chave)})`)
   assert.equal(chaveDaClaim('HOC_E'), 'HOC'); assert.equal(chaveDaClaim('IA_Hippocampus'), 'IA'); assert.equal(chaveDaClaim('Left-Caudate'), 'Left-Caudate')
+  // assimetria: a do córtex inteiro segue a claim dos pares do SynthSeg; a dos lobos e das parcelas, a do passo DKT
+  assert.equal(chaveDaClaim('IA_Cerebral_Cortex'), 'IA'); assert.equal(chaveDaClaim('IA_lobo_frontal'), 'IA_DKT'); assert.equal(chaveDaClaim('IA_ctx_entorhinal'), 'IA_DKT')
 })
 
 test('painel montado: números do exame, medida ausente fica sem valor, nada além das definições', () => {
@@ -126,6 +131,27 @@ test('parcelas e lobos no painel: z só pelas normas das parcelas; sem o passo D
   assert.equal(chaveDaClaim('ctx-lh-entorhinal'), 'ctx-lh-entorhinal')
   const porChave = new Map(claims.medidas.flatMap(m => m.chaves.map(k => [k, m.id])))
   assert.equal(porChave.get('ctx-lh-entorhinal'), 'parcelas-corticais'); assert.equal(porChave.get('lobo-lh-frontal'), 'lobos-corticais')
+})
+
+test('assimetria do córtex e dos lobos no painel de demência frontotemporal', () => {
+  const dft = definicaoDoPainel(reg, 'dft_afasias')
+  for (const k of ['IA_Cerebral_Cortex', 'IA_lobo_frontal', 'IA_lobo_temporal', 'IA_lobo_parietal']) assert.ok(dft.medidas.some(m => m.chave === k), k)
+  assert.ok(!dft.naoDisponiveis.some(n => /Assimetria cortical/.test(n.nome)))
+  const assimetria = [
+    { base: 'Cerebral-Cortex', ptName: 'Córtex cerebral (total)', group: 'córtex', ai: 1.2, zIA: 0.4 },
+    { base: 'lobo-frontal', ptName: 'Lobo frontal', group: 'lobos', ai: -0.8, zIA: -0.5, familiaRef: 'dkt' },
+    { base: 'lobo-temporal', ptName: 'Lobo temporal', group: 'lobos', ai: 6.1 },
+    { base: 'entorhinal', ptName: 'Córtex entorrinal', group: 'cortex', ai: 9, zIA: 1.1, familiaRef: 'dkt' }
+  ]
+  const p = montarPainel(dft, { stats: { rows: [], composites: [], lobes: [], pairs: [] }, assimetria })
+  const l = (c) => p.linhas.find(x => x.chave === c)
+  assert.deepEqual([l('IA_Cerebral_Cortex').valor, l('IA_Cerebral_Cortex').z, l('IA_Cerebral_Cortex').unidade, l('IA_Cerebral_Cortex').claim, l('IA_Cerebral_Cortex').requer], [1.2, 0.4, '%', 'IA', null])
+  assert.deepEqual([l('IA_lobo_frontal').valor, l('IA_lobo_frontal').z, l('IA_lobo_frontal').claim, l('IA_lobo_frontal').rotulo], [-0.8, -0.5, 'IA_DKT', 'Assimetria E−D: Lobo frontal'])
+  assert.deepEqual([l('IA_lobo_temporal').valor, l('IA_lobo_temporal').z], [6.1, null], 'par medido, sem referência ativa: IA sem z')
+  assert.deepEqual([l('IA_lobo_parietal').valor, l('IA_lobo_parietal').requer, l('IA_lobo_parietal').rotulo], [null, 'dkt', 'Assimetria E−D: Lobo parietal'], 'sem o passo DKT, a linha diz o que falta')
+  // chave de parcela: procura o par cortical pelo nome da parcela
+  const pp = montarPainel({ id: 'x', nome: 'x', documento: 'd', medidas: [{ chave: 'IA_ctx_entorhinal', papel: '', referencias: [] }] }, { stats: { pairs: [] }, assimetria })
+  assert.deepEqual([pp.linhas[0].valor, pp.linhas[0].z, pp.linhas[0].rotulo], [9, 1.1, 'Assimetria E−D: Córtex entorrinal'])
 })
 
 // ---------- página do painel no PDF ----------

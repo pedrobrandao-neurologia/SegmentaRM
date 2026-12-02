@@ -28,6 +28,11 @@ Cada linha traz os metadados do manifesto e:
   `tools/normas_centis.R`, `tools/normas_variancia_z.mjs` e `tools/parcelas_multiplicidade.mjs`;
   os relatórios estão em `docs/validacao/normas_parcelas*.md`.
 
+- `loso_z_assimetria_ampliada.csv.gz` e `loso_z_assimetria_cc0.csv.gz` — z do índice de assimetria
+  de cada lobo e de cada parcela, por controle, calculado pela referência ajustada **sem** o sítio
+  dele (colunas `medida`, `id`, `sitio`, `z`). Saem de `tools/referencia_assimetria_dkt.R`; os
+  relatórios estão em `docs/validacao/assimetria_parcelas*.md`.
+
 Os campos `soft`, `iqm`, `qc`, `qualidade` e `hard` do lote não foram copiados: são os de
 `dados/normas_v2`, medidos nos mesmos exames.
 

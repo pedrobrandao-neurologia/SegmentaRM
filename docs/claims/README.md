@@ -1,6 +1,6 @@
 # Claims das medidas do SegmentaRM
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.6.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.7.0, 2026-12-02). Não edite à mão.
 
 Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.
 
@@ -27,9 +27,10 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | [Volume intracraniano estimado (eTIV)](vic.md) | experimental | cumprido | cumprido | cumprido | em parte | cumprido |
 | [Ocupação hipocampal (HOC), por lado](hoc.md) | experimental | cumprido | cumprido | cumprido | em parte | cumprido |
 | [Índice de assimetria (IA) dos pares esquerdo e direito](assimetria.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
+| [Índice de assimetria (IA) dos lobos e das parcelas corticais](assimetria-cortical.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Volume das parcelas corticais (atlas DKT)](parcelas-corticais.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Volume dos lobos corticais (soma das parcelas DKT)](lobos-corticais.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Espessura cortical por parcela e por hemisfério (método volumétrico)](espessura-cortical.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Variação de volume entre dois exames da mesma pessoa](variacao-longitudinal.md) | experimental | cumprido | em parte | não cumprido | em parte | cumprido |
 
-Medidas validadas: 0 de 23.
+Medidas validadas: 0 de 24.

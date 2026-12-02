@@ -27,7 +27,7 @@ import { montarSeg } from './lib/dicom-seg.js'
 import { montarSr } from './lib/dicom-sr.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
-import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc } from './lib/assimetria.js'
+import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc, definirAssimetriaDkt, referenciaAssimetriaDkt, claimDoPar } from './lib/assimetria.js'
 import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, hashDaCalibracao, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
 
@@ -2147,7 +2147,10 @@ function renderLadder () {
   const s = state.stats
   // pares com referência do mesmo método primeiro (por |zIA|); depois os demais, por |IA|
   const anot = state.assimetria && state.assimetria.length ? state.assimetria : s.pairs
-  const comRef = anot.filter(p => p.zIA != null).sort((a, b) => Math.abs(b.zIA) - Math.abs(a.zIA))
+  // com a referência dos lobos e das parcelas: os pares do SynthSeg, os lobos e só então as parcelas
+  const porZ = (a, b) => Math.abs(b.zIA) - Math.abs(a.zIA)
+  const comZ = anot.filter(p => p.zIA != null)
+  const comRef = [...comZ.filter(p => p.familiaRef !== 'dkt').sort(porZ), ...comZ.filter(p => p.familiaRef === 'dkt' && p.group === 'lobos').sort(porZ), ...comZ.filter(p => p.familiaRef === 'dkt' && p.group !== 'lobos').sort(porZ)]
   const semRef = anot.filter(p => p.zIA == null).sort((a, b) => Math.abs(b.ai) - Math.abs(a.ai))
   const pairs = [...comRef, ...semRef].slice(0, 30)
   const el = $('ladder')
@@ -2169,10 +2172,10 @@ function renderLadder () {
     svg += `<rect x="${mid - wl}" y="${y}" width="${Math.max(1, wl)}" height="12" fill="var(--accent)" rx="2"><title>${escapeXml(p.ptName)} E: ${Math.round(p.left)} mm³</title></rect>`
     svg += `<rect x="${mid}" y="${y}" width="${Math.max(1, wr)}" height="12" fill="#5E7286" rx="2"><title>${escapeXml(p.ptName)} D: ${Math.round(p.right)} mm³</title></rect>`
     // cor só com referência do mesmo método (|zIA| ≥ 2); sem referência, o IA é descritivo
-    const zIA = zVisivel('IA') ? p.zIA : null
+    const zIA = zVisivel(claimDoPar(p)) ? p.zIA : null
     const aiTxt = (p.ai > 0 ? '+' : '') + p.ai.toFixed(1) + '%' + (zIA != null ? ` z${fmtZs(zIA, 1)}` : '')
-    const tip = zIA != null ? `IA esperado ${p.iaMedia.toFixed(1)} ± ${p.iaDp.toFixed(1)}% (controles do mesmo método)` : 'sem referência do mesmo método: IA descritivo'
-    svg += `<text x="${W - 4}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${zIA != null && Math.abs(zIA) >= 2 ? 'var(--accent-strong)' : 'var(--dim)'}"><title>${escapeXml(tip)}</title>${aiTxt}</text>`
+    const tip = zIA != null ? `IA esperado ${p.iaMedia.toFixed(1)} ± ${p.iaDp.toFixed(1)}% (controles do mesmo método${p.familiaRef === 'dkt' ? ', com o passo DKT' : ''})` : 'sem referência do mesmo método: IA descritivo'
+    svg += `<text x="${W - 4}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${zIA != null && Math.abs(zIA) >= 2 && p.familiaRef !== 'dkt' ? 'var(--accent-strong)' : 'var(--dim)'}"><title>${escapeXml(tip)}</title>${aiTxt}</text>`
   }
   svg += '</svg>'
   el.innerHTML = svg
@@ -2378,7 +2381,9 @@ async function updateNorms () {
     await loadNorms()
     atualizarRecentragem()
     atualizarCalibracao() // a calibração depende do modo (com/sem recentragem)
-    if (state.normasPropriasAtivas && parcelacaoDasNormas(state.modelUsed)) await carregarNormasDasParcelas()
+    // normas das parcelas e referência de assimetria dos lobos e das parcelas: basta o exame ter a
+    // parcelação com que foram medidas (a assimetria não depende de as normas SegmentaRM estarem ativas)
+    if (parcelacaoDasNormas(state.modelUsed)) await carregarNormasDasParcelas()
     state.norms = compareToNorms(state.stats, { age, sex }, normOpts())
     renderNorms()
     if (state.norms.flags.length) {
@@ -2407,9 +2412,10 @@ function atualizarAlertas () {
   // z do índice de assimetria contra controles medidos com o MESMO método (quando há referência):
   // só quando a medida é a mesma (SynthSeg, volume suave) — uma MeshNet com volume rígido saía
   // comparada à referência do SynthSeg e podia disparar alertas de assimetria/HOC
+  definirAssimetriaDkt(mesmoMetodo ? assimetriaDktDaAmostra() : null, { metodo: (state.stats.volumeSoft && state.stats.volumeSuave) || VOLUME_SUAVE })
   state.assimetria = mesmoMetodo
     ? anotarAssimetria(state.stats.pairs, idade > 0 ? idade : null)
-    : anotarAssimetria(state.stats.pairs, null, null)
+    : anotarAssimetria(state.stats.pairs, null, null, null)
   state.alertasQC = state.regrasQC
     ? avaliarRegras(state.regrasQC, {
       idade: idade > 0 ? idade : null,
@@ -2419,7 +2425,8 @@ function atualizarAlertas () {
       qc: state.qc,
       icv: state.icv,
       hoc: state.hoc,
-      assimetria: state.assimetria || [],
+      // lobos e parcelas ficam fora dos alertas: são 35 pares a mais, sem limiar com base (DEC-22)
+      assimetria: (state.assimetria || []).filter(p => p.familiaRef !== 'dkt'),
       aquisicao: aquisicaoMeta(),
       segmentacao: { bloco: state.segBloco, dominio: state.segDominio },
       nitidez: nitidezAtual()
@@ -2496,12 +2503,18 @@ let normasParcelasP = null
 function carregarNormasDasParcelas () {
   if (!normasParcelasP) {
     const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
-    normasParcelasP = Promise.all([ler('normas_parcelas.json'), ler('normas_parcelas_ampliadas.json'), ler('erro_medida_parcelas.json')])
-      .then(([cc0, ampliada, erro]) => { state.normasParcelas = { cc0, ampliada, erro }; return state.normasParcelas })
+    normasParcelasP = Promise.all([ler('normas_parcelas.json'), ler('normas_parcelas_ampliadas.json'), ler('erro_medida_parcelas.json'), ler('referencia_assimetria_parcelas.json'), ler('referencia_assimetria_parcelas_ampliada.json')])
+      .then(([cc0, ampliada, erro, iaCc0, iaAmpliada]) => { state.normasParcelas = { cc0, ampliada, erro, ia: { cc0: iaCc0, ampliada: iaAmpliada } }; return state.normasParcelas })
   }
   return normasParcelasP
 }
 const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
+// referência de assimetria dos lobos e das parcelas da amostra em uso, quando o exame tem a
+// parcelação com que ela foi medida (o método de volume é conferido em definirAssimetriaDkt)
+function assimetriaDktDaAmostra () {
+  const np = state.normasParcelas
+  return np && np.ia && parcelacaoDasNormas(state.modelUsed) ? np.ia[amostraDasNormas()] || null : null
+}
 function normasDasParcelasAtivas () {
   const np = state.normasParcelas
   if (!np || !state.normasPropriasAtivas || !parcelacaoDasNormas(state.modelUsed)) return {}
@@ -2706,7 +2719,8 @@ function reprodutibilidadeMeta () {
     if (state.recentragemAtiva) add('recentragem')
     if (state.norms.globals.some(g => g.ic90) || (state.norms.subcorticais || []).some(g => g.ic90)) add('erro_medida')
   }
-  if ((state.assimetria || []).some(p => p.zIA != null)) add(referenciaAssimetria() && referenciaAssimetria().amostra === 'ampliada' ? 'referencia_mesmo_metodo_ampliada' : 'referencia_mesmo_metodo')
+  if ((state.assimetria || []).some(p => p.zIA != null && p.familiaRef !== 'dkt')) add(referenciaAssimetria() && referenciaAssimetria().amostra === 'ampliada' ? 'referencia_mesmo_metodo_ampliada' : 'referencia_mesmo_metodo')
+  if ((state.assimetria || []).some(p => p.zIA != null && p.familiaRef === 'dkt')) add(referenciaAssimetriaDkt() && referenciaAssimetriaDkt().amostra === 'ampliada' ? 'referencia_assimetria_parcelas_ampliada' : 'referencia_assimetria_parcelas')
   if (state.regrasQC) add('regras_qc')
   if (state.claims) add('claims')
   if (state.paineis && state.painelId) add('paineis')
@@ -2757,7 +2771,13 @@ function execucaoMeta () {
 // referência de assimetria usada (fonte, n, faixa etária) — sem os coeficientes
 function referenciaAssimetriaMeta () {
   const r = referenciaAssimetria()
-  return r ? { fonte: r.fonte, fonteCurta: r.fonteCurta || null, metodo: r.metodo, n: r.n, idadeFaixa: r.idadeFaixa, versao: r.versao } : null
+  if (!r) return null
+  // referência dos lobos e das parcelas, quando algum par deste exame a usou
+  const d = (state.assimetria || []).some(p => p.familiaRef === 'dkt') ? referenciaAssimetriaDkt() : null
+  return {
+    fonte: r.fonte, fonteCurta: r.fonteCurta || null, metodo: r.metodo, n: r.n, idadeFaixa: r.idadeFaixa, versao: r.versao,
+    ...(d ? { lobosEParcelas: { fonte: d.fonte, fonteCurta: d.fonteCurta || null, metodo: d.metodo, n: d.n, idadeFaixa: d.idadeFaixa, versao: d.versao, validacao: d.validacao || null, centis: d.centisSitioNaoVisto || null } } : {})
+  }
 }
 
 function metaNow () {

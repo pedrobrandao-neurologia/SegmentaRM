@@ -9,6 +9,17 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.3.0
+
+- **Assimetria dos lobos e das parcelas com z.** Depois do passo de parcelação DKT, o gráfico de
+  assimetria e a página "Volumes por região" do PDF mostram o z da assimetria de 4 lobos e de 31
+  parcelas, por uma referência medida nos mesmos controles. No modo pesquisa.
+- **Sem cor e sem alerta.** São 35 pares ao mesmo tempo: entre controles saudáveis, 14,6% tiveram
+  ao menos um par com |z| ≥ 3. Um par isolado além do limite é o esperado.
+- Nenhum número das versões anteriores mudou.
+
+Os números estão em `docs/validacao/versao_2_3.md`.
+
 ## O que mudou na versão 2.1.0
 
 Nenhum número da 2.0.0 mudou. A novidade só aparece no **modo pesquisa**, depois do passo de

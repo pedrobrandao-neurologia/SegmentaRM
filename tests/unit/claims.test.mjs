@@ -116,7 +116,20 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
     }
   }
   // sem norma do mesmo método, o critério nunca é cumprido
-  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
+  // assimetria dos lobos e das parcelas: a mesma regra, medida por tools/referencia_assimetria_dkt.R
+  const ac = reg.medidas.find(x => x.id === 'assimetria-cortical')
+  if (ac) {
+    const [hd, ...ld] = ler('docs/validacao/assimetria_parcelas_ampliada.csv').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+    const cal = ld.map(l => l[hd.indexOf('calibrada')] === 'TRUE')
+    assert.equal(ld.length, 36, '5 lobos e 31 parcelas')
+    assert.equal(ac.criterios.normaMesmoMetodo, cal.every(Boolean) ? true : 'parcial', 'assimetria-cortical')
+    // o que o app embarca diz o mesmo que o CSV da validação, medida a medida
+    const emb = JSON.parse(ler('models/normative/referencia_assimetria_parcelas_ampliada.json'))
+    for (const l of ld) assert.equal(emb.assimetria.estruturas[l[hd.indexOf('medida')]].calibrada, l[hd.indexOf('calibrada')] === 'TRUE', l[0])
+    assert.equal(emb.centisSitioNaoVisto.familias.lobos.calibradas + emb.centisSitioNaoVisto.familias.parcelas.calibradas, cal.filter(Boolean).length)
+    assert.match(ac.notaNorma, new RegExp(`${emb.centisSitioNaoVisto.familias.lobos.calibradas} dos 5 lobos e ${emb.centisSitioNaoVisto.familias.parcelas.calibradas} das 31 parcelas`))
+  }
+  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas', 'referencia_assimetria_parcelas'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })
 
 test('critério de desempenho técnico segue o erro medido (arquivo do app e teste-reteste)', async () => {
@@ -134,6 +147,13 @@ test('critério de desempenho técnico segue o erro medido (arquivo do app e tes
   if (medido && fs.existsSync(new URL('../../' + arq, import.meta.url))) for (const l of ler(arq).trim().split('\n').slice(1)) { const c = l.replace(/"/g, '').split(','); if (c[0] === 'mesmo_scanner_outro_dia' && /^(HOC_|IA_)/.test(c[1])) derivadas.add(c[1]) }
   assert.equal(reg.medidas.find(x => x.id === 'hoc').criterios.desempenhoTecnico, derivadas.has('HOC_E') && derivadas.has('HOC_D'), 'hoc')
   assert.equal(reg.medidas.find(x => x.id === 'assimetria').criterios.desempenhoTecnico, [...derivadas].filter(k => k.startsWith('IA_')).length >= 14, 'assimetria')
+  // assimetria dos lobos e das parcelas: repetibilidade de todos os pares da referência no teste-reteste das parcelas
+  const acD = reg.medidas.find(x => x.id === 'assimetria-cortical')
+  if (acD) {
+    const medidos = new Set(ler('dados/parcelas_reteste/analise/combinado.csv').trim().split('\n').slice(1).map(l => l.replace(/"/g, '').split(',')).filter(c => c[0] === 'mesmo_scanner_outro_dia').map(c => c[1]))
+    const pares = Object.keys(JSON.parse(ler('models/normative/referencia_assimetria_parcelas_ampliada.json')).assimetria.estruturas)
+    assert.equal(acD.criterios.desempenhoTecnico, pares.every(k => medidos.has('IA_' + k.replace('-', '_'))), 'assimetria-cortical')
+  }
   // variação entre exames: em parte (usa o erro medido; a própria variação não tem repetibilidade medida); sem medida no lote: não cumprido
   assert.equal(reg.medidas.find(x => x.id === 'variacao-longitudinal').criterios.desempenhoTecnico, medido ? 'parcial' : false)
   // parcelas, lobos e espessura: com a norma das parcelas, vale o erro medido no teste-reteste do

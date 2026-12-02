@@ -68,6 +68,15 @@ test('com DKT, o par de assimetria do córtex é o córtex TOTAL do hemisfério,
   const par = st.pairs.find(p => p.base === 'Cerebral-Cortex')
   assert.ok(par && Math.abs(par.ai) < 1, `IA ${par && par.ai} (o resíduo daria ≈ 120%)`)
   assert.equal(par.left + par.right, seg.length)
+  // lobos: um par por lobo, com a soma das parcelas de cada hemisfério; a ínsula não tem par de
+  // lobo porque o lobo é a própria parcela, que já tem o seu par
+  const occ = st.pairs.find(p => p.base === 'lobo-occipital')
+  const ling = st.pairs.find(p => p.base === 'lingual')
+  assert.ok(occ && occ.group === 'lobos' && occ.ptName === 'Lobo occipital', JSON.stringify(occ))
+  assert.deepEqual([occ.left, occ.right, occ.ai], [ling.left, ling.right, ling.ai], 'o lobo occipital deste exame é a parcela lingual')
+  assert.equal(st.pairs.find(p => p.base === 'lobo-insula'), undefined)
+  assert.ok(st.pairs.find(p => p.base === 'insula' && p.group === 'cortex'))
+  assert.equal(st.pairs.filter(p => p.group === 'lobos').length, 1)
 })
 
 test('calibração do sítio separada por método (rede + convenção de volume)', () => {

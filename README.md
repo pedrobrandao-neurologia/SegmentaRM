@@ -664,6 +664,11 @@ frontotemporal, os lobos frontal e temporal e a ínsula, por hemisfério. Sem o 
 diz "passo DKT". São medidas experimentais (z só no modo pesquisa), e a espessura não entra em
 painel, porque depende muito do equipamento.
 
+Desde a 2.3.0, com o passo DKT, a assimetria dos lobos e das parcelas corticais tem z por uma
+referência própria, medida nos mesmos controles (`docs/validacao/versao_2_3.md`). Esses pares
+aparecem sem cor e não entram no alerta de assimetria. O painel de demência frontotemporal traz a
+assimetria do córtex inteiro e a dos lobos frontal, temporal e parietal.
+
 ### Comparação com exame anterior (experimental)
 
 No painel **Comparação com exame anterior**, abra o JSON que o SegmentaRM exportou no exame
