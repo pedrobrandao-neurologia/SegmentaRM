@@ -191,3 +191,41 @@ test('rótulos das medidas para os relatórios em R: português, ordem de leitur
   assert.match(rot['ctx-rh-entorhinal'], /entorrinal D$/i); assert.match(rot['esp-rh-cuneus'], /^Espessura: .+ D$/)
   assert.equal(rot['outra-coisa'], 'outra-coisa')
 })
+
+// Normas embarcadas das parcelas (quando existem): o z do app contra o z exato do R nos mesmos
+// pontos, nas duas amostras. As fixtures são o arquivo que o ajuste grava, reduzido por
+// tools/fixture_reduzir.mjs (12 pontos por medida).
+const REAL_P = path.join(RAIZ, 'models/normative/normas_parcelas.json')
+test('normas das parcelas embarcadas contra o z exato do R, nas 136 medidas', { skip: !fs.existsSync(REAL_P) }, async () => {
+  const { VOLUME_SUAVE } = await import('../../lib/versao.js')
+  for (const [arq, fixture] of [['normas_parcelas.json', 'normas_parcelas_exato_R.json'], ['normas_parcelas_ampliadas.json', 'normas_parcelas_ampliadas_exato_R.json']]) {
+    const np = ler('models/normative/' + arq)
+    const fx = ler('tests/fixtures/' + fixture)
+    let pior = 0; const vistas = new Set()
+    for (const e of fx) { pior = Math.max(pior, Math.abs(N.avaliarProprio(np, e.fen, e.sexo, e.idade, e.v).z - e.z)); vistas.add(e.fen) }
+    assert.ok(pior < 1e-6, `${arq}: |Δz| máx ${pior}`)
+    const chaves = Object.keys(np.fenotipos)
+    assert.equal(chaves.length, 136, `${arq}: 62 parcelas, 10 lobos, 62 espessuras e 2 hemisférios`)
+    assert.equal(chaves.filter(k => /^ctx-[lr]h-/.test(k)).length, 62); assert.equal(chaves.filter(k => /^lobo-[lr]h-/.test(k)).length, 10)
+    assert.equal(chaves.filter(k => /^esp-[lr]h-/.test(k)).length, 62); assert.ok(np.fenotipos['esp-lh'] && np.fenotipos['esp-rh'])
+    assert.equal(vistas.size, 136, `${fixture}: toda medida tem ponto de conferência`)
+    assert.equal(np.volumeSuave, VOLUME_SUAVE, `${arq}: método do volume`)
+    assert.ok(np.licenca && np.versao && np.bases, `${arq}: licença, versão e bases declaradas`)
+  }
+  assert.match(ler('models/normative/normas_parcelas.json').licenca, /^CC0/)
+  assert.match(ler('models/normative/normas_parcelas_ampliadas.json').licenca, /não comercial/)
+  // o erro de medida cobre todas as medidas da norma
+  const erro = ler('models/normative/erro_medida_parcelas.json')
+  for (const k of Object.keys(ler('models/normative/normas_parcelas.json').fenotipos)) assert.ok(erro.estruturas[k] && erro.estruturas[k].intraPct > 0, `${k} sem erro de medida`)
+})
+
+test('redução da fixture do R: 12 pontos por medida, caudas incluídas, valores intactos', async () => {
+  const { reduzirFixture } = await import('../../tools/fixture_reduzir.mjs')
+  const pontos = []
+  for (const fenotipo of ['a', 'b']) for (const sexo of ['F', 'M']) for (const idade of [25, 47.5, 71, 88.25]) for (let i = 0; i < 5; i++) pontos.push({ fen: fenotipo, sexo, idade, v: 100 + 10 * i + idade, z: i - 2 })
+  const r = reduzirFixture(pontos)
+  assert.equal(r.length, 2 * 12)
+  for (const p of r) assert.ok(pontos.includes(p), 'ponto não recalculado')
+  const a = r.filter(p => p.fen === 'a' && p.sexo === 'F')
+  assert.deepEqual(a.filter(p => p.idade === 25).map(p => p.z), [-2, 2]); assert.deepEqual(a.filter(p => p.idade === 47.5).map(p => p.z), [0])
+})
