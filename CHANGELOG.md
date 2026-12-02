@@ -4,6 +4,21 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.3.1] — 2026-12-02
+
+### Mudou — a contagem medida dos pares de assimetria aparece no app
+- Sob o gráfico de assimetria e na nota da página "Volumes por região" do PDF, o app diz quantos
+  pares de lobos e parcelas têm z no exame, quantos passam de 2 e o que se mediu nos controles
+  da referência em sítio não visto: na amostra ampliada, mediana de 1 par com |z| > 2, 95% com
+  até 5, e 15% com ao menos um par com |z| ≥ 3. Fora do conjunto completo de 35 pares, fica a
+  conta teórica.
+- `referencia_assimetria_parcelas*.json` ganham o campo `multiplicidadeControles` (hash novo).
+  Os coeficientes e a calibração são os da 2.3.0, conferidos iguais; nenhum z muda.
+
+### Documentação
+- `docs/licencas.md`: cinco linhas descreviam arquivos anteriores à 2.0.0 (normas, erro de
+  medida, referência de assimetria e recentragem). Agora trazem as versões embarcadas.
+
 ## [2.3.0] — 2026-12-02
 
 Assimetria dos lobos e das parcelas corticais com referência multissítio (resto do item C5 do

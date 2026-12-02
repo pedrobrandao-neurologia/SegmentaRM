@@ -189,21 +189,21 @@
   },
   "referencia_assimetria_parcelas": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
-   "sha256": "6b37db91ad6427d2074173071fd0eb48b86d778cedcc6f5a7e19f670f3510c82",
+   "sha256": "46618ac0059e8794559429dd9cfd5066763de2aa78db687dd25b177464086111",
    "arquivos": [
     {
      "arquivo": "models/normative/referencia_assimetria_parcelas.json",
-     "sha256": "a53d3e36579c7f965790919f9c599921c59a621ccd52ec9cbe3c0fc04c5cbdd6"
+     "sha256": "37e593b812b706de19c9b58d6b4b0cbfacb8fef0e65a96bac1b51d83ecfdf4b3"
     }
    ]
   },
   "referencia_assimetria_parcelas_ampliada": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
-   "sha256": "d10c91351e96c050a542cf8da7a110ad329b69f2a128465707d32e31617fafb6",
+   "sha256": "735f11e1841f932e2fa9f26574fff3b10ff5542c95d8ad8bfa977d89d93859e1",
    "arquivos": [
     {
      "arquivo": "models/normative/referencia_assimetria_parcelas_ampliada.json",
-     "sha256": "760291ec2d63438788499473b72f884fbd26e264edc36289bb2666624135bb2e"
+     "sha256": "b961ee0ba918799cf0728fe6accc37e8124ffc33cb74de7926b1f387a8671c25"
     }
    ]
   },

@@ -50,6 +50,14 @@ test('assimetria dos lobos e das parcelas: z só pela referência medida com o p
   assert.equal(com[1].familiaRef, 'dkt'); assert.equal(com[1].nomeE, 'ctx-lh-entorhinal'); assert.ok(isFinite(com[1].zIA))
   assert.equal(com[3].familiaRef, undefined); assert.equal(com[3].zIA, sem[3].zIA, 'os pares do SynthSeg não mudam')
   assert.equal(A.claimDoPar(com[0]), 'IA_DKT'); assert.equal(A.claimDoPar(com[3]), 'IA'); assert.equal(A.claimDoPar(pares[1]), 'IA_DKT')
+  // multiplicidade: contagem medida nos controles só com o mesmo número de pares da referência
+  const mc = dkt.multiplicidadeControles
+  assert.equal(mc.pares, 35, '4 lobos e 31 parcelas: o lobo da ínsula não conta duas vezes'); assert.ok(mc.n > 900 && mc.abs2.mediana <= mc.abs2.p95 && mc.abs2.p95 <= mc.abs2.maximo && mc.abs3.comUmOuMais > 0 && mc.abs3.comUmOuMais < 1)
+  assert.equal(cc0.multiplicidadeControles.pares, 35)
+  const trinta5 = Array.from({ length: 35 }, (_, i) => ({ base: 'p' + i, familiaRef: 'dkt', zIA: i < 3 ? 2.5 : 0.1 }))
+  assert.match(A.fraseMultiplicidadeIa([...trinta5, { base: 'Hippocampus', zIA: 4 }], mc), /^Lobos e parcelas: 35 pares com z; 3 com \|z\| > 2 neste exame\. Nos [\d.]+ controles da referência, cada um avaliado sem o sítio dele no ajuste, a mediana foi de \d+ e 95% tiveram até \d+; \d+% tiveram ao menos um par com \|z\| >= 3\. Esses pares não geram alerta\.$/)
+  assert.equal(A.fraseMultiplicidadeIa(com, mc), 'Lobos e parcelas: 2 pares com z; 0 com |z| > 2 neste exame. Por acaso, espera-se ~0,1. Esses pares não geram alerta.', 'conjunto incompleto: conta teórica')
+  assert.equal(A.fraseMultiplicidadeIa(sem, mc), ''); assert.equal(A.fraseMultiplicidadeIa(null, mc), '')
   // arquivo de outro método de volume não é usado
   assert.equal(A.definirAssimetriaDkt({ ...dkt, volumeSuave: 'top3' }), null); assert.equal(A.referenciaAssimetriaDkt(), null)
   assert.equal(A.definirAssimetriaDkt(dkt), dkt); assert.equal(A.definirAssimetriaDkt(null), null)

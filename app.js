@@ -27,7 +27,7 @@ import { montarSeg } from './lib/dicom-seg.js'
 import { montarSr } from './lib/dicom-sr.js'
 import { protocoloDe } from './lib/protocolo.js'
 import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
-import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc, definirAssimetriaDkt, referenciaAssimetriaDkt, claimDoPar } from './lib/assimetria.js'
+import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc, definirAssimetriaDkt, referenciaAssimetriaDkt, claimDoPar, fraseMultiplicidadeIa } from './lib/assimetria.js'
 import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, hashDaCalibracao, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
 
@@ -2154,6 +2154,9 @@ function renderLadder () {
   const semRef = anot.filter(p => p.zIA == null).sort((a, b) => Math.abs(b.ai) - Math.abs(a.ai))
   const pairs = [...comRef, ...semRef].slice(0, 30)
   const el = $('ladder')
+  // lobos e parcelas: quantos pares passam de 2 neste exame e nos controles da referência
+  const nota = $('ladder-nota')
+  if (nota) { const t = zVisivel('IA_DKT') ? fraseMultiplicidadeIa(anot) : ''; nota.textContent = t; nota.hidden = !t }
   if (!pairs.length) { el.innerHTML = '<p class="note">O modelo escolhido não separa hemisférios — sem pares para comparar.</p>'; return }
   const W = 860, rowH = 21, left = 245, right = 112
   const H = pairs.length * rowH + 30
@@ -2776,7 +2779,7 @@ function referenciaAssimetriaMeta () {
   const d = (state.assimetria || []).some(p => p.familiaRef === 'dkt') ? referenciaAssimetriaDkt() : null
   return {
     fonte: r.fonte, fonteCurta: r.fonteCurta || null, metodo: r.metodo, n: r.n, idadeFaixa: r.idadeFaixa, versao: r.versao,
-    ...(d ? { lobosEParcelas: { fonte: d.fonte, fonteCurta: d.fonteCurta || null, metodo: d.metodo, n: d.n, idadeFaixa: d.idadeFaixa, versao: d.versao, validacao: d.validacao || null, centis: d.centisSitioNaoVisto || null } } : {})
+    ...(d ? { lobosEParcelas: { fonte: d.fonte, fonteCurta: d.fonteCurta || null, metodo: d.metodo, n: d.n, idadeFaixa: d.idadeFaixa, versao: d.versao, validacao: d.validacao || null, centis: d.centisSitioNaoVisto || null, multiplicidade: d.multiplicidadeControles || null } } : {})
   }
 }
 

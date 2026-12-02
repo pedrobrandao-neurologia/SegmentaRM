@@ -66,6 +66,19 @@ lb <- val[, "baixo_sup"] - val[, "baixo_inf"]; la <- val[, "alto_sup"] - val[, "
 calibrada <- val[, "baixo_inf"] <= 5 & val[, "baixo_sup"] >= 5 & val[, "alto_inf"] <= 5 & val[, "alto_sup"] >= 5 & lb <= 2 * median(lb) & la <= 2 * median(la)
 LOBOS <- grepl("^IA_lobo_", MED)
 
+# ---------- multiplicidade medida: pares além do limite por controle, em sítio não visto ----------
+# Só os pares que o app mostra: o lobo da ínsula é a própria parcela e não conta duas vezes.
+# Mediana, p90 e p95 são contagens: a menor contagem que cobre essa fração dos controles
+# (a mesma regra de tools/parcelas_multiplicidade.mjs).
+MOSTRADOS <- setdiff(MED, "IA_lobo_insula")
+lm <- loso[loso$medida %in% MOSTRADOS, ]
+porId <- split(lm$z, lm$id)
+completos <- porId[sapply(porId, length) == length(MOSTRADOS)]
+c2 <- sapply(completos, function(z) sum(abs(z) > 2)); c3 <- sapply(completos, function(z) sum(abs(z) >= 3))
+q1 <- function(v, p) sort(v)[max(1, ceiling(p * length(v)))]
+MULT <- sprintf('{"pares": %d, "n": %d, "incompletos": %d, "abs2": {"media": %s, "mediana": %d, "p90": %d, "p95": %d, "maximo": %d}, "abs3": {"comUmOuMais": %s, "mediana": %d, "p95": %d, "maximo": %d}}',
+  length(MOSTRADOS), length(completos), length(porId) - length(completos), round(mean(c2), 2), q1(c2, 0.5), q1(c2, 0.9), q1(c2, 0.95), max(c2), round(mean(c3 > 0), 4), q1(c3, 0.5), q1(c3, 0.95), max(c3))
+
 # ---------- JSON ----------
 r5 <- function(x) signif(x, 5)
 est <- paste(sapply(MED, function(col) { q <- par[[col]]
@@ -83,6 +96,7 @@ json <- c("{", ' "versao": "1.0",', ' "volumeSuave": "exato",', sprintf(' "gerad
   sprintf(' "validacao": "%s",', validacao),
   sprintf(' "centisSitioNaoVisto": {"regra": "P5 e P95 calibrados: os intervalos de 95%% (bootstrap de sítios) das frações abaixo de P5 e acima de P95 contêm 5%% e nenhum é mais largo que o dobro da mediana das larguras", "controles": %d, "sitios": %d, "familias": {"lobos": {"medidas": %d, "calibradas": %d}, "parcelas": {"medidas": %d, "calibradas": %d}}},',
     nLoso, length(grandes), sum(LOBOS), sum(calibrada[LOBOS]), sum(!LOBOS), sum(calibrada[!LOBOS])),
+  sprintf(' "multiplicidadeControles": %s,', MULT),
   ' "assimetria": {', '  "estruturas": {', est, "  }", " }", "}")
 writeLines(json, args[2])
 if (length(args) >= 5) write.csv(data.frame(medida = chave(loso$medida), id = loso$id, sitio = loso$sitio, z = signif(loso$z, 6)), args[5], row.names = FALSE)
@@ -103,7 +117,11 @@ w(""); w(sprintf("Pela regra, %d dos %d lobos estão calibrados.", sum(calibrada
 w("## 2. Sítio não visto: parcelas"); w(""); cab(); for (m in MED[!LOBOS]) linha(m)
 w(""); w(sprintf("Pela regra, %d das %d parcelas estão calibradas. Largura mediana do intervalo entre as %d medidas: %s pontos percentuais em P5 e %s em P95.", sum(calibrada[!LOBOS]), sum(!LOBOS), length(MED), fmt(median(lb), 1), fmt(median(la), 1))); w("")
 w("\"Viés típico de um sítio (RMS)\" é a raiz da média dos quadrados da média do z de cada sítio deixado de fora. Numa referência bem calibrada, a média do z é 0, o DP é 1 e 5% dos exames ficam além de 1,96 em módulo."); w("")
-w("## 3. Parâmetros"); w("")
+w("## 3. Quantos pares além do limite um controle tem"); w("")
+w(sprintf("Por controle avaliado em sítio não visto, nos %d pares que o app mostra (o lobo da ínsula é a própria parcela e conta uma vez). Com pares independentes e centis calibrados, a conta teórica seria de %s pares com |z| > 2. Mediana e percentis são contagens: a menor contagem que cobre essa fração dos controles.", length(MOSTRADOS), fmt(length(MOSTRADOS) * 0.0455, 1))); w("")
+w("| Controles | Com \\|z\\| > 2: média | Mediana | P90 | P95 | Máximo | Com ao menos um \\|z\\| >= 3, % | \\|z\\| >= 3: P95 | Máximo |"); w("|---|---|---|---|---|---|---|---|---|")
+w(sprintf("| %d | %s | %d | %d | %d | %d | %s | %d | %d |", length(completos), fmt(mean(c2), 1), q1(c2, 0.5), q1(c2, 0.9), q1(c2, 0.95), max(c2), fmt(100 * mean(c3 > 0), 1), q1(c3, 0.95), max(c3))); w("")
+w("## 4. Parâmetros"); w("")
 w("| Medida | n | Sítios | Excluídos | Média aos 60 anos, % | Inclinação por década, % | DP residual aos 60, % | DP entre sítios, % |"); w("|---|---|---|---|---|---|---|---|")
 for (m in MED) { q <- par[[m]]; w(sprintf("| %s | %d | %d | %d | %s | %s | %s | %s |", nm(m), q$n, q$nSitios, q$excluidos, fmt(q$media[1]), fmt(10 * q$media[2]), fmt(max(q$dpMin, q$dp0)), fmt(q$dpSitio))) }
 w(""); w("\"Excluídos\" = exames fora do ajuste por |valor − mediana| > 5 DP robustos."); w("")

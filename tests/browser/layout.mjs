@@ -77,10 +77,12 @@ export async function testeLayout () {
       const a = window.__segrm.assimetria || []
       const d = a.filter(x => x.familiaRef === 'dkt' && x.zIA != null)
       const alerta = (window.__segrm.alertasQC || []).find(al => al.id === 'assimetria_extrema')
-      return { lobos: d.filter(x => x.group === 'lobos').length, parcelas: d.filter(x => x.group === 'cortex').length, synth: a.filter(x => x.zIA != null && x.familiaRef !== 'dkt').length, insula: a.some(x => x.base === 'lobo-insula'), alerta: alerta ? JSON.stringify(alerta) : '' }
+      const notaEl = document.getElementById('ladder-nota')
+      return { nota: notaEl && !notaEl.hidden ? notaEl.textContent : '', lobos: d.filter(x => x.group === 'lobos').length, parcelas: d.filter(x => x.group === 'cortex').length, synth: a.filter(x => x.zIA != null && x.familiaRef !== 'dkt').length, insula: a.some(x => x.base === 'lobo-insula'), alerta: alerta ? JSON.stringify(alerta) : '' }
     })
     R.ok(ia.lobos > 0 && ia.parcelas > 0 && ia.synth > 0 && !ia.insula, `assimetria: z dos lobos e das parcelas pela referência do passo DKT (${ia.lobos} lobos, ${ia.parcelas} parcelas), ao lado dos pares do SynthSeg (${ia.synth})`)
     R.ok(!/Lobo (frontal|temporal|parietal|occipital)|lobo-/.test(ia.alerta), 'assimetria: os pares dos lobos não entram no alerta de assimetria')
+    R.ok(new RegExp(`^Lobos e parcelas: ${ia.lobos + ia.parcelas} pares com z; \\d+ com \\|z\\| > 2 neste exame\\.`).test(ia.nota) && /não geram alerta/.test(ia.nota), 'assimetria: nota sob o gráfico com a contagem dos pares de lobos e parcelas' + (ia.nota ? '' : ' (nota vazia)'))
     R.ok(nm.borda === true && /NÃO calibrado/.test(nm.selo), 'selo de proveniência com borda etária e sítio não calibrado' + (nm.borda === true && /NÃO calibrado/.test(nm.selo) ? '' : ` (borda ${nm.borda}; selo "${nm.selo.slice(0, 200)}")`))
     R.ok(nm.alertas, 'painel de alertas de QC visível')
     R.ok(nm.ic90, 'z com intervalo de 90% na tabela normativa' + (nm.ic90 ? '' : ` (${nm.ic90diag})`))
