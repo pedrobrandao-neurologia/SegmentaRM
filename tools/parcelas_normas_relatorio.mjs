@@ -78,6 +78,21 @@ const dois = (prefixo, lista, nome) => lista.flatMap(p => [[`${nome(p)} E`, `${p
 secao('## 2. Volume por lobo', dois('lobo', lobos, nomeLobo))
 secao('## 3. Volume por parcela', dois('ctx', parcelas, (p) => semLado(ptNameOf('ctx-lh-' + p))))
 secao('## 4. Espessura', [['Hemisfério E (média)', 'esp-lh'], ['Hemisfério D (média)', 'esp-rh'], ...dois('esp', parcelas, (p) => semLado(ptNameOf('ctx-lh-' + p)))])
+// multiplicidade medida nos controles (tools/parcelas_multiplicidade.mjs grava no arquivo de normas)
+const MC = N.multiplicidadeControles && N.multiplicidadeControles.conjuntos
+if (MC) {
+  w(); w('## 5. Quantas medidas além do limite um controle tem'); w()
+  w('Por controle avaliado em sítio não visto, o número de medidas com |z| > 2 e com |z| >= 3. Com medidas independentes e centis calibrados, a conta teórica seria de 4,55% das medidas com |z| > 2; parcelas, lobos e espessuras não são independentes entre si, e por isso o app mostra a contagem medida aqui. Mediana e percentis são contagens: a menor contagem que cobre essa fração dos controles.')
+  w()
+  w('| Conjunto | Medidas | Controles | Teórico com \\|z\\| > 2 | Com \\|z\\| > 2: média | Mediana | P90 | P95 | Máximo | Com ao menos uma \\|z\\| >= 3, % | \\|z\\| >= 3: P95 | Máximo |')
+  w('|---|---|---|---|---|---|---|---|---|---|---|---|')
+  for (const [nome, rot] of [['todas', 'Volumes e espessura'], ['volumes', 'Só volumes (parcelas e lobos)']]) {
+    const c = MC[nome]; if (!c || !c.n) continue
+    w(`| ${rot} | ${c.medidas} | ${c.n} | ${n(c.medidas * 0.0455, 1)} | ${n(c.abs2.media, 1)} | ${c.abs2.mediana} | ${c.abs2.p90} | ${c.abs2.p95} | ${c.abs2.maximo} | ${n(100 * c.abs3.comUmaOuMais, 1)} | ${c.abs3.p95} | ${c.abs3.maximo} |`)
+  }
+  const inc = Object.values(MC).reduce((a, c) => Math.max(a, c.incompletos || 0), 0)
+  if (inc) { w(); w(`Controles sem z em todas as medidas do conjunto ficaram fora da contagem (até ${inc}).`) }
+}
 w(); w('## Limites'); w()
 w('- Controles de pesquisa, saudáveis, de 18 a 89 anos; a maior parte em 3 T. A norma não foi avaliada em exames clínicos.')
 w('- A parcelação não foi comparada com rótulos manuais nem com o FastSurfer oficial: a norma descreve o que este método mede em controles, não a acurácia do método.')

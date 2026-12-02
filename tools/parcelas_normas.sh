@@ -11,7 +11,8 @@
 #               Em máquina com limite de tempo por comando: PARCELAS_LIMITE=<segundos> faz o bloco
 #               parar de começar medidas novas depois desse tempo e terminar sozinho; a última
 #               linha diz ESTADO: CONTINUAR (rode de novo) ou ESTADO: COMPLETO)
-#   variancia   componentes de variância do z em sítio não visto → arquivo de normas
+#   variancia   componentes de variância do z em sítio não visto e multiplicidade medida nos
+#               controles → arquivo de normas
 #   relatorios  validação com sítio deixado de fora e calibração dos centis → trabalho/docs
 #
 # Nada é escrito no repositório: copiar para models/normative/ e docs/validacao/ é decisão de
@@ -59,6 +60,9 @@ fi
 if quer variancia; then
   node tools/normas_variancia_z.mjs "$W/amp/val/loso_z.csv" "$W/amp/normas.json" | head -1
   node tools/normas_variancia_z.mjs "$W/cc0/val/loso_z.csv" "$W/cc0/normas.json" | head -1
+  # multiplicidade medida nos controles (o app mostra essa contagem no lugar da conta teórica)
+  node tools/parcelas_multiplicidade.mjs "$W/amp/val/loso_z.csv" "$W/amp/normas.json"
+  node tools/parcelas_multiplicidade.mjs "$W/cc0/val/loso_z.csv" "$W/cc0/normas.json"
 fi
 if quer relatorios; then
   node tools/parcelas_normas_relatorio.mjs "$W/amp/normas.json" "$W/amp/val/loso_z.csv" "$W/docs/normas_parcelas_ampliadas.md" --amostra ampliada

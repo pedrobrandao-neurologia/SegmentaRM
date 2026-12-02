@@ -211,6 +211,10 @@ test('normas das parcelas embarcadas contra o z exato do R, nas 136 medidas', { 
     assert.equal(vistas.size, 136, `${fixture}: toda medida tem ponto de conferência`)
     assert.equal(np.volumeSuave, VOLUME_SUAVE, `${arq}: método do volume`)
     assert.ok(np.licenca && np.versao && np.bases, `${arq}: licença, versão e bases declaradas`)
+    // multiplicidade medida nos controles: os dois conjuntos de medidas que o app compara
+    const mc = np.multiplicidadeControles.conjuntos
+    assert.equal(mc.todas.medidas, 136); assert.equal(mc.volumes.medidas, 72)
+    for (const c of [mc.todas, mc.volumes]) assert.ok(c.n > 500 && c.abs2.mediana <= c.abs2.p95 && c.abs2.p95 <= c.abs2.maximo && c.abs3.comUmaOuMais >= 0 && c.abs3.comUmaOuMais <= 1, `${arq}: resumo da multiplicidade`)
   }
   assert.match(ler('models/normative/normas_parcelas.json').licenca, /^CC0/)
   assert.match(ler('models/normative/normas_parcelas_ampliadas.json').licenca, /não comercial/)
@@ -228,4 +232,41 @@ test('redução da fixture do R: 12 pontos por medida, caudas incluídas, valore
   for (const p of r) assert.ok(pontos.includes(p), 'ponto não recalculado')
   const a = r.filter(p => p.fen === 'a' && p.sexo === 'F')
   assert.deepEqual(a.filter(p => p.idade === 25).map(p => p.z), [-2, 2]); assert.deepEqual(a.filter(p => p.idade === 47.5).map(p => p.z), [0])
+})
+
+test('multiplicidade medida nos controles: contagens por controle e uso só no mesmo conjunto de medidas', async () => {
+  const { multiplicidadeDosControles, multiplicidadeDasNormas } = await import('../../tools/parcelas_multiplicidade.mjs')
+  // 4 controles, 3 medidas; o controle d não tem todas e fica fora
+  const z = { a: [0.1, -2.5, 3.2], b: [0, 0, 0], c: [2.0, -3.0, 2.01], d: [5, 5] }
+  const chaves = ['ctx-lh-x', 'lobo-lh-y', 'esp-lh']
+  const linhas = Object.entries(z).flatMap(([id, v]) => v.map((x, i) => ({ fenotipo: chaves[i], id, z: x })))
+  const r = multiplicidadeDosControles(linhas, chaves)
+  assert.equal(r.n, 3); assert.equal(r.incompletos, 1); assert.equal(r.medidas, 3)
+  // |z| > 2: a = 2, b = 0, c = 2 (2,0 exato não conta); |z| >= 3: a = 1, b = 0, c = 1 (3,0 exato conta)
+  assert.deepEqual(r.abs2, { media: 1.33, mediana: 2, p90: 2, p95: 2, maximo: 2 })
+  assert.equal(r.abs3.comUmaOuMais, 0.6667); assert.equal(r.abs3.maximo, 1)
+  // quantil = menor contagem que cobre a fração: com 20 controles, p95 é o 19º valor
+  const vinte = Array.from({ length: 20 }, (_, i) => ({ fenotipo: 'ctx-lh-x', id: 'p' + i, z: i < 17 ? 0 : 2.5 }))
+  assert.equal(multiplicidadeDosControles(vinte, ['ctx-lh-x']).abs2.p95, 1)
+  assert.equal(multiplicidadeDosControles(vinte, ['ctx-lh-x']).abs2.p90 === 1 && multiplicidadeDosControles(vinte, ['ctx-lh-x']).abs2.mediana === 0, true)
+  // dois conjuntos: todas (com espessura) e volumes
+  const m = multiplicidadeDasNormas(linhas, chaves)
+  assert.equal(m.conjuntos.todas.medidas, 3); assert.equal(m.conjuntos.volumes.medidas, 2); assert.equal(m.conjuntos.volumes.n, 4)
+
+  // no app: a referência só vale com o mesmo conjunto e o mesmo número de medidas
+  const ref = (medidas) => ({ medidas, n: 1006, incompletos: 0, abs2: { media: 7, mediana: 5, p90: 14, p95: 19, maximo: 60 }, abs3: { comUmaOuMais: 0.31, media: 0.9, mediana: 0, p90: 2, p95: 4, maximo: 20 } })
+  const comRef = { ...NPP, multiplicidadeControles: { conjuntos: { todas: ref(8), volumes: ref(5) } } }
+  const n1 = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: comRef, espessura })
+  assert.equal(n1.multiplicidadeParcelas.controles.conjunto, 'todas')
+  assert.match(N.fraseMultiplicidadeParcelas(n1.multiplicidadeParcelas), /^8 medidas nesta família; \d+ com \|z\| > 2 neste exame\. Nos 1\.006 controles das normas, cada um avaliado sem o sítio dele no ajuste, a mediana foi de 5 e 95% tiveram até 19; 31% tiveram ao menos uma medida com \|z\| >= 3\.$/)
+  const n2 = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: comRef })
+  assert.equal(n2.multiplicidadeParcelas.m, 5); assert.equal(n2.multiplicidadeParcelas.controles.conjunto, 'volumes')
+  // número de medidas diferente do da referência (uma parcela sem volume): fica a conta teórica
+  const semUma = { ...stats, rows: stats.rows.slice(1) }
+  const n3 = N.compareToNorms(semUma, { age: 60, sex: 'F' }, { normasParcelas: comRef })
+  assert.equal(n3.multiplicidadeParcelas.controles, null)
+  assert.match(N.fraseMultiplicidadeParcelas(n3.multiplicidadeParcelas), /^4 medidas nesta família: por acaso, espera-se ~0,2 com \|z\| > 2; observadas \d+\.$/)
+  // arquivo sem a referência: nada muda
+  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).multiplicidadeParcelas.controles, null)
+  assert.equal(N.fraseMultiplicidadeParcelas(null), '')
 })

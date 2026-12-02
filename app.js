@@ -15,7 +15,7 @@ import { buildReport } from './lib/report.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas } from './lib/normative.js'
+import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas } from './lib/normative.js'
 import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
@@ -2633,7 +2633,7 @@ function renderNorms () {
     if (ppv) {
       const mp = n.multiplicidadeParcelas
       partes.push(`Parcelas, lobos e espessura: controles das mesmas bases, medidos com a mesma parcelação DKT, o mesmo volume e a mesma espessura do app (validação em ${ppv.validacao}); sem calibração de sítio para essas medidas, o IC 90% inclui a variância entre sítios.` +
-        (mp && mp.m ? ` ${mp.m} medidas nessa família: por acaso, espera-se ~${mp.esperadoAbs2.toFixed(1).replace('.', ',')} com |z| > 2; observadas ${mp.observadoAbs2}. Elas não entram nas bandeiras do exame.` : ''))
+        (mp && mp.m ? ` ${fraseMultiplicidadeParcelas(mp)} Elas não entram nas bandeiras do exame.` : ''))
     }
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
     note.hidden = false
