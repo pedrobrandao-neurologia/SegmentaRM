@@ -37,11 +37,15 @@ const derivadas = new Map()
     for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); if (/^(HOC_|IA_)/.test(o.medida)) derivadas.set(`${o.medida}|${o.condicao}`, o) }
   }
 }
+// normas e erro de medida das medidas do passo DKT (parcelas, lobos, espessura), quando embarcados
+const lerSeHouver = (p) => fs.existsSync(path.join(RAIZ, p)) ? ler(p) : null
+const npp = lerSeHouver('models/normative/normas_parcelas_ampliadas.json')
+const erroP = lerSeHouver('models/normative/erro_medida_parcelas.json')
 const DIR = path.join(RAIZ, 'docs/claims')
 // calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
 const centis = new Map()
-{
-  const arq = path.join(RAIZ, 'docs/validacao/normas_centis.csv')
+for (const nome of ['normas_centis', 'normas_parcelas_centis']) {
+  const arq = path.join(RAIZ, `docs/validacao/${nome}.csv`)
   if (fs.existsSync(arq)) {
     const [h, ...ls] = fs.readFileSync(arq, 'utf8').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
     for (const l of ls) { const o = Object.fromEntries(h.map((k, i) => [k, l[i]])); centis.set(`${o.fenotipo}|${o.centil}`, o) }
@@ -54,7 +58,7 @@ function linhasDosCentis (m) {
     if (!b || !a) continue
     L.push(`- \`${k}\`, em sítio não visto (${b.n} controles de ${b.sitios} sítios): ${v(b.observado_pct, 1)}% abaixo do P5 (IC 95% ${v(b.ic_inf, 1)} a ${v(b.ic_sup, 1)}) e ${v(100 - a.observado_pct, 1)}% acima do P95 (IC 95% ${v(100 - a.ic_sup, 1)} a ${v(100 - a.ic_inf, 1)}); o esperado é 5%.`)
   }
-  return L.length ? ['', 'Calibração dos centis (`docs/validacao/normas_centis.md`):', '', ...L] : []
+  return L.length ? ['', `Calibração dos centis (\`docs/validacao/${m.norma === 'segmentarm-parcelas' ? 'normas_parcelas_centis' : 'normas_centis'}.md\`):`, '', ...L] : []
 }
 fs.mkdirSync(DIR, { recursive: true })
 
@@ -72,6 +76,17 @@ function populacao (m) {
       textoCamposDosSitios(camposDosSitios(np)) + ' Nenhum sítio brasileiro.',
       dec ? `Controles por década: ${dec}.` : null,
       'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.'
+    ].filter(Boolean)
+  }
+  if (m.norma === 'segmentarm-parcelas' && npp) {
+    const f = npp.fenotipos[m.chaves.find(k => npp.fenotipos[k])]
+    const dec = f && f.nPorDecada ? Object.entries(f.nPorDecada).filter(([, k]) => k > 0).map(([d, k]) => `${d}: ${k}`).join('; ') : null
+    return [
+      `Normas SegmentaRM das parcelas v${npp.versao}: ${npp.n} adultos saudáveis de ${npp.nSitios} sítios, ${npp.faixa[0]} a ${npp.faixa[1]} anos, de bases públicas (os controles das normas SegmentaRM), medidos com o passo DKT do app; licença dos dados: ${npp.licenca}.`,
+      textoCamposDosSitios(camposDosSitios(npp)) + ' Nenhum sítio brasileiro.',
+      dec ? `Controles por década: ${dec}.` : null,
+      'A norma vale só para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg). Não há calibração de sítio para estas medidas.',
+      'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi medido.'
     ].filter(Boolean)
   }
   if (m.norma === 'referencia_mesmo_metodo') {
@@ -110,11 +125,16 @@ function desempenho (m) {
       ? [`**Em parte.** A MDC95 usa o erro de medida medido pelo projeto (\`docs/validacao/desempenho_tecnico.md\`): ${n} medidas com o erro do mesmo scanner em outro dia e o entre scanners, em % do volume. A mudança anual de cada medida em adultos saudáveis de um sítio está descrita em \`docs/validacao/longitudinal${VOLUME_SUAVE === 'exato' ? '_exato' : ''}.md\`. Não medido: a repetibilidade da variação em pacientes e em exames clínicos de rotina.`]
       : ['**Não medido pelo projeto.** A MDC95 usa hoje erro de medida tomado da literatura (`models/normative/erro_medida.json`), e não repetibilidade medida com o método do app.']
   }
+  // medidas do passo DKT: o erro de medida delas está em outro arquivo e em outro relatório
+  const dkt = m.norma === 'segmentarm-parcelas'
+  const fonteErro = dkt ? erroP : erro
+  const medido = dkt ? !!(erroP && erroP.fontes && erroP.fontes.medido) : MEDIDO
+  const docErro = dkt ? 'docs/validacao/desempenho_tecnico_parcelas.md' : 'docs/validacao/desempenho_tecnico.md'
   const linhas = []
   for (const k of m.chaves) {
-    const e = erro.estruturas[k]
+    const e = fonteErro && fonteErro.estruturas[k]
     if (!e) continue
-    if (MEDIDO) {
+    if (medido) {
       // arquivo com o erro medido no teste-reteste do app (tools/erro_medida_gerar.mjs)
       const lado = (pct, ic, N) => pct == null ? '—' : `${v(pct)}%${ic ? ` (IC 95% ${v(ic[0])} a ${v(ic[1])})` : ''}${N ? `; ${N.pessoas} pessoas, ${N.exames} exames` : ''}`
       linhas.push(`| ${k} | ${lado(e.intraPct, e.intraIc95, e.intraN)} | ${lado(e.entrePct, e.entreIc95, e.entreN)} |`)
@@ -124,15 +144,15 @@ function desempenho (m) {
     linhas.push(`| ${k} | ${intra} | ${e.entrePct != null ? v(e.entrePct) + '% do volume' : '—'} | ${e.fonte}${e.aproximado ? ' (aproximação)' : ''} |`)
   }
   if (!linhas.length) return ['**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.']
-  if (MEDIDO) {
+  if (medido) {
     return [
-      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`docs/validacao/desempenho_tecnico.md\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) do volume, usado no intervalo de 90% do z e na MDC95 (\`models/normative/erro_medida.json\`, versão ${erro.versao}):`,
+      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`${docErro}\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) ${dkt ? 'da medida, usado no intervalo de 90% do z' : 'do volume, usado no intervalo de 90% do z e na MDC95'} (\`models/normative/${dkt ? 'erro_medida_parcelas' : 'erro_medida'}.json\`, versão ${fonteErro.versao}):`,
       '',
       '| Chave | Mesmo scanner, outro dia | Entre scanners |',
       '|---|---|---|',
       ...linhas,
       '',
-      'RC = 2,77 × wCV. O ICC de cada base está em `docs/validacao/desempenho_tecnico.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.'
+      `RC = 2,77 × wCV. O ICC de cada base está em \`${docErro}\`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.`
     ]
   }
   return [
