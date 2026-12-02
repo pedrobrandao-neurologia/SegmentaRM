@@ -145,3 +145,38 @@ test('intervalo de 90%: sítio e curva sempre; erro de medida só com o arquivo 
   assert.equal(c.lobes[0].calibrado, undefined)
   assert.ok(Math.abs(c.lobes[0].z - a.z) < 1e-12)
 })
+
+test('exportações: z de lobos, parcelas e espessura no CSV, no JSON e na planilha larga', async () => {
+  const { statsToCSV, statsToJSON, statsToWideRow } = await import('../../lib/stats.js')
+  const st = { ...stats, pairs: [], brainVol: 1e6, rows: stats.rows.map((r, i) => ({ ...r, index: 1000 + i, pctBrain: 1 })) }
+  const norms = N.compareToNorms(st, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  const meta = { subject: 'x', age: 60, sex: 'F', norms, espessura: { ...espessura, regioes: espessura.regioes.map(r => ({ ...r, espessura_dp_mm: 0.5, area_superficie_media_mm2: 100 })) } }
+  const linhas = statsToCSV(st, meta).replace(/^﻿/, '').trim().split('\r\n').map(l => l.split(','))
+  const cab = linhas[0]
+  const de = (tipo, rotulo) => { const l = linhas.find(x => x[cab.indexOf('tipo')] === tipo && x[cab.indexOf('rotulo')] === rotulo); return l ? Object.fromEntries(cab.map((k, i) => [k, l[i]])) : null }
+  const lobo = de('lobo', 'Lobe_temporal_L')
+  assert.equal(lobo.norma, 'SegmentaRM (parcelas)')
+  assert.equal(lobo.z, norms.lobes[0].z.toFixed(2))
+  assert.ok(lobo.ic90_z_inf !== '' && lobo.mediana_esperada_mm3 !== '')
+  assert.equal(de('lobo', 'Lobe_frontal_L').z, '', 'lobo sem norma fica sem z')
+  assert.equal(de('estrutura', 'ctx-lh-entorhinal').norma, 'SegmentaRM (parcelas)')
+  assert.equal(de('estrutura', 'ctx-lh-precuneus').z, '')
+  // espessura: linha do hemisfério (nova) e da parcela, com z e sem "mediana esperada" em mm³
+  const eh = de('espessura_volumetrica', 'esp-lh')
+  assert.equal(eh.espessura_mm, '2.60'); assert.equal(eh.z, norms.espessura[0].z.toFixed(2)); assert.equal(eh.mediana_esperada_mm3, '')
+  const ep = de('espessura_volumetrica', 'ctx-lh-entorhinal')
+  assert.equal(ep.z, norms.espessura[2].z.toFixed(2)); assert.equal(ep.mediana_esperada_mm3, '')
+  assert.equal(de('espessura_volumetrica', 'ctx-rh-entorhinal').z, '', 'espessura sem norma fica sem z')
+  // JSON
+  const j = JSON.parse(statsToJSON(st, meta))
+  assert.equal(j.normativo.lobos.length, 2); assert.equal(j.normativo.espessura.length, 3)
+  assert.equal(j.normativo.multiplicidade_parcelas.m, 8)
+  assert.match(j.normativo.nota_lobos, /normas das parcelas/)
+  // planilha larga: o rótulo distingue volume e espessura da mesma parcela
+  const { row, labels } = statsToWideRow(st, meta)
+  assert.ok(Math.abs(row.z_ctx_lh_entorhinal - norms.parcels[0].z) < 1e-12)
+  assert.ok(Math.abs(row.z_esp_lh_entorhinal - norms.espessura[2].z) < 1e-12)
+  assert.ok('z_lobo_lh_temporal' in row && 'zinf_esp_lh' in row)
+  assert.match(labels.z_esp_lh_entorhinal, /espessura, Entorrinal/)
+  assert.doesNotMatch(labels.z_ctx_lh_entorhinal, /espessura/)
+})
