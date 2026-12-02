@@ -65,8 +65,9 @@ Por controle avaliado em sítio não visto, nos 35 pares que o app mostra (4 lob
 | Ampliada | 1.006 | 1,6 | 1 | 5 | 15 | 14,6% |
 | Só CC0 | 641 | 1,6 | 2 | 5 | 10 | 15,4% |
 
-O app não mostra essa contagem na tela; ela está aqui e na claim. Por isso, e porque não há limiar
-com base para estes pares, eles não geram alerta nem cor.
+Desde a 2.3.1 o app mostra essa contagem sob o gráfico de assimetria e na nota da página "Volumes
+por região" do PDF, quando o exame tem os 35 pares; com menos pares, mostra a conta teórica. Não
+há limiar com base para estes pares: eles não geram alerta nem cor.
 
 ## 4. Repetibilidade (medida no teste-reteste das parcelas)
 

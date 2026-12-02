@@ -77,10 +77,12 @@ export async function testeLayout () {
       const a = window.__segrm.assimetria || []
       const d = a.filter(x => x.familiaRef === 'dkt' && x.zIA != null)
       const alerta = (window.__segrm.alertasQC || []).find(al => al.id === 'assimetria_extrema')
-      return { lobos: d.filter(x => x.group === 'lobos').length, parcelas: d.filter(x => x.group === 'cortex').length, synth: a.filter(x => x.zIA != null && x.familiaRef !== 'dkt').length, insula: a.some(x => x.base === 'lobo-insula'), alerta: alerta ? JSON.stringify(alerta) : '' }
+      const notaEl = document.getElementById('ladder-nota')
+      return { nota: notaEl && !notaEl.hidden ? notaEl.textContent : '', lobos: d.filter(x => x.group === 'lobos').length, parcelas: d.filter(x => x.group === 'cortex').length, synth: a.filter(x => x.zIA != null && x.familiaRef !== 'dkt').length, insula: a.some(x => x.base === 'lobo-insula'), alerta: alerta ? JSON.stringify(alerta) : '' }
     })
     R.ok(ia.lobos > 0 && ia.parcelas > 0 && ia.synth > 0 && !ia.insula, `assimetria: z dos lobos e das parcelas pela referência do passo DKT (${ia.lobos} lobos, ${ia.parcelas} parcelas), ao lado dos pares do SynthSeg (${ia.synth})`)
     R.ok(!/Lobo (frontal|temporal|parietal|occipital)|lobo-/.test(ia.alerta), 'assimetria: os pares dos lobos não entram no alerta de assimetria')
+    R.ok(new RegExp(`^Lobos e parcelas: ${ia.lobos + ia.parcelas} pares com z; \\d+ com \\|z\\| > 2 neste exame\\.`).test(ia.nota) && /não geram alerta/.test(ia.nota), 'assimetria: nota sob o gráfico com a contagem dos pares de lobos e parcelas' + (ia.nota ? '' : ' (nota vazia)'))
     R.ok(nm.borda === true && /NÃO calibrado/.test(nm.selo), 'selo de proveniência com borda etária e sítio não calibrado' + (nm.borda === true && /NÃO calibrado/.test(nm.selo) ? '' : ` (borda ${nm.borda}; selo "${nm.selo.slice(0, 200)}")`))
     R.ok(nm.alertas, 'painel de alertas de QC visível')
     R.ok(nm.ic90, 'z com intervalo de 90% na tabela normativa' + (nm.ic90 ? '' : ` (${nm.ic90diag})`))
@@ -279,6 +281,8 @@ export async function testeLayout () {
     R.ok(/Volumes por região/.test(txt) && /Parcelas, lobos e espessura/.test(txt) && /Volume por lobo/.test(txt) && /Espessura por parcela/.test(txt), 'PDF: regiões por lobo e página das normas das parcelas (lobos, parcelas e espessura)')
     R.ok(/medidas nesta família/.test(txt) && /centis P5 e P95 ficaram calibrados/.test(txt), 'PDF: multiplicidade das parcelas e calibração dos centis por família')
     R.ok(/IC 90%/.test(txt) && /z IA/.test(txt) && !/em laranja, \|IA\| > 10%/.test(txt), 'PDF: intervalo do z e z da assimetria (sem o corte fixo de 10%)')
+    const txt1 = txt.replace(/\s+/g, ' ') // o texto extraído guarda as quebras de linha do PDF
+    R.ok(/Lobos e parcelas: \d+ pares com z; \d+ com \|z\| > 2 neste exame\. /.test(txt1) && !/\.\. /.test(txt1.replace(/\.{3,}/g, '')), 'PDF: contagem dos pares de lobos e parcelas na nota da assimetria, sem ponto duplicado')
     R.ok(/\/FontFile2/.test(pdf.toString('latin1')), 'PDF com a Inter embutida')
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
     R.ok(errs.length === 0, 'sem erros de página ' + errs.slice(0, 3).join(' | '))

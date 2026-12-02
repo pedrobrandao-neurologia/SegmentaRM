@@ -14,6 +14,7 @@
  "metodo": "IA = 200·(E − D)/(E + D), em %, do volume de cada lobo e de cada parcela DKT por hemisfério; média linear na idade com sítio como efeito aleatório; DP residual linear na idade (E|resíduo| = √(2/π)·σ); dpSitio = DP entre sítios, somado em quadratura; exclusão de |valor − mediana| > 5 DP robustos",
  "validacao": "docs/validacao/assimetria_parcelas.md",
  "centisSitioNaoVisto": {"regra": "P5 e P95 calibrados: os intervalos de 95% (bootstrap de sítios) das frações abaixo de P5 e acima de P95 contêm 5% e nenhum é mais largo que o dobro da mediana das larguras", "controles": 641, "sitios": 14, "familias": {"lobos": {"medidas": 5, "calibradas": 5}, "parcelas": {"medidas": 31, "calibradas": 29}}},
+ "multiplicidadeControles": {"pares": 35, "n": 641, "incompletos": 0, "abs2": {"media": 1.89, "mediana": 2, "p90": 4, "p95": 5, "maximo": 10}, "abs3": {"comUmOuMais": 0.1544, "mediana": 0, "p95": 1, "maximo": 4}},
  "assimetria": {
   "estruturas": {
    "lobo-frontal": {"media0": 0.1074, "media1": 0.0013508, "dp0": 1.4351, "dp1": 0.0022619, "dpMin": 0.71724, "dpSitio": 0.24208, "n": 640, "nSitios": 14, "excluidos": 1, "calibrada": true},

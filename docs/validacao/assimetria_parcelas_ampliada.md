@@ -58,7 +58,15 @@ Pela regra, 28 das 31 parcelas estão calibradas. Largura mediana do intervalo e
 
 "Viés típico de um sítio (RMS)" é a raiz da média dos quadrados da média do z de cada sítio deixado de fora. Numa referência bem calibrada, a média do z é 0, o DP é 1 e 5% dos exames ficam além de 1,96 em módulo.
 
-## 3. Parâmetros
+## 3. Quantos pares além do limite um controle tem
+
+Por controle avaliado em sítio não visto, nos 35 pares que o app mostra (o lobo da ínsula é a própria parcela e conta uma vez). Com pares independentes e centis calibrados, a conta teórica seria de 1,6 pares com |z| > 2. Mediana e percentis são contagens: a menor contagem que cobre essa fração dos controles.
+
+| Controles | Com \|z\| > 2: média | Mediana | P90 | P95 | Máximo | Com ao menos um \|z\| >= 3, % | \|z\| >= 3: P95 | Máximo |
+|---|---|---|---|---|---|---|---|---|
+| 1006 | 1,8 | 1 | 4 | 5 | 15 | 14,6 | 1 | 9 |
+
+## 4. Parâmetros
 
 | Medida | n | Sítios | Excluídos | Média aos 60 anos, % | Inclinação por década, % | DP residual aos 60, % | DP entre sítios, % |
 |---|---|---|---|---|---|---|---|
