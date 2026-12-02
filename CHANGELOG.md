@@ -40,6 +40,8 @@ roteiro). **Nenhum número exibido pela 2.2.0 muda.** O registro item a item est
 - A origem do efeito de sítio que resta no IA (equipamento, amostra ou lateralidade manual).
 
 
+## [2.2.0] — 2026-12-02
+
 Parcelas e lobos nos painéis por contexto (itens C2 e C5 do roteiro, em parte). Nenhuma norma,
 z, intervalo ou limiar muda.
 
@@ -62,6 +64,8 @@ z, intervalo ou limiar muda.
 - Como cada estudo citado delimitou o córtex entorrinal; nenhum usou o método do app.
 - Qualquer desempenho dessas medidas em pacientes com o método do app.
 
+
+## [2.1.0] — 2026-12-02
 
 **Esta versão acrescenta números; não muda nenhum dos que a 2.0.0 exibia.** Com o passo de
 parcelação DKT aplicado, o volume das parcelas e dos lobos e a espessura cortical passam a ter z
