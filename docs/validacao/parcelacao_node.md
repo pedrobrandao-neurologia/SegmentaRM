@@ -69,9 +69,34 @@ O efeito disso: voxels mais claros que o máximo do bloco central (gordura do co
 por exemplo) não entram no cálculo do branco da escala como entrariam com os extremos da imagem
 inteira.
 
-**Não medido:** em quantos exames reais os extremos do bloco central diferem dos da imagem
-inteira, e quanto isso muda a parcelação. O lote grava os dois pares de extremos em cada exame
-(`dkt.escala`), o que responde à primeira pergunta. A segunda fica para depois do lote.
+**Medido em dois exames públicos** (`tools/conformacao_extremos.mjs`). Cada um foi conformado
+das duas formas, segmentado uma vez e parcelado com a mesma máscara de córtex. A tabela diz o
+que muda com os extremos da imagem inteira no lugar dos do bloco central:
+
+| | DLBS, sub-155 | ds007522, sub-HML0982 |
+|---|---|---|
+| Máximo da imagem inteira ÷ máximo do bloco central | 1,36 | 2,68 (o segundo maior do lote das normas; o maior é 2,77) |
+| Fator da escala de intensidade | 0,14% maior | 0,34% maior |
+| Voxels não nulos da imagem conformada com outro valor | 10,3%, todos por 1 nível de cinza | 23,1%, todos por 1 nível de cinza |
+| Voxels de córtex com outra parcela | 0,34% (2.175 de 637.334) | 0,48% (1.955 de 405.541) |
+| Volume rígido por parcela (62 parcelas) | mediana de 0,07%; maior de 0,41% (cuneus direito) | mediana de 0,16%; maior de 0,96% (pars orbitalis esquerda) |
+| Espessura média por parcela | mediana de 0,001 mm; maior de 0,006 mm | mediana de 0,001 mm; maior de 0,013 mm |
+
+**Frequência no lote das normas** (os 1.026 controles, `dados/parcelas/README.md`): o máximo
+da imagem inteira é maior que o do bloco central em 689 exames (67%); o mínimo é o mesmo em
+todos. A razão entre os máximos tem mediana de 1,08 no lote e de 1,00 a 1,51 conforme a base;
+passa de 1,5 em 77 exames e de 2 em 18; a maior é 2,77.
+
+**Frequência no lote do teste-reteste** (1.140 exames repetidos,
+`dados/parcelas_reteste/README.md`): o máximo da imagem inteira é maior que o do bloco central
+em 849 exames (74%). A razão entre os máximos tem mediana de 1,10 no lote e de 1,00 a 1,60
+conforme a base; passa de 1,5 em 86 exames e de 2 em 23; a maior é 3,32. Nesse lote o
+**mínimo** também difere: o da imagem inteira é menor que o do bloco central em 84 exames (75
+da ON-Harmony e 9 da SPINS THP).
+
+**Não medido:** o efeito em outros exames além desses dois (o maior valor da razão entre os
+máximos nos dois é 2,68; o lote do teste-reteste tem 2 exames acima disso, com 2,96 e 3,32), e o efeito de um
+mínimo diferente, que nenhum dos dois exames tem.
 
 ## 4. Rede de parcelação: Node contra o navegador
 
@@ -120,6 +145,10 @@ feita pelo NiiVue em Node foi igual à do porte (0 voxels diferentes), e o regis
 - Tempo, numa máquina de 4 núcleos sem GPU: SynthSeg 130 s, parcelação 113 s, espessura 13 s;
   256 s no total numa execução e 267 s em outra.
 
+- Repetição (`node tests/golden/determinismo.mjs --n 3 --dkt`): 3 repetições do exame inteiro
+  com resultado idêntico nas 91 estruturas e parcelas (volume principal, volume rígido e
+  espessura média por parcela); 286 a 305 s por repetição.
+
 O exame de exemplo com parcelação e espessura entrou no teste de exames de referência do CI
 (`tests/golden/run.mjs --motor node --dkt --so exemplo`), com a referência em
 `tests/golden/referencia/exemplo_dkt.node.json`.
@@ -136,7 +165,8 @@ O exame de exemplo com parcelação e espessura entrou no teste de exames de ref
 - **FastSurfer oficial nos mesmos exames.** Não executado (o Docker do ambiente não tem daemon).
   A paridade citada no README é da conversão dos pesos, por vista, e não tem script versionado.
 - **Espessura contra o FreeSurfer.** Não medida; a espessura do app é volumétrica.
-- **Efeito da escala de intensidade pelo bloco central na parcelação** (seção 3).
+- **Efeito da escala de intensidade pelo bloco central na parcelação em mais exames.** Medido
+  em dois (seção 3), nenhum deles com o mínimo diferente.
 - **GPU física e texturas de 16 bits.**
 
 ## 8. Como refazer
@@ -150,6 +180,8 @@ node tests/browser/run.mjs conformacao
 NODE_PATH=<pasta do tfjs-node> node tests/golden/parcelacao.mjs
 # um exame inteiro, com parcelas e espessura
 NODE_PATH=<pasta do tfjs-node> node tools/fastsurfer_node.mjs exame.nii.gz --saida resultado.json
+# efeito da regra do bloco central num exame (conforma das duas formas e parcela as duas)
+NODE_PATH=<pasta do tfjs-node> node tools/conformacao_extremos.mjs exame.nii.gz
 # lote (acrescenta parcelas e espessura a cada registro)
 NODE_PATH=<pasta do tfjs-node> node tools/normas_lote.mjs manifesto.json <saída> --ambos --dkt --jsonl <pasta>
 ```

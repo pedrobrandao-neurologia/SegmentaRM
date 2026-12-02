@@ -1,0 +1,1729 @@
+"base","medida","sitio","fabricante","modelo","n","vies_pct","dp_pct"
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_CCF","Siemens","TrioTim",5,4.04955420728295,3.79989045575655
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_DART","Philips","Achieva",5,-4.83963291473465,3.23685897022864
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_IOWA","Siemens","TrioTim",5,2.67490880596368,2.67832252448757
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_JHU","Philips","Achieva",5,-6.1224358497605,5.1733746205295
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_MGH","Siemens","TrioTim",5,2.82619986153958,4.12476034430625
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_UCI","Siemens","TrioTim",5,2.46073220982346,2.70380622416326
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_UMN","Siemens","TrioTim",5,2.26021318952072,2.30017018878127
+"ds000206","ctx.lh.caudalanteriorcingulate","thp_UW","Philips","Achieva",5,-2.74552485262317,6.02230822599678
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_CCF","Siemens","TrioTim",5,2.08158169318633,2.03489296029326
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_DART","Philips","Achieva",5,-2.93407040691052,3.64330581139657
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_IOWA","Siemens","TrioTim",5,2.26055128406801,1.33569270356346
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_JHU","Philips","Achieva",5,-4.31798360914987,2.05066092323693
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_MGH","Siemens","TrioTim",5,5.11588273622132,3.22188460060948
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_UCI","Siemens","TrioTim",5,1.0998931833609,2.34524864355481
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_UMN","Siemens","TrioTim",5,1.16909763691309,5.09953553501359
+"ds000206","ctx.lh.caudalmiddlefrontal","thp_UW","Philips","Achieva",5,-4.06426045279838,3.63480597412493
+"ds000206","ctx.lh.cuneus","thp_CCF","Siemens","TrioTim",5,-2.11462008617908,4.29984524236029
+"ds000206","ctx.lh.cuneus","thp_DART","Philips","Achieva",5,3.50050549698198,3.96191934570367
+"ds000206","ctx.lh.cuneus","thp_IOWA","Siemens","TrioTim",5,-0.409602644734164,3.43197747748533
+"ds000206","ctx.lh.cuneus","thp_JHU","Philips","Achieva",5,4.47166927884364,6.54018494794556
+"ds000206","ctx.lh.cuneus","thp_MGH","Siemens","TrioTim",5,-3.07343929324315,4.16712511048055
+"ds000206","ctx.lh.cuneus","thp_UCI","Siemens","TrioTim",5,-0.94117369176836,2.42716557684299
+"ds000206","ctx.lh.cuneus","thp_UMN","Siemens","TrioTim",5,-3.54987203906777,2.73206047673782
+"ds000206","ctx.lh.cuneus","thp_UW","Philips","Achieva",5,2.4436185308746,5.21809428276273
+"ds000206","ctx.lh.entorhinal","thp_CCF","Siemens","TrioTim",5,0.00700532526312081,2.99251129702369
+"ds000206","ctx.lh.entorhinal","thp_DART","Philips","Achieva",5,-3.95628492686645,7.39166894884503
+"ds000206","ctx.lh.entorhinal","thp_IOWA","Siemens","TrioTim",5,0.0897485822875854,1.8110622751524
+"ds000206","ctx.lh.entorhinal","thp_JHU","Philips","Achieva",5,1.08550994394605,4.35361056701553
+"ds000206","ctx.lh.entorhinal","thp_MGH","Siemens","TrioTim",5,2.49554741651374,6.61221756648243
+"ds000206","ctx.lh.entorhinal","thp_UCI","Siemens","TrioTim",5,-2.61575090087379,4.52810035408034
+"ds000206","ctx.lh.entorhinal","thp_UMN","Siemens","TrioTim",5,3.23893374435975,3.91631683202874
+"ds000206","ctx.lh.entorhinal","thp_UW","Philips","Achieva",5,-0.141533524428217,6.80198875955214
+"ds000206","ctx.lh.fusiform","thp_CCF","Siemens","TrioTim",5,1.12299459516456,1.98279188125202
+"ds000206","ctx.lh.fusiform","thp_DART","Philips","Achieva",5,-2.86611264906254,0.719341850306563
+"ds000206","ctx.lh.fusiform","thp_IOWA","Siemens","TrioTim",5,2.72164696065931,1.88881642238269
+"ds000206","ctx.lh.fusiform","thp_JHU","Philips","Achieva",5,-1.6539219553405,3.14576870295879
+"ds000206","ctx.lh.fusiform","thp_MGH","Siemens","TrioTim",5,-0.050881784027268,2.15089097396307
+"ds000206","ctx.lh.fusiform","thp_UCI","Siemens","TrioTim",5,0.089941284671835,3.08823119768559
+"ds000206","ctx.lh.fusiform","thp_UMN","Siemens","TrioTim",5,2.17505760535828,3.22001566158998
+"ds000206","ctx.lh.fusiform","thp_UW","Philips","Achieva",5,-1.40701938118769,4.07426345506543
+"ds000206","ctx.lh.inferiorparietal","thp_CCF","Siemens","TrioTim",5,0.726271776583243,2.73017487784133
+"ds000206","ctx.lh.inferiorparietal","thp_DART","Philips","Achieva",5,-0.994240938923097,2.07563028515471
+"ds000206","ctx.lh.inferiorparietal","thp_IOWA","Siemens","TrioTim",5,0.00846794203630541,2.45389374121391
+"ds000206","ctx.lh.inferiorparietal","thp_JHU","Philips","Achieva",5,0.458636619601571,2.47744700747134
+"ds000206","ctx.lh.inferiorparietal","thp_MGH","Siemens","TrioTim",5,1.72658972989459,3.06921600401836
+"ds000206","ctx.lh.inferiorparietal","thp_UCI","Siemens","TrioTim",5,2.91939616376797,4.84384396368626
+"ds000206","ctx.lh.inferiorparietal","thp_UMN","Siemens","TrioTim",5,-2.54390217709276,3.58076859236059
+"ds000206","ctx.lh.inferiorparietal","thp_UW","Philips","Achieva",5,-2.17902312358984,2.26688385755801
+"ds000206","ctx.lh.inferiortemporal","thp_CCF","Siemens","TrioTim",5,0.392520690679521,3.12627060431987
+"ds000206","ctx.lh.inferiortemporal","thp_DART","Philips","Achieva",5,-1.91244724096448,1.80772410250319
+"ds000206","ctx.lh.inferiortemporal","thp_IOWA","Siemens","TrioTim",5,0.484339359526809,1.98341948101755
+"ds000206","ctx.lh.inferiortemporal","thp_JHU","Philips","Achieva",5,0.219628720775034,2.09230442489961
+"ds000206","ctx.lh.inferiortemporal","thp_MGH","Siemens","TrioTim",5,0.853168526704629,1.63883876600509
+"ds000206","ctx.lh.inferiortemporal","thp_UCI","Siemens","TrioTim",5,1.84110606705001,1.9562070678779
+"ds000206","ctx.lh.inferiortemporal","thp_UMN","Siemens","TrioTim",5,-0.170027252651939,2.22212437370256
+"ds000206","ctx.lh.inferiortemporal","thp_UW","Philips","Achieva",5,-1.65326104507943,2.21118109720118
+"ds000206","ctx.lh.insula","thp_CCF","Siemens","TrioTim",5,-0.369578083706845,0.724785484703675
+"ds000206","ctx.lh.insula","thp_DART","Philips","Achieva",5,-0.777165786920975,0.899404963465563
+"ds000206","ctx.lh.insula","thp_IOWA","Siemens","TrioTim",5,0.645196346829557,0.946419777743178
+"ds000206","ctx.lh.insula","thp_JHU","Philips","Achieva",5,0.557736774379003,0.692114170281413
+"ds000206","ctx.lh.insula","thp_MGH","Siemens","TrioTim",5,0.389169089848673,1.33043489809104
+"ds000206","ctx.lh.insula","thp_UCI","Siemens","TrioTim",5,0.26445817520393,1.14202927302195
+"ds000206","ctx.lh.insula","thp_UMN","Siemens","TrioTim",5,0.266397427877907,1.84055071230499
+"ds000206","ctx.lh.insula","thp_UW","Philips","Achieva",5,-0.962748595975482,3.44779482565353
+"ds000206","ctx.lh.isthmuscingulate","thp_CCF","Siemens","TrioTim",5,-4.68337032841778,2.09703998433079
+"ds000206","ctx.lh.isthmuscingulate","thp_DART","Philips","Achieva",5,4.95270090784798,1.42395719949091
+"ds000206","ctx.lh.isthmuscingulate","thp_IOWA","Siemens","TrioTim",5,-2.05903240282872,0.529182826592083
+"ds000206","ctx.lh.isthmuscingulate","thp_JHU","Philips","Achieva",5,3.04010012195879,2.2517358336564
+"ds000206","ctx.lh.isthmuscingulate","thp_MGH","Siemens","TrioTim",5,-2.19057831641181,3.68458224452246
+"ds000206","ctx.lh.isthmuscingulate","thp_UCI","Siemens","TrioTim",5,-0.676313018612584,2.41702454874696
+"ds000206","ctx.lh.isthmuscingulate","thp_UMN","Siemens","TrioTim",5,-1.3799040599295,2.961524046561
+"ds000206","ctx.lh.isthmuscingulate","thp_UW","Philips","Achieva",5,3.38751488757749,2.03377573722259
+"ds000206","ctx.lh.lateraloccipital","thp_CCF","Siemens","TrioTim",5,-0.997746424945278,1.63557548873716
+"ds000206","ctx.lh.lateraloccipital","thp_DART","Philips","Achieva",5,1.92357757311699,3.95657141879876
+"ds000206","ctx.lh.lateraloccipital","thp_IOWA","Siemens","TrioTim",5,-0.198175026171576,2.4906126447568
+"ds000206","ctx.lh.lateraloccipital","thp_JHU","Philips","Achieva",5,0.312312136110027,4.90219013802557
+"ds000206","ctx.lh.lateraloccipital","thp_MGH","Siemens","TrioTim",5,0.0374160863768402,1.8431738072258
+"ds000206","ctx.lh.lateraloccipital","thp_UCI","Siemens","TrioTim",5,-2.44751141298212,3.08848236311984
+"ds000206","ctx.lh.lateraloccipital","thp_UMN","Siemens","TrioTim",5,-0.0822089484197153,1.18367811558553
+"ds000206","ctx.lh.lateraloccipital","thp_UW","Philips","Achieva",5,1.51819654893204,1.22028326748967
+"ds000206","ctx.lh.lateralorbitofrontal","thp_CCF","Siemens","TrioTim",5,-0.569738933556141,1.59634851207016
+"ds000206","ctx.lh.lateralorbitofrontal","thp_DART","Philips","Achieva",5,-0.924982878637226,2.34396566758761
+"ds000206","ctx.lh.lateralorbitofrontal","thp_IOWA","Siemens","TrioTim",5,-0.299244795917475,1.70656627348521
+"ds000206","ctx.lh.lateralorbitofrontal","thp_JHU","Philips","Achieva",5,5.22333072350176,2.04051961541959
+"ds000206","ctx.lh.lateralorbitofrontal","thp_MGH","Siemens","TrioTim",5,-2.34721040146284,1.52363812543194
+"ds000206","ctx.lh.lateralorbitofrontal","thp_UCI","Siemens","TrioTim",5,-2.40247036042075,2.08354910742088
+"ds000206","ctx.lh.lateralorbitofrontal","thp_UMN","Siemens","TrioTim",5,-0.113238507516056,2.24216897358418
+"ds000206","ctx.lh.lateralorbitofrontal","thp_UW","Philips","Achieva",5,1.64250495335341,1.25370955804695
+"ds000206","ctx.lh.lingual","thp_CCF","Siemens","TrioTim",5,-2.01741140195322,2.00756362452605
+"ds000206","ctx.lh.lingual","thp_DART","Philips","Achieva",5,1.23186819376753,2.44161503161079
+"ds000206","ctx.lh.lingual","thp_IOWA","Siemens","TrioTim",5,-1.43856010362533,1.52677047451298
+"ds000206","ctx.lh.lingual","thp_JHU","Philips","Achieva",5,4.22996405737435,2.71775955511033
+"ds000206","ctx.lh.lingual","thp_MGH","Siemens","TrioTim",5,-2.57592712029449,3.39486947494033
+"ds000206","ctx.lh.lingual","thp_UCI","Siemens","TrioTim",5,0.909232694207751,3.73539819092959
+"ds000206","ctx.lh.lingual","thp_UMN","Siemens","TrioTim",5,-2.09020522020252,1.76124743493039
+"ds000206","ctx.lh.lingual","thp_UW","Philips","Achieva",5,1.95555338625357,2.6609035449002
+"ds000206","ctx.lh.medialorbitofrontal","thp_CCF","Siemens","TrioTim",5,2.61360859342172,3.1419264060013
+"ds000206","ctx.lh.medialorbitofrontal","thp_DART","Philips","Achieva",5,-5.6089193836637,0.930413903660848
+"ds000206","ctx.lh.medialorbitofrontal","thp_IOWA","Siemens","TrioTim",5,5.86310093685802,3.3039190131764
+"ds000206","ctx.lh.medialorbitofrontal","thp_JHU","Philips","Achieva",5,-4.60020722018271,2.54012480862109
+"ds000206","ctx.lh.medialorbitofrontal","thp_MGH","Siemens","TrioTim",5,1.02854433451476,0.897118427770175
+"ds000206","ctx.lh.medialorbitofrontal","thp_UCI","Siemens","TrioTim",5,1.88834382443999,1.67816824749827
+"ds000206","ctx.lh.medialorbitofrontal","thp_UMN","Siemens","TrioTim",5,5.38365718477272,2.93138744945669
+"ds000206","ctx.lh.medialorbitofrontal","thp_UW","Philips","Achieva",5,-5.76110735535089,1.98708691864683
+"ds000206","ctx.lh.middletemporal","thp_CCF","Siemens","TrioTim",5,-0.767227193878328,1.76036796055208
+"ds000206","ctx.lh.middletemporal","thp_DART","Philips","Achieva",5,1.35713568846794,1.25106622846292
+"ds000206","ctx.lh.middletemporal","thp_IOWA","Siemens","TrioTim",5,-0.491083981524232,1.59677654089017
+"ds000206","ctx.lh.middletemporal","thp_JHU","Philips","Achieva",5,3.99690159779476,1.82939186322703
+"ds000206","ctx.lh.middletemporal","thp_MGH","Siemens","TrioTim",5,-0.244867251716274,1.34261680556876
+"ds000206","ctx.lh.middletemporal","thp_UCI","Siemens","TrioTim",5,-3.59410842528709,1.06973561718889
+"ds000206","ctx.lh.middletemporal","thp_UMN","Siemens","TrioTim",5,-1.71719882242198,1.78680295059427
+"ds000206","ctx.lh.middletemporal","thp_UW","Philips","Achieva",5,1.64635184823128,1.62857595402262
+"ds000206","ctx.lh.paracentral","thp_CCF","Siemens","TrioTim",5,0.85735316582265,2.42969850397533
+"ds000206","ctx.lh.paracentral","thp_DART","Philips","Achieva",5,-1.19353210884147,3.69430878744114
+"ds000206","ctx.lh.paracentral","thp_IOWA","Siemens","TrioTim",5,1.16052953598627,0.911485328335519
+"ds000206","ctx.lh.paracentral","thp_JHU","Philips","Achieva",5,-3.53619257863341,3.87012639464081
+"ds000206","ctx.lh.paracentral","thp_MGH","Siemens","TrioTim",5,1.90860635045416,4.72839077536298
+"ds000206","ctx.lh.paracentral","thp_UCI","Siemens","TrioTim",5,1.59535137817017,2.04601408255778
+"ds000206","ctx.lh.paracentral","thp_UMN","Siemens","TrioTim",5,0.746762906227483,2.6726078590766
+"ds000206","ctx.lh.paracentral","thp_UW","Philips","Achieva",5,-1.41388209846123,2.65182887775398
+"ds000206","ctx.lh.parahippocampal","thp_CCF","Siemens","TrioTim",5,-3.27251770247751,3.32262174609209
+"ds000206","ctx.lh.parahippocampal","thp_DART","Philips","Achieva",5,6.71049529924188,3.28911394979838
+"ds000206","ctx.lh.parahippocampal","thp_IOWA","Siemens","TrioTim",5,-1.10456572066243,2.81861232628124
+"ds000206","ctx.lh.parahippocampal","thp_JHU","Philips","Achieva",5,3.10619796609513,2.69019173069376
+"ds000206","ctx.lh.parahippocampal","thp_MGH","Siemens","TrioTim",5,-2.60352353720181,2.77407946748443
+"ds000206","ctx.lh.parahippocampal","thp_UCI","Siemens","TrioTim",5,-1.77529678110248,2.47348630178446
+"ds000206","ctx.lh.parahippocampal","thp_UMN","Siemens","TrioTim",5,-0.966940264154958,2.89173814071649
+"ds000206","ctx.lh.parahippocampal","thp_UW","Philips","Achieva",5,0.285420055814001,2.09279583853924
+"ds000206","ctx.lh.parsopercularis","thp_CCF","Siemens","TrioTim",5,0.0774235524250155,2.82808843547526
+"ds000206","ctx.lh.parsopercularis","thp_DART","Philips","Achieva",5,-0.904029318339605,4.88866747077737
+"ds000206","ctx.lh.parsopercularis","thp_IOWA","Siemens","TrioTim",5,-0.0417803726261101,3.51721510419195
+"ds000206","ctx.lh.parsopercularis","thp_JHU","Philips","Achieva",5,-0.138348289116119,3.79562291604691
+"ds000206","ctx.lh.parsopercularis","thp_MGH","Siemens","TrioTim",5,2.73418077239291,2.41329752144307
+"ds000206","ctx.lh.parsopercularis","thp_UCI","Siemens","TrioTim",5,0.691696115609397,4.15207481082806
+"ds000206","ctx.lh.parsopercularis","thp_UMN","Siemens","TrioTim",5,-0.2462457134075,4.76243525138255
+"ds000206","ctx.lh.parsopercularis","thp_UW","Philips","Achieva",5,-2.10674654274645,4.40037089814566
+"ds000206","ctx.lh.parsorbitalis","thp_CCF","Siemens","TrioTim",5,0.201122788865593,6.54955406329203
+"ds000206","ctx.lh.parsorbitalis","thp_DART","Philips","Achieva",5,-2.79389186877042,5.73408218471592
+"ds000206","ctx.lh.parsorbitalis","thp_IOWA","Siemens","TrioTim",5,1.68764002961672,3.94241841753339
+"ds000206","ctx.lh.parsorbitalis","thp_JHU","Philips","Achieva",5,4.59643666891552,6.04441270974686
+"ds000206","ctx.lh.parsorbitalis","thp_MGH","Siemens","TrioTim",5,0.572835154865214,5.07436703333696
+"ds000206","ctx.lh.parsorbitalis","thp_UCI","Siemens","TrioTim",5,-3.14011612656092,9.4898746424047
+"ds000206","ctx.lh.parsorbitalis","thp_UMN","Siemens","TrioTim",5,-1.33537504374096,3.84371708535857
+"ds000206","ctx.lh.parsorbitalis","thp_UW","Philips","Achieva",5,0.42982182201734,5.95329479115083
+"ds000206","ctx.lh.parstriangularis","thp_CCF","Siemens","TrioTim",5,1.43546680776352,4.95090168297305
+"ds000206","ctx.lh.parstriangularis","thp_DART","Philips","Achieva",5,-2.34783451804544,5.62595287674144
+"ds000206","ctx.lh.parstriangularis","thp_IOWA","Siemens","TrioTim",5,-0.800598193402047,0.668641065934847
+"ds000206","ctx.lh.parstriangularis","thp_JHU","Philips","Achieva",5,2.22061419648563,6.0482831578687
+"ds000206","ctx.lh.parstriangularis","thp_MGH","Siemens","TrioTim",5,-0.882606017479937,1.44197112961863
+"ds000206","ctx.lh.parstriangularis","thp_UCI","Siemens","TrioTim",5,-2.53412461746091,2.43696200615226
+"ds000206","ctx.lh.parstriangularis","thp_UMN","Siemens","TrioTim",5,2.12767595556849,2.79447520386948
+"ds000206","ctx.lh.parstriangularis","thp_UW","Philips","Achieva",5,0.910146868423456,3.39810596865064
+"ds000206","ctx.lh.pericalcarine","thp_CCF","Siemens","TrioTim",5,1.26868063365171,3.66637050258984
+"ds000206","ctx.lh.pericalcarine","thp_DART","Philips","Achieva",5,-7.99694195173192,3.52761965182878
+"ds000206","ctx.lh.pericalcarine","thp_IOWA","Siemens","TrioTim",5,5.28175699608595,2.53883108099475
+"ds000206","ctx.lh.pericalcarine","thp_JHU","Philips","Achieva",5,-3.33566465577187,3.38281924168648
+"ds000206","ctx.lh.pericalcarine","thp_MGH","Siemens","TrioTim",5,3.23717843205771,1.20055948968047
+"ds000206","ctx.lh.pericalcarine","thp_UCI","Siemens","TrioTim",5,5.8947815819034,3.0564105796865
+"ds000206","ctx.lh.pericalcarine","thp_UMN","Siemens","TrioTim",5,5.21965551731178,4.42314917726157
+"ds000206","ctx.lh.pericalcarine","thp_UW","Philips","Achieva",5,-8.31556116883981,2.71513532348628
+"ds000206","ctx.lh.postcentral","thp_CCF","Siemens","TrioTim",5,-0.874263413460719,1.23037367878513
+"ds000206","ctx.lh.postcentral","thp_DART","Philips","Achieva",5,0.749486087536111,1.93109426955128
+"ds000206","ctx.lh.postcentral","thp_IOWA","Siemens","TrioTim",5,-0.0668280226429063,0.687503995769011
+"ds000206","ctx.lh.postcentral","thp_JHU","Philips","Achieva",5,3.26817781741271,0.642850435374216
+"ds000206","ctx.lh.postcentral","thp_MGH","Siemens","TrioTim",5,-2.54809539568561,1.41269140809744
+"ds000206","ctx.lh.postcentral","thp_UCI","Siemens","TrioTim",5,-2.08870554594126,1.15139663512054
+"ds000206","ctx.lh.postcentral","thp_UMN","Siemens","TrioTim",5,-1.21678496228901,3.25301829630747
+"ds000206","ctx.lh.postcentral","thp_UW","Philips","Achieva",5,2.94097232518034,1.86812204136479
+"ds000206","ctx.lh.posteriorcingulate","thp_CCF","Siemens","TrioTim",5,0.234031691942271,1.72042410352449
+"ds000206","ctx.lh.posteriorcingulate","thp_DART","Philips","Achieva",5,1.79697456272689,2.29608236297416
+"ds000206","ctx.lh.posteriorcingulate","thp_IOWA","Siemens","TrioTim",5,-0.924798932665449,2.46018089281472
+"ds000206","ctx.lh.posteriorcingulate","thp_JHU","Philips","Achieva",5,-0.781187200113331,1.14700562296082
+"ds000206","ctx.lh.posteriorcingulate","thp_MGH","Siemens","TrioTim",5,0.470061391070087,1.81518118749086
+"ds000206","ctx.lh.posteriorcingulate","thp_UCI","Siemens","TrioTim",5,-0.252370714700634,2.70773678138359
+"ds000206","ctx.lh.posteriorcingulate","thp_UMN","Siemens","TrioTim",5,-1.7772168555386,2.13502070651283
+"ds000206","ctx.lh.posteriorcingulate","thp_UW","Philips","Achieva",5,1.28367604116941,1.34243234624083
+"ds000206","ctx.lh.precentral","thp_CCF","Siemens","TrioTim",5,0.730689149707109,0.948917145132851
+"ds000206","ctx.lh.precentral","thp_DART","Philips","Achieva",5,-1.23102741821495,1.23637174370352
+"ds000206","ctx.lh.precentral","thp_IOWA","Siemens","TrioTim",5,1.58005743774867,1.05752847872239
+"ds000206","ctx.lh.precentral","thp_JHU","Philips","Achieva",5,-1.89684917183782,0.956012763053098
+"ds000206","ctx.lh.precentral","thp_MGH","Siemens","TrioTim",5,1.2201167747661,0.626597990013082
+"ds000206","ctx.lh.precentral","thp_UCI","Siemens","TrioTim",5,0.162087929722587,1.77606996433338
+"ds000206","ctx.lh.precentral","thp_UMN","Siemens","TrioTim",5,0.668790226114191,0.380066840962921
+"ds000206","ctx.lh.precentral","thp_UW","Philips","Achieva",5,-1.17628045618736,1.82525049754908
+"ds000206","ctx.lh.precuneus","thp_CCF","Siemens","TrioTim",5,0.472602283181267,0.549978612436422
+"ds000206","ctx.lh.precuneus","thp_DART","Philips","Achieva",5,-1.02827262827598,2.01197128609406
+"ds000206","ctx.lh.precuneus","thp_IOWA","Siemens","TrioTim",5,0.0295222548706064,2.26424654678485
+"ds000206","ctx.lh.precuneus","thp_JHU","Philips","Achieva",5,0.162392253282539,0.912815350190971
+"ds000206","ctx.lh.precuneus","thp_MGH","Siemens","TrioTim",5,0.152202438490412,3.70938680610683
+"ds000206","ctx.lh.precuneus","thp_UCI","Siemens","TrioTim",5,0.560927790230448,3.28790217295684
+"ds000206","ctx.lh.precuneus","thp_UMN","Siemens","TrioTim",5,0.324873338386866,2.41150143745847
+"ds000206","ctx.lh.precuneus","thp_UW","Philips","Achieva",5,-0.663256211292429,2.1324202525194
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_CCF","Siemens","TrioTim",5,2.25130048474937,4.71425777127216
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_DART","Philips","Achieva",5,-2.49919675010224,2.62845789507167
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_IOWA","Siemens","TrioTim",5,0.398790115077174,2.20596618343552
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_JHU","Philips","Achieva",5,0.104744228215536,4.23175940018715
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_MGH","Siemens","TrioTim",5,0.954484143337497,1.95054380041303
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_UCI","Siemens","TrioTim",5,-0.260321224671034,1.90879408749412
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_UMN","Siemens","TrioTim",5,2.26305395969508,2.35818479433511
+"ds000206","ctx.lh.rostralanteriorcingulate","thp_UW","Philips","Achieva",5,-3.07685694896707,4.50530312207501
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_CCF","Siemens","TrioTim",5,-0.794113434778387,2.21391738075442
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_DART","Philips","Achieva",5,-1.00009652938091,2.23374122610512
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_IOWA","Siemens","TrioTim",5,0.877360846514019,1.64207535947476
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_JHU","Philips","Achieva",5,2.01606476556131,2.3232936649614
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_MGH","Siemens","TrioTim",5,-1.11854919676534,2.92956383293159
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_UCI","Siemens","TrioTim",5,1.18459661128638,2.40433891375695
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_UMN","Siemens","TrioTim",5,0.37187944895265,2.48067548333236
+"ds000206","ctx.lh.rostralmiddlefrontal","thp_UW","Philips","Achieva",5,-1.48004222743621,5.04012053296672
+"ds000206","ctx.lh.superiorfrontal","thp_CCF","Siemens","TrioTim",5,-0.978384189073167,1.27344762360362
+"ds000206","ctx.lh.superiorfrontal","thp_DART","Philips","Achieva",5,1.78598773410612,1.67794311344285
+"ds000206","ctx.lh.superiorfrontal","thp_IOWA","Siemens","TrioTim",5,-0.30261606766363,0.758205447221417
+"ds000206","ctx.lh.superiorfrontal","thp_JHU","Philips","Achieva",5,2.87181289996201,1.60830658109458
+"ds000206","ctx.lh.superiorfrontal","thp_MGH","Siemens","TrioTim",5,-1.60727836848741,1.59727358560331
+"ds000206","ctx.lh.superiorfrontal","thp_UCI","Siemens","TrioTim",5,-1.92059619843293,1.85085048637279
+"ds000206","ctx.lh.superiorfrontal","thp_UMN","Siemens","TrioTim",5,-1.24218802666353,1.70254227349133
+"ds000206","ctx.lh.superiorfrontal","thp_UW","Philips","Achieva",5,1.50550344797329,1.53147473820911
+"ds000206","ctx.lh.superiorparietal","thp_CCF","Siemens","TrioTim",5,1.0571385599808,2.25800118088228
+"ds000206","ctx.lh.superiorparietal","thp_DART","Philips","Achieva",5,-2.37256899575901,2.99785518534189
+"ds000206","ctx.lh.superiorparietal","thp_IOWA","Siemens","TrioTim",5,0.561182928873105,3.16783474447379
+"ds000206","ctx.lh.superiorparietal","thp_JHU","Philips","Achieva",5,0.139963815610766,1.81327441508579
+"ds000206","ctx.lh.superiorparietal","thp_MGH","Siemens","TrioTim",5,0.969973636638488,1.06611972104864
+"ds000206","ctx.lh.superiorparietal","thp_UCI","Siemens","TrioTim",5,1.11505294025609,1.06373024803283
+"ds000206","ctx.lh.superiorparietal","thp_UMN","Siemens","TrioTim",5,-0.838731583040853,3.26852267850638
+"ds000206","ctx.lh.superiorparietal","thp_UW","Philips","Achieva",5,-0.580126025250916,1.88882038425481
+"ds000206","ctx.lh.superiortemporal","thp_CCF","Siemens","TrioTim",5,-0.70962359952077,1.86986043821885
+"ds000206","ctx.lh.superiortemporal","thp_DART","Philips","Achieva",5,0.850804939213812,1.87554887902093
+"ds000206","ctx.lh.superiortemporal","thp_IOWA","Siemens","TrioTim",5,0.100343346881382,1.07076773582718
+"ds000206","ctx.lh.superiortemporal","thp_JHU","Philips","Achieva",5,0.956181445126458,1.54484351685151
+"ds000206","ctx.lh.superiortemporal","thp_MGH","Siemens","TrioTim",5,0.188663859976645,1.8360997566689
+"ds000206","ctx.lh.superiortemporal","thp_UCI","Siemens","TrioTim",5,-1.44470234045619,1.02880300492262
+"ds000206","ctx.lh.superiortemporal","thp_UMN","Siemens","TrioTim",5,1.43301902395576,1.33854813632098
+"ds000206","ctx.lh.superiortemporal","thp_UW","Philips","Achieva",5,-1.33410021594197,2.26274658990776
+"ds000206","ctx.lh.supramarginal","thp_CCF","Siemens","TrioTim",5,-1.88504487817965,1.77109222005462
+"ds000206","ctx.lh.supramarginal","thp_DART","Philips","Achieva",5,1.47084011606555,3.94551972236659
+"ds000206","ctx.lh.supramarginal","thp_IOWA","Siemens","TrioTim",5,-1.3104761523029,1.50676014238708
+"ds000206","ctx.lh.supramarginal","thp_JHU","Philips","Achieva",5,5.67309900046504,3.18983757085085
+"ds000206","ctx.lh.supramarginal","thp_MGH","Siemens","TrioTim",5,-2.46031825782327,2.50781446029871
+"ds000206","ctx.lh.supramarginal","thp_UCI","Siemens","TrioTim",5,-2.31363429427065,3.07546867311155
+"ds000206","ctx.lh.supramarginal","thp_UMN","Siemens","TrioTim",5,-1.29227552019826,2.10501695878498
+"ds000206","ctx.lh.supramarginal","thp_UW","Philips","Achieva",5,2.40510564961645,4.88664028208499
+"ds000206","ctx.lh.transversetemporal","thp_CCF","Siemens","TrioTim",5,-0.273702211435622,3.70432646318856
+"ds000206","ctx.lh.transversetemporal","thp_DART","Philips","Achieva",5,1.98155071282591,2.23142270700405
+"ds000206","ctx.lh.transversetemporal","thp_IOWA","Siemens","TrioTim",5,-0.802461334916316,1.9016829979665
+"ds000206","ctx.lh.transversetemporal","thp_JHU","Philips","Achieva",5,3.13580998586331,5.53061852959297
+"ds000206","ctx.lh.transversetemporal","thp_MGH","Siemens","TrioTim",5,-5.24207696585753,8.79170653802266
+"ds000206","ctx.lh.transversetemporal","thp_UCI","Siemens","TrioTim",5,1.0202774582077,2.87055584792147
+"ds000206","ctx.lh.transversetemporal","thp_UMN","Siemens","TrioTim",5,-0.34837752815472,3.4346594959191
+"ds000206","ctx.lh.transversetemporal","thp_UW","Philips","Achieva",5,0.751111885031941,5.1568401121279
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_CCF","Siemens","TrioTim",5,3.40990605451275,2.82899565092534
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_DART","Philips","Achieva",5,-2.97867955780104,4.30921078389382
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_IOWA","Siemens","TrioTim",5,3.8673943678474,3.28506293696758
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_JHU","Philips","Achieva",5,-4.04740490216627,2.3855788242997
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_MGH","Siemens","TrioTim",5,0.906595313526837,3.70181130866436
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_UCI","Siemens","TrioTim",5,1.65510489035119,4.12019535539495
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_UMN","Siemens","TrioTim",5,2.04140879835075,1.67296792937006
+"ds000206","ctx.rh.caudalanteriorcingulate","thp_UW","Philips","Achieva",5,-4.45465744765437,5.24611823197074
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_CCF","Siemens","TrioTim",5,1.74230050543114,1.36522109971457
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_DART","Philips","Achieva",5,-0.778062931140144,2.03927813649662
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_IOWA","Siemens","TrioTim",5,0.612570078364305,1.39419592732325
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_JHU","Philips","Achieva",5,-0.044606903802713,1.90685398851098
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_MGH","Siemens","TrioTim",5,1.57419478883267,4.54271356924379
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_UCI","Siemens","TrioTim",5,-2.69391559814334,3.67428810252513
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_UMN","Siemens","TrioTim",5,2.07539319020205,4.07716690868872
+"ds000206","ctx.rh.caudalmiddlefrontal","thp_UW","Philips","Achieva",5,-2.36898049240474,2.20049332459165
+"ds000206","ctx.rh.cuneus","thp_CCF","Siemens","TrioTim",5,-3.72112934345976,1.48881951448061
+"ds000206","ctx.rh.cuneus","thp_DART","Philips","Achieva",5,4.02088186996488,5.48645619312658
+"ds000206","ctx.rh.cuneus","thp_IOWA","Siemens","TrioTim",5,-2.97030489281331,3.42111625189624
+"ds000206","ctx.rh.cuneus","thp_JHU","Philips","Achieva",5,7.70961031939843,2.33931431530279
+"ds000206","ctx.rh.cuneus","thp_MGH","Siemens","TrioTim",5,-0.932283382418198,2.63436522801776
+"ds000206","ctx.rh.cuneus","thp_UCI","Siemens","TrioTim",5,-5.13530158219747,3.82260694513306
+"ds000206","ctx.rh.cuneus","thp_UMN","Siemens","TrioTim",5,-3.66331025296648,3.25531489413514
+"ds000206","ctx.rh.cuneus","thp_UW","Philips","Achieva",5,5.5263354711075,4.33823536335827
+"ds000206","ctx.rh.entorhinal","thp_CCF","Siemens","TrioTim",5,-1.9708212042057,3.06216683188027
+"ds000206","ctx.rh.entorhinal","thp_DART","Philips","Achieva",5,1.06988229295353,3.47095636976806
+"ds000206","ctx.rh.entorhinal","thp_IOWA","Siemens","TrioTim",5,-2.87126585202239,6.13920891700249
+"ds000206","ctx.rh.entorhinal","thp_JHU","Philips","Achieva",5,3.31263506229635,3.03874818868902
+"ds000206","ctx.rh.entorhinal","thp_MGH","Siemens","TrioTim",5,-2.34247714297857,5.94620410128489
+"ds000206","ctx.rh.entorhinal","thp_UCI","Siemens","TrioTim",5,0.920447989217044,5.20206534074874
+"ds000206","ctx.rh.entorhinal","thp_UMN","Siemens","TrioTim",5,-1.57527614581005,4.70217065823575
+"ds000206","ctx.rh.entorhinal","thp_UW","Philips","Achieva",5,3.68898650570533,5.77979249918645
+"ds000206","ctx.rh.fusiform","thp_CCF","Siemens","TrioTim",5,0.762629229387568,3.57398344447879
+"ds000206","ctx.rh.fusiform","thp_DART","Philips","Achieva",5,-1.73024365074387,6.51843167282054
+"ds000206","ctx.rh.fusiform","thp_IOWA","Siemens","TrioTim",5,0.940625155856023,2.85688965109852
+"ds000206","ctx.rh.fusiform","thp_JHU","Philips","Achieva",5,0.349802473331895,3.22366885996584
+"ds000206","ctx.rh.fusiform","thp_MGH","Siemens","TrioTim",5,0.884788679910309,4.81188121395722
+"ds000206","ctx.rh.fusiform","thp_UCI","Siemens","TrioTim",5,-0.826197938451145,1.81080380854053
+"ds000206","ctx.rh.fusiform","thp_UMN","Siemens","TrioTim",5,1.25845195017236,4.33376253023886
+"ds000206","ctx.rh.fusiform","thp_UW","Philips","Achieva",5,-1.58887828130322,3.55820645811585
+"ds000206","ctx.rh.inferiorparietal","thp_CCF","Siemens","TrioTim",5,1.86009971418479,1.51621579534859
+"ds000206","ctx.rh.inferiorparietal","thp_DART","Philips","Achieva",5,-4.65700611558547,1.94434543161374
+"ds000206","ctx.rh.inferiorparietal","thp_IOWA","Siemens","TrioTim",5,2.35221778229404,0.816472608984362
+"ds000206","ctx.rh.inferiorparietal","thp_JHU","Philips","Achieva",5,-0.802979423206174,2.24737621772807
+"ds000206","ctx.rh.inferiorparietal","thp_MGH","Siemens","TrioTim",5,2.58636790237274,2.52852336048006
+"ds000206","ctx.rh.inferiorparietal","thp_UCI","Siemens","TrioTim",5,-0.274429610318361,1.25634262166825
+"ds000206","ctx.rh.inferiorparietal","thp_UMN","Siemens","TrioTim",5,1.50335245301625,1.25802224316379
+"ds000206","ctx.rh.inferiorparietal","thp_UW","Philips","Achieva",5,-2.33596502484407,2.13957846176309
+"ds000206","ctx.rh.inferiortemporal","thp_CCF","Siemens","TrioTim",5,-1.85158315106573,3.69056745825282
+"ds000206","ctx.rh.inferiortemporal","thp_DART","Philips","Achieva",5,0.428892672720482,1.97574237419228
+"ds000206","ctx.rh.inferiortemporal","thp_IOWA","Siemens","TrioTim",5,-0.675730542190711,0.970323311731152
+"ds000206","ctx.rh.inferiortemporal","thp_JHU","Philips","Achieva",5,2.86195661179449,2.25645617882887
+"ds000206","ctx.rh.inferiortemporal","thp_MGH","Siemens","TrioTim",5,-1.27541668847044,2.83967641910914
+"ds000206","ctx.rh.inferiortemporal","thp_UCI","Siemens","TrioTim",5,-1.38811676208717,0.983393523478863
+"ds000206","ctx.rh.inferiortemporal","thp_UMN","Siemens","TrioTim",5,0.294332254567609,0.642189908221416
+"ds000206","ctx.rh.inferiortemporal","thp_UW","Philips","Achieva",5,1.69905398337453,1.6310462962077
+"ds000206","ctx.rh.insula","thp_CCF","Siemens","TrioTim",5,0.358679025574982,0.538726026725816
+"ds000206","ctx.rh.insula","thp_DART","Philips","Achieva",5,0.0865620970678327,1.26609108397408
+"ds000206","ctx.rh.insula","thp_IOWA","Siemens","TrioTim",5,0.454360920992269,0.704581071789625
+"ds000206","ctx.rh.insula","thp_JHU","Philips","Achieva",5,1.00211850119976,0.678435816966956
+"ds000206","ctx.rh.insula","thp_MGH","Siemens","TrioTim",5,-0.280871525352466,1.41893068264339
+"ds000206","ctx.rh.insula","thp_UCI","Siemens","TrioTim",5,-1.06317809684625,1.55970803135838
+"ds000206","ctx.rh.insula","thp_UMN","Siemens","TrioTim",5,0.0325178775609558,1.09068612639661
+"ds000206","ctx.rh.insula","thp_UW","Philips","Achieva",5,-0.575736282893702,1.74873866727934
+"ds000206","ctx.rh.isthmuscingulate","thp_CCF","Siemens","TrioTim",5,-0.445265339639889,1.81439431757768
+"ds000206","ctx.rh.isthmuscingulate","thp_DART","Philips","Achieva",5,1.15687945060337,2.00113021519265
+"ds000206","ctx.rh.isthmuscingulate","thp_IOWA","Siemens","TrioTim",5,-0.6018937867587,1.00853480723155
+"ds000206","ctx.rh.isthmuscingulate","thp_JHU","Philips","Achieva",5,0.530798080217276,2.82278301409313
+"ds000206","ctx.rh.isthmuscingulate","thp_MGH","Siemens","TrioTim",5,-1.41661888206234,3.06574374707958
+"ds000206","ctx.rh.isthmuscingulate","thp_UCI","Siemens","TrioTim",5,-0.381312023049607,2.01908206697508
+"ds000206","ctx.rh.isthmuscingulate","thp_UMN","Siemens","TrioTim",5,0.395511564325424,3.21814345748992
+"ds000206","ctx.rh.isthmuscingulate","thp_UW","Philips","Achieva",5,0.787481546045798,1.20988248184515
+"ds000206","ctx.rh.lateraloccipital","thp_CCF","Siemens","TrioTim",5,-2.01872128427484,2.76210590320926
+"ds000206","ctx.rh.lateraloccipital","thp_DART","Philips","Achieva",5,2.82382349603225,2.23177020555472
+"ds000206","ctx.rh.lateraloccipital","thp_IOWA","Siemens","TrioTim",5,-0.572323830924526,2.25415244191088
+"ds000206","ctx.rh.lateraloccipital","thp_JHU","Philips","Achieva",5,3.35461885906754,2.3622907864842
+"ds000206","ctx.rh.lateraloccipital","thp_MGH","Siemens","TrioTim",5,-2.34186235839569,1.64511524458465
+"ds000206","ctx.rh.lateraloccipital","thp_UCI","Siemens","TrioTim",5,-2.08051575238601,1.59102563312729
+"ds000206","ctx.rh.lateraloccipital","thp_UMN","Siemens","TrioTim",5,-1.09509831213395,1.29881299304245
+"ds000206","ctx.rh.lateraloccipital","thp_UW","Philips","Achieva",5,2.12465400700987,2.01762849503188
+"ds000206","ctx.rh.lateralorbitofrontal","thp_CCF","Siemens","TrioTim",5,-0.63110020760182,1.39433802461303
+"ds000206","ctx.rh.lateralorbitofrontal","thp_DART","Philips","Achieva",5,1.35600291224316,2.25477741184348
+"ds000206","ctx.rh.lateralorbitofrontal","thp_IOWA","Siemens","TrioTim",5,-0.13494391393134,1.5863864158289
+"ds000206","ctx.rh.lateralorbitofrontal","thp_JHU","Philips","Achieva",5,3.54026204983131,3.15093542107069
+"ds000206","ctx.rh.lateralorbitofrontal","thp_MGH","Siemens","TrioTim",5,-1.50295582421295,2.32390688716256
+"ds000206","ctx.rh.lateralorbitofrontal","thp_UCI","Siemens","TrioTim",5,-2.30655746133319,3.44016303858634
+"ds000206","ctx.rh.lateralorbitofrontal","thp_UMN","Siemens","TrioTim",5,-0.724756325963183,0.937896918600206
+"ds000206","ctx.rh.lateralorbitofrontal","thp_UW","Philips","Achieva",5,0.518884427788624,1.26827678018059
+"ds000206","ctx.rh.lingual","thp_CCF","Siemens","TrioTim",5,-0.837977068479268,1.38018242386749
+"ds000206","ctx.rh.lingual","thp_DART","Philips","Achieva",5,-1.33141393334055,1.58265141392868
+"ds000206","ctx.rh.lingual","thp_IOWA","Siemens","TrioTim",5,-0.539840777004164,2.21169460295995
+"ds000206","ctx.rh.lingual","thp_JHU","Philips","Achieva",5,2.9795424975338,2.91245127032664
+"ds000206","ctx.rh.lingual","thp_MGH","Siemens","TrioTim",5,-1.33027551938049,1.64168285260885
+"ds000206","ctx.rh.lingual","thp_UCI","Siemens","TrioTim",5,-0.134112102844297,1.28978360399717
+"ds000206","ctx.rh.lingual","thp_UMN","Siemens","TrioTim",5,0.349571098823298,2.24272079283591
+"ds000206","ctx.rh.lingual","thp_UW","Philips","Achieva",5,0.915762351911287,2.50998225869151
+"ds000206","ctx.rh.medialorbitofrontal","thp_CCF","Siemens","TrioTim",5,1.58172538565831,1.95775629398854
+"ds000206","ctx.rh.medialorbitofrontal","thp_DART","Philips","Achieva",5,-4.34467229103177,3.94170499382532
+"ds000206","ctx.rh.medialorbitofrontal","thp_IOWA","Siemens","TrioTim",5,4.29141422448105,2.95848358430903
+"ds000206","ctx.rh.medialorbitofrontal","thp_JHU","Philips","Achieva",5,-0.0374141906591796,1.88832393851009
+"ds000206","ctx.rh.medialorbitofrontal","thp_MGH","Siemens","TrioTim",5,-0.71643402576177,4.50939531449363
+"ds000206","ctx.rh.medialorbitofrontal","thp_UCI","Siemens","TrioTim",5,2.73413022729747,2.62994137503805
+"ds000206","ctx.rh.medialorbitofrontal","thp_UMN","Siemens","TrioTim",5,0.486232770836437,2.3627450055838
+"ds000206","ctx.rh.medialorbitofrontal","thp_UW","Philips","Achieva",5,-3.68575339087526,3.74003891590428
+"ds000206","ctx.rh.middletemporal","thp_CCF","Siemens","TrioTim",5,-1.84651805804481,0.545648968678636
+"ds000206","ctx.rh.middletemporal","thp_DART","Philips","Achieva",5,0.985606391682126,0.530920477135579
+"ds000206","ctx.rh.middletemporal","thp_IOWA","Siemens","TrioTim",5,-1.34437117222489,0.414954708923241
+"ds000206","ctx.rh.middletemporal","thp_JHU","Philips","Achieva",5,3.41986350026195,1.52670089635897
+"ds000206","ctx.rh.middletemporal","thp_MGH","Siemens","TrioTim",5,-0.256421475841107,1.13969942467868
+"ds000206","ctx.rh.middletemporal","thp_UCI","Siemens","TrioTim",5,-0.141339424732623,3.15286186773247
+"ds000206","ctx.rh.middletemporal","thp_UMN","Siemens","TrioTim",5,-1.52857583329384,0.824734882821156
+"ds000206","ctx.rh.middletemporal","thp_UW","Philips","Achieva",5,0.815679465981867,1.5334174964503
+"ds000206","ctx.rh.paracentral","thp_CCF","Siemens","TrioTim",5,2.7799808218876,2.61464143015638
+"ds000206","ctx.rh.paracentral","thp_DART","Philips","Achieva",5,-2.17358097176854,2.14974779290133
+"ds000206","ctx.rh.paracentral","thp_IOWA","Siemens","TrioTim",5,1.08939486174975,1.75181685103665
+"ds000206","ctx.rh.paracentral","thp_JHU","Philips","Achieva",5,-3.33592914871341,3.05805112095686
+"ds000206","ctx.rh.paracentral","thp_MGH","Siemens","TrioTim",5,2.86865556513947,2.20293746823688
+"ds000206","ctx.rh.paracentral","thp_UCI","Siemens","TrioTim",5,-0.211979682896957,2.70112454851691
+"ds000206","ctx.rh.paracentral","thp_UMN","Siemens","TrioTim",5,0.6128795434162,3.61627887064753
+"ds000206","ctx.rh.paracentral","thp_UW","Philips","Achieva",5,-1.45159845720173,2.28749691103243
+"ds000206","ctx.rh.parahippocampal","thp_CCF","Siemens","TrioTim",5,-0.0294507555953949,1.97961994535166
+"ds000206","ctx.rh.parahippocampal","thp_DART","Philips","Achieva",5,3.16596127857967,2.77187563309766
+"ds000206","ctx.rh.parahippocampal","thp_IOWA","Siemens","TrioTim",5,-0.447956213204759,2.72489252093023
+"ds000206","ctx.rh.parahippocampal","thp_JHU","Philips","Achieva",5,3.39215936137047,3.91465869322342
+"ds000206","ctx.rh.parahippocampal","thp_MGH","Siemens","TrioTim",5,-2.04889084661899,4.13045081842631
+"ds000206","ctx.rh.parahippocampal","thp_UCI","Siemens","TrioTim",5,-0.186779857879826,4.79355561424464
+"ds000206","ctx.rh.parahippocampal","thp_UMN","Siemens","TrioTim",5,-2.06439509062575,2.22705165233538
+"ds000206","ctx.rh.parahippocampal","thp_UW","Philips","Achieva",5,-1.61799449702869,4.05443047454779
+"ds000206","ctx.rh.parsopercularis","thp_CCF","Siemens","TrioTim",5,-0.439922467895371,2.42597216073069
+"ds000206","ctx.rh.parsopercularis","thp_DART","Philips","Achieva",5,-2.77826488020579,3.66645361238978
+"ds000206","ctx.rh.parsopercularis","thp_IOWA","Siemens","TrioTim",5,0.890166899359834,1.93777658445681
+"ds000206","ctx.rh.parsopercularis","thp_JHU","Philips","Achieva",5,3.57300603031436,3.07642483218927
+"ds000206","ctx.rh.parsopercularis","thp_MGH","Siemens","TrioTim",5,-1.31768151606148,2.27943967518759
+"ds000206","ctx.rh.parsopercularis","thp_UCI","Siemens","TrioTim",5,0.392020588510267,3.32757878278863
+"ds000206","ctx.rh.parsopercularis","thp_UMN","Siemens","TrioTim",5,1.13866522048252,2.45793599590391
+"ds000206","ctx.rh.parsopercularis","thp_UW","Philips","Achieva",5,-1.3265695298602,1.86297290243385
+"ds000206","ctx.rh.parsorbitalis","thp_CCF","Siemens","TrioTim",5,1.42071542352253,2.18118926031046
+"ds000206","ctx.rh.parsorbitalis","thp_DART","Philips","Achieva",5,-2.09218792738044,3.64899497281099
+"ds000206","ctx.rh.parsorbitalis","thp_IOWA","Siemens","TrioTim",5,2.61847823236248,2.04387153184497
+"ds000206","ctx.rh.parsorbitalis","thp_JHU","Philips","Achieva",5,1.9175025857963,4.18061727153332
+"ds000206","ctx.rh.parsorbitalis","thp_MGH","Siemens","TrioTim",5,-2.55915391322924,5.97396876566419
+"ds000206","ctx.rh.parsorbitalis","thp_UCI","Siemens","TrioTim",5,-0.921361260243769,1.08010227731981
+"ds000206","ctx.rh.parsorbitalis","thp_UMN","Siemens","TrioTim",5,-0.325678314426581,4.85924601641294
+"ds000206","ctx.rh.parsorbitalis","thp_UW","Philips","Achieva",5,0.0638653862983007,4.97704757243944
+"ds000206","ctx.rh.parstriangularis","thp_CCF","Siemens","TrioTim",5,3.2704782374573,5.18737672444056
+"ds000206","ctx.rh.parstriangularis","thp_DART","Philips","Achieva",5,-3.17047219032056,7.36328063369696
+"ds000206","ctx.rh.parstriangularis","thp_IOWA","Siemens","TrioTim",5,0.802511897088909,3.49568002427245
+"ds000206","ctx.rh.parstriangularis","thp_JHU","Philips","Achieva",5,-0.53067165066536,3.17467326012654
+"ds000206","ctx.rh.parstriangularis","thp_MGH","Siemens","TrioTim",5,-1.15683615608092,6.91426332018121
+"ds000206","ctx.rh.parstriangularis","thp_UCI","Siemens","TrioTim",5,2.5118941561364,6.54320325829583
+"ds000206","ctx.rh.parstriangularis","thp_UMN","Siemens","TrioTim",5,1.46359632556317,4.19014444826944
+"ds000206","ctx.rh.parstriangularis","thp_UW","Philips","Achieva",5,-2.98825648262308,4.63123087004206
+"ds000206","ctx.rh.pericalcarine","thp_CCF","Siemens","TrioTim",5,3.38039235818324,2.17418636048743
+"ds000206","ctx.rh.pericalcarine","thp_DART","Philips","Achieva",5,-7.61853276895389,2.83195466987094
+"ds000206","ctx.rh.pericalcarine","thp_IOWA","Siemens","TrioTim",5,6.97178570907737,3.51668294468803
+"ds000206","ctx.rh.pericalcarine","thp_JHU","Philips","Achieva",5,-4.70968361082855,3.24146848149477
+"ds000206","ctx.rh.pericalcarine","thp_MGH","Siemens","TrioTim",5,2.51817455982279,1.10614102195392
+"ds000206","ctx.rh.pericalcarine","thp_UCI","Siemens","TrioTim",5,3.34210540460835,2.80453608962922
+"ds000206","ctx.rh.pericalcarine","thp_UMN","Siemens","TrioTim",5,4.92732535776788,2.58579919987643
+"ds000206","ctx.rh.pericalcarine","thp_UW","Philips","Achieva",5,-7.59570002259306,5.3491692535247
+"ds000206","ctx.rh.postcentral","thp_CCF","Siemens","TrioTim",5,-0.147301161794433,0.984224439670398
+"ds000206","ctx.rh.postcentral","thp_DART","Philips","Achieva",5,1.4186464336688,2.69865814281192
+"ds000206","ctx.rh.postcentral","thp_IOWA","Siemens","TrioTim",5,-1.06197950046731,1.84717639473757
+"ds000206","ctx.rh.postcentral","thp_JHU","Philips","Achieva",5,1.85838454576477,1.12703481461786
+"ds000206","ctx.rh.postcentral","thp_MGH","Siemens","TrioTim",5,-2.26308480538632,3.38098288763035
+"ds000206","ctx.rh.postcentral","thp_UCI","Siemens","TrioTim",5,-1.33988644813339,2.28386156650789
+"ds000206","ctx.rh.postcentral","thp_UMN","Siemens","TrioTim",5,-1.36646201485167,1.90425714828836
+"ds000206","ctx.rh.postcentral","thp_UW","Philips","Achieva",5,3.02379208754522,2.11129760295902
+"ds000206","ctx.rh.posteriorcingulate","thp_CCF","Siemens","TrioTim",5,0.486868146125419,3.43915749631094
+"ds000206","ctx.rh.posteriorcingulate","thp_DART","Philips","Achieva",5,-0.275839888942808,1.5703451702786
+"ds000206","ctx.rh.posteriorcingulate","thp_IOWA","Siemens","TrioTim",5,-1.06218988471944,3.68139749766049
+"ds000206","ctx.rh.posteriorcingulate","thp_JHU","Philips","Achieva",5,0.0549117467776528,1.55688353805002
+"ds000206","ctx.rh.posteriorcingulate","thp_MGH","Siemens","TrioTim",5,2.1357692852805,2.66745347887234
+"ds000206","ctx.rh.posteriorcingulate","thp_UCI","Siemens","TrioTim",5,-0.8278893198856,0.91188875408461
+"ds000206","ctx.rh.posteriorcingulate","thp_UMN","Siemens","TrioTim",5,-0.271771097937334,3.19177460666446
+"ds000206","ctx.rh.posteriorcingulate","thp_UW","Philips","Achieva",5,-0.206083330941953,2.55288353566866
+"ds000206","ctx.rh.precentral","thp_CCF","Siemens","TrioTim",5,0.930134302945995,1.27812467619466
+"ds000206","ctx.rh.precentral","thp_DART","Philips","Achieva",5,-0.801369507596661,2.00083689015797
+"ds000206","ctx.rh.precentral","thp_IOWA","Siemens","TrioTim",5,-0.419170179150763,1.22919468825823
+"ds000206","ctx.rh.precentral","thp_JHU","Philips","Achieva",5,0.105972932852771,1.27743773185767
+"ds000206","ctx.rh.precentral","thp_MGH","Siemens","TrioTim",5,0.591915953689859,2.83474712797169
+"ds000206","ctx.rh.precentral","thp_UCI","Siemens","TrioTim",5,0.314932488324637,2.78570901362369
+"ds000206","ctx.rh.precentral","thp_UMN","Siemens","TrioTim",5,-0.366019830197972,1.70416187863561
+"ds000206","ctx.rh.precentral","thp_UW","Philips","Achieva",5,-0.344425916330593,2.01979155278869
+"ds000206","ctx.rh.precuneus","thp_CCF","Siemens","TrioTim",5,0.745107336096296,0.781990894898793
+"ds000206","ctx.rh.precuneus","thp_DART","Philips","Achieva",5,-1.60942992398757,1.92908757678148
+"ds000206","ctx.rh.precuneus","thp_IOWA","Siemens","TrioTim",5,-0.0492587268392297,1.31902383628949
+"ds000206","ctx.rh.precuneus","thp_JHU","Philips","Achieva",5,0.211366325818951,2.14219542952964
+"ds000206","ctx.rh.precuneus","thp_MGH","Siemens","TrioTim",5,1.6986501433587,2.3360128843563
+"ds000206","ctx.rh.precuneus","thp_UCI","Siemens","TrioTim",5,-1.18699231667295,1.28152383542837
+"ds000206","ctx.rh.precuneus","thp_UMN","Siemens","TrioTim",5,-0.172139582831499,2.12763017098606
+"ds000206","ctx.rh.precuneus","thp_UW","Philips","Achieva",5,0.401103488088994,1.67644261833209
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_CCF","Siemens","TrioTim",5,4.38574811672607,3.60331464873579
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_DART","Philips","Achieva",5,-4.003686346206,2.41138281269749
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_IOWA","Siemens","TrioTim",5,4.89743472067681,3.04979116351792
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_JHU","Philips","Achieva",5,-1.62283729201157,3.82734819966013
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_MGH","Siemens","TrioTim",5,1.64903551282241,3.17457717748267
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_UCI","Siemens","TrioTim",5,-0.721573623199867,2.33418384575079
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_UMN","Siemens","TrioTim",5,1.47744698675665,3.14791451477211
+"ds000206","ctx.rh.rostralanteriorcingulate","thp_UW","Philips","Achieva",5,-5.56838963845862,2.54591811995954
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_CCF","Siemens","TrioTim",5,0.419361250856864,1.53434401109171
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_DART","Philips","Achieva",5,-0.827292544386227,1.87022679200197
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_IOWA","Siemens","TrioTim",5,0.754321994427021,2.83932948660879
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_JHU","Philips","Achieva",5,0.938135046683231,2.73334152922796
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_MGH","Siemens","TrioTim",5,0.840958474089981,1.38561813736285
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_UCI","Siemens","TrioTim",5,-2.22475120081197,2.976957410997
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_UMN","Siemens","TrioTim",5,-0.42397980358464,1.35373444524228
+"ds000206","ctx.rh.rostralmiddlefrontal","thp_UW","Philips","Achieva",5,0.565902430883103,4.94438410198927
+"ds000206","ctx.rh.superiorfrontal","thp_CCF","Siemens","TrioTim",5,-0.656373303436963,0.904554182867334
+"ds000206","ctx.rh.superiorfrontal","thp_DART","Philips","Achieva",5,0.380784886376873,1.338829296268
+"ds000206","ctx.rh.superiorfrontal","thp_IOWA","Siemens","TrioTim",5,0.46734190197768,1.29623455589257
+"ds000206","ctx.rh.superiorfrontal","thp_JHU","Philips","Achieva",5,1.94161077977333,1.71096403836503
+"ds000206","ctx.rh.superiorfrontal","thp_MGH","Siemens","TrioTim",5,-1.17148907435556,0.872181972881281
+"ds000206","ctx.rh.superiorfrontal","thp_UCI","Siemens","TrioTim",5,-1.51597768087151,1.87790948673749
+"ds000206","ctx.rh.superiorfrontal","thp_UMN","Siemens","TrioTim",5,-0.954760565099799,1.70690697718546
+"ds000206","ctx.rh.superiorfrontal","thp_UW","Philips","Achieva",5,1.56670482690191,1.57488502413281
+"ds000206","ctx.rh.superiorparietal","thp_CCF","Siemens","TrioTim",5,0.214896744491822,1.68809175139926
+"ds000206","ctx.rh.superiorparietal","thp_DART","Philips","Achieva",5,-2.0102932664407,2.33575689093794
+"ds000206","ctx.rh.superiorparietal","thp_IOWA","Siemens","TrioTim",5,0.735332472082018,2.48053075872509
+"ds000206","ctx.rh.superiorparietal","thp_JHU","Philips","Achieva",5,1.89372170226785,2.33576883255456
+"ds000206","ctx.rh.superiorparietal","thp_MGH","Siemens","TrioTim",5,0.551157108042433,1.79984648939018
+"ds000206","ctx.rh.superiorparietal","thp_UCI","Siemens","TrioTim",5,-1.5986507691309,2.58191963065907
+"ds000206","ctx.rh.superiorparietal","thp_UMN","Siemens","TrioTim",5,1.71588935655027,2.25162479134048
+"ds000206","ctx.rh.superiorparietal","thp_UW","Philips","Achieva",5,-1.42175487515126,5.39750193039454
+"ds000206","ctx.rh.superiortemporal","thp_CCF","Siemens","TrioTim",5,-1.09726757713872,0.495746810769366
+"ds000206","ctx.rh.superiortemporal","thp_DART","Philips","Achieva",5,2.74543278009234,3.2000997809599
+"ds000206","ctx.rh.superiortemporal","thp_IOWA","Siemens","TrioTim",5,-0.601545360073674,1.38684646747921
+"ds000206","ctx.rh.superiortemporal","thp_JHU","Philips","Achieva",5,2.80803619540804,1.43341041790575
+"ds000206","ctx.rh.superiortemporal","thp_MGH","Siemens","TrioTim",5,-1.70699471786085,3.83576076581958
+"ds000206","ctx.rh.superiortemporal","thp_UCI","Siemens","TrioTim",5,-1.39312493538349,2.48387610012245
+"ds000206","ctx.rh.superiortemporal","thp_UMN","Siemens","TrioTim",5,-2.26928723005996,3.85855211380251
+"ds000206","ctx.rh.superiortemporal","thp_UW","Philips","Achieva",5,1.66269360404492,3.60896207660436
+"ds000206","ctx.rh.supramarginal","thp_CCF","Siemens","TrioTim",5,0.238350283498678,3.0766205590382
+"ds000206","ctx.rh.supramarginal","thp_DART","Philips","Achieva",5,-0.855135139665042,1.65367526332204
+"ds000206","ctx.rh.supramarginal","thp_IOWA","Siemens","TrioTim",5,-1.54019584494627,2.93746486089638
+"ds000206","ctx.rh.supramarginal","thp_JHU","Philips","Achieva",5,4.18655187135586,3.03948722535834
+"ds000206","ctx.rh.supramarginal","thp_MGH","Siemens","TrioTim",5,-0.217876129248884,2.04260282439377
+"ds000206","ctx.rh.supramarginal","thp_UCI","Siemens","TrioTim",5,-1.29245377195181,1.60851234367369
+"ds000206","ctx.rh.supramarginal","thp_UMN","Siemens","TrioTim",5,-0.371227496022053,1.11050974178802
+"ds000206","ctx.rh.supramarginal","thp_UW","Philips","Achieva",5,-0.0374439154525064,3.52277067219115
+"ds000206","ctx.rh.transversetemporal","thp_CCF","Siemens","TrioTim",5,1.09344371801108,2.52633751487836
+"ds000206","ctx.rh.transversetemporal","thp_DART","Philips","Achieva",5,0.116155019591235,3.56941725405823
+"ds000206","ctx.rh.transversetemporal","thp_IOWA","Siemens","TrioTim",5,-0.414005737567891,1.80569499725249
+"ds000206","ctx.rh.transversetemporal","thp_JHU","Philips","Achieva",5,-1.32267501605594,6.15948243021255
+"ds000206","ctx.rh.transversetemporal","thp_MGH","Siemens","TrioTim",5,1.42422535276685,4.25935762021276
+"ds000206","ctx.rh.transversetemporal","thp_UCI","Siemens","TrioTim",5,-2.43491276695674,9.1509832314798
+"ds000206","ctx.rh.transversetemporal","thp_UMN","Siemens","TrioTim",5,2.67997760363849,3.655092750349
+"ds000206","ctx.rh.transversetemporal","thp_UW","Philips","Achieva",5,-1.04555356346275,6.13756641231688
+"ds000206","lobo.lh.frontal","thp_CCF","Siemens","TrioTim",5,0.286500794581279,0.434919124788199
+"ds000206","lobo.lh.frontal","thp_DART","Philips","Achieva",5,-0.972572478826317,1.07712608005763
+"ds000206","lobo.lh.frontal","thp_IOWA","Siemens","TrioTim",5,0.842943135361618,0.84915147584125
+"ds000206","lobo.lh.frontal","thp_JHU","Philips","Achieva",5,0.489765981915524,1.29891733372623
+"ds000206","lobo.lh.frontal","thp_MGH","Siemens","TrioTim",5,0.102761463011869,0.745615817216009
+"ds000206","lobo.lh.frontal","thp_UCI","Siemens","TrioTim",5,-0.379940449828664,1.2392062196048
+"ds000206","lobo.lh.frontal","thp_UMN","Siemens","TrioTim",5,0.392470529518518,1.19344609915769
+"ds000206","lobo.lh.frontal","thp_UW","Philips","Achieva",5,-0.747676948096843,1.92444849749938
+"ds000206","lobo.lh.insula","thp_CCF","Siemens","TrioTim",5,-0.369578083706845,0.724785484703675
+"ds000206","lobo.lh.insula","thp_DART","Philips","Achieva",5,-0.777165786920975,0.899404963465563
+"ds000206","lobo.lh.insula","thp_IOWA","Siemens","TrioTim",5,0.645196346829557,0.946419777743178
+"ds000206","lobo.lh.insula","thp_JHU","Philips","Achieva",5,0.557736774379003,0.692114170281413
+"ds000206","lobo.lh.insula","thp_MGH","Siemens","TrioTim",5,0.389169089848673,1.33043489809104
+"ds000206","lobo.lh.insula","thp_UCI","Siemens","TrioTim",5,0.26445817520393,1.14202927302195
+"ds000206","lobo.lh.insula","thp_UMN","Siemens","TrioTim",5,0.266397427877907,1.84055071230499
+"ds000206","lobo.lh.insula","thp_UW","Philips","Achieva",5,-0.962748595975482,3.44779482565353
+"ds000206","lobo.lh.occipital","thp_CCF","Siemens","TrioTim",5,-1.26577516474604,1.25077611006397
+"ds000206","lobo.lh.occipital","thp_DART","Philips","Achieva",5,1.23991860576118,1.99373743351878
+"ds000206","lobo.lh.occipital","thp_IOWA","Siemens","TrioTim",5,-0.118901899690582,0.830194289716618
+"ds000206","lobo.lh.occipital","thp_JHU","Philips","Achieva",5,1.5511737486575,2.63006483158173
+"ds000206","lobo.lh.occipital","thp_MGH","Siemens","TrioTim",5,-0.795967432449629,0.658607368141647
+"ds000206","lobo.lh.occipital","thp_UCI","Siemens","TrioTim",5,-0.75760132506002,0.819664621261883
+"ds000206","lobo.lh.occipital","thp_UMN","Siemens","TrioTim",5,-0.744578029554344,0.841592240652926
+"ds000206","lobo.lh.occipital","thp_UW","Philips","Achieva",5,0.932589873926459,1.17213218552989
+"ds000206","lobo.lh.parietal","thp_CCF","Siemens","TrioTim",5,-0.242434136531788,0.484490708066853
+"ds000206","lobo.lh.parietal","thp_DART","Philips","Achieva",5,-0.119599056068231,1.61457332691748
+"ds000206","lobo.lh.parietal","thp_IOWA","Siemens","TrioTim",5,-0.236135599571374,1.06937025062667
+"ds000206","lobo.lh.parietal","thp_JHU","Philips","Achieva",5,1.87034676349092,0.563594752227002
+"ds000206","lobo.lh.parietal","thp_MGH","Siemens","TrioTim",5,-0.452648973186998,1.24118756609078
+"ds000206","lobo.lh.parietal","thp_UCI","Siemens","TrioTim",5,-0.00396485017883919,1.71353090275807
+"ds000206","lobo.lh.parietal","thp_UMN","Siemens","TrioTim",5,-1.27860665931222,1.99344819708003
+"ds000206","lobo.lh.parietal","thp_UW","Philips","Achieva",5,0.491439364494295,1.52257099843332
+"ds000206","lobo.lh.temporal","thp_CCF","Siemens","TrioTim",5,-0.31471568709055,0.975460296693073
+"ds000206","lobo.lh.temporal","thp_DART","Philips","Achieva",5,-0.118737317204687,0.624347842517672
+"ds000206","lobo.lh.temporal","thp_IOWA","Siemens","TrioTim",5,0.358807803277439,0.402714776265358
+"ds000206","lobo.lh.temporal","thp_JHU","Philips","Achieva",5,1.29908194149024,1.1346346008986
+"ds000206","lobo.lh.temporal","thp_MGH","Siemens","TrioTim",5,0.0411503032845983,1.09008131120653
+"ds000206","lobo.lh.temporal","thp_UCI","Siemens","TrioTim",5,-1.07449863545912,1.05997177208853
+"ds000206","lobo.lh.temporal","thp_UMN","Siemens","TrioTim",5,0.333367028704878,1.60053117455838
+"ds000206","lobo.lh.temporal","thp_UW","Philips","Achieva",5,-0.507212726594963,1.38329862244562
+"ds000206","lobo.rh.frontal","thp_CCF","Siemens","TrioTim",5,0.600470573532141,0.527363809253724
+"ds000206","lobo.rh.frontal","thp_DART","Philips","Achieva",5,-0.862440522853714,0.974145548747968
+"ds000206","lobo.rh.frontal","thp_IOWA","Siemens","TrioTim",5,0.840347305437872,1.07560487781371
+"ds000206","lobo.rh.frontal","thp_JHU","Philips","Achieva",5,0.935071524521258,1.23821643143443
+"ds000206","lobo.rh.frontal","thp_MGH","Siemens","TrioTim",5,-0.265260585704152,1.55130627019606
+"ds000206","lobo.rh.frontal","thp_UCI","Siemens","TrioTim",5,-0.852383615803098,1.78518739398172
+"ds000206","lobo.rh.frontal","thp_UMN","Siemens","TrioTim",5,-0.0543608159935149,1.05852678798117
+"ds000206","lobo.rh.frontal","thp_UW","Philips","Achieva",5,-0.323506492464243,1.87327393785789
+"ds000206","lobo.rh.insula","thp_CCF","Siemens","TrioTim",5,0.358679025574982,0.538726026725816
+"ds000206","lobo.rh.insula","thp_DART","Philips","Achieva",5,0.0865620970678327,1.26609108397408
+"ds000206","lobo.rh.insula","thp_IOWA","Siemens","TrioTim",5,0.454360920992269,0.704581071789625
+"ds000206","lobo.rh.insula","thp_JHU","Philips","Achieva",5,1.00211850119976,0.678435816966956
+"ds000206","lobo.rh.insula","thp_MGH","Siemens","TrioTim",5,-0.280871525352466,1.41893068264339
+"ds000206","lobo.rh.insula","thp_UCI","Siemens","TrioTim",5,-1.06317809684625,1.55970803135838
+"ds000206","lobo.rh.insula","thp_UMN","Siemens","TrioTim",5,0.0325178775609558,1.09068612639661
+"ds000206","lobo.rh.insula","thp_UW","Philips","Achieva",5,-0.575736282893702,1.74873866727934
+"ds000206","lobo.rh.occipital","thp_CCF","Siemens","TrioTim",5,-1.52942875412245,1.27652086187707
+"ds000206","lobo.rh.occipital","thp_DART","Philips","Achieva",5,0.992632746636879,1.08295157702875
+"ds000206","lobo.rh.occipital","thp_IOWA","Siemens","TrioTim",5,-0.294561998908704,1.5796531807843
+"ds000206","lobo.rh.occipital","thp_JHU","Philips","Achieva",5,3.21458391786209,1.20408311615641
+"ds000206","lobo.rh.occipital","thp_MGH","Siemens","TrioTim",5,-1.45050983247426,0.886430019545432
+"ds000206","lobo.rh.occipital","thp_UCI","Siemens","TrioTim",5,-1.65025059954425,1.23451732015647
+"ds000206","lobo.rh.occipital","thp_UMN","Siemens","TrioTim",5,-0.648831653052595,1.00329149784436
+"ds000206","lobo.rh.occipital","thp_UW","Philips","Achieva",5,1.47132205899847,1.89152527812396
+"ds000206","lobo.rh.parietal","thp_CCF","Siemens","TrioTim",5,0.636106973825301,0.742887472444062
+"ds000206","lobo.rh.parietal","thp_DART","Philips","Achieva",5,-1.6201128166866,1.0008386608
+"ds000206","lobo.rh.parietal","thp_IOWA","Siemens","TrioTim",5,0.206384180879526,0.89609988333949
+"ds000206","lobo.rh.parietal","thp_JHU","Philips","Achieva",5,1.14504488671103,0.848031764735428
+"ds000206","lobo.rh.parietal","thp_MGH","Siemens","TrioTim",5,0.640461958657479,0.947506932759265
+"ds000206","lobo.rh.parietal","thp_UCI","Siemens","TrioTim",5,-1.10554154107092,0.615775963022531
+"ds000206","lobo.rh.parietal","thp_UMN","Siemens","TrioTim",5,0.303185095316483,1.05089899770024
+"ds000206","lobo.rh.parietal","thp_UW","Philips","Achieva",5,-0.174717836175164,1.41867405856304
+"ds000206","lobo.rh.temporal","thp_CCF","Siemens","TrioTim",5,-1.17367870600531,1.05776598188455
+"ds000206","lobo.rh.temporal","thp_DART","Philips","Achieva",5,1.07008600098679,1.51412126460016
+"ds000206","lobo.rh.temporal","thp_IOWA","Siemens","TrioTim",5,-0.644525303460586,0.573128550227347
+"ds000206","lobo.rh.temporal","thp_JHU","Philips","Achieva",5,2.62129256956065,0.889774027988751
+"ds000206","lobo.rh.temporal","thp_MGH","Siemens","TrioTim",5,-0.888129611368216,2.63672598712414
+"ds000206","lobo.rh.temporal","thp_UCI","Siemens","TrioTim",5,-0.90979705877986,2.00393088856942
+"ds000206","lobo.rh.temporal","thp_UMN","Siemens","TrioTim",5,-0.898073769639041,1.91649676832958
+"ds000206","lobo.rh.temporal","thp_UW","Philips","Achieva",5,0.887408473874318,1.92459716167765
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,-2.08174043700454,1.5295803867546
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_CMP","Siemens","Prisma",3,1.42662756017085,1.56408973488078
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_MRC","Siemens","TrioTim",3,-0.145902718508795,0.581789458437178
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,1.35178985472677,1.24047849176702
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,-2.54337839712894,4.0417653385451
+"ds003011","ctx.lh.caudalanteriorcingulate","spins_ZHP","Siemens","Prisma",3,2.80662509055034,2.20310591414182
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_CMH","GE","DISCOVERY_MR750",4,-0.175473712951124,1.60445176195367
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_CMP","Siemens","Prisma",3,-1.52540698581303,1.82237556420356
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_MRC","Siemens","TrioTim",3,1.44776573024561,4.06034623634793
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_MRP","Siemens","Prisma_fit",3,3.77880651289606,2.48597736923878
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_ZHH","GE","Signa_HDxt",3,1.44250591775121,1.91437279544322
+"ds003011","ctx.lh.caudalmiddlefrontal","spins_ZHP","Siemens","Prisma",3,-4.69368733324791,5.96155730116108
+"ds003011","ctx.lh.cuneus","spins_CMH","GE","DISCOVERY_MR750",4,-2.89426972606912,3.27140950736801
+"ds003011","ctx.lh.cuneus","spins_CMP","Siemens","Prisma",3,0.452060943409505,1.53091048471499
+"ds003011","ctx.lh.cuneus","spins_MRC","Siemens","TrioTim",3,3.02611530447181,3.70374211091085
+"ds003011","ctx.lh.cuneus","spins_MRP","Siemens","Prisma_fit",3,0.580473798058279,3.13356172873591
+"ds003011","ctx.lh.cuneus","spins_ZHH","GE","Signa_HDxt",3,-0.430856760987308,1.47973058374949
+"ds003011","ctx.lh.cuneus","spins_ZHP","Siemens","Prisma",3,0.337258737384438,3.70534889796022
+"ds003011","ctx.lh.entorhinal","spins_CMH","GE","DISCOVERY_MR750",4,3.79815437234048,3.23604396448244
+"ds003011","ctx.lh.entorhinal","spins_CMP","Siemens","Prisma",3,3.16968652065985,8.37235219825536
+"ds003011","ctx.lh.entorhinal","spins_MRC","Siemens","TrioTim",3,1.29399820892944,3.1225621846933
+"ds003011","ctx.lh.entorhinal","spins_MRP","Siemens","Prisma_fit",3,-1.98163792266878,2.07382938987896
+"ds003011","ctx.lh.entorhinal","spins_ZHH","GE","Signa_HDxt",3,4.39856365639912,5.46803776693117
+"ds003011","ctx.lh.entorhinal","spins_ZHP","Siemens","Prisma",3,-11.0233530329178,6.77789443637359
+"ds003011","ctx.lh.fusiform","spins_CMH","GE","DISCOVERY_MR750",4,-0.977234105679359,2.60906034705393
+"ds003011","ctx.lh.fusiform","spins_CMP","Siemens","Prisma",3,2.39132400263997,1.2345963699261
+"ds003011","ctx.lh.fusiform","spins_MRC","Siemens","TrioTim",3,-1.62282500669291,2.41866504904814
+"ds003011","ctx.lh.fusiform","spins_MRP","Siemens","Prisma_fit",3,-1.4396178458981,1.67701483598151
+"ds003011","ctx.lh.fusiform","spins_ZHH","GE","Signa_HDxt",3,2.54726910051633,1.27311018793847
+"ds003011","ctx.lh.fusiform","spins_ZHP","Siemens","Prisma",3,-0.481777106176096,3.2608158502802
+"ds003011","ctx.lh.inferiorparietal","spins_CMH","GE","DISCOVERY_MR750",4,2.14648926093788,2.50868462138829
+"ds003011","ctx.lh.inferiorparietal","spins_CMP","Siemens","Prisma",3,-1.49294131511895,6.55025625144964
+"ds003011","ctx.lh.inferiorparietal","spins_MRC","Siemens","TrioTim",3,-1.50438083511006,1.29874075055642
+"ds003011","ctx.lh.inferiorparietal","spins_MRP","Siemens","Prisma_fit",3,-1.37675323309164,1.37809797931172
+"ds003011","ctx.lh.inferiorparietal","spins_ZHH","GE","Signa_HDxt",3,3.36985846711602,2.71971831926997
+"ds003011","ctx.lh.inferiorparietal","spins_ZHP","Siemens","Prisma",3,-1.72465207833885,1.71010279124138
+"ds003011","ctx.lh.inferiortemporal","spins_CMH","GE","DISCOVERY_MR750",4,-0.8118848321511,1.40654161687307
+"ds003011","ctx.lh.inferiortemporal","spins_CMP","Siemens","Prisma",3,1.54428356958538,2.33034932422068
+"ds003011","ctx.lh.inferiortemporal","spins_MRC","Siemens","TrioTim",3,-0.786095013966448,1.60015321396453
+"ds003011","ctx.lh.inferiortemporal","spins_MRP","Siemens","Prisma_fit",3,-1.89617235547439,2.94716947298588
+"ds003011","ctx.lh.inferiortemporal","spins_ZHH","GE","Signa_HDxt",3,0.550722768273615,1.86623882854674
+"ds003011","ctx.lh.inferiortemporal","spins_ZHP","Siemens","Prisma",3,1.72350383571866,3.61671769741302
+"ds003011","ctx.lh.insula","spins_CMH","GE","DISCOVERY_MR750",4,0.276868281273379,1.3936565168695
+"ds003011","ctx.lh.insula","spins_CMP","Siemens","Prisma",3,-0.223435909324099,0.970796182076803
+"ds003011","ctx.lh.insula","spins_MRC","Siemens","TrioTim",3,-0.718556538435244,0.519555597116827
+"ds003011","ctx.lh.insula","spins_MRP","Siemens","Prisma_fit",3,-0.49958805434962,1.17938006966903
+"ds003011","ctx.lh.insula","spins_ZHH","GE","Signa_HDxt",3,2.47901488688351,0.828352899832331
+"ds003011","ctx.lh.insula","spins_ZHP","Siemens","Prisma",3,-1.36239112387395,1.69266115937194
+"ds003011","ctx.lh.isthmuscingulate","spins_CMH","GE","DISCOVERY_MR750",4,-0.981694503265751,3.87644763669414
+"ds003011","ctx.lh.isthmuscingulate","spins_CMP","Siemens","Prisma",3,-2.77879190766207,2.23219815651123
+"ds003011","ctx.lh.isthmuscingulate","spins_MRC","Siemens","TrioTim",3,3.71205627931945,3.38708070814538
+"ds003011","ctx.lh.isthmuscingulate","spins_MRP","Siemens","Prisma_fit",3,-0.0566245140855459,4.1281918804272
+"ds003011","ctx.lh.isthmuscingulate","spins_ZHH","GE","Signa_HDxt",3,-0.374408582510677,2.28805109765005
+"ds003011","ctx.lh.isthmuscingulate","spins_ZHP","Siemens","Prisma",3,0.924706671479747,3.49591349664986
+"ds003011","ctx.lh.lateraloccipital","spins_CMH","GE","DISCOVERY_MR750",4,-1.90130449384697,1.18117562934999
+"ds003011","ctx.lh.lateraloccipital","spins_CMP","Siemens","Prisma",3,3.29659099563155,3.52762391434458
+"ds003011","ctx.lh.lateraloccipital","spins_MRC","Siemens","TrioTim",3,-1.94380537285767,3.59043722207112
+"ds003011","ctx.lh.lateraloccipital","spins_MRP","Siemens","Prisma_fit",3,2.71631316311809,4.57543001605259
+"ds003011","ctx.lh.lateraloccipital","spins_ZHH","GE","Signa_HDxt",3,-0.461917225630759,0.591480056620369
+"ds003011","ctx.lh.lateraloccipital","spins_ZHP","Siemens","Prisma",3,-0.933693388996659,0.387828067157692
+"ds003011","ctx.lh.lateralorbitofrontal","spins_CMH","GE","DISCOVERY_MR750",4,2.06863658442744,1.92334693228592
+"ds003011","ctx.lh.lateralorbitofrontal","spins_CMP","Siemens","Prisma",3,0.739799443382894,1.09019825602579
+"ds003011","ctx.lh.lateralorbitofrontal","spins_MRC","Siemens","TrioTim",3,-1.54439189732448,1.13309562210266
+"ds003011","ctx.lh.lateralorbitofrontal","spins_MRP","Siemens","Prisma_fit",3,-3.4407896432586,1.38183415830845
+"ds003011","ctx.lh.lateralorbitofrontal","spins_ZHH","GE","Signa_HDxt",3,3.37454503196752,0.835077683059779
+"ds003011","ctx.lh.lateralorbitofrontal","spins_ZHP","Siemens","Prisma",3,-1.71330664926804,0.322984237733289
+"ds003011","ctx.lh.lingual","spins_CMH","GE","DISCOVERY_MR750",4,-3.66568797151013,2.5821496115118
+"ds003011","ctx.lh.lingual","spins_CMP","Siemens","Prisma",3,3.05657808494468,0.801061751620034
+"ds003011","ctx.lh.lingual","spins_MRC","Siemens","TrioTim",3,-0.336763024290798,2.5157723160961
+"ds003011","ctx.lh.lingual","spins_MRP","Siemens","Prisma_fit",3,0.0881938037254226,1.27641008799906
+"ds003011","ctx.lh.lingual","spins_ZHH","GE","Signa_HDxt",3,1.46943498191465,2.29575582846113
+"ds003011","ctx.lh.lingual","spins_ZHP","Siemens","Prisma",3,0.761942765997015,1.16075210939413
+"ds003011","ctx.lh.medialorbitofrontal","spins_CMH","GE","DISCOVERY_MR750",4,2.97581487901217,2.20523956419588
+"ds003011","ctx.lh.medialorbitofrontal","spins_CMP","Siemens","Prisma",3,-0.8506017767414,1.85940016778317
+"ds003011","ctx.lh.medialorbitofrontal","spins_MRC","Siemens","TrioTim",3,0.266211764661972,3.18417993124594
+"ds003011","ctx.lh.medialorbitofrontal","spins_MRP","Siemens","Prisma_fit",3,-3.03354110299974,0.017780204160072
+"ds003011","ctx.lh.medialorbitofrontal","spins_ZHH","GE","Signa_HDxt",3,0.902166862629339,1.53164141299113
+"ds003011","ctx.lh.medialorbitofrontal","spins_ZHP","Siemens","Prisma",3,-1.13263368486278,2.38240746218851
+"ds003011","ctx.lh.middletemporal","spins_CMH","GE","DISCOVERY_MR750",4,-0.463999238031954,3.21000942153739
+"ds003011","ctx.lh.middletemporal","spins_CMP","Siemens","Prisma",3,2.60965887735169,0.814596518394203
+"ds003011","ctx.lh.middletemporal","spins_MRC","Siemens","TrioTim",3,-3.67739347179027,2.69173276282691
+"ds003011","ctx.lh.middletemporal","spins_MRP","Siemens","Prisma_fit",3,-0.0785367850578367,1.38648336599045
+"ds003011","ctx.lh.middletemporal","spins_ZHH","GE","Signa_HDxt",3,0.678434634843117,3.70588476421908
+"ds003011","ctx.lh.middletemporal","spins_ZHP","Siemens","Prisma",3,1.20020074412517,3.68267609472022
+"ds003011","ctx.lh.paracentral","spins_CMH","GE","DISCOVERY_MR750",4,1.18824078747399,1.1197294821054
+"ds003011","ctx.lh.paracentral","spins_CMP","Siemens","Prisma",3,1.25190979504728,1.43754376516108
+"ds003011","ctx.lh.paracentral","spins_MRC","Siemens","TrioTim",3,1.76687437765366,3.27999069562306
+"ds003011","ctx.lh.paracentral","spins_MRP","Siemens","Prisma_fit",3,-0.899924582610157,1.01985434103557
+"ds003011","ctx.lh.paracentral","spins_ZHH","GE","Signa_HDxt",3,-1.52204494886796,2.73393964336441
+"ds003011","ctx.lh.paracentral","spins_ZHP","Siemens","Prisma",3,-2.1102378874053,1.52785353604611
+"ds003011","ctx.lh.parahippocampal","spins_CMH","GE","DISCOVERY_MR750",4,1.34702523205212,1.6283598840979
+"ds003011","ctx.lh.parahippocampal","spins_CMP","Siemens","Prisma",3,1.73390659077965,3.51960881154291
+"ds003011","ctx.lh.parahippocampal","spins_MRC","Siemens","TrioTim",3,-2.35867115957575,4.25394285067638
+"ds003011","ctx.lh.parahippocampal","spins_MRP","Siemens","Prisma_fit",3,-2.06563059297696,1.92379276127591
+"ds003011","ctx.lh.parahippocampal","spins_ZHH","GE","Signa_HDxt",3,0.839887335938694,4.96146546877212
+"ds003011","ctx.lh.parahippocampal","spins_ZHP","Siemens","Prisma",3,0.134816507718249,4.05512711775615
+"ds003011","ctx.lh.parsopercularis","spins_CMH","GE","DISCOVERY_MR750",4,-3.72313704423922,4.10867734385476
+"ds003011","ctx.lh.parsopercularis","spins_CMP","Siemens","Prisma",3,-3.61985362325009,5.84090316329818
+"ds003011","ctx.lh.parsopercularis","spins_MRC","Siemens","TrioTim",3,7.11518110264728,4.91938183469262
+"ds003011","ctx.lh.parsopercularis","spins_MRP","Siemens","Prisma_fit",3,1.98537559696894,4.22565827384838
+"ds003011","ctx.lh.parsopercularis","spins_ZHH","GE","Signa_HDxt",3,-1.12014610360147,0.192809366087289
+"ds003011","ctx.lh.parsopercularis","spins_ZHP","Siemens","Prisma",3,1.03839412364954,1.95447763925181
+"ds003011","ctx.lh.parsorbitalis","spins_CMH","GE","DISCOVERY_MR750",4,-0.586267799328621,3.92616113808401
+"ds003011","ctx.lh.parsorbitalis","spins_CMP","Siemens","Prisma",3,-3.31403872618613,8.62020517669758
+"ds003011","ctx.lh.parsorbitalis","spins_MRC","Siemens","TrioTim",3,-3.08182407937786,2.1151770915966
+"ds003011","ctx.lh.parsorbitalis","spins_MRP","Siemens","Prisma_fit",3,-1.34385029054508,4.47937880009661
+"ds003011","ctx.lh.parsorbitalis","spins_ZHH","GE","Signa_HDxt",3,7.15274396540726,9.29007935480881
+"ds003011","ctx.lh.parsorbitalis","spins_ZHP","Siemens","Prisma",3,1.74397912710567,2.35256197021938
+"ds003011","ctx.lh.parstriangularis","spins_CMH","GE","DISCOVERY_MR750",4,6.6056444913495,9.06612191979306
+"ds003011","ctx.lh.parstriangularis","spins_CMP","Siemens","Prisma",3,-1.3595521019684,6.75045750667243
+"ds003011","ctx.lh.parstriangularis","spins_MRC","Siemens","TrioTim",3,-2.93251017163352,0.990477317125356
+"ds003011","ctx.lh.parstriangularis","spins_MRP","Siemens","Prisma_fit",3,-6.73364521104918,7.0208473113268
+"ds003011","ctx.lh.parstriangularis","spins_ZHH","GE","Signa_HDxt",3,5.80749855672071,3.90354397433198
+"ds003011","ctx.lh.parstriangularis","spins_ZHP","Siemens","Prisma",3,-2.81719087711667,1.16228847745651
+"ds003011","ctx.lh.pericalcarine","spins_CMH","GE","DISCOVERY_MR750",4,12.0653390569109,5.81210458899542
+"ds003011","ctx.lh.pericalcarine","spins_CMP","Siemens","Prisma",3,-2.707127969683,1.72575192892201
+"ds003011","ctx.lh.pericalcarine","spins_MRC","Siemens","TrioTim",3,-2.49089384146542,9.97648345832567
+"ds003011","ctx.lh.pericalcarine","spins_MRP","Siemens","Prisma_fit",3,-9.74942747433083,6.10610831541511
+"ds003011","ctx.lh.pericalcarine","spins_ZHH","GE","Signa_HDxt",3,11.3375690635287,3.30152465733206
+"ds003011","ctx.lh.pericalcarine","spins_ZHP","Siemens","Prisma",3,-9.8801719043815,5.59862949029783
+"ds003011","ctx.lh.postcentral","spins_CMH","GE","DISCOVERY_MR750",4,-2.11438376491635,2.72563796207129
+"ds003011","ctx.lh.postcentral","spins_CMP","Siemens","Prisma",3,1.46055625310895,0.688109347468915
+"ds003011","ctx.lh.postcentral","spins_MRC","Siemens","TrioTim",3,-0.377552421290328,2.88465810414605
+"ds003011","ctx.lh.postcentral","spins_MRP","Siemens","Prisma_fit",3,0.0296730812578305,2.29471543148079
+"ds003011","ctx.lh.postcentral","spins_ZHH","GE","Signa_HDxt",3,-1.68246360689104,1.14999190976094
+"ds003011","ctx.lh.postcentral","spins_ZHP","Siemens","Prisma",3,3.50481277235071,2.95995080871004
+"ds003011","ctx.lh.posteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,-0.98445437779513,1.52438701308465
+"ds003011","ctx.lh.posteriorcingulate","spins_CMP","Siemens","Prisma",3,-0.0876702386260808,1.37606434654615
+"ds003011","ctx.lh.posteriorcingulate","spins_MRC","Siemens","TrioTim",3,1.51633545536165,1.45301881438632
+"ds003011","ctx.lh.posteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,0.88383210200178,3.41860157673527
+"ds003011","ctx.lh.posteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,-2.23905268661889,2.00184684097358
+"ds003011","ctx.lh.posteriorcingulate","spins_ZHP","Siemens","Prisma",3,1.29472503938026,2.21396419812393
+"ds003011","ctx.lh.precentral","spins_CMH","GE","DISCOVERY_MR750",4,-1.94141349334654,1.32845518068405
+"ds003011","ctx.lh.precentral","spins_CMP","Siemens","Prisma",3,1.15328634329985,2.86005089962268
+"ds003011","ctx.lh.precentral","spins_MRC","Siemens","TrioTim",3,0.329125788200102,1.31658918062494
+"ds003011","ctx.lh.precentral","spins_MRP","Siemens","Prisma_fit",3,1.69049231604401,2.88378648169995
+"ds003011","ctx.lh.precentral","spins_ZHH","GE","Signa_HDxt",3,-0.480215916687865,2.61285189452575
+"ds003011","ctx.lh.precentral","spins_ZHP","Siemens","Prisma",3,-0.0562374891379558,2.79637175894683
+"ds003011","ctx.lh.precuneus","spins_CMH","GE","DISCOVERY_MR750",4,-0.859481751176794,1.36822231257204
+"ds003011","ctx.lh.precuneus","spins_CMP","Siemens","Prisma",3,1.12539658156863,1.44216246114659
+"ds003011","ctx.lh.precuneus","spins_MRC","Siemens","TrioTim",3,-1.68533457391828,1.3930536278642
+"ds003011","ctx.lh.precuneus","spins_MRP","Siemens","Prisma_fit",3,1.39932539452254,0.347510631866241
+"ds003011","ctx.lh.precuneus","spins_ZHH","GE","Signa_HDxt",3,-0.602125620256899,0.741437422751713
+"ds003011","ctx.lh.precuneus","spins_ZHP","Siemens","Prisma",3,0.950323282557974,1.25569314783112
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,2.270335558702,2.77978662778869
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_CMP","Siemens","Prisma",3,-2.47334319455932,3.76077377981933
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_MRC","Siemens","TrioTim",3,-1.21942131421784,1.87643466177533
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,-2.60110211338584,1.1623901440559
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,6.26503166102745,1.90098298536507
+"ds003011","ctx.lh.rostralanteriorcingulate","spins_ZHP","Siemens","Prisma",3,-2.66677713347894,1.88137683350834
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_CMH","GE","DISCOVERY_MR750",4,0.167172951971906,1.6820206711383
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_CMP","Siemens","Prisma",3,-0.775901745212915,1.70455145887596
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_MRC","Siemens","TrioTim",3,-0.890921616619889,1.95352308591139
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_MRP","Siemens","Prisma_fit",3,-2.62220431220357,1.34550630378988
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_ZHH","GE","Signa_HDxt",3,2.20847157116397,2.34149698419455
+"ds003011","ctx.lh.rostralmiddlefrontal","spins_ZHP","Siemens","Prisma",3,1.9425155493727,3.48147741034771
+"ds003011","ctx.lh.superiorfrontal","spins_CMH","GE","DISCOVERY_MR750",4,0.654939661123155,0.422741445530274
+"ds003011","ctx.lh.superiorfrontal","spins_CMP","Siemens","Prisma",3,-1.12950580618327,1.25857500354111
+"ds003011","ctx.lh.superiorfrontal","spins_MRC","Siemens","TrioTim",3,0.18325065035818,0.606009449067238
+"ds003011","ctx.lh.superiorfrontal","spins_MRP","Siemens","Prisma_fit",3,-1.67788073952123,0.608787120857347
+"ds003011","ctx.lh.superiorfrontal","spins_ZHH","GE","Signa_HDxt",3,1.15358617379973,1.28439950706154
+"ds003011","ctx.lh.superiorfrontal","spins_ZHP","Siemens","Prisma",3,0.629551468899092,1.06392935306338
+"ds003011","ctx.lh.superiorparietal","spins_CMH","GE","DISCOVERY_MR750",4,-0.887487777450136,1.29887122284965
+"ds003011","ctx.lh.superiorparietal","spins_CMP","Siemens","Prisma",3,0.116823781277153,0.753863649274663
+"ds003011","ctx.lh.superiorparietal","spins_MRC","Siemens","TrioTim",3,0.222102802085411,0.715025484646176
+"ds003011","ctx.lh.superiorparietal","spins_MRP","Siemens","Prisma_fit",3,-2.26786028905903,1.60111409157445
+"ds003011","ctx.lh.superiorparietal","spins_ZHH","GE","Signa_HDxt",3,0.525550889778459,1.59119888450433
+"ds003011","ctx.lh.superiorparietal","spins_ZHP","Siemens","Prisma",3,2.65440217209079,2.06905138295966
+"ds003011","ctx.lh.superiortemporal","spins_CMH","GE","DISCOVERY_MR750",4,-5.30299648503834,4.68722365932963
+"ds003011","ctx.lh.superiortemporal","spins_CMP","Siemens","Prisma",3,0.189473275223584,0.727657447866544
+"ds003011","ctx.lh.superiortemporal","spins_MRC","Siemens","TrioTim",3,-0.225156602765653,2.94663810533271
+"ds003011","ctx.lh.superiortemporal","spins_MRP","Siemens","Prisma_fit",3,2.51283396889883,1.53304026533399
+"ds003011","ctx.lh.superiortemporal","spins_ZHH","GE","Signa_HDxt",3,0.0345586893603755,0.318702580150882
+"ds003011","ctx.lh.superiortemporal","spins_ZHP","Siemens","Prisma",3,4.90114670455633,3.73660062191027
+"ds003011","ctx.lh.supramarginal","spins_CMH","GE","DISCOVERY_MR750",4,-0.981180783589197,3.20200245459079
+"ds003011","ctx.lh.supramarginal","spins_CMP","Siemens","Prisma",3,-0.826456740811943,2.67642124164383
+"ds003011","ctx.lh.supramarginal","spins_MRC","Siemens","TrioTim",3,2.72352977290673,1.49926137873847
+"ds003011","ctx.lh.supramarginal","spins_MRP","Siemens","Prisma_fit",3,-1.93355823054874,0.178008605575399
+"ds003011","ctx.lh.supramarginal","spins_ZHH","GE","Signa_HDxt",3,-0.822581298512637,0.649441026185819
+"ds003011","ctx.lh.supramarginal","spins_ZHP","Siemens","Prisma",3,2.26115494157721,0.931928904288038
+"ds003011","ctx.lh.transversetemporal","spins_CMH","GE","DISCOVERY_MR750",4,-0.823339848954807,7.24674975163827
+"ds003011","ctx.lh.transversetemporal","spins_CMP","Siemens","Prisma",3,-2.44672374642972,5.5420942869267
+"ds003011","ctx.lh.transversetemporal","spins_MRC","Siemens","TrioTim",3,5.02421144353533,1.74241915351811
+"ds003011","ctx.lh.transversetemporal","spins_MRP","Siemens","Prisma_fit",3,0.095876474290213,8.31415631096894
+"ds003011","ctx.lh.transversetemporal","spins_ZHH","GE","Signa_HDxt",3,2.483094756547,3.75585947072568
+"ds003011","ctx.lh.transversetemporal","spins_ZHP","Siemens","Prisma",3,-3.79721292324259,5.85155216827726
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,-1.12098767116781,1.96086685507846
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_CMP","Siemens","Prisma",3,-0.692090377525889,1.58958682081074
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_MRC","Siemens","TrioTim",3,-0.0279714837366773,3.02837089080318
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,-1.00340702826025,3.66436257756237
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,0.757688881946983,3.29771179241442
+"ds003011","ctx.rh.caudalanteriorcingulate","spins_ZHP","Siemens","Prisma",3,2.51019270343624,3.69451497596291
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_CMH","GE","DISCOVERY_MR750",4,2.1853254785287,2.09245349484118
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_CMP","Siemens","Prisma",3,-3.11638389306385,2.77569338149969
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_MRC","Siemens","TrioTim",3,-1.92827664688959,3.06852255201381
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_MRP","Siemens","Prisma_fit",3,1.37349466466654,1.89801383802424
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_ZHH","GE","Signa_HDxt",3,0.344650626264031,5.51760050068396
+"ds003011","ctx.rh.caudalmiddlefrontal","spins_ZHP","Siemens","Prisma",3,0.523862167027001,1.17791993179416
+"ds003011","ctx.rh.cuneus","spins_CMH","GE","DISCOVERY_MR750",4,-5.40119190965973,3.79625354252702
+"ds003011","ctx.rh.cuneus","spins_CMP","Siemens","Prisma",3,4.98338954506861,2.51930340454424
+"ds003011","ctx.rh.cuneus","spins_MRC","Siemens","TrioTim",3,0.287286845823087,1.05058209265363
+"ds003011","ctx.rh.cuneus","spins_MRP","Siemens","Prisma_fit",3,1.30156688964322,1.61630627449937
+"ds003011","ctx.rh.cuneus","spins_ZHH","GE","Signa_HDxt",3,-4.62044324440146,3.11320803715434
+"ds003011","ctx.rh.cuneus","spins_ZHP","Siemens","Prisma",3,5.85576423790899,1.52167512466933
+"ds003011","ctx.rh.entorhinal","spins_CMH","GE","DISCOVERY_MR750",4,-2.79347896277293,4.45270377122377
+"ds003011","ctx.rh.entorhinal","spins_CMP","Siemens","Prisma",3,3.44641945455977,2.53722994748064
+"ds003011","ctx.rh.entorhinal","spins_MRC","Siemens","TrioTim",3,2.16977303917112,7.39755421781394
+"ds003011","ctx.rh.entorhinal","spins_MRP","Siemens","Prisma_fit",3,3.56954420590165,7.55551049484491
+"ds003011","ctx.rh.entorhinal","spins_ZHH","GE","Signa_HDxt",3,2.68585486810569,3.89506512563151
+"ds003011","ctx.rh.entorhinal","spins_ZHP","Siemens","Prisma",3,-7.60987533086124,4.98111827885349
+"ds003011","ctx.rh.fusiform","spins_CMH","GE","DISCOVERY_MR750",4,4.17683115664356,3.41857708478817
+"ds003011","ctx.rh.fusiform","spins_CMP","Siemens","Prisma",3,-1.21727853151744,3.48260171119147
+"ds003011","ctx.rh.fusiform","spins_MRC","Siemens","TrioTim",3,-1.64335781694793,2.63241094376474
+"ds003011","ctx.rh.fusiform","spins_MRP","Siemens","Prisma_fit",3,-2.88822471196508,1.62854585197598
+"ds003011","ctx.rh.fusiform","spins_ZHH","GE","Signa_HDxt",3,2.57833089199107,2.08545383530362
+"ds003011","ctx.rh.fusiform","spins_ZHP","Siemens","Prisma",3,-2.16529486492254,4.29905498714884
+"ds003011","ctx.rh.inferiorparietal","spins_CMH","GE","DISCOVERY_MR750",4,1.21570783461991,2.70279526090802
+"ds003011","ctx.rh.inferiorparietal","spins_CMP","Siemens","Prisma",3,-0.582768965917602,3.12529046689788
+"ds003011","ctx.rh.inferiorparietal","spins_MRC","Siemens","TrioTim",3,-1.31505133950831,2.29091624561241
+"ds003011","ctx.rh.inferiorparietal","spins_MRP","Siemens","Prisma_fit",3,-4.19905655750835,2.46453346234977
+"ds003011","ctx.rh.inferiorparietal","spins_ZHH","GE","Signa_HDxt",3,3.22730464375427,5.62361069204611
+"ds003011","ctx.rh.inferiorparietal","spins_ZHP","Siemens","Prisma",3,1.42051736295796,3.4375004408564
+"ds003011","ctx.rh.inferiortemporal","spins_CMH","GE","DISCOVERY_MR750",4,-3.96735634404982,2.6070288659931
+"ds003011","ctx.rh.inferiortemporal","spins_CMP","Siemens","Prisma",3,3.97506441160598,1.59085356073272
+"ds003011","ctx.rh.inferiortemporal","spins_MRC","Siemens","TrioTim",3,-1.2297667182494,1.24577995770618
+"ds003011","ctx.rh.inferiortemporal","spins_MRP","Siemens","Prisma_fit",3,3.18952049536483,1.50826960895188
+"ds003011","ctx.rh.inferiortemporal","spins_ZHH","GE","Signa_HDxt",3,-1.61831543937593,3.19591180344613
+"ds003011","ctx.rh.inferiortemporal","spins_ZHP","Siemens","Prisma",3,1.23632250532262,2.30630022847415
+"ds003011","ctx.rh.insula","spins_CMH","GE","DISCOVERY_MR750",4,-0.752127548673576,1.03190707424394
+"ds003011","ctx.rh.insula","spins_CMP","Siemens","Prisma",3,-0.0328799592608786,1.49701365236683
+"ds003011","ctx.rh.insula","spins_MRC","Siemens","TrioTim",3,-1.69961852324487,0.739518369350511
+"ds003011","ctx.rh.insula","spins_MRP","Siemens","Prisma_fit",3,0.454099851052781,0.426541555015963
+"ds003011","ctx.rh.insula","spins_ZHH","GE","Signa_HDxt",3,2.27111602183518,0.970816470408785
+"ds003011","ctx.rh.insula","spins_ZHP","Siemens","Prisma",3,0.0549732796299551,0.683482831644488
+"ds003011","ctx.rh.isthmuscingulate","spins_CMH","GE","DISCOVERY_MR750",4,1.48632201991736,2.84366545715101
+"ds003011","ctx.rh.isthmuscingulate","spins_CMP","Siemens","Prisma",3,-0.814529043512247,2.48899518632712
+"ds003011","ctx.rh.isthmuscingulate","spins_MRC","Siemens","TrioTim",3,2.74229273045914,2.1672722411075
+"ds003011","ctx.rh.isthmuscingulate","spins_MRP","Siemens","Prisma_fit",3,-0.847828956852337,2.3801162724596
+"ds003011","ctx.rh.isthmuscingulate","spins_ZHH","GE","Signa_HDxt",3,-1.44159988360116,3.52239687049615
+"ds003011","ctx.rh.isthmuscingulate","spins_ZHP","Siemens","Prisma",3,-1.53917668650178,2.52726270901889
+"ds003011","ctx.rh.lateraloccipital","spins_CMH","GE","DISCOVERY_MR750",4,-3.10083755475341,3.41275073499545
+"ds003011","ctx.rh.lateraloccipital","spins_CMP","Siemens","Prisma",3,4.58876027137731,1.81529011390119
+"ds003011","ctx.rh.lateraloccipital","spins_MRC","Siemens","TrioTim",3,-1.05783490158076,4.71088427851917
+"ds003011","ctx.rh.lateraloccipital","spins_MRP","Siemens","Prisma_fit",3,3.05429743946981,2.70300286726189
+"ds003011","ctx.rh.lateraloccipital","spins_ZHH","GE","Signa_HDxt",3,-2.95473291409023,2.32835898367821
+"ds003011","ctx.rh.lateraloccipital","spins_ZHP","Siemens","Prisma",3,0.770422119701153,1.9775304710257
+"ds003011","ctx.rh.lateralorbitofrontal","spins_CMH","GE","DISCOVERY_MR750",4,4.87536573621223,0.997133463036077
+"ds003011","ctx.rh.lateralorbitofrontal","spins_CMP","Siemens","Prisma",3,-0.350548813583151,1.03959144876578
+"ds003011","ctx.rh.lateralorbitofrontal","spins_MRC","Siemens","TrioTim",3,-2.79202476818569,2.81816373414818
+"ds003011","ctx.rh.lateralorbitofrontal","spins_MRP","Siemens","Prisma_fit",3,-3.41789936397455,0.506216011565929
+"ds003011","ctx.rh.lateralorbitofrontal","spins_ZHH","GE","Signa_HDxt",3,4.43847462712013,2.08127257442207
+"ds003011","ctx.rh.lateralorbitofrontal","spins_ZHP","Siemens","Prisma",3,-3.94911442205562,1.74104157919595
+"ds003011","ctx.rh.lingual","spins_CMH","GE","DISCOVERY_MR750",4,-4.5876346119382,4.69900904129143
+"ds003011","ctx.rh.lingual","spins_CMP","Siemens","Prisma",3,4.83130754816015,2.57246401183949
+"ds003011","ctx.rh.lingual","spins_MRC","Siemens","TrioTim",3,-1.87392099798153,1.53912518162797
+"ds003011","ctx.rh.lingual","spins_MRP","Siemens","Prisma_fit",3,2.33326981967383,1.18432564867809
+"ds003011","ctx.rh.lingual","spins_ZHH","GE","Signa_HDxt",3,-0.634101719149172,1.55819954255702
+"ds003011","ctx.rh.lingual","spins_ZHP","Siemens","Prisma",3,1.78039239408845,0.943080640343115
+"ds003011","ctx.rh.medialorbitofrontal","spins_CMH","GE","DISCOVERY_MR750",4,2.83446371155598,3.08197312606292
+"ds003011","ctx.rh.medialorbitofrontal","spins_CMP","Siemens","Prisma",3,3.49216402998143,2.09820408052561
+"ds003011","ctx.rh.medialorbitofrontal","spins_MRC","Siemens","TrioTim",3,0.571301595749873,1.98881984617798
+"ds003011","ctx.rh.medialorbitofrontal","spins_MRP","Siemens","Prisma_fit",3,-3.93083625287163,3.49432766533814
+"ds003011","ctx.rh.medialorbitofrontal","spins_ZHH","GE","Signa_HDxt",3,1.08163359929203,1.87699767326649
+"ds003011","ctx.rh.medialorbitofrontal","spins_ZHP","Siemens","Prisma",3,-4.68148186987617,4.78553804419619
+"ds003011","ctx.rh.middletemporal","spins_CMH","GE","DISCOVERY_MR750",4,-2.54344598946317,0.63636656014406
+"ds003011","ctx.rh.middletemporal","spins_CMP","Siemens","Prisma",3,-1.29309852056524,0.397910425706735
+"ds003011","ctx.rh.middletemporal","spins_MRC","Siemens","TrioTim",3,-1.33521700267534,2.11269909153658
+"ds003011","ctx.rh.middletemporal","spins_MRP","Siemens","Prisma_fit",3,0.258740055432227,2.00805338781889
+"ds003011","ctx.rh.middletemporal","spins_ZHH","GE","Signa_HDxt",3,4.54318214544951,1.70953017934766
+"ds003011","ctx.rh.middletemporal","spins_ZHP","Siemens","Prisma",3,1.38902732514985,0.86319223060335
+"ds003011","ctx.rh.paracentral","spins_CMH","GE","DISCOVERY_MR750",4,2.15516777815581,4.2115046733344
+"ds003011","ctx.rh.paracentral","spins_CMP","Siemens","Prisma",3,-0.395097218315654,1.92985563411999
+"ds003011","ctx.rh.paracentral","spins_MRC","Siemens","TrioTim",3,2.32721572809973,3.00780322967972
+"ds003011","ctx.rh.paracentral","spins_MRP","Siemens","Prisma_fit",3,-0.939465774479398,1.49907699633531
+"ds003011","ctx.rh.paracentral","spins_ZHH","GE","Signa_HDxt",3,0.193905025935925,0.889703002214432
+"ds003011","ctx.rh.paracentral","spins_ZHP","Siemens","Prisma",3,-3.91866346961691,3.82111226647859
+"ds003011","ctx.rh.parahippocampal","spins_CMH","GE","DISCOVERY_MR750",4,3.26953339266405,1.65348941629506
+"ds003011","ctx.rh.parahippocampal","spins_CMP","Siemens","Prisma",3,-4.33586753762535,1.85938490634253
+"ds003011","ctx.rh.parahippocampal","spins_MRC","Siemens","TrioTim",3,2.96789564684279,2.83822898192313
+"ds003011","ctx.rh.parahippocampal","spins_MRP","Siemens","Prisma_fit",3,-6.34768405304392,2.2976979604512
+"ds003011","ctx.rh.parahippocampal","spins_ZHH","GE","Signa_HDxt",3,0.666711826003086,3.3872070410742
+"ds003011","ctx.rh.parahippocampal","spins_ZHP","Siemens","Prisma",3,3.16087119454997,3.40600378002336
+"ds003011","ctx.rh.parsopercularis","spins_CMH","GE","DISCOVERY_MR750",4,0.652589689187622,1.62570431889121
+"ds003011","ctx.rh.parsopercularis","spins_CMP","Siemens","Prisma",3,-0.290564683430161,4.20324253693014
+"ds003011","ctx.rh.parsopercularis","spins_MRC","Siemens","TrioTim",3,-1.30202520673744,1.81424277279684
+"ds003011","ctx.rh.parsopercularis","spins_MRP","Siemens","Prisma_fit",3,1.71915626177113,2.40670082941926
+"ds003011","ctx.rh.parsopercularis","spins_ZHH","GE","Signa_HDxt",3,1.8036199780934,2.52681777566244
+"ds003011","ctx.rh.parsopercularis","spins_ZHP","Siemens","Prisma",3,-2.72014217258973,0.662961363322542
+"ds003011","ctx.rh.parsorbitalis","spins_CMH","GE","DISCOVERY_MR750",4,-0.656538224003311,6.39263301177285
+"ds003011","ctx.rh.parsorbitalis","spins_CMP","Siemens","Prisma",3,1.41481236087726,2.56145892114896
+"ds003011","ctx.rh.parsorbitalis","spins_MRC","Siemens","TrioTim",3,-1.74951964646042,4.05781629998565
+"ds003011","ctx.rh.parsorbitalis","spins_MRP","Siemens","Prisma_fit",3,-0.0690226251487513,4.27288007783971
+"ds003011","ctx.rh.parsorbitalis","spins_ZHH","GE","Signa_HDxt",3,-0.264155646803754,2.94370981195113
+"ds003011","ctx.rh.parsorbitalis","spins_ZHP","Siemens","Prisma",3,1.58434928252691,0.935923526247383
+"ds003011","ctx.rh.parstriangularis","spins_CMH","GE","DISCOVERY_MR750",4,-0.627508151383971,8.31668079175344
+"ds003011","ctx.rh.parstriangularis","spins_CMP","Siemens","Prisma",3,2.59276982828835,1.31332096305902
+"ds003011","ctx.rh.parstriangularis","spins_MRC","Siemens","TrioTim",3,4.12436928433193,2.00389063981313
+"ds003011","ctx.rh.parstriangularis","spins_MRP","Siemens","Prisma_fit",3,-5.14165774973406,2.07938481704792
+"ds003011","ctx.rh.parstriangularis","spins_ZHH","GE","Signa_HDxt",3,4.7602560217183,1.7751301052406
+"ds003011","ctx.rh.parstriangularis","spins_ZHP","Siemens","Prisma",3,-5.00431640374475,3.00316322379915
+"ds003011","ctx.rh.pericalcarine","spins_CMH","GE","DISCOVERY_MR750",4,7.11691249188584,4.76884577393925
+"ds003011","ctx.rh.pericalcarine","spins_CMP","Siemens","Prisma",3,-6.41265046350853,5.21574623304004
+"ds003011","ctx.rh.pericalcarine","spins_MRC","Siemens","TrioTim",3,2.16428687114338,4.41047116210215
+"ds003011","ctx.rh.pericalcarine","spins_MRP","Siemens","Prisma_fit",3,-7.4212275305744,4.83257652192986
+"ds003011","ctx.rh.pericalcarine","spins_ZHH","GE","Signa_HDxt",3,8.66664968638484,6.78323828386988
+"ds003011","ctx.rh.pericalcarine","spins_ZHP","Siemens","Prisma",3,-5.14388783082367,4.92393066298303
+"ds003011","ctx.rh.postcentral","spins_CMH","GE","DISCOVERY_MR750",4,-1.76228142891188,0.909884597288238
+"ds003011","ctx.rh.postcentral","spins_CMP","Siemens","Prisma",3,0.294287085169409,1.50229264362465
+"ds003011","ctx.rh.postcentral","spins_MRC","Siemens","TrioTim",3,0.0980703261563187,0.67221457410316
+"ds003011","ctx.rh.postcentral","spins_MRP","Siemens","Prisma_fit",3,0.986201344271631,0.20030124058474
+"ds003011","ctx.rh.postcentral","spins_ZHH","GE","Signa_HDxt",3,-0.845030977853678,2.08592165602992
+"ds003011","ctx.rh.postcentral","spins_ZHP","Siemens","Prisma",3,1.86317816593391,0.714840269385544
+"ds003011","ctx.rh.posteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,-1.94713566632714,2.95296754370541
+"ds003011","ctx.rh.posteriorcingulate","spins_CMP","Siemens","Prisma",3,2.86731858104856,1.96869017997454
+"ds003011","ctx.rh.posteriorcingulate","spins_MRC","Siemens","TrioTim",3,2.19645136917752,2.75604477714876
+"ds003011","ctx.rh.posteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,1.80956398081182,0.811654126949745
+"ds003011","ctx.rh.posteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,-3.55180017653917,1.72575325953883
+"ds003011","ctx.rh.posteriorcingulate","spins_ZHP","Siemens","Prisma",3,-0.553306429540867,4.20996723592107
+"ds003011","ctx.rh.precentral","spins_CMH","GE","DISCOVERY_MR750",4,0.0979392898051046,1.60294248927674
+"ds003011","ctx.rh.precentral","spins_CMP","Siemens","Prisma",3,-0.559234420408705,1.37062554871911
+"ds003011","ctx.rh.precentral","spins_MRC","Siemens","TrioTim",3,0.913045676062629,0.0705372831980922
+"ds003011","ctx.rh.precentral","spins_MRP","Siemens","Prisma_fit",3,-0.103694575401225,1.67410280203876
+"ds003011","ctx.rh.precentral","spins_ZHH","GE","Signa_HDxt",3,-0.0704770662718124,1.97263730780457
+"ds003011","ctx.rh.precentral","spins_ZHP","Siemens","Prisma",3,-0.303907412395532,1.08913085900963
+"ds003011","ctx.rh.precuneus","spins_CMH","GE","DISCOVERY_MR750",4,-3.142013975729,2.33419955380539
+"ds003011","ctx.rh.precuneus","spins_CMP","Siemens","Prisma",3,3.78578771296085,0.822094847569769
+"ds003011","ctx.rh.precuneus","spins_MRC","Siemens","TrioTim",3,-1.29281250958689,1.59278077773379
+"ds003011","ctx.rh.precuneus","spins_MRP","Siemens","Prisma_fit",3,0.414662323862514,1.07241166429569
+"ds003011","ctx.rh.precuneus","spins_ZHH","GE","Signa_HDxt",3,-2.69498844716988,2.61983691717936
+"ds003011","ctx.rh.precuneus","spins_ZHP","Siemens","Prisma",3,4.24784432765568,0.969495904446081
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_CMH","GE","DISCOVERY_MR750",4,2.83035847643069,1.50289868947664
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_CMP","Siemens","Prisma",3,-2.69342413636106,3.30791981352203
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_MRC","Siemens","TrioTim",3,-1.47256272452125,2.57903006346103
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_MRP","Siemens","Prisma_fit",3,-1.74502806470093,1.08832421124824
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_ZHH","GE","Signa_HDxt",3,3.96175776546634,1.95109498452128
+"ds003011","ctx.rh.rostralanteriorcingulate","spins_ZHP","Siemens","Prisma",3,-1.61912671670809,0.946360981383998
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_CMH","GE","DISCOVERY_MR750",4,-0.339064711825821,0.367182226846332
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_CMP","Siemens","Prisma",3,-3.13894850762952,2.79736235058185
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_MRC","Siemens","TrioTim",3,-1.32304189900657,0.378680141868133
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_MRP","Siemens","Prisma_fit",3,-2.25642295782821,1.67979295098838
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_ZHH","GE","Signa_HDxt",3,4.97475772807416,2.91652540912192
+"ds003011","ctx.rh.rostralmiddlefrontal","spins_ZHP","Siemens","Prisma",3,2.43035549825918,2.68306829550698
+"ds003011","ctx.rh.superiorfrontal","spins_CMH","GE","DISCOVERY_MR750",4,0.247784408805929,1.2059047535818
+"ds003011","ctx.rh.superiorfrontal","spins_CMP","Siemens","Prisma",3,-1.30159783511778,0.746804642687855
+"ds003011","ctx.rh.superiorfrontal","spins_MRC","Siemens","TrioTim",3,0.535973191985706,0.392757151218047
+"ds003011","ctx.rh.superiorfrontal","spins_MRP","Siemens","Prisma_fit",3,-1.09146010293775,0.779793432873267
+"ds003011","ctx.rh.superiorfrontal","spins_ZHH","GE","Signa_HDxt",3,0.377938873439621,0.665129696843665
+"ds003011","ctx.rh.superiorfrontal","spins_ZHP","Siemens","Prisma",3,1.17268674135727,2.07352272545759
+"ds003011","ctx.rh.superiorparietal","spins_CMH","GE","DISCOVERY_MR750",4,-0.515482862775785,1.37712111490958
+"ds003011","ctx.rh.superiorparietal","spins_CMP","Siemens","Prisma",3,1.10729234368985,0.672762200180776
+"ds003011","ctx.rh.superiorparietal","spins_MRC","Siemens","TrioTim",3,-0.107985860700111,1.64650236540929
+"ds003011","ctx.rh.superiorparietal","spins_MRP","Siemens","Prisma_fit",3,-1.87261063714083,1.28218762022549
+"ds003011","ctx.rh.superiorparietal","spins_ZHH","GE","Signa_HDxt",3,-0.798291627871339,2.47124418068982
+"ds003011","ctx.rh.superiorparietal","spins_ZHP","Siemens","Prisma",3,2.41652246104884,1.23582831656438
+"ds003011","ctx.rh.superiortemporal","spins_CMH","GE","DISCOVERY_MR750",4,-1.92387682416368,0.448853284951601
+"ds003011","ctx.rh.superiortemporal","spins_CMP","Siemens","Prisma",3,1.56240936871015,0.774158383412664
+"ds003011","ctx.rh.superiortemporal","spins_MRC","Siemens","TrioTim",3,-0.752052053691821,0.481690234574842
+"ds003011","ctx.rh.superiortemporal","spins_MRP","Siemens","Prisma_fit",3,-0.284216687460492,1.37919513604193
+"ds003011","ctx.rh.superiortemporal","spins_ZHH","GE","Signa_HDxt",3,1.5344410311245,1.1997924658078
+"ds003011","ctx.rh.superiortemporal","spins_ZHP","Siemens","Prisma",3,0.558115874906373,1.75993639508142
+"ds003011","ctx.rh.supramarginal","spins_CMH","GE","DISCOVERY_MR750",4,0.911312467110426,2.74730676863814
+"ds003011","ctx.rh.supramarginal","spins_CMP","Siemens","Prisma",3,-1.68200518308672,0.776862679345473
+"ds003011","ctx.rh.supramarginal","spins_MRC","Siemens","TrioTim",3,0.619393133931112,0.51047201220945
+"ds003011","ctx.rh.supramarginal","spins_MRP","Siemens","Prisma_fit",3,-2.47339036289196,0.550643927633301
+"ds003011","ctx.rh.supramarginal","spins_ZHH","GE","Signa_HDxt",3,3.47378193632384,1.54858278776305
+"ds003011","ctx.rh.supramarginal","spins_ZHP","Siemens","Prisma",3,-1.03566640560165,1.32898549180074
+"ds003011","ctx.rh.transversetemporal","spins_CMH","GE","DISCOVERY_MR750",4,-0.1108143177041,2.90375714476512
+"ds003011","ctx.rh.transversetemporal","spins_CMP","Siemens","Prisma",3,-2.2468862351663,4.55446054079423
+"ds003011","ctx.rh.transversetemporal","spins_MRC","Siemens","TrioTim",3,0.418652142171583,2.58593333916035
+"ds003011","ctx.rh.transversetemporal","spins_MRP","Siemens","Prisma_fit",3,-0.479389391529272,2.84362011068955
+"ds003011","ctx.rh.transversetemporal","spins_ZHH","GE","Signa_HDxt",3,4.28775955966614,1.88853085048589
+"ds003011","ctx.rh.transversetemporal","spins_ZHP","Siemens","Prisma",3,-1.70064252371158,2.65904743210492
+"ds003011","lobo.lh.frontal","spins_CMH","GE","DISCOVERY_MR750",4,0.465364568022242,0.948556605376078
+"ds003011","lobo.lh.frontal","spins_CMP","Siemens","Prisma",3,-0.646050617380489,0.874577001639236
+"ds003011","lobo.lh.frontal","spins_MRC","Siemens","TrioTim",3,0.0314412724764512,0.417422783384833
+"ds003011","lobo.lh.frontal","spins_MRP","Siemens","Prisma_fit",3,-1.18663782188215,0.15758673080711
+"ds003011","lobo.lh.frontal","spins_ZHH","GE","Signa_HDxt",3,1.47621338115473,0.541904716958914
+"ds003011","lobo.lh.frontal","spins_ZHP","Siemens","Prisma",3,-0.273650304773465,0.438979023004799
+"ds003011","lobo.lh.insula","spins_CMH","GE","DISCOVERY_MR750",4,0.276868281273379,1.3936565168695
+"ds003011","lobo.lh.insula","spins_CMP","Siemens","Prisma",3,-0.223435909324099,0.970796182076803
+"ds003011","lobo.lh.insula","spins_MRC","Siemens","TrioTim",3,-0.718556538435244,0.519555597116827
+"ds003011","lobo.lh.insula","spins_MRP","Siemens","Prisma_fit",3,-0.49958805434962,1.17938006966903
+"ds003011","lobo.lh.insula","spins_ZHH","GE","Signa_HDxt",3,2.47901488688351,0.828352899832331
+"ds003011","lobo.lh.insula","spins_ZHP","Siemens","Prisma",3,-1.36239112387395,1.69266115937194
+"ds003011","lobo.lh.occipital","spins_CMH","GE","DISCOVERY_MR750",4,-1.40763052228475,0.940248976171199
+"ds003011","lobo.lh.occipital","spins_CMP","Siemens","Prisma",3,2.20270674990366,2.05000577309319
+"ds003011","lobo.lh.occipital","spins_MRC","Siemens","TrioTim",3,-0.757037832980478,2.57599807575097
+"ds003011","lobo.lh.occipital","spins_MRP","Siemens","Prisma_fit",3,0.622530332663462,2.12730455502231
+"ds003011","lobo.lh.occipital","spins_ZHH","GE","Signa_HDxt",3,0.947656393633545,0.594913332821111
+"ds003011","lobo.lh.occipital","spins_ZHP","Siemens","Prisma",3,-1.08655306244111,1.40922600343771
+"ds003011","lobo.lh.parietal","spins_CMH","GE","DISCOVERY_MR750",4,-0.691276139462504,0.457974405996169
+"ds003011","lobo.lh.parietal","spins_CMP","Siemens","Prisma",3,0.0831033175210827,1.00499192283631
+"ds003011","lobo.lh.parietal","spins_MRC","Siemens","TrioTim",3,0.0824171833083698,0.958101429134477
+"ds003011","lobo.lh.parietal","spins_MRP","Siemens","Prisma_fit",3,-0.717467148738449,0.803084293234585
+"ds003011","lobo.lh.parietal","spins_ZHH","GE","Signa_HDxt",3,-0.00589075488262036,0.746555624171532
+"ds003011","lobo.lh.parietal","spins_ZHP","Siemens","Prisma",3,1.49648104035394,0.527995258677184
+"ds003011","lobo.lh.temporal","spins_CMH","GE","DISCOVERY_MR750",4,-1.89043796713781,1.21058275265389
+"ds003011","lobo.lh.temporal","spins_CMP","Siemens","Prisma",3,1.44959292415585,0.208912316837735
+"ds003011","lobo.lh.temporal","spins_MRC","Siemens","TrioTim",3,-1.40923802293257,0.820084226340465
+"ds003011","lobo.lh.temporal","spins_MRP","Siemens","Prisma_fit",3,0.0038384023762994,0.19642067619295
+"ds003011","lobo.lh.temporal","spins_ZHH","GE","Signa_HDxt",3,0.863136764688588,1.40390281639412
+"ds003011","lobo.lh.temporal","spins_ZHP","Siemens","Prisma",3,1.67539748396788,1.22158300866774
+"ds003011","lobo.rh.frontal","spins_CMH","GE","DISCOVERY_MR750",4,0.843834535563515,0.846278066549983
+"ds003011","lobo.rh.frontal","spins_CMP","Siemens","Prisma",3,-0.991515112427077,0.396332546202524
+"ds003011","lobo.rh.frontal","spins_MRC","Siemens","TrioTim",3,-0.135007516582619,0.639104233790676
+"ds003011","lobo.rh.frontal","spins_MRP","Siemens","Prisma_fit",3,-1.34915355352204,0.270742257380011
+"ds003011","lobo.rh.frontal","spins_ZHH","GE","Signa_HDxt",3,1.69322428761274,0.719065465336222
+"ds003011","lobo.rh.frontal","spins_ZHP","Siemens","Prisma",3,-0.309063234712625,0.892560273242978
+"ds003011","lobo.rh.insula","spins_CMH","GE","DISCOVERY_MR750",4,-0.752127548673576,1.03190707424394
+"ds003011","lobo.rh.insula","spins_CMP","Siemens","Prisma",3,-0.0328799592608786,1.49701365236683
+"ds003011","lobo.rh.insula","spins_MRC","Siemens","TrioTim",3,-1.69961852324487,0.739518369350511
+"ds003011","lobo.rh.insula","spins_MRP","Siemens","Prisma_fit",3,0.454099851052781,0.426541555015963
+"ds003011","lobo.rh.insula","spins_ZHH","GE","Signa_HDxt",3,2.27111602183518,0.970816470408785
+"ds003011","lobo.rh.insula","spins_ZHP","Siemens","Prisma",3,0.0549732796299551,0.683482831644488
+"ds003011","lobo.rh.occipital","spins_CMH","GE","DISCOVERY_MR750",4,-3.02476787078355,2.77068960178844
+"ds003011","lobo.rh.occipital","spins_CMP","Siemens","Prisma",3,3.71180426238182,1.09772085291613
+"ds003011","lobo.rh.occipital","spins_MRC","Siemens","TrioTim",3,-0.817078292027418,2.2420179203069
+"ds003011","lobo.rh.occipital","spins_MRP","Siemens","Prisma_fit",3,1.64021771786094,1.23887072600735
+"ds003011","lobo.rh.occipital","spins_ZHH","GE","Signa_HDxt",3,-1.59762574045317,1.49344271793699
+"ds003011","lobo.rh.occipital","spins_ZHP","Siemens","Prisma",3,1.26265542884729,1.10730143718856
+"ds003011","lobo.rh.parietal","spins_CMH","GE","DISCOVERY_MR750",4,-0.607252451156437,0.610765788822297
+"ds003011","lobo.rh.parietal","spins_CMP","Siemens","Prisma",3,0.636038437592035,0.787044969994157
+"ds003011","lobo.rh.parietal","spins_MRC","Siemens","TrioTim",3,-0.250307168378083,0.463679552062708
+"ds003011","lobo.rh.parietal","spins_MRP","Siemens","Prisma_fit",3,-1.34594641088922,0.617555491606036
+"ds003011","lobo.rh.parietal","spins_ZHH","GE","Signa_HDxt",3,0.241946859388942,1.07720263724318
+"ds003011","lobo.rh.parietal","spins_ZHP","Siemens","Prisma",3,1.55411950614386,0.721764600758585
+"ds003011","lobo.rh.temporal","spins_CMH","GE","DISCOVERY_MR750",4,-1.57853974803553,0.286123559523278
+"ds003011","lobo.rh.temporal","spins_CMP","Siemens","Prisma",3,0.7641332396638,0.331098236960577
+"ds003011","lobo.rh.temporal","spins_MRC","Siemens","TrioTim",3,-0.886175651772758,0.444064572696619
+"ds003011","lobo.rh.temporal","spins_MRP","Siemens","Prisma_fit",3,0.219559745680797,0.696435499750449
+"ds003011","lobo.rh.temporal","spins_ZHH","GE","Signa_HDxt",3,1.75688041995032,1.16734985403233
+"ds003011","lobo.rh.temporal","spins_ZHP","Siemens","Prisma",3,0.289880095260053,0.618442328100958
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-0.507418367394918,1.71334212554876
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-2.09986748414381,3.1274277308231
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.295012381111537,4.84239830749188
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-3.40090980147864,3.58809475529849
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,1.47228487219919,2.0501634696991
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,0.119099189495198,2.42292640312356
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.749492429076892,2.29055771489348
+"ds004712","ctx.lh.caudalanteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,4.62321348802281,3.15255083789524
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_NOT1ACH","Philips","Achieva",20,0.104326457439341,3.94163534411742
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_NOT2ING","Philips","Ingenia",20,-0.679724454640207,2.15117009397478
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-6.84069072711116,4.64854196842839
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.0361932723622393,2.73815573299674
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_OXF1PRI","Siemens","Prisma",20,2.77158038196299,2.76577909248612
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_OXF2PRI","Siemens","Prisma",20,0.381576688346597,2.98240329594774
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,1.0805762643159,2.19698786684712
+"ds004712","ctx.lh.caudalmiddlefrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.905131136371184,2.32613857945463
+"ds004712","ctx.lh.cuneus","onharmony_NOT1ACH","Philips","Achieva",20,-0.246971871438617,2.85761228367899
+"ds004712","ctx.lh.cuneus","onharmony_NOT2ING","Philips","Ingenia",20,-1.23548952737516,4.0007104763992
+"ds004712","ctx.lh.cuneus","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.319773345351715,4.68142846511917
+"ds004712","ctx.lh.cuneus","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.169218745029265,3.21331344071094
+"ds004712","ctx.lh.cuneus","onharmony_OXF1PRI","Siemens","Prisma",20,1.4380505448405,2.29574237819156
+"ds004712","ctx.lh.cuneus","onharmony_OXF2PRI","Siemens","Prisma",20,0.163244035114074,2.88189912635238
+"ds004712","ctx.lh.cuneus","onharmony_OXF3TRI","Siemens","TrioTim",10,0.596027075339789,4.47316304436281
+"ds004712","ctx.lh.cuneus","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.641893099250013,3.35430918040418
+"ds004712","ctx.lh.entorhinal","onharmony_NOT1ACH","Philips","Achieva",20,1.61525739510942,3.53087608935887
+"ds004712","ctx.lh.entorhinal","onharmony_NOT2ING","Philips","Ingenia",20,-2.00485817070627,2.58631274384908
+"ds004712","ctx.lh.entorhinal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-6.18179568943646,5.23663797833543
+"ds004712","ctx.lh.entorhinal","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.26921208764639,2.9833619685636
+"ds004712","ctx.lh.entorhinal","onharmony_OXF1PRI","Siemens","Prisma",20,0.979698170404708,4.00893862787617
+"ds004712","ctx.lh.entorhinal","onharmony_OXF2PRI","Siemens","Prisma",20,1.82391424867114,4.41779619032094
+"ds004712","ctx.lh.entorhinal","onharmony_OXF3TRI","Siemens","TrioTim",10,2.05924616906099,2.59363858348986
+"ds004712","ctx.lh.entorhinal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-1.62416095586824,4.05524542070979
+"ds004712","ctx.lh.fusiform","onharmony_NOT1ACH","Philips","Achieva",20,-0.737192478279747,2.09125176988431
+"ds004712","ctx.lh.fusiform","onharmony_NOT2ING","Philips","Ingenia",20,-0.788129998996634,3.57731383083532
+"ds004712","ctx.lh.fusiform","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.10165056686274,3.54533512695612
+"ds004712","ctx.lh.fusiform","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.62019933873414,2.3306365965314
+"ds004712","ctx.lh.fusiform","onharmony_OXF1PRI","Siemens","Prisma",20,1.25892949564177,1.98898888778288
+"ds004712","ctx.lh.fusiform","onharmony_OXF2PRI","Siemens","Prisma",20,0.859328948103033,1.85421722785865
+"ds004712","ctx.lh.fusiform","onharmony_OXF3TRI","Siemens","TrioTim",10,1.52339590137123,1.77346573401044
+"ds004712","ctx.lh.fusiform","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.10051402224762,2.67778276466013
+"ds004712","ctx.lh.inferiorparietal","onharmony_NOT1ACH","Philips","Achieva",20,0.664130927772244,3.2237314855942
+"ds004712","ctx.lh.inferiorparietal","onharmony_NOT2ING","Philips","Ingenia",20,-0.723555480447202,3.10450352663629
+"ds004712","ctx.lh.inferiorparietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,1.84419435901715,6.31273558020632
+"ds004712","ctx.lh.inferiorparietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.76843701492264,2.63457903163502
+"ds004712","ctx.lh.inferiorparietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.293816318493545,2.73489747105952
+"ds004712","ctx.lh.inferiorparietal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.177578865569727,2.91505141500899
+"ds004712","ctx.lh.inferiorparietal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.592463983834002,1.71926977877499
+"ds004712","ctx.lh.inferiorparietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.562970454372291,1.72878069938313
+"ds004712","ctx.lh.inferiortemporal","onharmony_NOT1ACH","Philips","Achieva",20,-0.651345843961726,2.50915825663285
+"ds004712","ctx.lh.inferiortemporal","onharmony_NOT2ING","Philips","Ingenia",20,-1.34612856495739,2.06518085829687
+"ds004712","ctx.lh.inferiortemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,1.048937853864,3.64112790593091
+"ds004712","ctx.lh.inferiortemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.0524598778483654,2.86434238649967
+"ds004712","ctx.lh.inferiortemporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.324895107067791,1.7742550057898
+"ds004712","ctx.lh.inferiortemporal","onharmony_OXF2PRI","Siemens","Prisma",20,0.108332435006342,1.87575574088735
+"ds004712","ctx.lh.inferiortemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.85653573564497,3.07928460973461
+"ds004712","ctx.lh.inferiortemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.31691687634838,2.99118535296447
+"ds004712","ctx.lh.insula","onharmony_NOT1ACH","Philips","Achieva",20,-1.51037329882976,2.11692325234702
+"ds004712","ctx.lh.insula","onharmony_NOT2ING","Philips","Ingenia",20,-1.45834777299604,1.6169306897154
+"ds004712","ctx.lh.insula","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.598719126338465,2.48247909173642
+"ds004712","ctx.lh.insula","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.866202853917952,1.44282844819561
+"ds004712","ctx.lh.insula","onharmony_OXF1PRI","Siemens","Prisma",20,1.92199985265034,1.24508991373943
+"ds004712","ctx.lh.insula","onharmony_OXF2PRI","Siemens","Prisma",20,0.915881560619791,2.19706732564498
+"ds004712","ctx.lh.insula","onharmony_OXF3TRI","Siemens","TrioTim",10,1.01928671674487,1.55349538942576
+"ds004712","ctx.lh.insula","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.810648424106963,0.931189173496745
+"ds004712","ctx.lh.isthmuscingulate","onharmony_NOT1ACH","Philips","Achieva",20,-0.859182590376673,3.79142452464401
+"ds004712","ctx.lh.isthmuscingulate","onharmony_NOT2ING","Philips","Ingenia",20,-0.388359228990798,3.92156229406368
+"ds004712","ctx.lh.isthmuscingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,3.8514107118875,3.84035660371118
+"ds004712","ctx.lh.isthmuscingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.196096147473224,3.47114186833596
+"ds004712","ctx.lh.isthmuscingulate","onharmony_OXF1PRI","Siemens","Prisma",20,1.21228770968282,2.81709241254161
+"ds004712","ctx.lh.isthmuscingulate","onharmony_OXF2PRI","Siemens","Prisma",20,-1.28241424949181,2.96590696555838
+"ds004712","ctx.lh.isthmuscingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.271639109981114,2.31979966807263
+"ds004712","ctx.lh.isthmuscingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,-1.17171837952321,3.0173781897061
+"ds004712","ctx.lh.lateraloccipital","onharmony_NOT1ACH","Philips","Achieva",20,0.922171053808429,3.02970768632966
+"ds004712","ctx.lh.lateraloccipital","onharmony_NOT2ING","Philips","Ingenia",20,0.873033445075588,3.06001881232025
+"ds004712","ctx.lh.lateraloccipital","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-5.89910503622677,3.43589798109864
+"ds004712","ctx.lh.lateraloccipital","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.0799138596936366,1.13635249812367
+"ds004712","ctx.lh.lateraloccipital","onharmony_OXF1PRI","Siemens","Prisma",20,-1.36824441808555,2.04453360874813
+"ds004712","ctx.lh.lateraloccipital","onharmony_OXF2PRI","Siemens","Prisma",20,2.01865657536751,3.45201851978806
+"ds004712","ctx.lh.lateraloccipital","onharmony_OXF3TRI","Siemens","TrioTim",10,-1.13587787675636,2.36177357889344
+"ds004712","ctx.lh.lateraloccipital","onharmony_OXF4GEP","GE","SIGNA Premier",10,2.51765734979328,1.56603784901817
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.572152097051726,2.79307884060406
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_NOT2ING","Philips","Ingenia",20,-2.60767433299155,2.38290949601183
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,7.93158434075592,4.40570596114444
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.835984703249348,2.1812568638567
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.172970388198501,1.31972518731193
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_OXF2PRI","Siemens","Prisma",20,0.0904076483963845,2.23632939923093
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.117131176462459,1.38267690970274
+"ds004712","ctx.lh.lateralorbitofrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.76730991398346,2.12287419206647
+"ds004712","ctx.lh.lingual","onharmony_NOT1ACH","Philips","Achieva",20,-1.79713734801653,2.24883991013856
+"ds004712","ctx.lh.lingual","onharmony_NOT2ING","Philips","Ingenia",20,-3.46492100061939,2.59110340790629
+"ds004712","ctx.lh.lingual","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,4.29734864528599,5.06791891923527
+"ds004712","ctx.lh.lingual","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.0718552418274232,2.11550546294681
+"ds004712","ctx.lh.lingual","onharmony_OXF1PRI","Siemens","Prisma",20,1.78799169727983,2.04345818970442
+"ds004712","ctx.lh.lingual","onharmony_OXF2PRI","Siemens","Prisma",20,0.68011449627392,3.22746329328132
+"ds004712","ctx.lh.lingual","onharmony_OXF3TRI","Siemens","TrioTim",10,1.15698804242539,1.99708597375103
+"ds004712","ctx.lh.lingual","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.350557468679114,1.42650687138043
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_NOT1ACH","Philips","Achieva",20,0.217572901627805,3.10708612217115
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_NOT2ING","Philips","Ingenia",20,0.00397394667210893,2.82317689758936
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,8.1653991344854,2.67107735247238
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.57189216544082,2.76239914794117
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_OXF1PRI","Siemens","Prisma",20,-2.36971054984186,2.39747760998423
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-2.17244807288974,3.73957172038381
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-1.72633273955589,2.46697973076044
+"ds004712","ctx.lh.medialorbitofrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.08509741017835,2.14164676001576
+"ds004712","ctx.lh.middletemporal","onharmony_NOT1ACH","Philips","Achieva",20,-0.162103033577154,2.46890567180147
+"ds004712","ctx.lh.middletemporal","onharmony_NOT2ING","Philips","Ingenia",20,-2.38353713216449,2.14472354667316
+"ds004712","ctx.lh.middletemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.62500459081134,1.77960213975602
+"ds004712","ctx.lh.middletemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.71731011548723,1.68986463189044
+"ds004712","ctx.lh.middletemporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.81234169190163,1.86443343668697
+"ds004712","ctx.lh.middletemporal","onharmony_OXF2PRI","Siemens","Prisma",20,1.46607038383904,1.98591244249758
+"ds004712","ctx.lh.middletemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.0275446015047587,2.09119224321118
+"ds004712","ctx.lh.middletemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.265802418831151,1.36146222016408
+"ds004712","ctx.lh.paracentral","onharmony_NOT1ACH","Philips","Achieva",20,-1.0527365986376,3.21160191116987
+"ds004712","ctx.lh.paracentral","onharmony_NOT2ING","Philips","Ingenia",20,-2.69898081828196,2.46234542145825
+"ds004712","ctx.lh.paracentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-3.08309908435315,2.51991719304303
+"ds004712","ctx.lh.paracentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.018859668966642,2.2673880966421
+"ds004712","ctx.lh.paracentral","onharmony_OXF1PRI","Siemens","Prisma",20,2.87341597979278,1.79078803057124
+"ds004712","ctx.lh.paracentral","onharmony_OXF2PRI","Siemens","Prisma",20,0.933160505770214,2.25851970889415
+"ds004712","ctx.lh.paracentral","onharmony_OXF3TRI","Siemens","TrioTim",10,1.64955310610508,1.27773146992455
+"ds004712","ctx.lh.paracentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.59223193743887,1.81901840317047
+"ds004712","ctx.lh.parahippocampal","onharmony_NOT1ACH","Philips","Achieva",20,1.63085663194198,4.07023808836015
+"ds004712","ctx.lh.parahippocampal","onharmony_NOT2ING","Philips","Ingenia",20,-0.17691278407499,3.8198776946692
+"ds004712","ctx.lh.parahippocampal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.660614416664163,3.83102432866908
+"ds004712","ctx.lh.parahippocampal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.335084467714541,2.9041874914069
+"ds004712","ctx.lh.parahippocampal","onharmony_OXF1PRI","Siemens","Prisma",20,-0.945432492481257,3.37094680647011
+"ds004712","ctx.lh.parahippocampal","onharmony_OXF2PRI","Siemens","Prisma",20,-1.61755862773271,3.74709624194323
+"ds004712","ctx.lh.parahippocampal","onharmony_OXF3TRI","Siemens","TrioTim",10,1.68429176917226,3.29903390436806
+"ds004712","ctx.lh.parahippocampal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.287517791481795,2.6940037510172
+"ds004712","ctx.lh.parsopercularis","onharmony_NOT1ACH","Philips","Achieva",20,-0.62306864528322,3.85929590404521
+"ds004712","ctx.lh.parsopercularis","onharmony_NOT2ING","Philips","Ingenia",20,-0.964306093933631,3.79312650259897
+"ds004712","ctx.lh.parsopercularis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-3.13563720173554,6.76332906364101
+"ds004712","ctx.lh.parsopercularis","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.715126532181165,2.31921619881949
+"ds004712","ctx.lh.parsopercularis","onharmony_OXF1PRI","Siemens","Prisma",20,2.35302055030799,2.15202322535353
+"ds004712","ctx.lh.parsopercularis","onharmony_OXF2PRI","Siemens","Prisma",20,0.0927326940045381,2.50037171970888
+"ds004712","ctx.lh.parsopercularis","onharmony_OXF3TRI","Siemens","TrioTim",10,0.257484079875825,4.35258856443376
+"ds004712","ctx.lh.parsopercularis","onharmony_OXF4GEP","GE","SIGNA Premier",10,2.01757675388399,1.52798168467335
+"ds004712","ctx.lh.parsorbitalis","onharmony_NOT1ACH","Philips","Achieva",20,-0.153546627133139,2.93998657701101
+"ds004712","ctx.lh.parsorbitalis","onharmony_NOT2ING","Philips","Ingenia",20,1.39531118124474,3.57509953301923
+"ds004712","ctx.lh.parsorbitalis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,4.24675235009442,3.93748678539563
+"ds004712","ctx.lh.parsorbitalis","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.04626289258929,2.67525520021452
+"ds004712","ctx.lh.parsorbitalis","onharmony_OXF1PRI","Siemens","Prisma",20,-1.81115822663691,3.35786413495815
+"ds004712","ctx.lh.parsorbitalis","onharmony_OXF2PRI","Siemens","Prisma",20,-1.71737434717623,4.21190243305831
+"ds004712","ctx.lh.parsorbitalis","onharmony_OXF3TRI","Siemens","TrioTim",10,0.0574520870506134,2.75817778734469
+"ds004712","ctx.lh.parsorbitalis","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.50256570636846,3.66938157314777
+"ds004712","ctx.lh.parstriangularis","onharmony_NOT1ACH","Philips","Achieva",20,0.483194386040742,2.48409830731104
+"ds004712","ctx.lh.parstriangularis","onharmony_NOT2ING","Philips","Ingenia",20,-0.675165708459968,2.87024158652319
+"ds004712","ctx.lh.parstriangularis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.657631941965975,2.81689666833315
+"ds004712","ctx.lh.parstriangularis","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.992817598717866,3.17878957450912
+"ds004712","ctx.lh.parstriangularis","onharmony_OXF1PRI","Siemens","Prisma",20,-1.02719212261699,2.89212502217334
+"ds004712","ctx.lh.parstriangularis","onharmony_OXF2PRI","Siemens","Prisma",20,1.72435700829507,3.55284877599804
+"ds004712","ctx.lh.parstriangularis","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.398539411648136,2.77188712137361
+"ds004712","ctx.lh.parstriangularis","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.221578607336292,4.59305226039061
+"ds004712","ctx.lh.pericalcarine","onharmony_NOT1ACH","Philips","Achieva",20,-0.0636592060643038,3.2977447113643
+"ds004712","ctx.lh.pericalcarine","onharmony_NOT2ING","Philips","Ingenia",20,-3.12320036592687,4.6732143364348
+"ds004712","ctx.lh.pericalcarine","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.103533157723334,3.81799397085687
+"ds004712","ctx.lh.pericalcarine","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.41103900355195,2.74611313914238
+"ds004712","ctx.lh.pericalcarine","onharmony_OXF1PRI","Siemens","Prisma",20,2.00830045344387,2.00338022819972
+"ds004712","ctx.lh.pericalcarine","onharmony_OXF2PRI","Siemens","Prisma",20,-0.379158970584936,3.51020486156638
+"ds004712","ctx.lh.pericalcarine","onharmony_OXF3TRI","Siemens","TrioTim",10,0.774753295637165,3.99011319038663
+"ds004712","ctx.lh.pericalcarine","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.19405768710852,2.89787221372255
+"ds004712","ctx.lh.postcentral","onharmony_NOT1ACH","Philips","Achieva",20,-0.0778294130139079,1.36651558013876
+"ds004712","ctx.lh.postcentral","onharmony_NOT2ING","Philips","Ingenia",20,-1.13811541669635,1.74785032936518
+"ds004712","ctx.lh.postcentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.90951229294054,2.68453998988716
+"ds004712","ctx.lh.postcentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.36430786942818,2.05288380691717
+"ds004712","ctx.lh.postcentral","onharmony_OXF1PRI","Siemens","Prisma",20,0.433605770896772,1.44570869651607
+"ds004712","ctx.lh.postcentral","onharmony_OXF2PRI","Siemens","Prisma",20,0.569513661472421,2.22328819579561
+"ds004712","ctx.lh.postcentral","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.725642820763828,1.11912428948877
+"ds004712","ctx.lh.postcentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.321613182123948,1.50785872242679
+"ds004712","ctx.lh.posteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-2.40966503576748,2.53722153999516
+"ds004712","ctx.lh.posteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-2.19369428026709,2.07964165860299
+"ds004712","ctx.lh.posteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.697468928595635,2.29115902845784
+"ds004712","ctx.lh.posteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.25092677662921,2.58526764829175
+"ds004712","ctx.lh.posteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,2.13660450516475,1.70004119145084
+"ds004712","ctx.lh.posteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,2.20034317993363,2.51511053516695
+"ds004712","ctx.lh.posteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.871657939334014,2.31777226365254
+"ds004712","ctx.lh.posteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.84099333709349,2.4224461676087
+"ds004712","ctx.lh.precentral","onharmony_NOT1ACH","Philips","Achieva",20,-0.161615032726115,2.03242358377752
+"ds004712","ctx.lh.precentral","onharmony_NOT2ING","Philips","Ingenia",20,-0.90848166910138,1.54642529162913
+"ds004712","ctx.lh.precentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-7.16624092226948,3.16696421760828
+"ds004712","ctx.lh.precentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.12192937338706,1.46041707246188
+"ds004712","ctx.lh.precentral","onharmony_OXF1PRI","Siemens","Prisma",20,1.88001305161134,1.77288222490368
+"ds004712","ctx.lh.precentral","onharmony_OXF2PRI","Siemens","Prisma",20,2.04764161171536,1.54050090939512
+"ds004712","ctx.lh.precentral","onharmony_OXF3TRI","Siemens","TrioTim",10,2.35160071031699,1.06021678338989
+"ds004712","ctx.lh.precentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.611460245729156,0.735119461148408
+"ds004712","ctx.lh.precuneus","onharmony_NOT1ACH","Philips","Achieva",20,-0.630712741713857,1.7399553974942
+"ds004712","ctx.lh.precuneus","onharmony_NOT2ING","Philips","Ingenia",20,-2.07841026085495,1.48620133430181
+"ds004712","ctx.lh.precuneus","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,1.11256008926683,2.19634891930876
+"ds004712","ctx.lh.precuneus","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.305646911649415,1.58789480680685
+"ds004712","ctx.lh.precuneus","onharmony_OXF1PRI","Siemens","Prisma",20,1.1492615545563,1.12114958771303
+"ds004712","ctx.lh.precuneus","onharmony_OXF2PRI","Siemens","Prisma",20,0.414203571275729,1.68186477086412
+"ds004712","ctx.lh.precuneus","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.128261216618086,1.37224553494608
+"ds004712","ctx.lh.precuneus","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.69620180744949,1.61934589869995
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-1.96768498834629,4.3033911746917
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-0.0404454811315014,2.77340311399508
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.86884001072518,2.08152860954649
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-2.27108777756968,1.86100417901367
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,2.1869466383333,2.6359570243988
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,-0.417082866184637,2.77371089774514
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.312432080702174,1.97578591079736
+"ds004712","ctx.lh.rostralanteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.278073915357679,2.05851505709895
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.223572304940745,2.03743458017455
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.45260747995217,2.53204602418539
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,8.52050902145676,4.70402099246432
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.303659783287713,1.29030826088517
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_OXF1PRI","Siemens","Prisma",20,-0.558777543506095,1.6370428319755
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-1.4694995909142,1.90655200545499
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.476499679168707,1.2108657926098
+"ds004712","ctx.lh.rostralmiddlefrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.0605433198616723,1.46773649789553
+"ds004712","ctx.lh.superiorfrontal","onharmony_NOT1ACH","Philips","Achieva",20,0.209490133864842,1.04822201275668
+"ds004712","ctx.lh.superiorfrontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.16074885475598,1.3786216328869
+"ds004712","ctx.lh.superiorfrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.0200498075985323,2.63401323131837
+"ds004712","ctx.lh.superiorfrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.409821055844639,1.88551020187993
+"ds004712","ctx.lh.superiorfrontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.380773173519811,0.962852368586815
+"ds004712","ctx.lh.superiorfrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.0567380600290268,1.45894254290984
+"ds004712","ctx.lh.superiorfrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.205288947054338,0.943901812683311
+"ds004712","ctx.lh.superiorfrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.05190504272001,1.15150234535437
+"ds004712","ctx.lh.superiorparietal","onharmony_NOT1ACH","Philips","Achieva",20,-0.0836598712669279,2.0670471483355
+"ds004712","ctx.lh.superiorparietal","onharmony_NOT2ING","Philips","Ingenia",20,-0.40504558295319,1.95630301098382
+"ds004712","ctx.lh.superiorparietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-1.36112769250436,3.59016184133516
+"ds004712","ctx.lh.superiorparietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.511931782627517,1.56924431954609
+"ds004712","ctx.lh.superiorparietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.996603903896931,1.27798659611528
+"ds004712","ctx.lh.superiorparietal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.208992572285305,1.89929912693048
+"ds004712","ctx.lh.superiorparietal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.750268234943796,1.58393408528006
+"ds004712","ctx.lh.superiorparietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.551980127256813,1.51690315160038
+"ds004712","ctx.lh.superiortemporal","onharmony_NOT1ACH","Philips","Achieva",20,-1.24216118213589,1.49395511242568
+"ds004712","ctx.lh.superiortemporal","onharmony_NOT2ING","Philips","Ingenia",20,0.21713697208976,1.3887272207779
+"ds004712","ctx.lh.superiortemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.775573577568367,1.73376811103908
+"ds004712","ctx.lh.superiortemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.63680212224383,1.56613211805771
+"ds004712","ctx.lh.superiortemporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.732657403677095,1.19382770815573
+"ds004712","ctx.lh.superiortemporal","onharmony_OXF2PRI","Siemens","Prisma",20,1.00590077783567,1.03970691103315
+"ds004712","ctx.lh.superiortemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.194541197987097,1.98240018604254
+"ds004712","ctx.lh.superiortemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.842473592579607,0.989549549476151
+"ds004712","ctx.lh.supramarginal","onharmony_NOT1ACH","Philips","Achieva",20,-0.747465838938477,3.45466471262254
+"ds004712","ctx.lh.supramarginal","onharmony_NOT2ING","Philips","Ingenia",20,-2.63290019936467,2.70872661220358
+"ds004712","ctx.lh.supramarginal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,6.2357495746852,2.86419715938455
+"ds004712","ctx.lh.supramarginal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.754019510204684,1.34324894803322
+"ds004712","ctx.lh.supramarginal","onharmony_OXF1PRI","Siemens","Prisma",20,1.19400150041602,1.92384891044125
+"ds004712","ctx.lh.supramarginal","onharmony_OXF2PRI","Siemens","Prisma",20,-1.138713521284,1.87787681501141
+"ds004712","ctx.lh.supramarginal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.199381875579818,1.56616497748287
+"ds004712","ctx.lh.supramarginal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.27018734901809,1.90699402410887
+"ds004712","ctx.lh.transversetemporal","onharmony_NOT1ACH","Philips","Achieva",20,0.285853573307304,3.06940861105304
+"ds004712","ctx.lh.transversetemporal","onharmony_NOT2ING","Philips","Ingenia",20,-1.85353093404196,3.54350386871529
+"ds004712","ctx.lh.transversetemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.13301682180272,5.00112914832193
+"ds004712","ctx.lh.transversetemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.08926769401392,5.24780347402429
+"ds004712","ctx.lh.transversetemporal","onharmony_OXF1PRI","Siemens","Prisma",20,2.11304984413654,2.69760496473264
+"ds004712","ctx.lh.transversetemporal","onharmony_OXF2PRI","Siemens","Prisma",20,1.50580723231144,3.36457130154081
+"ds004712","ctx.lh.transversetemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.35267311079471,2.58612625287589
+"ds004712","ctx.lh.transversetemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.394861349314046,2.7562267372549
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-3.04892375260311,3.46905852413561
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-2.32324847030474,4.08919957552331
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,6.72315003799184,3.01317018115615
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.49914826903972,3.40041352554343
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,0.930798209238515,2.64902404501048
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,0.414523697068736,3.90124864068765
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.355926798436479,2.36664616978006
+"ds004712","ctx.rh.caudalanteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,3.63864859803558,2.60067882347451
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_NOT1ACH","Philips","Achieva",20,-1.55692208423185,2.69171478210697
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_NOT2ING","Philips","Ingenia",20,-3.04226042301274,3.14988932105664
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-4.11322752065408,3.67997015170872
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.95524410482162,2.85501989098171
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_OXF1PRI","Siemens","Prisma",20,2.31412233443464,2.24013610633126
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_OXF2PRI","Siemens","Prisma",20,2.13063144314194,3.25213791364891
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,3.01327692420155,1.93461867845578
+"ds004712","ctx.rh.caudalmiddlefrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,3.80187419886004,3.46108960762379
+"ds004712","ctx.rh.cuneus","onharmony_NOT1ACH","Philips","Achieva",20,1.0470810469454,3.56702472467038
+"ds004712","ctx.rh.cuneus","onharmony_NOT2ING","Philips","Ingenia",20,-0.287545142875789,2.94896868602924
+"ds004712","ctx.rh.cuneus","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.77906537729213,4.44808615748045
+"ds004712","ctx.rh.cuneus","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.820190883035343,3.00773938540465
+"ds004712","ctx.rh.cuneus","onharmony_OXF1PRI","Siemens","Prisma",20,-0.973446340797601,3.23639059669653
+"ds004712","ctx.rh.cuneus","onharmony_OXF2PRI","Siemens","Prisma",20,0.0428077628336521,4.38321794971711
+"ds004712","ctx.rh.cuneus","onharmony_OXF3TRI","Siemens","TrioTim",10,0.639891163788198,3.00949193696367
+"ds004712","ctx.rh.cuneus","onharmony_OXF4GEP","GE","SIGNA Premier",10,-2.16810325611209,2.96307005022917
+"ds004712","ctx.rh.entorhinal","onharmony_NOT1ACH","Philips","Achieva",20,-2.50512252705696,5.33461825866869
+"ds004712","ctx.rh.entorhinal","onharmony_NOT2ING","Philips","Ingenia",20,-1.52244711233952,5.52158244226606
+"ds004712","ctx.rh.entorhinal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.32549318693841,3.2921679719433
+"ds004712","ctx.rh.entorhinal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.1866228836922,2.89570617884464
+"ds004712","ctx.rh.entorhinal","onharmony_OXF1PRI","Siemens","Prisma",20,3.61508444540513,4.69108039765144
+"ds004712","ctx.rh.entorhinal","onharmony_OXF2PRI","Siemens","Prisma",20,1.96213230611966,5.01132581827997
+"ds004712","ctx.rh.entorhinal","onharmony_OXF3TRI","Siemens","TrioTim",10,-1.08684848864751,5.22511547797006
+"ds004712","ctx.rh.entorhinal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.789224370716091,3.06287254178861
+"ds004712","ctx.rh.fusiform","onharmony_NOT1ACH","Philips","Achieva",20,-0.741153775524817,1.81489456456123
+"ds004712","ctx.rh.fusiform","onharmony_NOT2ING","Philips","Ingenia",20,-0.0515354389030498,2.03595065226612
+"ds004712","ctx.rh.fusiform","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-1.70201758433207,4.68513649654481
+"ds004712","ctx.rh.fusiform","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.18375346241408,1.27251059134356
+"ds004712","ctx.rh.fusiform","onharmony_OXF1PRI","Siemens","Prisma",20,1.83082631395548,1.80458017407155
+"ds004712","ctx.rh.fusiform","onharmony_OXF2PRI","Siemens","Prisma",20,1.25341476943741,2.10135823815936
+"ds004712","ctx.rh.fusiform","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.769836989422601,2.20482412418822
+"ds004712","ctx.rh.fusiform","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.844971049464327,1.55958380789233
+"ds004712","ctx.rh.inferiorparietal","onharmony_NOT1ACH","Philips","Achieva",20,-1.58489355045544,1.88611823209251
+"ds004712","ctx.rh.inferiorparietal","onharmony_NOT2ING","Philips","Ingenia",20,-2.23113787176487,3.01440731168642
+"ds004712","ctx.rh.inferiorparietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.239568671064083,2.65647683985289
+"ds004712","ctx.rh.inferiorparietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.157567298664996,2.15730945234741
+"ds004712","ctx.rh.inferiorparietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.777238345368114,2.27326036483203
+"ds004712","ctx.rh.inferiorparietal","onharmony_OXF2PRI","Siemens","Prisma",20,1.96197440970749,2.22681125199754
+"ds004712","ctx.rh.inferiorparietal","onharmony_OXF3TRI","Siemens","TrioTim",10,1.54509355927823,1.85653387456621
+"ds004712","ctx.rh.inferiorparietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.14433181937192,2.40278098010084
+"ds004712","ctx.rh.inferiortemporal","onharmony_NOT1ACH","Philips","Achieva",20,-1.43707818994395,2.75601279147401
+"ds004712","ctx.rh.inferiortemporal","onharmony_NOT2ING","Philips","Ingenia",20,-1.96158396907785,2.52476761572553
+"ds004712","ctx.rh.inferiortemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,4.78558234683901,3.45532060442252
+"ds004712","ctx.rh.inferiortemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.17821891283267,0.997564516054103
+"ds004712","ctx.rh.inferiortemporal","onharmony_OXF1PRI","Siemens","Prisma",20,1.56657794609605,1.968829986092
+"ds004712","ctx.rh.inferiortemporal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.276636916835182,2.05177639015899
+"ds004712","ctx.rh.inferiortemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.0983448907538209,1.9697517175896
+"ds004712","ctx.rh.inferiortemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.915511318070061,1.90745109691791
+"ds004712","ctx.rh.insula","onharmony_NOT1ACH","Philips","Achieva",20,-1.37954097102441,1.8373159297101
+"ds004712","ctx.rh.insula","onharmony_NOT2ING","Philips","Ingenia",20,-0.465464141068872,1.19049548864074
+"ds004712","ctx.rh.insula","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.30764390247783,1.43480303683843
+"ds004712","ctx.rh.insula","onharmony_NOT4GEP","GE","SIGNA Premier",10,-3.80162277357627,1.9977822406731
+"ds004712","ctx.rh.insula","onharmony_OXF1PRI","Siemens","Prisma",20,2.40075841210212,0.975574094508896
+"ds004712","ctx.rh.insula","onharmony_OXF2PRI","Siemens","Prisma",20,1.99406293621105,2.53094690573968
+"ds004712","ctx.rh.insula","onharmony_OXF3TRI","Siemens","TrioTim",10,1.20064210181079,1.63778426379478
+"ds004712","ctx.rh.insula","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.0346923387819498,1.41010904141229
+"ds004712","ctx.rh.isthmuscingulate","onharmony_NOT1ACH","Philips","Achieva",20,-0.166607739392743,4.17396899755515
+"ds004712","ctx.rh.isthmuscingulate","onharmony_NOT2ING","Philips","Ingenia",20,-0.603631438305063,2.56681226086312
+"ds004712","ctx.rh.isthmuscingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.572142600899106,4.1614667421336
+"ds004712","ctx.rh.isthmuscingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.400214441099389,2.79665891494948
+"ds004712","ctx.rh.isthmuscingulate","onharmony_OXF1PRI","Siemens","Prisma",20,0.996236252919513,2.26965666203157
+"ds004712","ctx.rh.isthmuscingulate","onharmony_OXF2PRI","Siemens","Prisma",20,-0.818063292381799,2.22361687065753
+"ds004712","ctx.rh.isthmuscingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.0280830947129385,1.72859409271185
+"ds004712","ctx.rh.isthmuscingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.206863922570188,4.1145013953166
+"ds004712","ctx.rh.lateraloccipital","onharmony_NOT1ACH","Philips","Achieva",20,-0.130322794607196,2.05321880457448
+"ds004712","ctx.rh.lateraloccipital","onharmony_NOT2ING","Philips","Ingenia",20,0.105350722042896,1.83840940167734
+"ds004712","ctx.rh.lateraloccipital","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.431492837455405,3.62725877131957
+"ds004712","ctx.rh.lateraloccipital","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.854720474058746,0.905151827465039
+"ds004712","ctx.rh.lateraloccipital","onharmony_OXF1PRI","Siemens","Prisma",20,-1.0066825725115,2.11249531321319
+"ds004712","ctx.rh.lateraloccipital","onharmony_OXF2PRI","Siemens","Prisma",20,1.2544199868018,2.69790437398292
+"ds004712","ctx.rh.lateraloccipital","onharmony_OXF3TRI","Siemens","TrioTim",10,-1.77264855259762,2.92906743947405
+"ds004712","ctx.rh.lateraloccipital","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.954975412276382,1.09390931732096
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_NOT1ACH","Philips","Achieva",20,0.0272615035108892,1.83200405192584
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.76641774835531,2.29107437861455
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,5.57452747250069,2.27012588168303
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.211226173726153,1.92239111890746
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.15562542755001,1.65200746441333
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.343778039073506,1.5719914543233
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.411724357678278,0.970620801137894
+"ds004712","ctx.rh.lateralorbitofrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.908888142306707,2.54968489176465
+"ds004712","ctx.rh.lingual","onharmony_NOT1ACH","Philips","Achieva",20,-1.62498211073081,2.52388037629272
+"ds004712","ctx.rh.lingual","onharmony_NOT2ING","Philips","Ingenia",20,-2.76526576146786,2.56888705320652
+"ds004712","ctx.rh.lingual","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,4.91841132588544,3.39734255355886
+"ds004712","ctx.rh.lingual","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.487525201825745,1.02735817399045
+"ds004712","ctx.rh.lingual","onharmony_OXF1PRI","Siemens","Prisma",20,1.20927946267246,1.45508200814515
+"ds004712","ctx.rh.lingual","onharmony_OXF2PRI","Siemens","Prisma",20,0.986615874032859,2.25598405758201
+"ds004712","ctx.rh.lingual","onharmony_OXF3TRI","Siemens","TrioTim",10,0.432971761898671,2.61167773420102
+"ds004712","ctx.rh.lingual","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.226860509037918,2.47781044981852
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.126985318984252,2.90826167206693
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.50304647033328,2.52551807939574
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,10.6036443376532,3.45805260193496
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.41551883873882,3.99420309712972
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_OXF1PRI","Siemens","Prisma",20,-1.00450623356573,1.50467404584422
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.295585553639799,3.97446775056551
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-2.34969503008006,2.80022249547519
+"ds004712","ctx.rh.medialorbitofrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.379925512207857,2.23332761233622
+"ds004712","ctx.rh.middletemporal","onharmony_NOT1ACH","Philips","Achieva",20,1.16264574961205,1.90006995317381
+"ds004712","ctx.rh.middletemporal","onharmony_NOT2ING","Philips","Ingenia",20,0.433058938081454,1.96892746337944
+"ds004712","ctx.rh.middletemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.334046610927274,2.1915917463786
+"ds004712","ctx.rh.middletemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.796485022044058,1.0172025725824
+"ds004712","ctx.rh.middletemporal","onharmony_OXF1PRI","Siemens","Prisma",20,-0.425396092756491,1.47720970401864
+"ds004712","ctx.rh.middletemporal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.989904516739915,1.65944703962486
+"ds004712","ctx.rh.middletemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.583062713683902,2.64639416988583
+"ds004712","ctx.rh.middletemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.39484171295043,1.62605589866732
+"ds004712","ctx.rh.paracentral","onharmony_NOT1ACH","Philips","Achieva",20,-0.88999074861339,1.98125306167216
+"ds004712","ctx.rh.paracentral","onharmony_NOT2ING","Philips","Ingenia",20,-1.26040563893617,2.53791951823853
+"ds004712","ctx.rh.paracentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-6.61377833060697,3.67429901048982
+"ds004712","ctx.rh.paracentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.960352329812608,2.074978789756
+"ds004712","ctx.rh.paracentral","onharmony_OXF1PRI","Siemens","Prisma",20,1.67120164714119,2.30817394799849
+"ds004712","ctx.rh.paracentral","onharmony_OXF2PRI","Siemens","Prisma",20,1.502931539178,1.81976352979266
+"ds004712","ctx.rh.paracentral","onharmony_OXF3TRI","Siemens","TrioTim",10,2.76836731546313,2.42743552308051
+"ds004712","ctx.rh.paracentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,3.15204852182653,1.64756425497276
+"ds004712","ctx.rh.parahippocampal","onharmony_NOT1ACH","Philips","Achieva",20,2.59271353221318,4.44071102422471
+"ds004712","ctx.rh.parahippocampal","onharmony_NOT2ING","Philips","Ingenia",20,2.57661140517529,4.37405868612972
+"ds004712","ctx.rh.parahippocampal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-3.71255063823666,4.63464868637329
+"ds004712","ctx.rh.parahippocampal","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.22444268926716,4.5602340628664
+"ds004712","ctx.rh.parahippocampal","onharmony_OXF1PRI","Siemens","Prisma",20,-1.74731598017447,3.37211865629363
+"ds004712","ctx.rh.parahippocampal","onharmony_OXF2PRI","Siemens","Prisma",20,-1.44094295210757,3.79039357414018
+"ds004712","ctx.rh.parahippocampal","onharmony_OXF3TRI","Siemens","TrioTim",10,-1.78955543440665,2.73818116747534
+"ds004712","ctx.rh.parahippocampal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.59481366610028,3.48715218559179
+"ds004712","ctx.rh.parsopercularis","onharmony_NOT1ACH","Philips","Achieva",20,0.958564373755677,3.09498199185186
+"ds004712","ctx.rh.parsopercularis","onharmony_NOT2ING","Philips","Ingenia",20,-0.0556561479771678,2.52336393116335
+"ds004712","ctx.rh.parsopercularis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.96152732166358,2.01340466009293
+"ds004712","ctx.rh.parsopercularis","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.45420394690559,4.85497749513601
+"ds004712","ctx.rh.parsopercularis","onharmony_OXF1PRI","Siemens","Prisma",20,1.14632590466437,2.16821832683102
+"ds004712","ctx.rh.parsopercularis","onharmony_OXF2PRI","Siemens","Prisma",20,-0.0614573908198079,2.87740731592308
+"ds004712","ctx.rh.parsopercularis","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.199487436084123,1.88350439238325
+"ds004712","ctx.rh.parsopercularis","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.72010072512505,1.69426055684476
+"ds004712","ctx.rh.parsorbitalis","onharmony_NOT1ACH","Philips","Achieva",20,-1.63858959114268,3.33950560290582
+"ds004712","ctx.rh.parsorbitalis","onharmony_NOT2ING","Philips","Ingenia",20,-3.26864596137013,2.97106895600568
+"ds004712","ctx.rh.parsorbitalis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,4.78541564653379,3.90055733268396
+"ds004712","ctx.rh.parsorbitalis","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.04436299676496,1.58053780873286
+"ds004712","ctx.rh.parsorbitalis","onharmony_OXF1PRI","Siemens","Prisma",20,2.15811036541003,2.67681367521572
+"ds004712","ctx.rh.parsorbitalis","onharmony_OXF2PRI","Siemens","Prisma",20,0.0967815617562318,3.22248947881063
+"ds004712","ctx.rh.parsorbitalis","onharmony_OXF3TRI","Siemens","TrioTim",10,0.883676419295609,2.03595469042604
+"ds004712","ctx.rh.parsorbitalis","onharmony_OXF4GEP","GE","SIGNA Premier",10,-1.1000185772356,2.27022219971942
+"ds004712","ctx.rh.parstriangularis","onharmony_NOT1ACH","Philips","Achieva",20,-0.986928175160895,2.11791880799826
+"ds004712","ctx.rh.parstriangularis","onharmony_NOT2ING","Philips","Ingenia",20,-0.961804850062364,2.22842302344046
+"ds004712","ctx.rh.parstriangularis","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.64823309400952,4.67805986807408
+"ds004712","ctx.rh.parstriangularis","onharmony_NOT4GEP","GE","SIGNA Premier",10,2.31602379355251,4.93794363376222
+"ds004712","ctx.rh.parstriangularis","onharmony_OXF1PRI","Siemens","Prisma",20,1.10804328103051,2.05469998888901
+"ds004712","ctx.rh.parstriangularis","onharmony_OXF2PRI","Siemens","Prisma",20,-0.343066371204359,3.28887698095691
+"ds004712","ctx.rh.parstriangularis","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.593909739717147,1.33569178639372
+"ds004712","ctx.rh.parstriangularis","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.0599410498641761,2.57872293713352
+"ds004712","ctx.rh.pericalcarine","onharmony_NOT1ACH","Philips","Achieva",20,-1.58836746948345,3.01364098386781
+"ds004712","ctx.rh.pericalcarine","onharmony_NOT2ING","Philips","Ingenia",20,-3.77994490750878,3.84216323037985
+"ds004712","ctx.rh.pericalcarine","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.819901172877735,7.40107498870457
+"ds004712","ctx.rh.pericalcarine","onharmony_NOT4GEP","GE","SIGNA Premier",10,-2.0576311339227,3.62096974309019
+"ds004712","ctx.rh.pericalcarine","onharmony_OXF1PRI","Siemens","Prisma",20,3.49486659789149,4.01365761696686
+"ds004712","ctx.rh.pericalcarine","onharmony_OXF2PRI","Siemens","Prisma",20,0.350426384000158,3.74536565164239
+"ds004712","ctx.rh.pericalcarine","onharmony_OXF3TRI","Siemens","TrioTim",10,2.66833285409198,4.41992105000486
+"ds004712","ctx.rh.pericalcarine","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.9873908704042,4.16701522229942
+"ds004712","ctx.rh.postcentral","onharmony_NOT1ACH","Philips","Achieva",20,-0.519083055429814,1.50473961714194
+"ds004712","ctx.rh.postcentral","onharmony_NOT2ING","Philips","Ingenia",20,-1.37809472159345,1.98118669459097
+"ds004712","ctx.rh.postcentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.534190084995778,2.31546128322817
+"ds004712","ctx.rh.postcentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.563838622311119,1.23109742774605
+"ds004712","ctx.rh.postcentral","onharmony_OXF1PRI","Siemens","Prisma",20,0.78303837369873,2.04873614776404
+"ds004712","ctx.rh.postcentral","onharmony_OXF2PRI","Siemens","Prisma",20,1.03707423797588,1.26805571745704
+"ds004712","ctx.rh.postcentral","onharmony_OXF3TRI","Siemens","TrioTim",10,0.464301501940478,1.11188868212455
+"ds004712","ctx.rh.postcentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.834071412908211,1.79305909499257
+"ds004712","ctx.rh.posteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-1.7749945337449,3.02539995503442
+"ds004712","ctx.rh.posteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-1.63458133397628,3.966237119166
+"ds004712","ctx.rh.posteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.759741343626041,3.08909779461246
+"ds004712","ctx.rh.posteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-2.11307288628273,2.71310174588409
+"ds004712","ctx.rh.posteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,1.66533935723123,1.52920341074493
+"ds004712","ctx.rh.posteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,2.44011788959759,2.47248714388947
+"ds004712","ctx.rh.posteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,0.33934875579682,1.08734824374294
+"ds004712","ctx.rh.posteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.206558164959547,2.57427648965788
+"ds004712","ctx.rh.precentral","onharmony_NOT1ACH","Philips","Achieva",20,0.0231056974959731,1.45328889737495
+"ds004712","ctx.rh.precentral","onharmony_NOT2ING","Philips","Ingenia",20,-1.09408690025893,1.56818557309042
+"ds004712","ctx.rh.precentral","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-4.03557213268535,3.05525147474227
+"ds004712","ctx.rh.precentral","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.0241983621324993,1.10242349750688
+"ds004712","ctx.rh.precentral","onharmony_OXF1PRI","Siemens","Prisma",20,1.20961517523952,1.11003110494706
+"ds004712","ctx.rh.precentral","onharmony_OXF2PRI","Siemens","Prisma",20,1.11819982858885,1.95464857952112
+"ds004712","ctx.rh.precentral","onharmony_OXF3TRI","Siemens","TrioTim",10,0.629310147647621,1.34226729559932
+"ds004712","ctx.rh.precentral","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.997996082539898,1.10518840459004
+"ds004712","ctx.rh.precuneus","onharmony_NOT1ACH","Philips","Achieva",20,-1.04026434884065,1.32520968464437
+"ds004712","ctx.rh.precuneus","onharmony_NOT2ING","Philips","Ingenia",20,-1.61083467895261,1.76864611103018
+"ds004712","ctx.rh.precuneus","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,1.79228918042775,2.14235787287549
+"ds004712","ctx.rh.precuneus","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.851098471576706,1.03365389034846
+"ds004712","ctx.rh.precuneus","onharmony_OXF1PRI","Siemens","Prisma",20,-0.244982051433307,1.24596233110338
+"ds004712","ctx.rh.precuneus","onharmony_OXF2PRI","Siemens","Prisma",20,1.18424786249582,1.95629385125321
+"ds004712","ctx.rh.precuneus","onharmony_OXF3TRI","Siemens","TrioTim",10,0.575770940952136,1.33558591111159
+"ds004712","ctx.rh.precuneus","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.99923586746442,1.61497838808717
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_NOT1ACH","Philips","Achieva",20,-4.63831680613953,4.27165735530008
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_NOT2ING","Philips","Ingenia",20,-1.27744568640341,3.60627342873179
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,11.7068774336256,2.90069997421544
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.55708746870662,2.23495399334815
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_OXF1PRI","Siemens","Prisma",20,1.71474343520102,2.63165983627353
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_OXF2PRI","Siemens","Prisma",20,1.04781025182192,3.15525817267202
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_OXF3TRI","Siemens","TrioTim",10,-2.32810071664861,2.3296614015488
+"ds004712","ctx.rh.rostralanteriorcingulate","onharmony_OXF4GEP","GE","SIGNA Premier",10,-0.55938803598391,2.15827992909733
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_NOT1ACH","Philips","Achieva",20,2.2382966106669,1.86084168873934
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_NOT2ING","Philips","Ingenia",20,-0.0904771156537976,2.25155167707789
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.23374740555213,2.45438044678919
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.483413468679283,1.25950543974888
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_OXF1PRI","Siemens","Prisma",20,-0.860335006191781,1.56971475143036
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_OXF2PRI","Siemens","Prisma",20,-2.80282204730745,1.9876751490217
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.930569007503623,2.35490991555956
+"ds004712","ctx.rh.rostralmiddlefrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.42113947859175,1.1893904329372
+"ds004712","ctx.rh.superiorfrontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.314519314708495,1.24407075981413
+"ds004712","ctx.rh.superiorfrontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.47053465806365,1.11743981681764
+"ds004712","ctx.rh.superiorfrontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.23221155784332,3.07533219778506
+"ds004712","ctx.rh.superiorfrontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.608063045935281,1.05348203563894
+"ds004712","ctx.rh.superiorfrontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.46736950940196,0.799242689204553
+"ds004712","ctx.rh.superiorfrontal","onharmony_OXF2PRI","Siemens","Prisma",20,0.40235807334652,1.29677920702041
+"ds004712","ctx.rh.superiorfrontal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.486962366066912,1.5635322083385
+"ds004712","ctx.rh.superiorfrontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.00274873298745,1.22292699243745
+"ds004712","ctx.rh.superiorparietal","onharmony_NOT1ACH","Philips","Achieva",20,-0.32688100591971,2.32489278738529
+"ds004712","ctx.rh.superiorparietal","onharmony_NOT2ING","Philips","Ingenia",20,-0.547944093936603,2.44757032785092
+"ds004712","ctx.rh.superiorparietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.580757610237681,3.33058701307444
+"ds004712","ctx.rh.superiorparietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.841783086658932,1.59663773489194
+"ds004712","ctx.rh.superiorparietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.554081920656868,1.2566510958176
+"ds004712","ctx.rh.superiorparietal","onharmony_OXF2PRI","Siemens","Prisma",20,0.322926791294864,2.17991331243407
+"ds004712","ctx.rh.superiorparietal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.168912958475453,2.43269719914495
+"ds004712","ctx.rh.superiorparietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.27085013710588,1.84635666285827
+"ds004712","ctx.rh.superiortemporal","onharmony_NOT1ACH","Philips","Achieva",20,-0.306222560804681,2.15303672697688
+"ds004712","ctx.rh.superiortemporal","onharmony_NOT2ING","Philips","Ingenia",20,-0.513054235399257,1.13419649502434
+"ds004712","ctx.rh.superiortemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-1.68830472660034,1.65762635375144
+"ds004712","ctx.rh.superiortemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.469300671636108,1.23106143336251
+"ds004712","ctx.rh.superiortemporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.698568405867328,0.803984260722687
+"ds004712","ctx.rh.superiortemporal","onharmony_OXF2PRI","Siemens","Prisma",20,0.593504291773894,1.23208440688105
+"ds004712","ctx.rh.superiortemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.0514042359138323,1.25900119983694
+"ds004712","ctx.rh.superiortemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.2992649911364,0.895499238128219
+"ds004712","ctx.rh.supramarginal","onharmony_NOT1ACH","Philips","Achieva",20,-0.0505287251444608,2.08430274735594
+"ds004712","ctx.rh.supramarginal","onharmony_NOT2ING","Philips","Ingenia",20,-1.79941010781745,2.38007775769449
+"ds004712","ctx.rh.supramarginal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,3.04884933696048,2.64559725393604
+"ds004712","ctx.rh.supramarginal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.133151930011755,2.5370260965845
+"ds004712","ctx.rh.supramarginal","onharmony_OXF1PRI","Siemens","Prisma",20,0.474717198777896,2.15580920581917
+"ds004712","ctx.rh.supramarginal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.696282276939431,1.82975811548603
+"ds004712","ctx.rh.supramarginal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.278204139655891,1.65572079605108
+"ds004712","ctx.rh.supramarginal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.0404254767119,1.74533434422373
+"ds004712","ctx.rh.transversetemporal","onharmony_NOT1ACH","Philips","Achieva",20,-2.42563134916741,3.9010490303709
+"ds004712","ctx.rh.transversetemporal","onharmony_NOT2ING","Philips","Ingenia",20,-0.806675268875223,2.1888261859707
+"ds004712","ctx.rh.transversetemporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.814121025584447,4.46779944969585
+"ds004712","ctx.rh.transversetemporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,1.03561464523221,4.11358492446827
+"ds004712","ctx.rh.transversetemporal","onharmony_OXF1PRI","Siemens","Prisma",20,1.07363002116887,2.44821547260579
+"ds004712","ctx.rh.transversetemporal","onharmony_OXF2PRI","Siemens","Prisma",20,1.13389111519371,1.91740261035948
+"ds004712","ctx.rh.transversetemporal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.215142105244293,2.34129114347605
+"ds004712","ctx.rh.transversetemporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.0841356156879636,3.04082776777921
+"ds004712","lobo.lh.frontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.179929391860578,0.942970357730577
+"ds004712","lobo.lh.frontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.18203103777825,0.356332046670993
+"ds004712","lobo.lh.frontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.810411396861244,1.39180114216652
+"ds004712","lobo.lh.frontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.403942205341346,0.887528680875751
+"ds004712","lobo.lh.frontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.620006218700264,0.464151060420888
+"ds004712","lobo.lh.frontal","onharmony_OXF2PRI","Siemens","Prisma",20,0.0661940787928472,0.515218712633085
+"ds004712","lobo.lh.frontal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.241506986014084,0.499885221355161
+"ds004712","lobo.lh.frontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.728841967382476,0.633919796077999
+"ds004712","lobo.lh.insula","onharmony_NOT1ACH","Philips","Achieva",20,-1.51037329882976,2.11692325234702
+"ds004712","lobo.lh.insula","onharmony_NOT2ING","Philips","Ingenia",20,-1.45834777299604,1.6169306897154
+"ds004712","lobo.lh.insula","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-0.598719126338465,2.48247909173642
+"ds004712","lobo.lh.insula","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.866202853917952,1.44282844819561
+"ds004712","lobo.lh.insula","onharmony_OXF1PRI","Siemens","Prisma",20,1.92199985265034,1.24508991373943
+"ds004712","lobo.lh.insula","onharmony_OXF2PRI","Siemens","Prisma",20,0.915881560619791,2.19706732564498
+"ds004712","lobo.lh.insula","onharmony_OXF3TRI","Siemens","TrioTim",10,1.01928671674487,1.55349538942576
+"ds004712","lobo.lh.insula","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.810648424106963,0.931189173496745
+"ds004712","lobo.lh.occipital","onharmony_NOT1ACH","Philips","Achieva",20,-0.0616466405289673,1.68632122875152
+"ds004712","lobo.lh.occipital","onharmony_NOT2ING","Philips","Ingenia",20,-0.928900980446534,1.82776515494175
+"ds004712","lobo.lh.occipital","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-1.974318109835,2.69490425566107
+"ds004712","lobo.lh.occipital","onharmony_NOT4GEP","GE","SIGNA Premier",10,0.0965907271510247,0.98031215104009
+"ds004712","lobo.lh.occipital","onharmony_OXF1PRI","Siemens","Prisma",20,0.165520998624547,1.36917219196139
+"ds004712","lobo.lh.occipital","onharmony_OXF2PRI","Siemens","Prisma",20,1.20225968785452,1.68605664488222
+"ds004712","lobo.lh.occipital","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.160747697281161,1.50942397970399
+"ds004712","lobo.lh.occipital","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.33611579185318,1.01737232052319
+"ds004712","lobo.lh.parietal","onharmony_NOT1ACH","Philips","Achieva",20,-0.293055343930082,1.2115665618646
+"ds004712","lobo.lh.parietal","onharmony_NOT2ING","Philips","Ingenia",20,-1.35553210909634,0.802455997915124
+"ds004712","lobo.lh.parietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,2.05645914979657,1.38347598413681
+"ds004712","lobo.lh.parietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.773792316760313,0.861108524804951
+"ds004712","lobo.lh.parietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.872215750461347,0.861937768041487
+"ds004712","lobo.lh.parietal","onharmony_OXF2PRI","Siemens","Prisma",20,-0.0369270584438142,1.00155529641044
+"ds004712","lobo.lh.parietal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.0699492645651278,0.551245134960895
+"ds004712","lobo.lh.parietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.465835235530632,0.698432771735784
+"ds004712","lobo.lh.temporal","onharmony_NOT1ACH","Philips","Achieva",20,-0.539214405421673,0.800547872290461
+"ds004712","lobo.lh.temporal","onharmony_NOT2ING","Philips","Ingenia",20,-1.04672531792716,0.877425390907713
+"ds004712","lobo.lh.temporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.113596177362552,1.01001422192186
+"ds004712","lobo.lh.temporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-1.15215147441132,1.07886309730576
+"ds004712","lobo.lh.temporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.698270237157095,0.904761390335192
+"ds004712","lobo.lh.temporal","onharmony_OXF2PRI","Siemens","Prisma",20,0.839692775825651,0.575725080699466
+"ds004712","lobo.lh.temporal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.599296726987064,0.565690921149537
+"ds004712","lobo.lh.temporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.571195193034812,0.960478922011827
+"ds004712","lobo.rh.frontal","onharmony_NOT1ACH","Philips","Achieva",20,-0.176851110031095,0.604656043444075
+"ds004712","lobo.rh.frontal","onharmony_NOT2ING","Philips","Ingenia",20,-1.33838719973672,0.630607850722675
+"ds004712","lobo.rh.frontal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.709536899367236,1.27582531482633
+"ds004712","lobo.rh.frontal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.0238644704440016,0.710691790374042
+"ds004712","lobo.rh.frontal","onharmony_OXF1PRI","Siemens","Prisma",20,0.577711138994186,0.421292980512922
+"ds004712","lobo.rh.frontal","onharmony_OXF2PRI","Siemens","Prisma",20,0.0433420093932657,0.629041440509741
+"ds004712","lobo.rh.frontal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.148634730102981,0.834243970140692
+"ds004712","lobo.rh.frontal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.983214705982327,0.388485041165043
+"ds004712","lobo.rh.insula","onharmony_NOT1ACH","Philips","Achieva",20,-1.37954097102441,1.8373159297101
+"ds004712","lobo.rh.insula","onharmony_NOT2ING","Philips","Ingenia",20,-0.465464141068872,1.19049548864074
+"ds004712","lobo.rh.insula","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,-2.30764390247783,1.43480303683843
+"ds004712","lobo.rh.insula","onharmony_NOT4GEP","GE","SIGNA Premier",10,-3.80162277357627,1.9977822406731
+"ds004712","lobo.rh.insula","onharmony_OXF1PRI","Siemens","Prisma",20,2.40075841210212,0.975574094508896
+"ds004712","lobo.rh.insula","onharmony_OXF2PRI","Siemens","Prisma",20,1.99406293621105,2.53094690573968
+"ds004712","lobo.rh.insula","onharmony_OXF3TRI","Siemens","TrioTim",10,1.20064210181079,1.63778426379478
+"ds004712","lobo.rh.insula","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.0346923387819498,1.41010904141229
+"ds004712","lobo.rh.occipital","onharmony_NOT1ACH","Philips","Achieva",20,-0.468045481218116,1.6155850280004
+"ds004712","lobo.rh.occipital","onharmony_NOT2ING","Philips","Ingenia",20,-1.0693861770546,1.35471042257074
+"ds004712","lobo.rh.occipital","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,1.57564237182992,2.25802290689929
+"ds004712","lobo.rh.occipital","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.0660692552441944,0.746589336951467
+"ds004712","lobo.rh.occipital","onharmony_OXF1PRI","Siemens","Prisma",20,-0.027244334223353,1.20082126978632
+"ds004712","lobo.rh.occipital","onharmony_OXF2PRI","Siemens","Prisma",20,0.925876628581346,1.61379931518255
+"ds004712","lobo.rh.occipital","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.418392449227845,2.37497756253105
+"ds004712","lobo.rh.occipital","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.222091170018457,1.3326825150134
+"ds004712","lobo.rh.parietal","onharmony_NOT1ACH","Philips","Achieva",20,-0.843719109944185,0.921458965745123
+"ds004712","lobo.rh.parietal","onharmony_NOT2ING","Philips","Ingenia",20,-1.51385890425636,1.22085980471764
+"ds004712","lobo.rh.parietal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.53212906568223,0.908784767814025
+"ds004712","lobo.rh.parietal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.542742233684501,0.580558113252175
+"ds004712","lobo.rh.parietal","onharmony_OXF1PRI","Siemens","Prisma",20,0.571972107930208,0.889578682034568
+"ds004712","lobo.rh.parietal","onharmony_OXF2PRI","Siemens","Prisma",20,0.930040106121544,0.984562824607647
+"ds004712","lobo.rh.parietal","onharmony_OXF3TRI","Siemens","TrioTim",10,0.643995603581216,0.90555877139425
+"ds004712","lobo.rh.parietal","onharmony_OXF4GEP","GE","SIGNA Premier",10,1.13121954019018,0.988244729248595
+"ds004712","lobo.rh.temporal","onharmony_NOT1ACH","Philips","Achieva",20,-0.250485484355578,1.07622110594675
+"ds004712","lobo.rh.temporal","onharmony_NOT2ING","Philips","Ingenia",20,-0.461320458207248,0.846734214062468
+"ds004712","lobo.rh.temporal","onharmony_NOT3GEM","GE","DISCOVERY MR750",10,0.0465864657184456,1.46177665776143
+"ds004712","lobo.rh.temporal","onharmony_NOT4GEP","GE","SIGNA Premier",10,-0.716420397888817,0.51996371289101
+"ds004712","lobo.rh.temporal","onharmony_OXF1PRI","Siemens","Prisma",20,0.759247803548768,0.586360749040097
+"ds004712","lobo.rh.temporal","onharmony_OXF2PRI","Siemens","Prisma",20,0.0535890179199416,0.828336339304727
+"ds004712","lobo.rh.temporal","onharmony_OXF3TRI","Siemens","TrioTim",10,-0.3800237974664,0.906695514803849
+"ds004712","lobo.rh.temporal","onharmony_OXF4GEP","GE","SIGNA Premier",10,0.863342326646954,0.803910350953856
+"ds005664","ctx.lh.caudalanteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-3.50361083959466,2.28515338912553
+"ds005664","ctx.lh.caudalanteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,3.63082066601541,2.28515338912554
+"ds005664","ctx.lh.caudalmiddlefrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.02456442460493,2.84397034933895
+"ds005664","ctx.lh.caudalmiddlefrontal","sdsuts_sdsu","Siemens","Prisma",9,1.03517041238428,2.84397034933897
+"ds005664","ctx.lh.cuneus","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.76826667868501,2.36617064086873
+"ds005664","ctx.lh.cuneus","sdsuts_sdsu","Siemens","Prisma",9,2.84708148679909,2.36617064086871
+"ds005664","ctx.lh.entorhinal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.0961975622249,3.40564887597123
+"ds005664","ctx.lh.entorhinal","sdsuts_sdsu","Siemens","Prisma",9,2.14107880391796,3.40564887597119
+"ds005664","ctx.lh.fusiform","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.25388259448195,1.77498659586973
+"ds005664","ctx.lh.fusiform","sdsuts_sdsu","Siemens","Prisma",9,2.3058538326707,1.77498659586972
+"ds005664","ctx.lh.inferiorparietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.91013471438004,1.4201686501908
+"ds005664","ctx.lh.inferiorparietal","sdsuts_sdsu","Siemens","Prisma",9,0.918494249393342,1.42016865019084
+"ds005664","ctx.lh.inferiortemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.61181765213183,2.7177116631645
+"ds005664","ctx.lh.inferiortemporal","sdsuts_sdsu","Siemens","Prisma",9,-0.608097206082903,2.71771166316454
+"ds005664","ctx.lh.insula","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.93154009762169,1.14958704275246
+"ds005664","ctx.lh.insula","sdsuts_sdsu","Siemens","Prisma",9,1.96958339056659,1.14958704275241
+"ds005664","ctx.lh.isthmuscingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.12418960335148,1.30262331834244
+"ds005664","ctx.lh.isthmuscingulate","sdsuts_sdsu","Siemens","Prisma",9,1.13697131668677,1.30262331834244
+"ds005664","ctx.lh.lateraloccipital","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.62319449310793,3.28535666157315
+"ds005664","ctx.lh.lateraloccipital","sdsuts_sdsu","Siemens","Prisma",9,1.64997682608656,3.28535666157318
+"ds005664","ctx.lh.lateralorbitofrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.539377677687969,1.36197623757242
+"ds005664","ctx.lh.lateralorbitofrontal","sdsuts_sdsu","Siemens","Prisma",9,0.542302737600009,1.36197623757241
+"ds005664","ctx.lh.lingual","sdsuts_cfmri","GE","DISCOVERY MR750",9,-3.1746009133142,0.963562281220126
+"ds005664","ctx.lh.lingual","sdsuts_sdsu","Siemens","Prisma",9,3.27868611258912,0.963562281220114
+"ds005664","ctx.lh.medialorbitofrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.649981741239825,2.34737242601829
+"ds005664","ctx.lh.medialorbitofrontal","sdsuts_sdsu","Siemens","Prisma",9,-0.645784261452542,2.34737242601827
+"ds005664","ctx.lh.middletemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.24149966694792,2.04665363964903
+"ds005664","ctx.lh.middletemporal","sdsuts_sdsu","Siemens","Prisma",9,2.29289489846034,2.04665363964909
+"ds005664","ctx.lh.paracentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.45863423733698,1.67396815798933
+"ds005664","ctx.lh.paracentral","sdsuts_sdsu","Siemens","Prisma",9,1.48022531050576,1.67396815798935
+"ds005664","ctx.lh.parahippocampal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.588040582462479,1.4721635308121
+"ds005664","ctx.lh.parahippocampal","sdsuts_sdsu","Siemens","Prisma",9,0.591518953964765,1.47216353081205
+"ds005664","ctx.lh.parsopercularis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-3.13466478324478,3.28968864299134
+"ds005664","ctx.lh.parsopercularis","sdsuts_sdsu","Siemens","Prisma",9,3.23610585379208,3.28968864299137
+"ds005664","ctx.lh.parsorbitalis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.75318045761049,2.18231327016736
+"ds005664","ctx.lh.parsorbitalis","sdsuts_sdsu","Siemens","Prisma",9,1.78446535549586,2.18231327016732
+"ds005664","ctx.lh.parstriangularis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.44430047008911,1.4147827421693
+"ds005664","ctx.lh.parstriangularis","sdsuts_sdsu","Siemens","Prisma",9,1.46546620538248,1.41478274216922
+"ds005664","ctx.lh.pericalcarine","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.56686356082241,3.31125767489954
+"ds005664","ctx.lh.pericalcarine","sdsuts_sdsu","Siemens","Prisma",9,2.63448725416404,3.31125767489955
+"ds005664","ctx.lh.postcentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.53323734964699,0.763252101399362
+"ds005664","ctx.lh.postcentral","sdsuts_sdsu","Siemens","Prisma",9,1.55711156574871,0.763252101399305
+"ds005664","ctx.lh.posteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.82257052867515,2.21127234749136
+"ds005664","ctx.lh.posteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,1.85640481573977,2.21127234749135
+"ds005664","ctx.lh.precentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.14169275453604,1.65654422949423
+"ds005664","ctx.lh.precentral","sdsuts_sdsu","Siemens","Prisma",9,2.18856509459533,1.65654422949419
+"ds005664","ctx.lh.precuneus","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.22938023715996,0.967450271849204
+"ds005664","ctx.lh.precuneus","sdsuts_sdsu","Siemens","Prisma",9,1.24468211307354,0.967450271849154
+"ds005664","ctx.lh.rostralanteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.57558040161224,3.00994454876604
+"ds005664","ctx.lh.rostralanteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,2.64367025457226,3.009944548766
+"ds005664","ctx.lh.rostralmiddlefrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.861054638995884,2.11260725525654
+"ds005664","ctx.lh.rostralmiddlefrontal","sdsuts_sdsu","Siemens","Prisma",9,0.86853318427027,2.11260725525656
+"ds005664","ctx.lh.superiorfrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.0165224533674513,0.984883999341614
+"ds005664","ctx.lh.superiorfrontal","sdsuts_sdsu","Siemens","Prisma",9,-0.0165197239038517,0.984883999341634
+"ds005664","ctx.lh.superiorparietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.19569532732976,1.56283585186283
+"ds005664","ctx.lh.superiorparietal","sdsuts_sdsu","Siemens","Prisma",9,2.24498843346244,1.56283585186275
+"ds005664","ctx.lh.superiortemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.35350609908797,1.56170631963145
+"ds005664","ctx.lh.superiortemporal","sdsuts_sdsu","Siemens","Prisma",9,2.41023103346267,1.56170631963147
+"ds005664","ctx.lh.supramarginal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.23172433259232,1.27557481193818
+"ds005664","ctx.lh.supramarginal","sdsuts_sdsu","Siemens","Prisma",9,2.28266717128605,1.27557481193824
+"ds005664","ctx.lh.transversetemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.41039062837065,1.70878435665114
+"ds005664","ctx.lh.transversetemporal","sdsuts_sdsu","Siemens","Prisma",9,1.43056721429358,1.70878435665115
+"ds005664","ctx.rh.caudalanteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.85120725961433,2.09173362505608
+"ds005664","ctx.rh.caudalanteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,1.88612331127798,2.09173362505608
+"ds005664","ctx.rh.caudalmiddlefrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.85030106571535,1.86704092085661
+"ds005664","ctx.rh.caudalmiddlefrontal","sdsuts_sdsu","Siemens","Prisma",9,1.88518261982049,1.86704092085672
+"ds005664","ctx.rh.cuneus","sdsuts_cfmri","GE","DISCOVERY MR750",9,-3.7553000888949,3.13343676204871
+"ds005664","ctx.rh.cuneus","sdsuts_sdsu","Siemens","Prisma",9,3.90182533933137,3.13343676204865
+"ds005664","ctx.rh.entorhinal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.863670385818227,3.69207422932573
+"ds005664","ctx.rh.entorhinal","sdsuts_sdsu","Siemens","Prisma",9,-0.856274992288675,3.69207422932571
+"ds005664","ctx.rh.fusiform","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.53728432179345,2.24555155069413
+"ds005664","ctx.rh.fusiform","sdsuts_sdsu","Siemens","Prisma",9,1.56128572242269,2.24555155069418
+"ds005664","ctx.rh.inferiorparietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.20599994019114,1.52791366961264
+"ds005664","ctx.rh.inferiorparietal","sdsuts_sdsu","Siemens","Prisma",9,2.25576204965741,1.52791366961267
+"ds005664","ctx.rh.inferiortemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.342414955897608,1.88147688847372
+"ds005664","ctx.rh.inferiortemporal","sdsuts_sdsu","Siemens","Prisma",9,0.343591464459192,1.88147688847372
+"ds005664","ctx.rh.insula","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.39839016221448,0.914350017931533
+"ds005664","ctx.rh.insula","sdsuts_sdsu","Siemens","Prisma",9,2.45732643775103,0.914350017931536
+"ds005664","ctx.rh.isthmuscingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.2535486492596,2.32871484251325
+"ds005664","ctx.rh.isthmuscingulate","sdsuts_sdsu","Siemens","Prisma",9,2.30550431050769,2.32871484251322
+"ds005664","ctx.rh.lateraloccipital","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.19791855039214,1.43717294099033
+"ds005664","ctx.rh.lateraloccipital","sdsuts_sdsu","Siemens","Prisma",9,1.21244262551599,1.43717294099028
+"ds005664","ctx.rh.lateralorbitofrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.955570382267545,1.42074133550742
+"ds005664","ctx.rh.lateralorbitofrontal","sdsuts_sdsu","Siemens","Prisma",9,-0.946525663367881,1.42074133550748
+"ds005664","ctx.rh.lingual","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.74090801873569,1.01044758823873
+"ds005664","ctx.rh.lingual","sdsuts_sdsu","Siemens","Prisma",9,2.81815094393811,1.01044758823868
+"ds005664","ctx.rh.medialorbitofrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,0.208894039478502,1.45876290122786
+"ds005664","ctx.rh.medialorbitofrontal","sdsuts_sdsu","Siemens","Prisma",9,-0.208458581926085,1.4587629012278
+"ds005664","ctx.rh.middletemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.29851237511893,0.955981256393092
+"ds005664","ctx.rh.middletemporal","sdsuts_sdsu","Siemens","Prisma",9,1.31559554609151,0.955981256393094
+"ds005664","ctx.rh.paracentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.14106183782298,2.48368554636214
+"ds005664","ctx.rh.paracentral","sdsuts_sdsu","Siemens","Prisma",9,2.18790626388636,2.48368554636212
+"ds005664","ctx.rh.parahippocampal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.27261235841973,1.17968994337234
+"ds005664","ctx.rh.parahippocampal","sdsuts_sdsu","Siemens","Prisma",9,1.28901654223836,1.17968994337237
+"ds005664","ctx.rh.parsopercularis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.81104024810926,1.8887793746377
+"ds005664","ctx.rh.parsopercularis","sdsuts_sdsu","Siemens","Prisma",9,1.84444386892941,1.88877937463764
+"ds005664","ctx.rh.parsorbitalis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.08417595719667,2.66152284169635
+"ds005664","ctx.rh.parsorbitalis","sdsuts_sdsu","Siemens","Prisma",9,2.12853844367955,2.66152284169632
+"ds005664","ctx.rh.parstriangularis","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.10235749105044,1.13957222087319
+"ds005664","ctx.rh.parstriangularis","sdsuts_sdsu","Siemens","Prisma",9,1.11464486218733,1.13957222087326
+"ds005664","ctx.rh.pericalcarine","sdsuts_cfmri","GE","DISCOVERY MR750",9,-4.40655946056108,2.9139249361747
+"ds005664","ctx.rh.pericalcarine","sdsuts_sdsu","Siemens","Prisma",9,4.6096881079859,2.91392493617467
+"ds005664","ctx.rh.postcentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.676728989062947,1.39122127000143
+"ds005664","ctx.rh.postcentral","sdsuts_sdsu","Siemens","Prisma",9,0.681339813092152,1.39122127000148
+"ds005664","ctx.rh.posteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.39470435215681,1.71997481629641
+"ds005664","ctx.rh.posteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,1.41443148970197,1.71997481629641
+"ds005664","ctx.rh.precentral","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.03688208027042,1.31224440369101
+"ds005664","ctx.rh.precentral","sdsuts_sdsu","Siemens","Prisma",9,1.0477459704852,1.31224440369101
+"ds005664","ctx.rh.precuneus","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.96490908874148,0.673484956150067
+"ds005664","ctx.rh.precuneus","sdsuts_sdsu","Siemens","Prisma",9,2.00429159648567,0.673484956150116
+"ds005664","ctx.rh.rostralanteriorcingulate","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.22681533487648,3.42178596247898
+"ds005664","ctx.rh.rostralanteriorcingulate","sdsuts_sdsu","Siemens","Prisma",9,2.27753176139589,3.42178596247899
+"ds005664","ctx.rh.rostralmiddlefrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.709665607882992,0.842552719087673
+"ds005664","ctx.rh.rostralmiddlefrontal","sdsuts_sdsu","Siemens","Prisma",9,0.714737856638092,0.842552719087694
+"ds005664","ctx.rh.superiorfrontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.237238854716704,0.754063631152513
+"ds005664","ctx.rh.superiorfrontal","sdsuts_sdsu","Siemens","Prisma",9,0.237803015868066,0.754063631152549
+"ds005664","ctx.rh.superiorparietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.73689400735597,2.08722208827371
+"ds005664","ctx.rh.superiorparietal","sdsuts_sdsu","Siemens","Prisma",9,0.742364446474775,2.0872220882737
+"ds005664","ctx.rh.superiortemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.997324270140743,0.943258153480732
+"ds005664","ctx.rh.superiortemporal","sdsuts_sdsu","Siemens","Prisma",9,1.00737102587218,0.943258153480749
+"ds005664","ctx.rh.supramarginal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.67981452423706,1.44584223918031
+"ds005664","ctx.rh.supramarginal","sdsuts_sdsu","Siemens","Prisma",9,1.70851439723041,1.44584223918032
+"ds005664","ctx.rh.transversetemporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.52388163780879,2.41895476249076
+"ds005664","ctx.rh.transversetemporal","sdsuts_sdsu","Siemens","Prisma",9,1.54746314452003,2.4189547624908
+"ds005664","lobo.lh.frontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.09918735080543,0.547245485022894
+"ds005664","lobo.lh.frontal","sdsuts_sdsu","Siemens","Prisma",9,1.11140376035566,0.547245485022909
+"ds005664","lobo.lh.insula","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.93154009762169,1.14958704275246
+"ds005664","lobo.lh.insula","sdsuts_sdsu","Siemens","Prisma",9,1.96958339056659,1.14958704275241
+"ds005664","lobo.lh.occipital","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.32047576245357,1.63407641637626
+"ds005664","lobo.lh.occipital","sdsuts_sdsu","Siemens","Prisma",9,2.37560100805811,1.63407641637625
+"ds005664","lobo.lh.parietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.60038977836297,0.585671103635268
+"ds005664","lobo.lh.parietal","sdsuts_sdsu","Siemens","Prisma",9,1.62641881889394,0.58567110363531
+"ds005664","lobo.lh.temporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.56876660080933,0.830784816375939
+"ds005664","lobo.lh.temporal","sdsuts_sdsu","Siemens","Prisma",9,1.59376911843336,0.830784816375932
+"ds005664","lobo.rh.frontal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.720583451609991,0.420926301735984
+"ds005664","lobo.rh.frontal","sdsuts_sdsu","Siemens","Prisma",9,0.725813543896892,0.420926301736014
+"ds005664","lobo.rh.insula","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.39839016221448,0.914350017931533
+"ds005664","lobo.rh.insula","sdsuts_sdsu","Siemens","Prisma",9,2.45732643775103,0.914350017931536
+"ds005664","lobo.rh.occipital","sdsuts_cfmri","GE","DISCOVERY MR750",9,-2.36352770157348,0.653275491541982
+"ds005664","lobo.rh.occipital","sdsuts_sdsu","Siemens","Prisma",9,2.42074262407734,0.653275491542002
+"ds005664","lobo.rh.parietal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.5217673978851,0.707989255556397
+"ds005664","lobo.rh.parietal","sdsuts_sdsu","Siemens","Prisma",9,1.5452830109508,0.707989255556433
+"ds005664","lobo.rh.temporal","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.97704513367135,0.507265392811744
+"ds005664","lobo.rh.temporal","sdsuts_sdsu","Siemens","Prisma",9,0.986685496297568,0.507265392811786

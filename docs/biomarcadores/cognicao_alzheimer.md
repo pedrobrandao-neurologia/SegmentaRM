@@ -2,6 +2,8 @@
 
 > **Atualização (versão 1.5.0 do app, 29/11/2026).** Este documento foi escrito com a versão 1.4.0. Onde ele diz que a assimetria (IA) ou a ocupação hipocampal (HOC) do app usam referência de sítio único (DLBS, n = 201), vale desde a 1.5.0 a referência multissítio: todos os controles das normas, com o sítio como efeito aleatório (`docs/validacao/assimetria_hoc_ampliada.md`). O restante do texto não foi alterado.
 
+> **Atualização de 02/12/2026 (versão 2.1.0 do app).** Desde esta versão, o volume das parcelas DKT e dos lobos e a espessura cortical têm norma pelo mesmo método e erro de medida medido pelo projeto, como medidas experimentais (`docs/validacao/versao_2_1.md`). As linhas abaixo que dizem "sem norma do mesmo método", "sem norma própria" ou que citam as normas das parcelas como pendência descrevem a situação de 29/11/2026. Essas medidas ainda não entram no painel deste contexto.
+
 ## 0. Cabeçalho
 
 - **Data:** 29/11/2026.

@@ -1,0 +1,41 @@
+"base","alvo","indice","n_pos","n_neg","auc","auc_inf","auc_sup"
+"ds004173","movimento deliberado × sem movimento","qc_min",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","qc_medio",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","q_cjv",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","q_cnr",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","q_pontos",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","iqm_efc",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","iqm_snr_sb",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","iqm_snr_cortex",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","iqm_cnr",288,148,NA,NA,NA
+"ds004173","movimento deliberado × sem movimento","iqm_cjv",288,148,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","qc_min",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","qc_medio",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_cjv",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_cnr",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","q_pontos",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_efc",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_snr_sb",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_snr_cortex",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_cnr",198,238,NA,NA,NA
+"ds004173","nota 3 (inutilizável) × notas 1 e 2","iqm_cjv",198,238,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","qc_min",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","qc_medio",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_cjv",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_cnr",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","q_pontos",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_efc",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_snr_sb",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_snr_cortex",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_cnr",307,129,NA,NA,NA
+"ds004173","notas 2 e 3 × nota 1 (boa)","iqm_cjv",307,129,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","qc_min",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","qc_medio",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","q_cjv",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","q_cnr",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","q_pontos",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","iqm_efc",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","iqm_snr_sb",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","iqm_snr_cortex",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","iqm_cnr",176,44,NA,NA,NA
+"ds004332","movimento deliberado × sem movimento","iqm_cjv",176,44,NA,NA,NA

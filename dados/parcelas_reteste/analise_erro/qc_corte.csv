@@ -1,0 +1,2 @@
+"base","regra","amostra","corte","sensibilidade","especificidade","n_pos","n_neg"
+"ds004173","índice de confiança mínimo < 0,65 (corte embarcado)","todos",0.65,NA,NA,198,238

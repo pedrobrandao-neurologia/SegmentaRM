@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import { statusDaMedida, criteriosFaltantes, situacao, indiceDeClaims, CRITERIOS } from '../../lib/claims.js'
 
 const ler = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
+const existe = (p) => fs.existsSync(new URL('../../' + p, import.meta.url))
 const reg = JSON.parse(ler('models/claims.json'))
 
 test('situação: validada só com os cinco critérios', () => {
@@ -36,6 +37,19 @@ test('toda medida com norma própria tem claim', () => {
   const idx = indiceDeClaims(reg)
   for (const arq of ['models/normative/normas_segmentarm.json', 'models/normative/normas_segmentarm_ampliadas.json']) {
     for (const k of Object.keys(JSON.parse(ler(arq)).fenotipos)) assert.ok(idx.has(k), `${k} (${arq}) sem claim`)
+  }
+  // normas das parcelas (parcelas, lobos e espessura): cada chave aponta para um claim cuja norma é a das parcelas
+  for (const arq of ['models/normative/normas_parcelas.json', 'models/normative/normas_parcelas_ampliadas.json'].filter(existe)) {
+    for (const k of Object.keys(JSON.parse(ler(arq)).fenotipos)) {
+      assert.ok(idx.has(k), `${k} (${arq}) sem claim`)
+      assert.equal(idx.get(k).norma, 'segmentarm-parcelas', `${k}: o claim não declara a norma das parcelas`)
+    }
+  }
+  // e o contrário: um claim só declara a norma das parcelas se o arquivo existe e tem todas as chaves de medida dele
+  const comNormaDasParcelas = reg.medidas.filter(m => m.norma === 'segmentarm-parcelas')
+  if (comNormaDasParcelas.length) {
+    const np = JSON.parse(ler('models/normative/normas_parcelas_ampliadas.json')).fenotipos
+    for (const m of comNormaDasParcelas) for (const k of m.chaves.filter(k => /^(ctx|lobo|esp)-/.test(k))) assert.ok(np[k], `${m.id}: ${k} sem norma`)
   }
 })
 
@@ -81,8 +95,28 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
   const hoc = reg.medidas.find(x => x.id === 'hoc'); const ia = reg.medidas.find(x => x.id === 'assimetria')
   assert.equal(hoc.criterios.normaMesmoMetodo, calRef.get('HOC_E') && calRef.get('HOC_D') ? true : 'parcial', 'hoc')
   assert.equal(ia.criterios.normaMesmoMetodo, [...calRef].filter(([k]) => k.startsWith('IA_')).every(([, c]) => c) ? true : 'parcial', 'assimetria')
-  // sem norma do mesmo método (parcelas corticais, espessura), o critério nunca é cumprido
-  for (const m of reg.medidas.filter(x => x.norma !== 'segmentarm' && x.norma !== 'referencia_mesmo_metodo')) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
+  // normas das parcelas: a mesma regra, com docs/validacao/normas_parcelas_centis.csv (a mediana
+  // das larguras é a das medidas desse arquivo); a chave genérica do claim não tem centil
+  const dasParcelas = reg.medidas.filter(x => x.norma === 'segmentarm-parcelas')
+  if (dasParcelas.length) {
+    const [hp, ...lp] = ler('docs/validacao/normas_parcelas_centis.csv').trim().split('\n').map(l => l.replace(/"/g, '').split(','))
+    const porP = new Map()
+    for (const l of lp) { const o = Object.fromEntries(hp.map((k, i) => [k, l[i]])); porP.set(`${o.fenotipo}|${o.centil}`, { inf: +o.ic_inf, sup: +o.ic_sup }) }
+    const chavesP = [...new Set(lp.map(l => l[0]))]
+    const largP = (k, c) => porP.get(`${k}|${c}`).sup - porP.get(`${k}|${c}`).inf
+    const mp5 = mediana(chavesP.map(k => largP(k, 5))); const mp95 = mediana(chavesP.map(k => largP(k, 95)))
+    const calibradaP = (k) => {
+      const b = porP.get(`${k}|5`); const a = porP.get(`${k}|95`)
+      return !!b && !!a && b.inf <= 5 && 5 <= b.sup && 100 - a.sup <= 5 && 5 <= 100 - a.inf && largP(k, 5) <= 2 * mp5 && largP(k, 95) <= 2 * mp95
+    }
+    for (const m of dasParcelas) {
+      const medidas = m.chaves.filter(k => /^(ctx|lobo|esp)-/.test(k))
+      assert.ok(medidas.length, `${m.id}: sem chave de medida`)
+      assert.equal(m.criterios.normaMesmoMetodo, medidas.every(calibradaP) ? true : 'parcial', `${m.id}: o registro diverge da calibração medida`)
+    }
+  }
+  // sem norma do mesmo método, o critério nunca é cumprido
+  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })
 
 test('critério de desempenho técnico segue o erro medido (arquivo do app e teste-reteste)', async () => {
@@ -102,7 +136,15 @@ test('critério de desempenho técnico segue o erro medido (arquivo do app e tes
   assert.equal(reg.medidas.find(x => x.id === 'assimetria').criterios.desempenhoTecnico, [...derivadas].filter(k => k.startsWith('IA_')).length >= 14, 'assimetria')
   // variação entre exames: em parte (usa o erro medido; a própria variação não tem repetibilidade medida); sem medida no lote: não cumprido
   assert.equal(reg.medidas.find(x => x.id === 'variacao-longitudinal').criterios.desempenhoTecnico, medido ? 'parcial' : false)
-  for (const id of ['parcelas-corticais', 'espessura-cortical']) assert.equal(reg.medidas.find(x => x.id === id).criterios.desempenhoTecnico, false, id)
+  // parcelas, lobos e espessura: com a norma das parcelas, vale o erro medido no teste-reteste do
+  // passo DKT (models/normative/erro_medida_parcelas.json) para todas as chaves de medida; sem ela, não cumprido
+  const erroP = existe('models/normative/erro_medida_parcelas.json') ? JSON.parse(ler('models/normative/erro_medida_parcelas.json')) : null
+  const temErroP = (k) => { const e = erroP && erroP.estruturas[k]; return !!(e && e.intraPct != null && e.entrePct != null) }
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-parcelas')) {
+    const medidas = m.chaves.filter(k => /^(ctx|lobo|esp)-/.test(k))
+    assert.equal(m.criterios.desempenhoTecnico, !!(erroP && erroP.fontes && erroP.fontes.medido) && medidas.every(temErroP), `${m.id}: o registro diverge do erro medido`)
+  }
+  for (const id of ['parcelas-corticais', 'espessura-cortical']) { const m = reg.medidas.find(x => x.id === id); if (m.norma !== 'segmentarm-parcelas') assert.equal(m.criterios.desempenhoTecnico, false, id) }
   // nenhuma medida é "validada": o gate de QC segue parcial
   assert.ok(reg.medidas.every(m => m.criterios.gateQC !== true))
 })

@@ -57,6 +57,15 @@ FEN <- c("CortexVol", "CerebralWhiteMatterVol", "SubCortGrayVol", "VentricleVol"
                                                   "Amygdala", "Accumbens-area", "Inf-Lat-Vent", "Lateral-Ventricle"), paste0)),
          "CerebellumVol", "BrainStemVol", "vic")
 FEN <- FEN[FEN %in% names(d0)]
+# Outra família de medidas (parcelas corticais, espessura): NORMAS_FENOTIPOS = expressão regular
+# das colunas da tabela que são fenótipos (por exemplo "^(ctx|lobo)-" com a tabela de
+# tools/parcelas_preparar.mjs). O modelo é o mesmo; NORMAS_FONTE e NORMAS_GERADOR descrevem a
+# medida e a cadeia de ferramentas no arquivo de saída.
+FEN_RE <- Sys.getenv("NORMAS_FENOTIPOS", "")
+if (nzchar(FEN_RE)) {
+  FEN <- grep(FEN_RE, names(d0), value = TRUE)
+  if (!length(FEN)) stop("NORMAS_FENOTIPOS não casa com nenhuma coluna da tabela")
+}
 IDADES <- 18:90
 CTRL <- gamlss.control(n.cyc = 200, trace = FALSE)
 
@@ -181,9 +190,39 @@ comCache <- function(f) {
   if (file.exists(arq)) return(readRDS(arq))
   r <- umFenotipo(f); saveRDS(r, arq); r
 }
-res <- parallel::mclapply(FEN, function(f) tryCatch(comCache(f), error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); NULL }),
-                          mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
+# NORMAS_PARTE = "k/n": ajusta só os fenótipos de posição ≡ k (mod n) na lista e para, deixando o
+# resultado de cada um no cache. Serve para repartir um ajuste longo entre máquinas: cada uma roda
+# uma parte com a MESMA tabela, os arquivos do cache são reunidos numa pasta e uma última execução,
+# sem NORMAS_PARTE, monta o arquivo de normas sem refazer nada. A semente de cada fenótipo depende
+# só da posição dele na lista completa, então o resultado não depende de quem ajustou.
+PARTE <- Sys.getenv("NORMAS_PARTE", "")
+if (nzchar(PARTE)) {
+  kn <- as.integer(strsplit(PARTE, "/")[[1]])
+  meus <- FEN[(seq_along(FEN) - 1) %% kn[2] == kn[1]]
+  cat(sprintf("parte %s: %d de %d fenótipos\n", PARTE, length(meus), length(FEN)))
+  ok <- parallel::mclapply(meus, function(f) tryCatch({ comCache(f); TRUE }, error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); FALSE }),
+                           mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
+  feitos <- sum(vapply(ok, isTRUE, TRUE))
+  cat(sprintf("ESTADO: %s parte=%s feitos=%d de %d\n", if (feitos == length(meus)) "COMPLETO" else "INCOMPLETO", PARTE, feitos, length(meus)))
+  quit(status = if (feitos == length(meus)) 0 else 1)
+}
+# NORMAS_ATE = instante (segundos desde 1970) depois do qual nenhum fenótipo novo é começado: os que
+# estão em andamento terminam e vão para o cache, e a execução acaba sozinha com "ESTADO: CONTINUAR",
+# sem escrever o arquivo de normas. Serve para ajustar em blocos numa máquina com limite de tempo por
+# comando, sem perder o trabalho em andamento. Não muda nenhum resultado.
+ATE <- suppressWarnings(as.numeric(Sys.getenv("NORMAS_ATE", "")))
+noPrazo <- function() is.na(ATE) || as.numeric(Sys.time()) < ATE
+noCache <- function(f) file.exists(file.path(CACHE, paste0(gsub("[^A-Za-z0-9_.-]", "_", f), "_", nrow(d0), ".rds")))
+res <- parallel::mclapply(FEN, function(f) {
+  if (!noPrazo() && !noCache(f)) return("ADIADO")
+  tryCatch(comCache(f), error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); NULL })
+}, mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
 names(res) <- FEN
+adiados <- sum(vapply(res, function(r) identical(r, "ADIADO"), TRUE))
+if (adiados) {
+  cat(sprintf("ESTADO: CONTINUAR feitos=%d de %d (prazo do bloco; rode de novo com a mesma tabela)\n", length(FEN) - adiados, length(FEN)))
+  quit(status = 3)
+}
 # filho morto (falta de memória) devolve um objeto try-error, não NULL: só entra o que tem saída
 res <- res[vapply(res, function(x) is.list(x) && !is.null(x$saida), TRUE)]
 faltam <- setdiff(FEN, names(res))
@@ -197,8 +236,8 @@ out <- list(
   licenca = if (all(vapply(bs, function(b) identical((BASES[[b]] %||% list(licenca = "?"))$licenca, "CC0"), TRUE))) "CC0 (todas as bases)" else "inclui bases de uso não comercial (ver bases): uso não comercial",
   bases = lapply(setNames(bs, bs), function(b) c(BASES[[b]] %||% list(nome = b, licenca = "uso local"), list(n = sum(d0$base == b)))),
   faixa = range(d0$idade),
-  fonte = paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
-  gerador = "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
+  fonte = if (nzchar(Sys.getenv("NORMAS_FONTE", ""))) Sys.getenv("NORMAS_FONTE") else paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
+  gerador = if (nzchar(Sys.getenv("NORMAS_GERADOR", ""))) Sys.getenv("NORMAS_GERADOR") else "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
   modelo = "log V ~ SHASHo (ou normal, pelo BIC); mu = pb(idade) + sexo + random(sitio); sigma = pb(idade) + sexo; nu, tau constantes. Curva populacional com efeito de sítio = 0.",
   z = "z = sinh(tau * asinh((ln V - mu) / sigma) - nu)",
   idades = IDADES, n = nrow(d0), nSitios = nlevels(d0$sitio),
