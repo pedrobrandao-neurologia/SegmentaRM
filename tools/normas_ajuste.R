@@ -206,9 +206,23 @@ if (nzchar(PARTE)) {
   cat(sprintf("ESTADO: %s parte=%s feitos=%d de %d\n", if (feitos == length(meus)) "COMPLETO" else "INCOMPLETO", PARTE, feitos, length(meus)))
   quit(status = if (feitos == length(meus)) 0 else 1)
 }
-res <- parallel::mclapply(FEN, function(f) tryCatch(comCache(f), error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); NULL }),
-                          mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
+# NORMAS_ATE = instante (segundos desde 1970) depois do qual nenhum fenótipo novo é começado: os que
+# estão em andamento terminam e vão para o cache, e a execução acaba sozinha com "ESTADO: CONTINUAR",
+# sem escrever o arquivo de normas. Serve para ajustar em blocos numa máquina com limite de tempo por
+# comando, sem perder o trabalho em andamento. Não muda nenhum resultado.
+ATE <- suppressWarnings(as.numeric(Sys.getenv("NORMAS_ATE", "")))
+noPrazo <- function() is.na(ATE) || as.numeric(Sys.time()) < ATE
+noCache <- function(f) file.exists(file.path(CACHE, paste0(gsub("[^A-Za-z0-9_.-]", "_", f), "_", nrow(d0), ".rds")))
+res <- parallel::mclapply(FEN, function(f) {
+  if (!noPrazo() && !noCache(f)) return("ADIADO")
+  tryCatch(comCache(f), error = function(e) { cat(f, "FALHOU:", conditionMessage(e), "\n"); NULL })
+}, mc.cores = as.integer(Sys.getenv("NUCLEOS", "4")), mc.preschedule = FALSE)
 names(res) <- FEN
+adiados <- sum(vapply(res, function(r) identical(r, "ADIADO"), TRUE))
+if (adiados) {
+  cat(sprintf("ESTADO: CONTINUAR feitos=%d de %d (prazo do bloco; rode de novo com a mesma tabela)\n", length(FEN) - adiados, length(FEN)))
+  quit(status = 3)
+}
 # filho morto (falta de memória) devolve um objeto try-error, não NULL: só entra o que tem saída
 res <- res[vapply(res, function(x) is.list(x) && !is.null(x$saida), TRUE)]
 faltam <- setdiff(FEN, names(res))

@@ -7,7 +7,10 @@
 # etapa (padrão: todas, na ordem): tabelas | ajuste | variancia | relatorios
 #   tabelas     tabela das duas amostras (ampliada = todas as bases; cc0 = sem o fcon1000)
 #   ajuste      GAMLSS das duas amostras (muitas horas; retomável: cada medida pronta fica em cache.
-#               Para repartir entre máquinas: NORMAS_PARTE=k/n em cada uma, com a mesma tabela)
+#               Para repartir entre máquinas: NORMAS_PARTE=k/n em cada uma, com a mesma tabela.
+#               Em máquina com limite de tempo por comando: PARCELAS_LIMITE=<segundos> faz o bloco
+#               parar de começar medidas novas depois desse tempo e terminar sozinho; a última
+#               linha diz ESTADO: CONTINUAR (rode de novo) ou ESTADO: COMPLETO)
 #   variancia   componentes de variância do z em sítio não visto → arquivo de normas
 #   relatorios  validação com sítio deixado de fora e calibração dos centis → trabalho/docs
 #
@@ -40,9 +43,18 @@ PY
   [ "$N" -eq "$N_TOTAL" ] || { echo "PAROU: a tabela tem $N exames e o manifesto, $N_TOTAL. O lote não terminou (ou há exames sem parcelas)."; exit 1; }
 fi
 if quer ajuste; then
-  Rscript tools/normas_ajuste.R "$W/amp/tabela.csv" "$W/amp/normas.json" "$W/amp/val" "$B" 1 "$VERSAO" exato > "$W/amp/ajuste.log" 2>&1
-  Rscript tools/normas_ajuste.R "$W/cc0/tabela.csv" "$W/cc0/normas.json" "$W/cc0/val" "$B" 1 "$VERSAO" exato > "$W/cc0/ajuste.log" 2>&1
-  tail -1 "$W/amp/ajuste.log"; tail -1 "$W/cc0/ajuste.log"
+  if [ -n "${PARCELAS_LIMITE:-}" ]; then export NORMAS_ATE=$(( $(date +%s) + PARCELAS_LIMITE )); fi
+  for A in amp cc0; do
+    # amostra já montada (arquivo de normas mais novo que a tabela): não refaz
+    if [ -s "$W/$A/normas.json" ] && [ "$W/$A/normas.json" -nt "$W/$A/tabela.csv" ]; then echo "$A: pronto"; continue; fi
+    Rscript tools/normas_ajuste.R "$W/$A/tabela.csv" "$W/$A/normas.json" "$W/$A/val" "$B" 1 "$VERSAO" exato >> "$W/$A/ajuste.log" 2>&1 || {
+      c=$?; echo "$A: $(grep -a '^ESTADO' "$W/$A/ajuste.log" | tail -1)"
+      if [ "$c" -eq 3 ]; then echo "ESTADO: CONTINUAR ($A: $(ls "$W/$A/val/cache" | wc -l) medidas no cache)"; exit 0; fi
+      echo "ESTADO: FALHA ($A, código $c)"; exit "$c"
+    }
+    echo "$A: $(tail -1 "$W/$A/ajuste.log")"
+  done
+  echo "ESTADO: COMPLETO"
 fi
 if quer variancia; then
   node tools/normas_variancia_z.mjs "$W/amp/val/loso_z.csv" "$W/amp/normas.json" | head -1
