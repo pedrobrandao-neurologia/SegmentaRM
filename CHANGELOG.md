@@ -4,7 +4,30 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
-## [2.1.0] — 2026-12-02
+## [2.2.0] — 2026-12-02
+
+Parcelas e lobos nos painéis por contexto (itens C2 e C5 do roteiro, em parte). Nenhuma norma,
+z, intervalo ou limiar muda.
+
+### Novo — painéis por contexto 1.2.0
+- **Cognição e doença de Alzheimer:** córtex entorrinal e giro para-hipocampal, por hemisfério.
+  A literatura que sustenta a inclusão foi acrescentada a
+  `docs/biomarcadores/cognicao_alzheimer.md`, seção 10: quatro estudos encontrados no PubMed em
+  02/12/2026, dos quais só o resumo foi lido.
+- **Demência frontotemporal e afasias:** lobos frontal e temporal e ínsula, por hemisfério, com
+  os estudos que `docs/biomarcadores/dft_afasias.md` já citava.
+- Essas linhas trazem o volume medido no passo de parcelação DKT e o z das normas das parcelas
+  (2.1.0). Sem o passo DKT a linha diz "passo DKT". O z de parcela vindo do BrainChart, de outra
+  ferramenta e outro atlas, não entra em painel.
+- A espessura não entra em painel: depende muito do equipamento
+  (`docs/validacao/versao_2_1.md`, seção 3).
+- Os dois painéis ganham o limite: parcelas e lobos vêm do passo DKT do app, que não foi
+  comparado com rótulos manuais, e os estudos citados delimitam essas regiões por outros métodos.
+
+### Não verificado
+- Como cada estudo citado delimitou o córtex entorrinal; nenhum usou o método do app.
+- Qualquer desempenho dessas medidas em pacientes com o método do app.
+
 
 **Esta versão acrescenta números; não muda nenhum dos que a 2.0.0 exibia.** Com o passo de
 parcelação DKT aplicado, o volume das parcelas e dos lobos e a espessura cortical passam a ter z

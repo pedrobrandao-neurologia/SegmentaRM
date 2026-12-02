@@ -1,5 +1,5 @@
 {
- "versao": "1.1.1",
+ "versao": "1.2.0",
  "atualizado": "2026-12-02",
  "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
  "paineis": [
@@ -69,6 +69,38 @@
      "referencias": [
       "10.1016/j.neurobiolaging.2013.02.002"
      ]
+    },
+    {
+     "chave": "ctx-lh-entorhinal",
+     "papel": "A literatura mede o volume do córtex entorrinal, junto com o do hipocampo, na predição de conversão de comprometimento cognitivo leve a doença de Alzheimer, e a sua perda ao longo do tempo no comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1212/01.wnl.0000256697.20968.d7",
+      "10.4306/pi.2017.14.2.205",
+      "10.1016/j.dadm.2015.11.002"
+     ]
+    },
+    {
+     "chave": "ctx-rh-entorhinal",
+     "papel": "A literatura mede o volume do córtex entorrinal, junto com o do hipocampo, na predição de conversão de comprometimento cognitivo leve a doença de Alzheimer, e a sua perda ao longo do tempo no comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1212/01.wnl.0000256697.20968.d7",
+      "10.4306/pi.2017.14.2.205",
+      "10.1016/j.dadm.2015.11.002"
+     ]
+    },
+    {
+     "chave": "ctx-lh-parahippocampal",
+     "papel": "A literatura avalia o giro para-hipocampal, com o hipocampo e o córtex entorrinal, por morfometria de superfície no comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1016/j.neuroimage.2012.01.075"
+     ]
+    },
+    {
+     "chave": "ctx-rh-parahippocampal",
+     "papel": "A literatura avalia o giro para-hipocampal, com o hipocampo e o córtex entorrinal, por morfometria de superfície no comprometimento cognitivo leve.",
+     "referencias": [
+      "10.1016/j.neuroimage.2012.01.075"
+     ]
     }
    ],
    "naoDisponiveis": [
@@ -92,11 +124,6 @@
      "referencias": [
       "10.1007/s00330-011-2205-4"
      ]
-    },
-    {
-     "nome": "Córtex entorrinal e giro para-hipocampal",
-     "motivo": "Desde a 2.1.0 o app tem, para o volume das parcelas DKT, norma pelo mesmo método e erro de medida, como medidas experimentais (página \"Parcelas, lobos e espessura\"). Elas ainda não entram neste painel.",
-     "referencias": []
     }
    ],
    "limites": [
@@ -106,7 +133,8 @@
     "O desfecho do estudo de ocupação hipocampal é comprometimento objetivo de memória e não a doença de Alzheimer.",
     "O documento não encontrou a definição original da ocupação hipocampal na literatura.",
     "A razão de Wittens e colegas usa corno temporal sobre hipocampo, e a ocupação hipocampal do app usa hipocampo sobre a soma dos dois.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.",
+    "Parcelas e lobos vêm do passo de parcelação DKT do app, que não foi comparado com rótulos manuais; os estudos citados delimitam essas regiões por outros métodos."
    ]
   },
   {
@@ -507,12 +535,10 @@
       "10.1016/S1474-4422(14)70324-2",
       "10.1212/WNL.0000000000209944"
      ]
-    }
-   ],
-   "naoDisponiveis": [
+    },
     {
-     "nome": "Volumes lobares agregados (frontal e temporal)",
-     "motivo": "Desde a 2.1.0 o app soma as parcelas DKT em lobos por hemisfério e tem norma lobar pelo mesmo método, como medida experimental. Os lobos ainda não entram neste painel.",
+     "chave": "lobo-lh-frontal",
+     "papel": "A literatura mede os volumes dos lobos frontal e temporal, como fração do volume intracraniano, em portadores genéticos em relação ao tempo estimado até o início, e os usa em índices de clínica de memória e como regiões definidas de antemão em estudos de taxa de atrofia.",
      "referencias": [
       "10.1016/j.nicl.2019.101711",
       "10.1016/S1474-4422(14)70324-2",
@@ -520,21 +546,59 @@
      ]
     },
     {
+     "chave": "lobo-rh-frontal",
+     "papel": "A literatura mede os volumes dos lobos frontal e temporal, como fração do volume intracraniano, em portadores genéticos em relação ao tempo estimado até o início, e os usa em índices de clínica de memória e como regiões definidas de antemão em estudos de taxa de atrofia.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "chave": "lobo-lh-temporal",
+     "papel": "A literatura mede os volumes dos lobos frontal e temporal, como fração do volume intracraniano, em portadores genéticos em relação ao tempo estimado até o início, e os usa em índices de clínica de memória e como regiões definidas de antemão em estudos de taxa de atrofia.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "chave": "lobo-rh-temporal",
+     "papel": "A literatura mede os volumes dos lobos frontal e temporal, como fração do volume intracraniano, em portadores genéticos em relação ao tempo estimado até o início, e os usa em índices de clínica de memória e como regiões definidas de antemão em estudos de taxa de atrofia.",
+     "referencias": [
+      "10.1016/j.nicl.2019.101711",
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/brb3.675"
+     ]
+    },
+    {
+     "chave": "lobo-lh-insula",
+     "papel": "A literatura relata a ínsula entre as primeiras regiões com diferença de volume em portadores genéticos e entre as regiões com redução de substância cinzenta na variante comportamental.",
+     "referencias": [
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/alz.12975",
+      "10.1159/000338176"
+     ]
+    },
+    {
+     "chave": "lobo-rh-insula",
+     "papel": "A literatura relata a ínsula entre as primeiras regiões com diferença de volume em portadores genéticos e entre as regiões com redução de substância cinzenta na variante comportamental.",
+     "referencias": [
+      "10.1016/S1474-4422(14)70324-2",
+      "10.1002/alz.12975",
+      "10.1159/000338176"
+     ]
+    }
+   ],
+   "naoDisponiveis": [
+    {
      "nome": "Polo temporal esquerdo",
      "motivo": "O polo temporal não existe como parcela no atlas DKT do app, então não há volume isolado nem norma.",
      "referencias": [
       "10.1016/j.nicl.2019.101711",
       "10.1093/brain/aww313",
       "10.3233/JAD-2012-120736"
-     ]
-    },
-    {
-     "nome": "Volume da ínsula",
-     "motivo": "A ínsula é parcela própria do atlas DKT do app; desde a 2.1.0 tem norma pelo mesmo método, como medida experimental. Ainda não entra neste painel.",
-     "referencias": [
-      "10.1016/S1474-4422(14)70324-2",
-      "10.1002/alz.12975",
-      "10.1159/000338176"
      ]
     },
     {
@@ -568,7 +632,8 @@
     "O diagnóstico nos estudos de acurácia lidos é clínico, sem confirmação neuropatológica, e a validação independente teve poucos casos de afasia progressiva primária.",
     "Os índices de assimetria lidos são corticais; o IA do app é subcortical, apesar de a fórmula ser a mesma.",
     "Acurácia de volumes lobares isolados, tamanho de efeito agrupado das metanálises e desempenho do método do app em atrofia frontotemporal não foram verificados.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.",
+    "Parcelas e lobos vêm do passo de parcelação DKT do app, que não foi comparado com rótulos manuais; os estudos citados delimitam essas regiões por outros métodos."
    ]
   },
   {

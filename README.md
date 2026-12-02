@@ -648,7 +648,7 @@ O app então reúne as medidas que já calcula e que a literatura revisada usa n
 
 - o que a literatura mede com cada medida, com os DOI;
 - o que a literatura usa e o app **não** calcula (índice de Evans, ângulo calosal, escalas
-  visuais, subcampos do hipocampo, volumes lobares, polo temporal, MRPI, áreas do mesencéfalo e
+  visuais, subcampos do hipocampo, polo temporal, MRPI, áreas do mesencéfalo e
   da ponte, carga de lesões, lóbulos cerebelares, medula cervical etc.);
 - os limites da evidência.
 
@@ -657,6 +657,12 @@ Nenhuma das medidas tem validade clínica avaliada com o método do SegmentaRM. 
 seguem as mesmas regras do painel normativo (modo clínico e inspeção visual). Com um contexto
 escolhido, o PDF ganha a página do painel. As definições estão em `models/paineis.json`; um
 teste confere que cada DOI citado está na revisão correspondente.
+
+Desde a 2.2.0, dois painéis trazem medidas do passo de parcelação DKT, com o z das normas das
+parcelas: o de cognição, o córtex entorrinal e o giro para-hipocampal; o de demência
+frontotemporal, os lobos frontal e temporal e a ínsula, por hemisfério. Sem o passo DKT a linha
+diz "passo DKT". São medidas experimentais (z só no modo pesquisa), e a espessura não entra em
+painel, porque depende muito do equipamento.
 
 ### Comparação com exame anterior (experimental)
 

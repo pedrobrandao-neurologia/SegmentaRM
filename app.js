@@ -2301,7 +2301,7 @@ function renderPainel () {
     const ver = zVisivel(l.claim)
     const dica = l.papel + (l.referencias.length ? ' DOI: ' + l.referencias.join('; ') : '')
     return `<tr title="${esc(dica)}"><td>${esc(l.rotulo)}</td>` +
-      `<td class="num">${l.valor == null ? '—' : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
+      `<td class="num">${l.valor == null ? (l.requer === 'dkt' ? '<span style="color:var(--muted)" title="Medida do passo de parcelação DKT: aplique o passo para ela aparecer">passo DKT</span>' : '—') : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
       `<td class="num">${ver && l.percentil != null ? formatPercentil(l.percentil) : '—'}</td>` +
       `<td class="num">${ver && l.z != null ? fmtZs(l.z) : '—'}</td></tr>`
   }).join('')
