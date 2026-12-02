@@ -167,6 +167,26 @@
     }
    ]
   },
+  "normas_parcelas": {
+   "descricao": "Normas SegmentaRM das parcelas: volume por parcela DKT e por lobo e espessura cortical, pelo passo DKT do app, bases abertas CC0",
+   "sha256": "30754960792e6a836db29f81619bb95f5c8cea0f8a67ed28b97ac87f4f62a710",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_parcelas.json",
+     "sha256": "8f355830111d94ae04e1b48107f71ae1f436b1ef950e9323b55e65c2872c7341"
+    }
+   ]
+  },
+  "normas_parcelas_ampliadas": {
+   "descricao": "Normas SegmentaRM das parcelas, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
+   "sha256": "0baba961622258b46e2e7ba9099385ce1038854aedf73324b86059a8b47bd541",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_parcelas_ampliadas.json",
+     "sha256": "aee162e0fcf93756e090a6de362fd17018e1c0e9954ba510abd657d363f32f93"
+    }
+   ]
+  },
   "erro_medida_parcelas": {
    "descricao": "Erro de medida teste-reteste das medidas do passo DKT: parcelas, lobos e espessura (intervalo de 90% do z)",
    "sha256": "7e9c925c2452c2ba42d4a85fdb0b42cfbe23ac75718adcd663ee3d1f5c78942b",
@@ -249,11 +269,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "11f80b6fa7e05c720f98e7611075e28470d7666177ce680a1be0cb9359a7fb8e",
+   "sha256": "5bddf42272faac4298ab2c58cebba5ab753354cbf125ad60dec9c49387c4495c",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "7bf4f025710c98c0cefa374786701484163857ebde1c64295a5b50a326d0fc48"
+     "sha256": "446e4416abbd30e402c4f1e8c813b2231c57673201516819a9f4c2db15875c71"
     }
    ]
   },

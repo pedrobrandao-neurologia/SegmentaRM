@@ -4,6 +4,82 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.1.0] — 2026-12-02
+
+**Esta versão acrescenta números; não muda nenhum dos que a 2.0.0 exibia.** Com o passo de
+parcelação DKT aplicado, o volume das parcelas e dos lobos e a espessura cortical passam a ter z
+por normas medidas com o mesmo método do app (item B3 do roteiro). Volumes do SynthSeg, VIC,
+normas SegmentaRM, bandeiras, calibração de sítio e erro de medida dessas medidas são os da
+2.0.0. O registro item a item está em `docs/validacao/versao_2_1.md`.
+
+### Novo — normas das parcelas, dos lobos e da espessura
+- `models/normative/normas_parcelas.json` v1.0 (só CC0: 641 exames, 14 sítios) e
+  `normas_parcelas_ampliadas.json` v1.0 (1.026 exames, 35 sítios, uso não comercial). São os
+  controles das normas SegmentaRM, medidos de novo com a parcelação DKT e a espessura do app
+  (`dados/parcelas/`, `docs/validacao/parcelacao_node.md`). 136 medidas por arquivo: volume de
+  62 parcelas e de 10 lobos, espessura de 62 parcelas e dos 2 hemisférios. O modelo é o das
+  normas dos volumes (GAMLSS sobre o log da medida, idade suave, sexo, sítio aleatório).
+- O app usa a amostra que estiver em uso nas normas SegmentaRM. A norma só vale para a
+  parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg 1.0).
+- Nas parcelas, o z do BrainChart (outra ferramenta, outro atlas; ficava só no JSON) sai quando
+  as normas das parcelas estão ativas.
+- O z do app bate com o do R em 1.632 pontos de conferência por arquivo: diferença máxima de
+  6 × 10⁻¹² (`tests/fixtures/normas_parcelas*_exato_R.json`).
+
+### Novo — validação em sítio não visto (`docs/validacao/normas_parcelas*.md`)
+- Cada controle foi avaliado pela curva ajustada sem o sítio dele. Mediana do DP do z entre as
+  medidas, amostra ampliada (1.006 controles, 32 sítios): 1,09 no volume das parcelas, 1,07 no
+  dos lobos, 1,21 na espessura por parcela e 1,36 na espessura por hemisfério (ideal: 1).
+- Centis P5 e P95 calibrados pela regra do registro de claims, amostra ampliada: 40 de 62
+  volumes de parcela, 9 de 10 volumes de lobo, 15 de 62 espessuras por parcela e nenhuma das 2
+  espessuras por hemisfério (`normas_parcelas_centis.md`). Na amostra só CC0 (641 controles, 14
+  sítios): 60 de 62, 9 de 10, 42 de 62 e 1 de 2 (`normas_parcelas_cc0_centis.md`).
+- **A espessura depende muito do sítio.** Na espessura por hemisfério da amostra ampliada, o
+  desvio entre sítios equivale a 1,17 z (E) e 1,05 z (D), e 14,1% (E) e 15,7% (D) dos controles
+  ficam acima do P95 da norma em sítio não visto.
+
+### Novo — o que o app mostra
+- Painel normativo (modo pesquisa): z, percentil e intervalo de 90% dos lobos e dos
+  hemisférios; parcelas e espessura por parcela em grupos que abrem a pedido. PDF: página
+  "Parcelas, lobos e espessura". CSV, JSON e planilha larga levam os mesmos z.
+- O intervalo de 90% do z soma o erro de medida teste-reteste dessas medidas
+  (`models/normative/erro_medida_parcelas.json`, `docs/validacao/desempenho_tecnico_parcelas.md`),
+  a variância entre sítios e o erro da curva. **Não há calibração de sítio** para elas.
+- **Multiplicidade medida, não teórica.** A nota das parcelas diz quantas medidas com |z| > 2 os
+  controles das normas tiveram em sítio não visto. Na amostra ampliada, com as 136 medidas: mediana
+  de 7, 95% dos controles com até 32, e 46,7% com ao menos uma medida com |z| ≥ 3. Só com os 72
+  volumes: mediana de 2, 95% com até 19, e 18,8% com ao menos uma |z| ≥ 3. A conta teórica
+  (4,55% das medidas) fica só quando o exame não tem o mesmo conjunto de medidas.
+- A mesma nota diz quantas medidas de cada família têm os centis calibrados em sítio não visto.
+- Essas medidas **não entram nas bandeiras do exame** nem na conta de multiplicidade das medidas
+  do laudo, e são experimentais: aparecem só no modo pesquisa.
+
+### Registro de claims 1.6.0
+- `parcelas-corticais` e `espessura-cortical` passam a ter desempenho técnico medido e norma
+  pelo mesmo método "em parte" (nem todas as medidas têm os centis calibrados). `lobos-corticais`
+  é nova. As três continuam experimentais: falta o gate de QC, e a parcelação não foi comparada
+  com rótulos manuais.
+
+### Teste-reteste das parcelas (medido antes desta versão, usado nela)
+- 1.140 exames repetidos de 221 pessoas (`dados/parcelas_reteste/`). No mesmo scanner em outro
+  dia (35 pessoas), mediana entre as medidas: variação intrassujeito de 2,43% no volume das
+  parcelas e de 1,12% no dos lobos; desvio intrassujeito de 0,033 mm na espessura por parcela.
+  Entre scanners (38 pessoas): 3,36%, 1,50% e 0,053 mm.
+
+### Ferramentas
+- `tools/parcelas_normas.sh` (tabelas, ajuste retomável em blocos, variância, relatórios),
+  `tools/parcelas_multiplicidade.mjs`, `tools/parcelas_centis_resumo.mjs`,
+  `tools/parcelas_rotulos.mjs`, `tools/fixture_reduzir.mjs`; `tools/normas_centis.R` aceita
+  rótulos e título.
+
+### Não verificado
+- Parcelação contra rótulos manuais e espessura contra o FreeSurfer.
+- Exame inteiro com parcelação medido no navegador contra o motor dos lotes (a rede foi
+  conferida em 9.421 voxels de um exame; a conformação, em 4 exames).
+- Efeito da escala de intensidade da conformação (RK-036) além de dois exames.
+- Normas das parcelas em exames clínicos, em 1,5 T identificado e em sítios brasileiros.
+- O conteúdo das duas imagens do teste-reteste em que o SynthSeg não segmentou córtex.
+
 ## [2.0.0] — 2026-12-01
 
 **Esta versão muda os números exibidos**, uma vez só: a conta do volume suave, as normas e

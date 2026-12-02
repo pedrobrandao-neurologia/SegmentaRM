@@ -26,6 +26,13 @@ comerciais e com a citação:
   doi:10.1073/pnas.0911855107
 Para uso sem essa restrição, escolha no app a amostra "só bases CC0" (normas_segmentarm.json).
 
+NORMAS DAS PARCELAS (models/normative/normas_parcelas.json e normas_parcelas_ampliadas.json)
+São os mesmos exames das duas amostras acima, medidos de novo com a parcelação DKT e a espessura
+do app. Valem as mesmas condições: normas_parcelas.json deriva só das bases CC0;
+normas_parcelas_ampliadas.json inclui o 1000 Functional Connectomes Project e deve ser usado
+apenas para fins não comerciais, com a citação de Biswal et al. 2010. O app usa o arquivo da
+amostra que estiver escolhida para as normas SegmentaRM.
+
 Se as normas forem reajustadas com o OASIS-3 (tools/normas_local.py), o uso fica sujeito ao
 OASIS Data Use Agreement aceito por quem baixou os dados, e o agradecimento exigido pelo OASIS
 vai junto no JSON (campo "bases").

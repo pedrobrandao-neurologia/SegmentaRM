@@ -9,6 +9,27 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.1.0
+
+Nenhum número da 2.0.0 mudou. A novidade só aparece no **modo pesquisa**, depois do passo de
+parcelação DKT:
+
+- **z das parcelas, dos lobos e da espessura.** O volume das 62 parcelas e dos 10 lobos e a
+  espessura das 62 parcelas e dos 2 hemisférios passam a ter z, percentil e intervalo de 90%,
+  por normas medidas com o mesmo método do app nos mesmos controles das outras normas. O PDF
+  ganha a página "Parcelas, lobos e espessura".
+- **São muitas medidas ao mesmo tempo.** Com as 136, metade dos controles saudáveis teve 7 ou
+  mais medidas com |z| > 2, e 46,7% tiveram ao menos uma com |z| ≥ 3. A nota do painel mostra
+  essa contagem ao lado da do exame. Uma medida isolada além do limite é o esperado, não um
+  achado.
+- **Cuidado com a espessura.** Ela depende muito do equipamento: entre os sítios da norma, a
+  espessura média do hemisfério varia o equivalente a cerca de 1 z, e não há calibração de sítio
+  para estas medidas. O intervalo de 90% já inclui essa variação e por isso é largo.
+- **Elas não geram bandeira** e são experimentais: a parcelação não foi comparada com rótulos
+  manuais, nem a espessura com a do FreeSurfer.
+
+Os números estão em `docs/validacao/versao_2_1.md`.
+
 ## O que mudou na versão 2.0.0
 
 - **Os volumes ficaram um pouco maiores.** O app passou a fazer a mesma conta do SynthSeg
@@ -118,5 +139,5 @@ Se o exame vem de população ou de equipamento fora disso, leia o z com mais ca
 
 ## 7. O que ainda não foi medido
 
-Acurácia contra traçado manual e validade clínica em qualquer doença. A repetibilidade foi
+Acurácia contra traçado manual (inclusive da parcelação cortical) e validade clínica em qualquer doença. A repetibilidade foi
 medida só em voluntários saudáveis, em 3 T, e não no seu equipamento. A exibição do DICOM SEG e do SR em visualizador ou PACS também não foi conferida. O andamento está em `docs/roadmap/01_plano.md` (seção 7).

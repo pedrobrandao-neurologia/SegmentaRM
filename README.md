@@ -480,7 +480,8 @@ ela nunca viu).
   sexo e sítio como efeito aleatório. O z sai em forma fechada:
   `z = sinh(τ·asinh((ln V − μ)/σ) − ν)`.
 - Cobre os volumes globais, as subcorticais E/D, cornos temporais, ventrículos laterais,
-  cerebelo, tronco e o **VIC (eTIV)**. As parcelas corticais continuam no BrainChart.
+  cerebelo, tronco e o **VIC (eTIV)**. Desde a 2.1.0, as parcelas corticais, os lobos e a
+  espessura têm normas próprias, medidas com o passo DKT do app (seção abaixo).
 - Sem calibração local, o IC 90% inclui a **variância entre sítios** e o erro da curva; com
   calibração, o deslocamento do sítio é estimado.
 - Década com < 30 controles ou < 3 sítios (hoje, os 80+): z em cinza.
@@ -516,9 +517,30 @@ Cada tabela leva um **selo de proveniência**:
 - a faixa etária da norma.
 
 A menos de 5 anos do limite da norma, z e percentil ficam **em cinza** (estimativa instável).
-Percentis extremos aparecem como "< 1", "< 0,1", "> 99" e "> 99,9". **Não há z por lobo**:
-não existe norma lobar própria, e somar médias e DP de parcelas não é um modelo. O z por
-parcela DK fica só no JSON, como exploratório.
+Percentis extremos aparecem como "< 1", "< 0,1", "> 99" e "> 99,9".
+
+**Parcelas, lobos e espessura (desde a 2.1.0).** Com o passo de parcelação DKT aplicado e as
+normas SegmentaRM ativas, o volume das 62 parcelas e dos 10 lobos e a espessura das 62 parcelas
+e dos 2 hemisférios têm z pelas **normas das parcelas**
+(`models/normative/normas_parcelas.json` e `normas_parcelas_ampliadas.json`): os mesmos
+controles das normas SegmentaRM, medidos com a mesma parcelação, o mesmo volume e a mesma
+espessura do app. O que vale para elas:
+
+- são **experimentais**: aparecem só no modo pesquisa e não geram bandeira;
+- **não há calibração de sítio**: o IC 90% inclui sempre a variância entre sítios, além do erro
+  de medida teste-reteste (`docs/validacao/desempenho_tecnico_parcelas.md`) e do erro da curva;
+- a nota do painel e o PDF dizem quantas medidas com |z| > 2 os controles das normas tiveram em
+  sítio não visto (multiplicidade medida) e quantas medidas de cada família têm os centis P5 e
+  P95 calibrados;
+- a **espessura depende muito do sítio**: na amostra ampliada, só 15 das 64 medidas de espessura
+  têm os centis calibrados em sítio não visto, contra 40 das 62 parcelas e 9 dos 10 lobos
+  (`docs/validacao/versao_2_1.md`);
+- a norma só vale para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita
+  cortical do SynthSeg 1.0). A parcelação não foi comparada com rótulos manuais, e a espessura
+  não foi comparada com a do FreeSurfer.
+
+Sem as normas SegmentaRM ativas, as parcelas voltam ao BrainChart (outra ferramenta e outro
+atlas; z só no JSON, como exploratório) e não há z de lobo nem de espessura.
 
 **Multiplicidade.** O painel e o PDF dizem quantos |z| > 2 se esperam por acaso (m·4,55%) e
 quantos foram observados. Os achados que sobrevivem à correção de Holm (α 5%, p bicaudal)
@@ -723,7 +745,8 @@ distingue do erro de medida.
 **Lobos.** As parcelas DKT são agrupadas em cinco lobos — frontal, temporal, parietal,
 occipital e ínsula —, com o cíngulo distribuído como nos lobos "estritos" do FreeSurfer:
 cíngulo anterior (rostral e caudal) no frontal, cíngulo posterior e istmo no parietal. A
-mesma convenção vale para os volumes por lobo do CSV/JSON (sem z por lobo: não há norma lobar).
+mesma convenção vale para os volumes por lobo do CSV/JSON e para o z por lobo das normas das
+parcelas (por hemisfério).
 
 **Espessura cortical volumétrica nas exportações.** A espessura por região DKT (passo 05)
 sai no CSV (linhas `espessura_volumetrica`), no JSON, no `.sav`/coorte (`thick_*`) e no PDF,

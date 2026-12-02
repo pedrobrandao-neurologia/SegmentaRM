@@ -215,10 +215,15 @@ test('normas das parcelas embarcadas contra o z exato do R, nas 136 medidas', { 
     const mc = np.multiplicidadeControles.conjuntos
     assert.equal(mc.todas.medidas, 136); assert.equal(mc.volumes.medidas, 72)
     for (const c of [mc.todas, mc.volumes]) assert.ok(c.n > 500 && c.abs2.mediana <= c.abs2.p95 && c.abs2.p95 <= c.abs2.maximo && c.abs3.comUmaOuMais >= 0 && c.abs3.comUmaOuMais <= 1, `${arq}: resumo da multiplicidade`)
+    // exame com o conjunto completo (o que a suíte de navegador, com inferência simulada, não gera)
+    assert.equal(N.referenciaDosControles(np, 136, true).conjunto, 'todas'); assert.equal(N.referenciaDosControles(np, 72, false).conjunto, 'volumes')
+    assert.equal(N.referenciaDosControles(np, 71, false), null); assert.equal(N.referenciaDosControles(np, 72, true), null)
+    assert.match(N.fraseMultiplicidadeParcelas({ m: 136, observadoAbs2: 3, esperadoAbs2: 6.2, controles: N.referenciaDosControles(np, 136, true) }), /^136 medidas nesta família; 3 com \|z\| > 2 neste exame\. Nos [\d.]+ controles das normas, cada um avaliado sem o sítio dele no ajuste, a mediana foi de \d+ e 95% tiveram até \d+; \d+% tiveram ao menos uma medida com \|z\| >= 3\.$/)
     // calibração dos centis por família: a mesma contagem que sai do CSV da validação dessa amostra
     const { calibradasPelaRegra, resumoDosCentis } = await import('../../tools/parcelas_centis_resumo.mjs')
     const csvCentis = np.centisSitioNaoVisto.validacao.replace(/\.md$/, '.csv')
     assert.deepEqual(np.centisSitioNaoVisto.familias, resumoDosCentis(calibradasPelaRegra(fs.readFileSync(path.join(RAIZ, csvCentis), 'utf8')), chaves), `${arq}: resumo dos centis diverge de ${csvCentis}`)
+    assert.ok(np.centisSitioNaoVisto.controles > 500 && np.centisSitioNaoVisto.sitios >= 10, `${arq}: amostra da validação dos centis`)
   }
   assert.match(ler('models/normative/normas_parcelas.json').licenca, /^CC0/)
   assert.match(ler('models/normative/normas_parcelas_ampliadas.json').licenca, /não comercial/)
@@ -294,6 +299,10 @@ test('calibração dos centis em sítio não visto: regra, contagem por família
   const centis = { familias: fam, validacao: 'docs/validacao/normas_parcelas_centis.md' }
   assert.equal(N.fraseCentisParcelas(centis), 'Em sítio não visto, os centis P5 e P95 ficaram calibrados em 1 de 2 volumes de parcela, nenhuma de 1 volumes de lobo, nenhuma de 1 espessuras por parcela e 1 de 2 espessuras por hemisfério (docs/validacao/normas_parcelas_centis.md).')
   assert.equal(N.fraseCentisParcelas(null), ''); assert.equal(N.fraseCentisParcelas({ familias: {} }), '')
+  // com a amostra da validação: controles e sítios avaliados entram na frase
+  const { amostraDosCentis } = await import('../../tools/parcelas_centis_resumo.mjs')
+  assert.deepEqual(amostraDosCentis(csv), { controles: 1006, sitios: 32 })
+  assert.match(N.fraseCentisParcelas({ ...centis, controles: 1006, sitios: 32 }), /^Em sítio não visto \(1\.006 controles de 32 sítios\), os centis P5 e P95 ficaram calibrados em 1 de 2 volumes de parcela, /)
   const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: { ...NPP, centisSitioNaoVisto: centis }, espessura })
   assert.deepEqual(n.proveniencia.parcelas.centis.familias, fam)
   assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).proveniencia.parcelas.centis, null)

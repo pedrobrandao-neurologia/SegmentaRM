@@ -324,3 +324,23 @@ Médias das 19 medidas comuns: |média| · DP · |z| > 1,96 · RMS das médias p
    (corno temporal esquerdo). O volume sobe de 0,3% (córtex) a 12,6% (corno temporal esquerdo).
 
 As limitações das seções 6 e 7 continuam valendo: a amostra é a mesma.
+
+## 9. Normas das parcelas, dos lobos e da espessura (dez/2026, versão 2.1.0 do app)
+
+Os mesmos 1.026 exames foram medidos de novo com o passo DKT do app (parcelação e espessura;
+`dados/parcelas/`, `docs/validacao/parcelacao_node.md`), e cada uma das 136 medidas ganhou uma
+norma com o modelo da seção 2: volume de 62 parcelas e de 10 lobos, espessura de 62 parcelas e
+dos 2 hemisférios. São dois arquivos, como nos volumes: `normas_parcelas.json` (só CC0) e
+`normas_parcelas_ampliadas.json` (uso não comercial). O roteiro é `tools/parcelas_normas.sh`.
+
+O que a validação com sítio deixado de fora mostrou (`docs/validacao/versao_2_1.md`):
+
+- nos volumes de parcelas e lobos, o DP do z em sítio não visto fica entre 1,03 e 1,28 (amostra
+  ampliada), e 49 das 72 medidas têm os centis P5 e P95 calibrados pela regra;
+- na espessura, o efeito de sítio é maior: 15 das 64 medidas calibradas, e desvio entre sítios de
+  1,05 a 1,17 z na espessura por hemisfério;
+- com 136 medidas correlacionadas, a contagem de |z| > 2 por controle é muito mais dispersa que a
+  conta teórica; o app mostra a contagem medida.
+
+Diferenças em relação às normas dos volumes: não há calibração de sítio para estas medidas, elas
+não geram bandeira e a norma só vale para a parcelação com que foi medida.

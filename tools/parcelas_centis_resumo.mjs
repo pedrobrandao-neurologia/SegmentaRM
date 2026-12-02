@@ -40,6 +40,14 @@ export function calibradasPelaRegra (csv) {
   return saida
 }
 
+/** controles e sítios avaliados (colunas n e sitios do CSV; o maior valor entre as linhas) */
+export function amostraDosCentis (csv) {
+  const [cab, ...ls] = csv.trim().split(/\r?\n/).map(l => l.replace(/"/g, '').split(','))
+  const iN = cab.indexOf('n'); const iS = cab.indexOf('sitios')
+  const maior = (i) => i < 0 ? null : ls.reduce((a, l) => Math.max(a, +l[i] || 0), 0) || null
+  return { controles: maior(iN), sitios: maior(iS) }
+}
+
 /** contagem por família para as chaves de um arquivo de normas; medida sem centil conta como não calibrada */
 export function resumoDosCentis (calibradas, chavesDasNormas) {
   const familias = {}
@@ -57,11 +65,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [centis, normas] = args
   if (!centis || !normas) { console.error('uso: node tools/parcelas_centis_resumo.mjs centis.csv normas.json [--validacao arquivo.md] [--saida outro.json]'); process.exit(2) }
   const j = JSON.parse(fs.readFileSync(normas, 'utf8'))
-  const cal = calibradasPelaRegra(fs.readFileSync(centis, 'utf8'))
+  const csv = fs.readFileSync(centis, 'utf8')
+  const cal = calibradasPelaRegra(csv)
   j.centisSitioNaoVisto = {
     regra: 'P5 e P95 calibrados: os intervalos de 95% (bootstrap de sítios) das frações abaixo de P5 e acima de P95 contêm 5% e nenhum é mais largo que o dobro da mediana das larguras',
     fonte: 'controles das normas, cada um avaliado pela curva ajustada sem o sítio dele (sítios com 10 exames ou mais)',
     ...(validacao ? { validacao } : {}),
+    ...amostraDosCentis(csv),
     familias: resumoDosCentis(cal, Object.keys(j.fenotipos || {}))
   }
   fs.writeFileSync(saida || normas, JSON.stringify(j, null, 1) + '\n')

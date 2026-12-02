@@ -22,6 +22,12 @@ Cada linha traz os metadados do manifesto e:
 - `dkt` — versão do app, hash dos pesos do FastSurfer, vistas, escala de intensidade da
   conformação (extremos do bloco central e da imagem inteira) e tempos.
 
+- `loso_z_parcelas_ampliadas.csv.gz` e `loso_z_parcelas_cc0.csv.gz` — z de cada controle em cada
+  uma das 136 medidas das normas das parcelas, calculado pela curva ajustada **sem** o sítio dele
+  (colunas `fenotipo`, `id`, `sitio`, `z`; sítios com 10 exames ou mais). São a entrada de
+  `tools/normas_centis.R`, `tools/normas_variancia_z.mjs` e `tools/parcelas_multiplicidade.mjs`;
+  os relatórios estão em `docs/validacao/normas_parcelas*.md`.
+
 Os campos `soft`, `iqm`, `qc`, `qualidade` e `hard` do lote não foram copiados: são os de
 `dados/normas_v2`, medidos nos mesmos exames.
 
@@ -49,4 +55,5 @@ Origem e licença: as de `dados/normas/README.md` (bases CC0 do OpenNeuro e, nas
 `base = fcon1000`, o 1000 Functional Connectomes Project, de uso não comercial).
 
 Para refazer as tabelas e o ajuste das normas das parcelas: `bash tools/parcelas_normas.sh
-dados/parcelas <pasta de trabalho>`.
+dados/parcelas <pasta de trabalho>` (etapas `tabelas`, `ajuste`, `variancia`, `relatorios`). O
+ajuste das duas amostras levou cerca de 9 h em 4 núcleos (02/12/2026), em blocos retomáveis.

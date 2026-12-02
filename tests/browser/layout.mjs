@@ -47,8 +47,13 @@ export async function testeLayout () {
     await p.fill('#age', '89'); await p.selectOption('#sex', 'M')
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.available, null, { timeout: 60000 })
+    // as normas das parcelas chegam depois (carga na primeira vez em que o exame tem a parcelação)
+    await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.lobes && window.__segrm.norms.lobes.length > 0, null, { timeout: 60000 }).catch(() => {})
     const nm = await p.evaluate(() => ({
       lobos: window.__segrm.norms.lobes.length,
+      parcelas: window.__segrm.norms.parcels.filter(g => g.familia === 'segmentarm-parcelas').length,
+      multP: window.__segrm.norms.multiplicidadeParcelas || null,
+      bandeirasP: window.__segrm.norms.flags.filter(f => /^(ctx|lobo|esp)-/.test(f.chave || '')).length,
       mult: window.__segrm.norms.multiplicidade,
       borda: window.__segrm.norms.proveniencia.segmentarm && window.__segrm.norms.proveniencia.segmentarm.borda,
       proprias: window.__segrm.norms.globals.some(g => g.familia === 'segmentarm') && window.__segrm.norms.subcorticais.some(g => g.familia === 'segmentarm' && g.chave === 'Left-Lateral-Ventricle') && !document.getElementById('normas-proprias-wrap').hidden,
@@ -61,7 +66,11 @@ export async function testeLayout () {
       ic90diag: JSON.stringify({ n: window.__segrm.norms.globals.length, g0: window.__segrm.norms.globals[0] && Object.keys(window.__segrm.norms.globals[0]), th: document.querySelector('#norm-table thead').textContent }),
       calib: document.getElementById('calib-status').textContent
     }))
-    R.ok(nm.lobos === 0, 'sem z por lobo no normativo')
+    // a inferência simulada não gera todas as parcelas: confere o fluxo, não as contagens de um exame real
+    R.ok(nm.lobos > 0 && nm.parcelas > 0, `normas das parcelas: z de lobos e de parcelas pelo mesmo método (${nm.lobos} lobos, ${nm.parcelas} parcelas)`)
+    // conjunto incompleto de medidas: a contagem medida nos controles não se aplica e fica a conta teórica
+    R.ok(nm.multP && nm.multP.m === nm.lobos + nm.parcelas && nm.multP.m < 72 && nm.multP.controles === null && nm.bandeirasP === 0, 'parcelas e lobos: multiplicidade própria, fora das bandeiras; com o conjunto incompleto, sem a contagem dos controles' + (nm.multP ? ` (m ${nm.multP.m})` : ''))
+    R.ok(/Parcelas, lobos e espessura/.test(nm.nota) && /medidas nesta família: por acaso/.test(nm.nota) && /centis P5 e P95 ficaram calibrados/.test(nm.nota) && /não entram nas bandeiras/.test(nm.nota), 'nota do painel: normas das parcelas, multiplicidade da família e calibração dos centis por família')
     R.ok(nm.mult && nm.mult.m > 0 && /espera-se/.test(nm.nota), 'multiplicidade explicada no painel')
     R.ok(nm.borda === true && /NÃO calibrado/.test(nm.selo), 'selo de proveniência com borda etária e sítio não calibrado' + (nm.borda === true && /NÃO calibrado/.test(nm.selo) ? '' : ` (borda ${nm.borda}; selo "${nm.selo.slice(0, 200)}")`))
     R.ok(nm.alertas, 'painel de alertas de QC visível')
@@ -192,6 +201,9 @@ export async function testeLayout () {
     await p.click('#run-surf'); await p.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000 })
     const th = await p.evaluate(() => ({ ok: !!window.__segrm.thick, n: window.__segrm.thick ? window.__segrm.thick.regioes.length : 0, rows: document.querySelectorAll('#surf-table tbody tr').length }))
     R.ok(th.ok && th.rows === th.n && th.n > 0, 'espessura volumétrica calculada e tabelada por região')
+    await p.waitForFunction(() => window.__segrm.norms && (window.__segrm.norms.espessura || []).length > 0, null, { timeout: 60000 }).catch(() => {})
+    const espN = await p.evaluate(() => ({ n: (window.__segrm.norms.espessura || []).length, mm: (window.__segrm.norms.espessura || []).every(g => g.unidade === 'mm' && g.familia === 'segmentarm-parcelas'), c: window.__segrm.norms.multiplicidadeParcelas && window.__segrm.norms.multiplicidadeParcelas.controles }))
+    R.ok(espN.n > 2 && espN.mm && espN.c === null, `z da espessura por parcela e por hemisfério, em mm, pelas normas das parcelas (${espN.n} medidas)`)
     await p.selectOption('#surf-show-kind', 'both')
     let kinds = 0
     for (let i = 0; i < 20 && kinds < 4; i++) { await p.waitForTimeout(500); kinds = await p.evaluate(() => window.__segrm.nv.meshes.length) }
@@ -239,6 +251,8 @@ export async function testeLayout () {
       R.ok(await p.evaluate(() => window.__segrm.exameAnterior === null && document.getElementById('long-corpo').hidden), 'comparação removida a pedido')
     }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
+    R.ok(json.normativo.lobos && json.normativo.lobos.length > 0 && json.normativo.espessura && json.normativo.espessura.length > 2 && json.normativo.multiplicidade_parcelas && json.normativo.multiplicidade_parcelas.m > 0 && json.normativo.proveniencia.parcelas && json.normativo.proveniencia.parcelas.centis && json.normativo.proveniencia.parcelas.centis.familias.volumeParcelas.medidas === 62, 'JSON com z de lobos e espessura, multiplicidade das parcelas e calibração dos centis por família')
+    R.ok(/,SegmentaRM \(parcelas\),/.test(csv), 'CSV com z das parcelas pelas normas das parcelas')
     R.ok(json.nitidez && json.nitidez.larguraMm === 0.7 && json.nitidez.comparavel === true && json.nitidez.percentilTxt, 'JSON leva a nitidez da imagem e a posição entre os controles')
     R.ok(json.normativo.globais.some(g => Array.isArray(g.ic90) && g.incerteza) && /ic90/.test(json.normativo.nota_intervalo), 'JSON com intervalo de 90% e componentes da incerteza')
     R.ok(json.reprodutibilidade && json.reprodutibilidade.componentes.some(c => c.nome === 'synthseg1' && /^[0-9a-f]{64}$/.test(c.sha256)), 'JSON com SHA-256 dos pesos usados')
@@ -253,7 +267,8 @@ export async function testeLayout () {
     R.ok(/Espessura cortical/.test(txt) && /Sobre o método/.test(txt) && !/Superfície cortical/.test(txt), 'PDF: espessura com aviso, sem página de malha')
     R.ok(/Como ler esta página/.test(txt) && /NÃO calibrado/.test(txt) && /não validado/.test(txt) && /Reprodutibilidade/.test(txt), 'PDF: como ler, selo, índice não validado e reprodutibilidade')
     R.ok(/Destaques normativos/.test(txt) && /Normas SegmentaRM/.test(txt) && /mesmo SynthSeg/.test(txt), 'PDF: destaques normativos na capa e normas SegmentaRM')
-    R.ok(/Volumes por região/.test(txt) && !/Lobos corticais/.test(txt), 'PDF: regiões por lobo, sem tabela de z lobar')
+    R.ok(/Volumes por região/.test(txt) && /Parcelas, lobos e espessura/.test(txt) && /Volume por lobo/.test(txt) && /Espessura por parcela/.test(txt), 'PDF: regiões por lobo e página das normas das parcelas (lobos, parcelas e espessura)')
+    R.ok(/medidas nesta família/.test(txt) && /centis P5 e P95 ficaram calibrados/.test(txt), 'PDF: multiplicidade das parcelas e calibração dos centis por família')
     R.ok(/IC 90%/.test(txt) && /z IA/.test(txt) && !/em laranja, \|IA\| > 10%/.test(txt), 'PDF: intervalo do z e z da assimetria (sem o corte fixo de 10%)')
     R.ok(/\/FontFile2/.test(pdf.toString('latin1')), 'PDF com a Inter embutida')
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
