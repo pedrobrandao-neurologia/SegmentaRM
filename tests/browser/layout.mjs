@@ -72,6 +72,15 @@ export async function testeLayout () {
     R.ok(nm.multP && nm.multP.m === nm.lobos + nm.parcelas && nm.multP.m < 72 && nm.multP.controles === null && nm.bandeirasP === 0, 'parcelas e lobos: multiplicidade própria, fora das bandeiras; com o conjunto incompleto, sem a contagem dos controles' + (nm.multP ? ` (m ${nm.multP.m})` : ''))
     R.ok(/Parcelas, lobos e espessura/.test(nm.nota) && /medidas nesta família: por acaso/.test(nm.nota) && /centis P5 e P95 ficaram calibrados/.test(nm.nota) && /não entram nas bandeiras/.test(nm.nota), 'nota do painel: normas das parcelas, multiplicidade da família e calibração dos centis por família')
     R.ok(nm.mult && nm.mult.m > 0 && /espera-se/.test(nm.nota), 'multiplicidade explicada no painel')
+    // assimetria: lobos e parcelas com z pela referência medida com o passo DKT, fora do alerta
+    const ia = await p.evaluate(() => {
+      const a = window.__segrm.assimetria || []
+      const d = a.filter(x => x.familiaRef === 'dkt' && x.zIA != null)
+      const alerta = (window.__segrm.alertasQC || []).find(al => al.id === 'assimetria_extrema')
+      return { lobos: d.filter(x => x.group === 'lobos').length, parcelas: d.filter(x => x.group === 'cortex').length, synth: a.filter(x => x.zIA != null && x.familiaRef !== 'dkt').length, insula: a.some(x => x.base === 'lobo-insula'), alerta: alerta ? JSON.stringify(alerta) : '' }
+    })
+    R.ok(ia.lobos > 0 && ia.parcelas > 0 && ia.synth > 0 && !ia.insula, `assimetria: z dos lobos e das parcelas pela referência do passo DKT (${ia.lobos} lobos, ${ia.parcelas} parcelas), ao lado dos pares do SynthSeg (${ia.synth})`)
+    R.ok(!/Lobo (frontal|temporal|parietal|occipital)|lobo-/.test(ia.alerta), 'assimetria: os pares dos lobos não entram no alerta de assimetria')
     R.ok(nm.borda === true && /NÃO calibrado/.test(nm.selo), 'selo de proveniência com borda etária e sítio não calibrado' + (nm.borda === true && /NÃO calibrado/.test(nm.selo) ? '' : ` (borda ${nm.borda}; selo "${nm.selo.slice(0, 200)}")`))
     R.ok(nm.alertas, 'painel de alertas de QC visível')
     R.ok(nm.ic90, 'z com intervalo de 90% na tabela normativa' + (nm.ic90 ? '' : ` (${nm.ic90diag})`))
