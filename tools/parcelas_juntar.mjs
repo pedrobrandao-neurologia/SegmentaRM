@@ -64,6 +64,9 @@ console.log(`${porId.size} exames de ${man.length} no manifesto; faltam ${faltam
 console.log(`medidos mais de uma vez: ${repetidos}; com cópias diferentes: ${repetidosDiferentes.length}${repetidosDiferentes.length ? ' (' + repetidosDiferentes.join(', ') + ')' : ''}`)
 if (REF) console.log(`contra ${REF}: soft, softExato e VIC idênticos em ${refIguais}; diferentes em ${refDiferentes.length}${refDiferentes.length ? ' (' + refDiferentes.slice(0, 8).join(', ') + ')' : ''}; sem par: ${semRef}`)
 console.log(`62 parcelas e 62 espessuras: ${n62}; conformação do NiiVue igual à do porte: ${porte}; com córtex sem parcela: ${residual}`)
+// exames em que a rede deixou alguma parcela sem voxel: entram como estão (a parcela fica vazia na tabela)
+const incompletos = todos.filter(o => Object.keys(o.parcelas).length !== 62 || Object.keys(o.espessura || {}).length !== 62)
+if (incompletos.length) console.log(`com menos de 62 parcelas ou espessuras: ${incompletos.map(o => `${o.id} (${Object.keys(o.parcelas).length} parcelas, ${Object.keys(o.espessura || {}).length} espessuras)`).join('; ')}`)
 console.log(`versões: ${versoes.join(' | ')}`)
 const erro = repetidosDiferentes.length || refDiferentes.length || foraDoManifesto.length || (faltam.length && !PARCIAL)
 if (erro) { console.log('NADA GRAVADO: há diferenças ou faltas (ver acima).'); process.exit(1) }

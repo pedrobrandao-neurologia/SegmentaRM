@@ -30,6 +30,9 @@ if (nzchar(Sys.getenv("RETESTE_FENOTIPOS", ""))) {
   FEN <- grep(Sys.getenv("RETESTE_FENOTIPOS"), names(d), value = TRUE)
   DERIV <- if (nzchar(Sys.getenv("RETESTE_DERIVADAS", ""))) grep(Sys.getenv("RETESTE_DERIVADAS"), names(d), value = TRUE) else character(0)
   if (!length(FEN)) stop("RETESTE_FENOTIPOS não casa com nenhuma coluna da tabela")
+  # a mesma coluna nas duas listas entraria duas vezes na combinação entre bases (pessoas, exames e
+  # graus de liberdade em dobro): rode uma análise para cada escala
+  if (length(intersect(FEN, DERIV))) stop("coluna em RETESTE_FENOTIPOS e em RETESTE_DERIVADAS ao mesmo tempo: ", paste(head(intersect(FEN, DERIV), 3), collapse = ", "), " ...")
 }
 # VIC com aviso do registro fica fora da análise do VIC (regra 3 do protocolo)
 if ("vic" %in% names(d)) d$vic[!is.na(d$vicAviso) & d$vicAviso == 1] <- NA

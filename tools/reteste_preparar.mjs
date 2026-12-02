@@ -32,7 +32,7 @@ let semVolume = 0
 for (const f of fs.readdirSync(RES).filter(f => /^resultados_.*\.jsonl$/.test(f)).sort()) {
   for (const l of fs.readFileSync(path.join(RES, f), 'utf8').split('\n')) {
     if (!l.trim()) continue
-    try { const o = JSON.parse(l); if (o && o.id && o.soft) { if (!o[CAMPO]) semVolume++; else if (!registros.has(o.id)) registros.set(o.id, o) } } catch { ilegiveis++ }
+    try { const o = JSON.parse(l); if (o && o.id && (o.soft || o.softExato)) { if (!o[CAMPO]) semVolume++; else if (!registros.has(o.id)) registros.set(o.id, o) } } catch { ilegiveis++ }
   }
 }
 const META = ['id', 'base', 'sujeito', 'sessao', 'run', 'acq', 'rec', 'sitio', 'fabricante', 'modelo', 'campo', 'idade', 'sexo', 'condicao', 'nota_qualidade', 'onda', 'intervalo_anos', 'intervalo_nominal_anos', 'exame']
