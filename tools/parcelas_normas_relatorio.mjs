@@ -91,7 +91,7 @@ if (MC) {
     w(`| ${rot} | ${c.medidas} | ${c.n} | ${n(c.medidas * 0.0455, 1)} | ${n(c.abs2.media, 1)} | ${c.abs2.mediana} | ${c.abs2.p90} | ${c.abs2.p95} | ${c.abs2.maximo} | ${n(100 * c.abs3.comUmaOuMais, 1)} | ${c.abs3.p95} | ${c.abs3.maximo} |`)
   }
   const inc = Object.values(MC).reduce((a, c) => Math.max(a, c.incompletos || 0), 0)
-  if (inc) { w(); w(`Controles sem z em todas as medidas do conjunto ficaram fora da contagem (até ${inc}).`) }
+  if (inc) { w(); w(`Controles sem z em alguma medida do conjunto ficaram fora da contagem (${inc} no conjunto maior). Não tem z a medida de um exame excluído do ajuste por |z| > 5 no primeiro ajuste (coluna "Excluídos" das seções 2 a 4).`) }
 }
 w(); w('## Limites'); w()
 w('- Controles de pesquisa, saudáveis, de 18 a 89 anos; a maior parte em 3 T. A norma não foi avaliada em exames clínicos.')

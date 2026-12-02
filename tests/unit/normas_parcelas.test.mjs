@@ -215,6 +215,10 @@ test('normas das parcelas embarcadas contra o z exato do R, nas 136 medidas', { 
     const mc = np.multiplicidadeControles.conjuntos
     assert.equal(mc.todas.medidas, 136); assert.equal(mc.volumes.medidas, 72)
     for (const c of [mc.todas, mc.volumes]) assert.ok(c.n > 500 && c.abs2.mediana <= c.abs2.p95 && c.abs2.p95 <= c.abs2.maximo && c.abs3.comUmaOuMais >= 0 && c.abs3.comUmaOuMais <= 1, `${arq}: resumo da multiplicidade`)
+    // calibração dos centis por família: a mesma contagem que sai do CSV da validação dessa amostra
+    const { calibradasPelaRegra, resumoDosCentis } = await import('../../tools/parcelas_centis_resumo.mjs')
+    const csvCentis = np.centisSitioNaoVisto.validacao.replace(/\.md$/, '.csv')
+    assert.deepEqual(np.centisSitioNaoVisto.familias, resumoDosCentis(calibradasPelaRegra(fs.readFileSync(path.join(RAIZ, csvCentis), 'utf8')), chaves), `${arq}: resumo dos centis diverge de ${csvCentis}`)
   }
   assert.match(ler('models/normative/normas_parcelas.json').licenca, /^CC0/)
   assert.match(ler('models/normative/normas_parcelas_ampliadas.json').licenca, /não comercial/)
@@ -269,4 +273,28 @@ test('multiplicidade medida nos controles: contagens por controle e uso só no m
   // arquivo sem a referência: nada muda
   assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).multiplicidadeParcelas.controles, null)
   assert.equal(N.fraseMultiplicidadeParcelas(null), '')
+})
+
+test('calibração dos centis em sítio não visto: regra, contagem por família e frase no app', async () => {
+  const { calibradasPelaRegra, resumoDosCentis } = await import('../../tools/parcelas_centis_resumo.mjs')
+  // P95: a coluna é a fração ABAIXO do centil; "acima de P95" = 100 − valor
+  const linha = (k, c, o, i, s) => `"${k}",${c},1006,32,${o},${i},${s}`
+  const csv = ['"fenotipo","centil","n","sitios","observado_pct","ic_inf","ic_sup"',
+    linha('ctx-lh-a', 5, 5.5, 4, 7), linha('ctx-lh-a', 95, 94.5, 93, 96), // as duas caudas contêm 5%
+    linha('ctx-rh-a', 5, 8, 6, 10), linha('ctx-rh-a', 95, 94.5, 93, 96), // abaixo de P5 fora
+    linha('lobo-lh-b', 5, 5, 4, 7), linha('lobo-lh-b', 95, 90, 87, 93), // acima de P95 fora (7 a 13%)
+    linha('esp-lh-a', 5, 6, 1, 12), linha('esp-lh-a', 95, 94, 93, 96), // contém 5%, mas o intervalo é largo demais
+    linha('esp-lh', 5, 5, 4, 7), linha('esp-lh', 95, 95, 93.5, 96.5),
+    linha('esp-rh', 50, 50, 48, 52)].join('\n') // sem P5 nem P95: não entra
+  const cal = calibradasPelaRegra(csv)
+  assert.deepEqual([...cal], [['ctx-lh-a', true], ['ctx-rh-a', false], ['lobo-lh-b', false], ['esp-lh-a', false], ['esp-lh', true]])
+  const fam = resumoDosCentis(cal, ['ctx-lh-a', 'ctx-rh-a', 'lobo-lh-b', 'esp-lh-a', 'esp-lh', 'esp-rh'])
+  assert.deepEqual(fam, { volumeParcelas: { medidas: 2, calibradas: 1 }, volumeLobos: { medidas: 1, calibradas: 0 }, espessuraParcelas: { medidas: 1, calibradas: 0 }, espessuraHemisferios: { medidas: 2, calibradas: 1 } })
+  // frase e proveniência
+  const centis = { familias: fam, validacao: 'docs/validacao/normas_parcelas_centis.md' }
+  assert.equal(N.fraseCentisParcelas(centis), 'Em sítio não visto, os centis P5 e P95 ficaram calibrados em 1 de 2 volumes de parcela, nenhuma de 1 volumes de lobo, nenhuma de 1 espessuras por parcela e 1 de 2 espessuras por hemisfério (docs/validacao/normas_parcelas_centis.md).')
+  assert.equal(N.fraseCentisParcelas(null), ''); assert.equal(N.fraseCentisParcelas({ familias: {} }), '')
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: { ...NPP, centisSitioNaoVisto: centis }, espessura })
+  assert.deepEqual(n.proveniencia.parcelas.centis.familias, fam)
+  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).proveniencia.parcelas.centis, null)
 })

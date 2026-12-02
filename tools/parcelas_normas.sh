@@ -13,7 +13,8 @@
 #               linha diz ESTADO: CONTINUAR (rode de novo) ou ESTADO: COMPLETO)
 #   variancia   componentes de variância do z em sítio não visto e multiplicidade medida nos
 #               controles → arquivo de normas
-#   relatorios  validação com sítio deixado de fora e calibração dos centis → trabalho/docs
+#   relatorios  validação com sítio deixado de fora e calibração dos centis das duas amostras →
+#               trabalho/docs; resumo dos centis por família → arquivo de normas
 #
 # Nada é escrito no repositório: copiar para models/normative/ e docs/validacao/ é decisão de
 # versão (muda o que o app mostra) e fica fora deste script. Requisitos: R com gamlss e nlme
@@ -71,4 +72,9 @@ if quer relatorios; then
   node tools/parcelas_rotulos.mjs "$W/amp/normas.json" > "$W/rotulos.csv"
   NORMAS_TITULO="Calibração dos centis das normas das parcelas, dos lobos e da espessura em sítio não visto" \
   NORMAS_ROTULOS="$W/rotulos.csv" Rscript tools/normas_centis.R "$W/loso_z_parcelas_ampliadas.csv.gz" "$W/docs/normas_parcelas_centis.md" "$W/docs/figuras/normas_parcelas_centis.svg" "$W/amp/tabela.csv"
+  NORMAS_TITULO="Calibração dos centis das normas das parcelas, dos lobos e da espessura em sítio não visto: amostra só CC0" \
+  NORMAS_ROTULOS="$W/rotulos.csv" Rscript tools/normas_centis.R "$W/loso_z_parcelas_cc0.csv.gz" "$W/docs/normas_parcelas_cc0_centis.md" "$W/docs/figuras/normas_parcelas_cc0_centis.svg" "$W/cc0/tabela.csv"
+  # resumo por família no arquivo de normas (o app mostra junto do z); cada amostra com a sua validação
+  node tools/parcelas_centis_resumo.mjs "$W/docs/normas_parcelas_centis.csv" "$W/amp/normas.json" --validacao docs/validacao/normas_parcelas_centis.md
+  node tools/parcelas_centis_resumo.mjs "$W/docs/normas_parcelas_cc0_centis.csv" "$W/cc0/normas.json" --validacao docs/validacao/normas_parcelas_cc0_centis.md
 fi
