@@ -1,0 +1,3 @@
+# Notas do lote que entram na seção "Limites" do relatório (uma por linha).
+Dos 1.142 exames do manifesto, 2 ficaram fora: `ds000206_sub-THPBALL_ses-THPBALLCCF1_run-01` e `ds000206_sub-THPBALL_ses-THPBALLIOWA1_run-01`. Neles o SynthSeg não segmentou córtex (volume 0 nos dois hemisférios em `dados/reteste_v2`), e sem córtex não há parcela nem espessura. Não verificado: o que essas duas imagens contêm.
+Em 3 exames com movimento deliberado da MR-ART (`sub-009673` headmotion2, `sub-182744` headmotion1, `sub-645865` headmotion2) a rede deixou de 3 a 7 parcelas sem nenhum voxel; nesses exames, essas parcelas ficam sem medida. Os três são da condição "movimento" e não entram nas tabelas de repetibilidade.

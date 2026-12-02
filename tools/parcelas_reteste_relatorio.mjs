@@ -5,6 +5,9 @@
 // ordenar, contar e tirar mínimo, mediana e máximo.
 //
 //   node tools/parcelas_reteste_relatorio.mjs <pasta dos CSV da análise> <saida.md> [--parcial]
+//
+// Se a pasta tiver um notas.md, cada linha dele entra como item da seção "Limites" (fatos do
+// lote que as tabelas não mostram: exames que ficaram fora, parcelas vazias).
 import fs from 'node:fs'
 import path from 'node:path'
 import { ptNameOf, lobeOf, LOBE_PT } from '../lib/labels.js'
@@ -133,6 +136,9 @@ w('- Só 3 T, voluntários saudáveis, protocolos de pesquisa: o erro em exames 
 w('- "Mesma sessão" não informa se houve reposicionamento entre as aquisições.')
 w('- O volume principal das parcelas reparte o córtex suave do hemisfério na proporção do volume rígido: o erro de cada parcela inclui o do córtex total do hemisfério.')
 w('- A parcelação não foi comparada com rótulos manuais nem com o FastSurfer oficial (`parcelacao_node.md`, seção 7): repetibilidade não é acurácia.')
-w('- As tabelas por base e desenho, com intervalo de 95% por bootstrap de pessoas, estão em `repetibilidade.csv`.')
+w(`- As tabelas por base e desenho, com intervalo de 95% por bootstrap de pessoas, estão em \`${path.join(DIR, 'repetibilidade.csv').replace(/\\/g, '/')}\`.`)
+// notas do lote (exames que ficaram fora, parcelas vazias): uma por linha em <pasta>/notas.md
+const notas = path.join(DIR, 'notas.md')
+if (fs.existsSync(notas)) for (const l of fs.readFileSync(notas, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'))) w('- ' + l.replace(/^- /, ''))
 fs.writeFileSync(SAIDA, L.join('\n') + '\n')
 console.log(`${L.length} linhas → ${SAIDA}`)

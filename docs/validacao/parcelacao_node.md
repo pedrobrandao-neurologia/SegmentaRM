@@ -87,8 +87,16 @@ da imagem inteira é maior que o do bloco central em 689 exames (67%); o mínimo
 todos. A razão entre os máximos tem mediana de 1,08 no lote e de 1,00 a 1,51 conforme a base;
 passa de 1,5 em 77 exames e de 2 em 18; a maior é 2,77.
 
-**Não medido:** a frequência nos exames do teste-reteste (lote em andamento), e o efeito em
-outros exames além desses dois.
+**Frequência no lote do teste-reteste** (1.140 exames repetidos,
+`dados/parcelas_reteste/README.md`): o máximo da imagem inteira é maior que o do bloco central
+em 849 exames (74%). A razão entre os máximos tem mediana de 1,10 no lote e de 1,00 a 1,60
+conforme a base; passa de 1,5 em 86 exames e de 2 em 23; a maior é 3,32. Nesse lote o
+**mínimo** também difere: o da imagem inteira é menor que o do bloco central em 84 exames (75
+da ON-Harmony e 9 da SPINS THP).
+
+**Não medido:** o efeito em outros exames além desses dois (o maior valor da razão entre os
+máximos nos dois é 2,68; o lote do teste-reteste tem 2 exames acima disso, com 2,96 e 3,32), e o efeito de um
+mínimo diferente, que nenhum dos dois exames tem.
 
 ## 4. Rede de parcelação: Node contra o navegador
 
@@ -158,7 +166,7 @@ O exame de exemplo com parcelação e espessura entrou no teste de exames de ref
   A paridade citada no README é da conversão dos pesos, por vista, e não tem script versionado.
 - **Espessura contra o FreeSurfer.** Não medida; a espessura do app é volumétrica.
 - **Efeito da escala de intensidade pelo bloco central na parcelação em mais exames.** Medido
-  em dois (seção 3).
+  em dois (seção 3), nenhum deles com o mínimo diferente.
 - **GPU física e texturas de 16 bits.**
 
 ## 8. Como refazer

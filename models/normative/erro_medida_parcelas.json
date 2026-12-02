@@ -1,0 +1,4908 @@
+{
+ "versao": "1.0",
+ "gerado": "2026-12-02",
+ "volumeSuave": "exato",
+ "descricao": "Erro de medida das medidas do passo DKT do SegmentaRM (volume por parcela cortical e por lobo, espessura por parcela e por hemisfério), medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico_parcelas.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = o mesmo entre scanners. Para a espessura, o coeficiente é o da espessura em mm, na escala do logaritmo. Combinação entre bases pela variância intrassujeito agrupada, ponderada pelos graus de liberdade. IC de 95% por bootstrap de sujeitos.",
+ "fontes": {
+  "medido": "Teste-reteste do SegmentaRM com o passo DKT em bases abertas (1140 exames de 221 pessoas na análise); tools/normas_lote.mjs --dkt → tools/reteste_preparar.mjs --parcelas → tools/reteste_analise.R → tools/erro_medida_gerar.mjs --parcelas"
+ },
+ "semMedida": [],
+ "estruturas": {
+  "ctx-lh-caudalanteriorcingulate": {
+   "intraPct": 3.13,
+   "intraIc95": [
+    2.67,
+    3.55
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.25,
+   "entreIc95": [
+    3.77,
+    4.73
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-caudalmiddlefrontal": {
+   "intraPct": 3.59,
+   "intraIc95": [
+    2.66,
+    4.62
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.26,
+   "entreIc95": [
+    3.68,
+    4.8
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-cuneus": {
+   "intraPct": 3.35,
+   "intraIc95": [
+    2.54,
+    4.01
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.12,
+   "entreIc95": [
+    3.4,
+    4.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-entorhinal": {
+   "intraPct": 4.6,
+   "intraIc95": [
+    3.89,
+    5.38
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.34,
+   "entreIc95": [
+    4.56,
+    6.05
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-fusiform": {
+   "intraPct": 2.11,
+   "intraIc95": [
+    1.5,
+    2.72
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.1,
+   "entreIc95": [
+    2.71,
+    3.53
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-inferiorparietal": {
+   "intraPct": 2.68,
+   "intraIc95": [
+    2.39,
+    2.97
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.46,
+   "entreIc95": [
+    3.06,
+    3.82
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-inferiortemporal": {
+   "intraPct": 2.16,
+   "intraIc95": [
+    1.62,
+    2.68
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.75,
+   "entreIc95": [
+    2.44,
+    3.04
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-insula": {
+   "intraPct": 1.31,
+   "intraIc95": [
+    1.08,
+    1.54
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.24,
+   "entreIc95": [
+    1.98,
+    2.47
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-isthmuscingulate": {
+   "intraPct": 2.69,
+   "intraIc95": [
+    2.29,
+    3.12
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.83,
+   "entreIc95": [
+    3.41,
+    4.26
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-lateraloccipital": {
+   "intraPct": 2.47,
+   "intraIc95": [
+    2.1,
+    2.83
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.69,
+   "entreIc95": [
+    3.26,
+    4.14
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-lateralorbitofrontal": {
+   "intraPct": 1.84,
+   "intraIc95": [
+    1.52,
+    2.11
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.44,
+   "entreIc95": [
+    2.8,
+    4.14
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-lingual": {
+   "intraPct": 2.17,
+   "intraIc95": [
+    1.76,
+    2.61
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.7,
+   "entreIc95": [
+    3.16,
+    4.27
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-medialorbitofrontal": {
+   "intraPct": 2.64,
+   "intraIc95": [
+    2.2,
+    3.07
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.38,
+   "entreIc95": [
+    3.97,
+    4.75
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-middletemporal": {
+   "intraPct": 1.87,
+   "intraIc95": [
+    1.59,
+    2.12
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.88,
+   "entreIc95": [
+    2.51,
+    3.25
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-paracentral": {
+   "intraPct": 2.39,
+   "intraIc95": [
+    1.71,
+    2.96
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.29,
+   "entreIc95": [
+    2.83,
+    3.77
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-parahippocampal": {
+   "intraPct": 2.65,
+   "intraIc95": [
+    2.32,
+    2.99
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.95,
+   "entreIc95": [
+    3.44,
+    4.43
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-parsopercularis": {
+   "intraPct": 2.6,
+   "intraIc95": [
+    2.06,
+    3.08
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.41,
+   "entreIc95": [
+    3.78,
+    4.98
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-parsorbitalis": {
+   "intraPct": 3.6,
+   "intraIc95": [
+    2.9,
+    4.29
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.96,
+   "entreIc95": [
+    3.92,
+    5.89
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-parstriangularis": {
+   "intraPct": 2.48,
+   "intraIc95": [
+    2.01,
+    2.97
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.21,
+   "entreIc95": [
+    3.04,
+    5.28
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-pericalcarine": {
+   "intraPct": 2.85,
+   "intraIc95": [
+    2.49,
+    3.18
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.93,
+   "entreIc95": [
+    5.23,
+    6.75
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-postcentral": {
+   "intraPct": 2.21,
+   "intraIc95": [
+    1.42,
+    3.03
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.45,
+   "entreIc95": [
+    2.17,
+    2.71
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-posteriorcingulate": {
+   "intraPct": 2.58,
+   "intraIc95": [
+    2.29,
+    2.86
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.03,
+   "entreIc95": [
+    2.71,
+    3.35
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-precentral": {
+   "intraPct": 1.51,
+   "intraIc95": [
+    1.22,
+    1.84
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.05,
+   "entreIc95": [
+    2.52,
+    3.54
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-precuneus": {
+   "intraPct": 1.8,
+   "intraIc95": [
+    1.45,
+    2.1
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.14,
+   "entreIc95": [
+    1.89,
+    2.4
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-rostralanteriorcingulate": {
+   "intraPct": 2.77,
+   "intraIc95": [
+    2.05,
+    3.53
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.76,
+   "entreIc95": [
+    3.26,
+    4.26
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-rostralmiddlefrontal": {
+   "intraPct": 1.93,
+   "intraIc95": [
+    1.48,
+    2.38
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.41,
+   "entreIc95": [
+    2.65,
+    4.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-superiorfrontal": {
+   "intraPct": 0.956,
+   "intraIc95": [
+    0.807,
+    1.1
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.78,
+   "entreIc95": [
+    1.51,
+    2.04
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-superiorparietal": {
+   "intraPct": 1.7,
+   "intraIc95": [
+    1.35,
+    2.08
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.39,
+   "entreIc95": [
+    2.02,
+    2.73
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-superiortemporal": {
+   "intraPct": 1.63,
+   "intraIc95": [
+    1.16,
+    2.09
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.4,
+   "entreIc95": [
+    1.93,
+    2.95
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-supramarginal": {
+   "intraPct": 2.42,
+   "intraIc95": [
+    1.79,
+    2.93
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.6,
+   "entreIc95": [
+    2.96,
+    4.2
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-lh-transversetemporal": {
+   "intraPct": 3.49,
+   "intraIc95": [
+    2.51,
+    4.38
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.54,
+   "entreIc95": [
+    3.64,
+    5.41
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-caudalanteriorcingulate": {
+   "intraPct": 3.12,
+   "intraIc95": [
+    2.75,
+    3.49
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.53,
+   "entreIc95": [
+    4.02,
+    5.04
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-caudalmiddlefrontal": {
+   "intraPct": 3.96,
+   "intraIc95": [
+    2.6,
+    5.66
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.99,
+   "entreIc95": [
+    3.53,
+    4.49
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-cuneus": {
+   "intraPct": 3.32,
+   "intraIc95": [
+    2.77,
+    3.81
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.81,
+   "entreIc95": [
+    4.13,
+    5.48
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-entorhinal": {
+   "intraPct": 3.86,
+   "intraIc95": [
+    3.44,
+    4.23
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.62,
+   "entreIc95": [
+    4.82,
+    6.43
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-fusiform": {
+   "intraPct": 1.97,
+   "intraIc95": [
+    1.71,
+    2.27
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.27,
+   "entreIc95": [
+    2.6,
+    3.99
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-inferiorparietal": {
+   "intraPct": 2.45,
+   "intraIc95": [
+    1.88,
+    3.12
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.19,
+   "entreIc95": [
+    2.82,
+    3.52
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-inferiortemporal": {
+   "intraPct": 1.89,
+   "intraIc95": [
+    1.66,
+    2.09
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.1,
+   "entreIc95": [
+    2.66,
+    3.52
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-insula": {
+   "intraPct": 1.34,
+   "intraIc95": [
+    1.09,
+    1.57
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.51,
+   "entreIc95": [
+    2.13,
+    2.89
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-isthmuscingulate": {
+   "intraPct": 3.16,
+   "intraIc95": [
+    2.07,
+    4.14
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.19,
+   "entreIc95": [
+    2.82,
+    3.55
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-lateraloccipital": {
+   "intraPct": 2.09,
+   "intraIc95": [
+    1.92,
+    2.25
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.92,
+   "entreIc95": [
+    2.49,
+    3.32
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-lateralorbitofrontal": {
+   "intraPct": 1.6,
+   "intraIc95": [
+    1.31,
+    1.91
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.96,
+   "entreIc95": [
+    2.63,
+    3.27
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-lingual": {
+   "intraPct": 1.61,
+   "intraIc95": [
+    1.45,
+    1.76
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.32,
+   "entreIc95": [
+    2.83,
+    3.82
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-medialorbitofrontal": {
+   "intraPct": 2.91,
+   "intraIc95": [
+    2.61,
+    3.2
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.43,
+   "entreIc95": [
+    3.86,
+    5
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-middletemporal": {
+   "intraPct": 1.47,
+   "intraIc95": [
+    1.25,
+    1.7
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.25,
+   "entreIc95": [
+    2.02,
+    2.48
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-paracentral": {
+   "intraPct": 2.22,
+   "intraIc95": [
+    1.72,
+    2.75
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.7,
+   "entreIc95": [
+    3.17,
+    4.2
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-parahippocampal": {
+   "intraPct": 2.43,
+   "intraIc95": [
+    2.17,
+    2.71
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.57,
+   "entreIc95": [
+    3.94,
+    5.18
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-parsopercularis": {
+   "intraPct": 3.16,
+   "intraIc95": [
+    2.48,
+    3.57
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.2,
+   "entreIc95": [
+    2.77,
+    3.59
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-parsorbitalis": {
+   "intraPct": 3.62,
+   "intraIc95": [
+    3.27,
+    3.93
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.07,
+   "entreIc95": [
+    3.56,
+    4.6
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-parstriangularis": {
+   "intraPct": 3.17,
+   "intraIc95": [
+    2.78,
+    3.62
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.21,
+   "entreIc95": [
+    3.26,
+    5.28
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-pericalcarine": {
+   "intraPct": 3.26,
+   "intraIc95": [
+    2.47,
+    4.18
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 6.1,
+   "entreIc95": [
+    5.25,
+    6.87
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-postcentral": {
+   "intraPct": 2.13,
+   "intraIc95": [
+    1.73,
+    2.5
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.22,
+   "entreIc95": [
+    1.83,
+    2.62
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-posteriorcingulate": {
+   "intraPct": 2.37,
+   "intraIc95": [
+    2.03,
+    2.7
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.3,
+   "entreIc95": [
+    2.86,
+    3.72
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-precentral": {
+   "intraPct": 1.38,
+   "intraIc95": [
+    1.07,
+    1.66
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.22,
+   "entreIc95": [
+    1.95,
+    2.48
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-precuneus": {
+   "intraPct": 1.81,
+   "intraIc95": [
+    1.58,
+    2
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.37,
+   "entreIc95": [
+    2.12,
+    2.59
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-rostralanteriorcingulate": {
+   "intraPct": 3.45,
+   "intraIc95": [
+    2.57,
+    4.37
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.17,
+   "entreIc95": [
+    4.51,
+    5.79
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-rostralmiddlefrontal": {
+   "intraPct": 2.05,
+   "intraIc95": [
+    1.62,
+    2.63
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.82,
+   "entreIc95": [
+    2.42,
+    3.18
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-superiorfrontal": {
+   "intraPct": 1.32,
+   "intraIc95": [
+    1.11,
+    1.55
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.71,
+   "entreIc95": [
+    1.41,
+    1.98
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-superiorparietal": {
+   "intraPct": 1.78,
+   "intraIc95": [
+    1.39,
+    2.24
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.59,
+   "entreIc95": [
+    2.26,
+    2.9
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-superiortemporal": {
+   "intraPct": 1.68,
+   "intraIc95": [
+    1.3,
+    2.01
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.19,
+   "entreIc95": [
+    1.8,
+    2.64
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-supramarginal": {
+   "intraPct": 3.34,
+   "intraIc95": [
+    2.3,
+    4.26
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.74,
+   "entreIc95": [
+    2.48,
+    2.99
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "ctx-rh-transversetemporal": {
+   "intraPct": 3.38,
+   "intraIc95": [
+    2.59,
+    4.3
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.97,
+   "entreIc95": [
+    3.62,
+    4.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-lh-frontal": {
+   "intraPct": 0.749,
+   "intraIc95": [
+    0.507,
+    0.976
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.16,
+   "entreIc95": [
+    0.999,
+    1.34
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-lh-insula": {
+   "intraPct": 1.31,
+   "intraIc95": [
+    1.09,
+    1.54
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.24,
+   "entreIc95": [
+    1.97,
+    2.47
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-lh-occipital": {
+   "intraPct": 1.64,
+   "intraIc95": [
+    1.4,
+    1.87
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.15,
+   "entreIc95": [
+    1.9,
+    2.4
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-lh-parietal": {
+   "intraPct": 1.19,
+   "intraIc95": [
+    0.854,
+    1.45
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.52,
+   "entreIc95": [
+    1.34,
+    1.7
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-lh-temporal": {
+   "intraPct": 0.913,
+   "intraIc95": [
+    0.64,
+    1.2
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.4,
+   "entreIc95": [
+    1.27,
+    1.53
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-rh-frontal": {
+   "intraPct": 0.713,
+   "intraIc95": [
+    0.503,
+    0.887
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.19,
+   "entreIc95": [
+    1.06,
+    1.3
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-rh-insula": {
+   "intraPct": 1.34,
+   "intraIc95": [
+    1.09,
+    1.57
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.51,
+   "entreIc95": [
+    2.12,
+    2.89
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-rh-occipital": {
+   "intraPct": 1.47,
+   "intraIc95": [
+    1.31,
+    1.61
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.19,
+   "entreIc95": [
+    1.94,
+    2.46
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-rh-parietal": {
+   "intraPct": 1.05,
+   "intraIc95": [
+    0.797,
+    1.31
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.47,
+   "entreIc95": [
+    1.31,
+    1.64
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "lobo-rh-temporal": {
+   "intraPct": 1,
+   "intraIc95": [
+    0.744,
+    1.33
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.44,
+   "entreIc95": [
+    1.27,
+    1.61
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh": {
+   "intraPct": 0.575,
+   "intraIc95": [
+    0.461,
+    0.7
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.36,
+   "entreIc95": [
+    1.18,
+    1.53
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-caudalanteriorcingulate": {
+   "intraPct": 1.47,
+   "intraIc95": [
+    1.28,
+    1.67
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.83,
+   "entreIc95": [
+    1.65,
+    2.01
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-caudalmiddlefrontal": {
+   "intraPct": 1.13,
+   "intraIc95": [
+    1.01,
+    1.25
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.99,
+   "entreIc95": [
+    1.78,
+    2.2
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-cuneus": {
+   "intraPct": 1.73,
+   "intraIc95": [
+    1.48,
+    1.93
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.97,
+   "entreIc95": [
+    1.71,
+    2.22
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-entorhinal": {
+   "intraPct": 2.31,
+   "intraIc95": [
+    2.03,
+    2.62
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.99,
+   "entreIc95": [
+    2.51,
+    3.47
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-fusiform": {
+   "intraPct": 1.08,
+   "intraIc95": [
+    0.986,
+    1.18
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.75,
+   "entreIc95": [
+    1.55,
+    1.93
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-inferiorparietal": {
+   "intraPct": 0.919,
+   "intraIc95": [
+    0.836,
+    0.999
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.58,
+   "entreIc95": [
+    1.39,
+    1.77
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-inferiortemporal": {
+   "intraPct": 1.02,
+   "intraIc95": [
+    0.851,
+    1.17
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.93,
+   "entreIc95": [
+    1.65,
+    2.19
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-insula": {
+   "intraPct": 1.48,
+   "intraIc95": [
+    1.34,
+    1.61
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.34,
+   "entreIc95": [
+    2.11,
+    2.57
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-isthmuscingulate": {
+   "intraPct": 1.48,
+   "intraIc95": [
+    1.32,
+    1.66
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.89,
+   "entreIc95": [
+    1.75,
+    2.03
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-lateraloccipital": {
+   "intraPct": 0.995,
+   "intraIc95": [
+    0.879,
+    1.12
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.64,
+   "entreIc95": [
+    1.42,
+    1.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-lateralorbitofrontal": {
+   "intraPct": 1.14,
+   "intraIc95": [
+    1,
+    1.28
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.18,
+   "entreIc95": [
+    1.96,
+    2.4
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-lingual": {
+   "intraPct": 1.32,
+   "intraIc95": [
+    1.14,
+    1.5
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.12,
+   "entreIc95": [
+    1.83,
+    2.37
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-medialorbitofrontal": {
+   "intraPct": 1.41,
+   "intraIc95": [
+    1.25,
+    1.59
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.73,
+   "entreIc95": [
+    2.36,
+    3.12
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-middletemporal": {
+   "intraPct": 0.876,
+   "intraIc95": [
+    0.75,
+    1.02
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.48,
+   "entreIc95": [
+    1.29,
+    1.66
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-paracentral": {
+   "intraPct": 1.53,
+   "intraIc95": [
+    1.26,
+    1.77
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.1,
+   "entreIc95": [
+    1.89,
+    2.3
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-parahippocampal": {
+   "intraPct": 1.68,
+   "intraIc95": [
+    1.47,
+    1.89
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.64,
+   "entreIc95": [
+    2.34,
+    2.92
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-parsopercularis": {
+   "intraPct": 1.07,
+   "intraIc95": [
+    0.967,
+    1.17
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.97,
+   "entreIc95": [
+    1.7,
+    2.21
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-parsorbitalis": {
+   "intraPct": 1.4,
+   "intraIc95": [
+    1.3,
+    1.51
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.46,
+   "entreIc95": [
+    2.17,
+    2.73
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-parstriangularis": {
+   "intraPct": 1.19,
+   "intraIc95": [
+    1.06,
+    1.33
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.8,
+   "entreIc95": [
+    1.52,
+    2.1
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-pericalcarine": {
+   "intraPct": 1.93,
+   "intraIc95": [
+    1.71,
+    2.16
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.04,
+   "entreIc95": [
+    2.62,
+    3.5
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-postcentral": {
+   "intraPct": 1.11,
+   "intraIc95": [
+    1.04,
+    1.2
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.57,
+   "entreIc95": [
+    1.39,
+    1.73
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-posteriorcingulate": {
+   "intraPct": 1.48,
+   "intraIc95": [
+    1.35,
+    1.62
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.03,
+   "entreIc95": [
+    1.8,
+    2.23
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-precentral": {
+   "intraPct": 0.953,
+   "intraIc95": [
+    0.829,
+    1.07
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.54,
+   "entreIc95": [
+    1.37,
+    1.71
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-precuneus": {
+   "intraPct": 0.947,
+   "intraIc95": [
+    0.851,
+    1.03
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.52,
+   "entreIc95": [
+    1.36,
+    1.68
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-rostralanteriorcingulate": {
+   "intraPct": 1.39,
+   "intraIc95": [
+    1.25,
+    1.52
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.22,
+   "entreIc95": [
+    2,
+    2.45
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-rostralmiddlefrontal": {
+   "intraPct": 0.99,
+   "intraIc95": [
+    0.856,
+    1.11
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.75,
+   "entreIc95": [
+    1.56,
+    1.95
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-superiorfrontal": {
+   "intraPct": 0.818,
+   "intraIc95": [
+    0.708,
+    0.922
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.69,
+   "entreIc95": [
+    1.52,
+    1.86
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-superiorparietal": {
+   "intraPct": 1.17,
+   "intraIc95": [
+    0.98,
+    1.35
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.74,
+   "entreIc95": [
+    1.42,
+    2.03
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-superiortemporal": {
+   "intraPct": 0.986,
+   "intraIc95": [
+    0.803,
+    1.18
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.68,
+   "entreIc95": [
+    1.4,
+    1.96
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-supramarginal": {
+   "intraPct": 0.9,
+   "intraIc95": [
+    0.824,
+    0.982
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.86,
+   "entreIc95": [
+    1.65,
+    2.08
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-lh-transversetemporal": {
+   "intraPct": 1.67,
+   "intraIc95": [
+    1.49,
+    1.86
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.47,
+   "entreIc95": [
+    2.23,
+    2.7
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh": {
+   "intraPct": 0.573,
+   "intraIc95": [
+    0.464,
+    0.684
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.37,
+   "entreIc95": [
+    1.23,
+    1.53
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-caudalanteriorcingulate": {
+   "intraPct": 1.69,
+   "intraIc95": [
+    1.48,
+    1.9
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.91,
+   "entreIc95": [
+    1.66,
+    2.17
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-caudalmiddlefrontal": {
+   "intraPct": 1.06,
+   "intraIc95": [
+    0.966,
+    1.15
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.03,
+   "entreIc95": [
+    1.83,
+    2.21
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-cuneus": {
+   "intraPct": 1.7,
+   "intraIc95": [
+    1.54,
+    1.87
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.19,
+   "entreIc95": [
+    1.93,
+    2.44
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-entorhinal": {
+   "intraPct": 2.4,
+   "intraIc95": [
+    2.1,
+    2.72
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.09,
+   "entreIc95": [
+    2.6,
+    3.61
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-fusiform": {
+   "intraPct": 1.04,
+   "intraIc95": [
+    0.857,
+    1.19
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.9,
+   "entreIc95": [
+    1.72,
+    2.07
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-inferiorparietal": {
+   "intraPct": 0.927,
+   "intraIc95": [
+    0.846,
+    1
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.58,
+   "entreIc95": [
+    1.44,
+    1.71
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-inferiortemporal": {
+   "intraPct": 0.919,
+   "intraIc95": [
+    0.795,
+    1.03
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.71,
+   "entreIc95": [
+    1.54,
+    1.87
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-insula": {
+   "intraPct": 1.48,
+   "intraIc95": [
+    1.33,
+    1.64
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.58,
+   "entreIc95": [
+    2.3,
+    2.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-isthmuscingulate": {
+   "intraPct": 1.62,
+   "intraIc95": [
+    1.5,
+    1.75
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.16,
+   "entreIc95": [
+    1.92,
+    2.42
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-lateraloccipital": {
+   "intraPct": 1.07,
+   "intraIc95": [
+    0.943,
+    1.18
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.63,
+   "entreIc95": [
+    1.45,
+    1.81
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-lateralorbitofrontal": {
+   "intraPct": 1.23,
+   "intraIc95": [
+    1.06,
+    1.38
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.08,
+   "entreIc95": [
+    1.87,
+    2.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-lingual": {
+   "intraPct": 1.26,
+   "intraIc95": [
+    1.03,
+    1.47
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.1,
+   "entreIc95": [
+    1.88,
+    2.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-medialorbitofrontal": {
+   "intraPct": 1.94,
+   "intraIc95": [
+    1.67,
+    2.19
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.55,
+   "entreIc95": [
+    2.17,
+    2.91
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-middletemporal": {
+   "intraPct": 0.901,
+   "intraIc95": [
+    0.782,
+    1.02
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.57,
+   "entreIc95": [
+    1.39,
+    1.75
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-paracentral": {
+   "intraPct": 1.4,
+   "intraIc95": [
+    1.19,
+    1.62
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.97,
+   "entreIc95": [
+    1.7,
+    2.23
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-parahippocampal": {
+   "intraPct": 1.62,
+   "intraIc95": [
+    1.43,
+    1.82
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.03,
+   "entreIc95": [
+    2.63,
+    3.41
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-parsopercularis": {
+   "intraPct": 1.15,
+   "intraIc95": [
+    0.972,
+    1.35
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.12,
+   "entreIc95": [
+    1.95,
+    2.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-parsorbitalis": {
+   "intraPct": 1.51,
+   "intraIc95": [
+    1.34,
+    1.68
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.26,
+   "entreIc95": [
+    2.03,
+    2.49
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-parstriangularis": {
+   "intraPct": 1.27,
+   "intraIc95": [
+    1.14,
+    1.39
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.02,
+   "entreIc95": [
+    1.8,
+    2.22
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-pericalcarine": {
+   "intraPct": 1.99,
+   "intraIc95": [
+    1.89,
+    2.08
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.97,
+   "entreIc95": [
+    2.69,
+    3.24
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-postcentral": {
+   "intraPct": 1.35,
+   "intraIc95": [
+    1.23,
+    1.47
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.69,
+   "entreIc95": [
+    1.48,
+    1.9
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-posteriorcingulate": {
+   "intraPct": 1.56,
+   "intraIc95": [
+    1.49,
+    1.63
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.05,
+   "entreIc95": [
+    1.85,
+    2.26
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-precentral": {
+   "intraPct": 0.983,
+   "intraIc95": [
+    0.844,
+    1.12
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.69,
+   "entreIc95": [
+    1.52,
+    1.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-precuneus": {
+   "intraPct": 0.97,
+   "intraIc95": [
+    0.827,
+    1.1
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.66,
+   "entreIc95": [
+    1.45,
+    1.86
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-rostralanteriorcingulate": {
+   "intraPct": 1.53,
+   "intraIc95": [
+    1.37,
+    1.67
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.01,
+   "entreIc95": [
+    1.76,
+    2.23
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-rostralmiddlefrontal": {
+   "intraPct": 0.988,
+   "intraIc95": [
+    0.892,
+    1.08
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.9,
+   "entreIc95": [
+    1.73,
+    2.07
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-superiorfrontal": {
+   "intraPct": 0.808,
+   "intraIc95": [
+    0.686,
+    0.933
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.63,
+   "entreIc95": [
+    1.45,
+    1.86
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-superiorparietal": {
+   "intraPct": 1.06,
+   "intraIc95": [
+    0.891,
+    1.22
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.72,
+   "entreIc95": [
+    1.47,
+    2
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-superiortemporal": {
+   "intraPct": 0.981,
+   "intraIc95": [
+    0.863,
+    1.1
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.69,
+   "entreIc95": [
+    1.5,
+    1.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-supramarginal": {
+   "intraPct": 1.12,
+   "intraIc95": [
+    0.944,
+    1.29
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.04,
+   "entreIc95": [
+    1.78,
+    2.29
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "esp-rh-transversetemporal": {
+   "intraPct": 2.16,
+   "intraIc95": [
+    1.87,
+    2.44
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.83,
+   "entreIc95": [
+    2.53,
+    3.17
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  }
+ }
+}

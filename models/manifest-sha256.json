@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-01",
+ "gerado": "2026-12-02",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -164,6 +164,16 @@
     {
      "arquivo": "models/normative/normas_segmentarm_ampliadas.json",
      "sha256": "fea9ea069e67c411c0afd23068f5ee76264f0426bfdea41d936bbab5ffb9df2c"
+    }
+   ]
+  },
+  "erro_medida_parcelas": {
+   "descricao": "Erro de medida teste-reteste das medidas do passo DKT: parcelas, lobos e espessura (intervalo de 90% do z)",
+   "sha256": "7e9c925c2452c2ba42d4a85fdb0b42cfbe23ac75718adcd663ee3d1f5c78942b",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/erro_medida_parcelas.json",
+     "sha256": "8e6aba02a3d0f91e7cbcacb2f2b1e925eff7af9dd91306f73a62300b5653b348"
     }
    ]
   },
