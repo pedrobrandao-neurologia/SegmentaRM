@@ -2648,9 +2648,10 @@ function renderNorms () {
     if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles.${ppv ? '' : ' Parcelas corticais continuam no BrainChart.'}`)
     if (ppv) {
       const mp = n.multiplicidadeParcelas
-      partes.push(`Parcelas, lobos e espessura: controles das mesmas bases, medidos com a mesma parcelação DKT, o mesmo volume e a mesma espessura do app (validação em ${ppv.validacao}); sem calibração de sítio para essas medidas, o IC 90% inclui a variância entre sítios.` +
+      const comEsp = !!(n.espessura && n.espessura.length)
+      partes.push(`${comEsp ? 'Parcelas, lobos e espessura' : 'Parcelas e lobos'}: controles das mesmas bases, medidos com a mesma parcelação DKT${comEsp ? ', o mesmo volume e a mesma espessura' : ' e o mesmo volume'} do app (validação em ${ppv.validacao}); sem calibração de sítio para essas medidas, o IC 90% inclui a variância entre sítios.${comEsp ? '' : ' A espessura aparece só em mm, sem z: ela depende muito do equipamento.'}` +
         (mp && mp.m ? ` ${fraseMultiplicidadeParcelas(mp)} Elas não entram nas bandeiras do exame.` : '') +
-        (ppv.centis ? ' ' + fraseCentisParcelas(ppv.centis) : ''))
+        (ppv.centis ? ' ' + fraseCentisParcelas(ppv.centis, comEsp) : ''))
     }
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
     note.hidden = false

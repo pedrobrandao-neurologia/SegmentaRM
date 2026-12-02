@@ -85,7 +85,7 @@ test('a norma das parcelas só vale para a parcelação com que foi medida', () 
 })
 
 test('sem o arquivo das parcelas nada muda: parcelas pelo BrainChart, sem z de lobo nem de espessura', () => {
-  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { espessura })
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { espessura, zDaEspessura: true })
   assert.equal(n.lobes.length, 0)
   assert.equal(n.espessura, undefined)
   assert.equal(n.proveniencia.parcelas, null)
@@ -94,7 +94,7 @@ test('sem o arquivo das parcelas nada muda: parcelas pelo BrainChart, sem z de l
 })
 
 test('com o arquivo: z do mesmo método para parcelas, lobos e espessura', () => {
-  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true })
   // parcelas: só as que têm norma; o BrainChart sai
   assert.deepEqual(n.parcels.map(p => p.chave), ['ctx-lh-entorhinal', 'ctx-rh-entorhinal', 'ctx-lh-superiortemporal'])
   assert.ok(n.parcels.every(p => p.familia === 'segmentarm-parcelas' && p.medida === 'volume'))
@@ -127,13 +127,13 @@ test('com o arquivo: z do mesmo método para parcelas, lobos e espessura', () =>
 })
 
 test('intervalo de 90%: sítio e curva sempre; erro de medida só com o arquivo das parcelas', () => {
-  const semErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  const semErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true })
   const a = semErro.lobes[0]
   assert.ok(a.ic90 && a.incerteza.sitio > 0 && a.incerteza.curva > 0)
   assert.equal(a.incerteza.medida, null, 'o erro de medida das 26 medidas não se aplica às parcelas')
   assert.ok(Math.abs(a.incerteza.sitio - 0.04 / 0.08) < 1e-6, 'sítio = σ_sítio em unidades de z')
   const erro = { versao: 'teste', fontes: { medido: 'x' }, estruturas: { 'lobo-lh-temporal': { intraPct: 1.6, fonte: 'medido' }, 'esp-lh': { intraPct: 0.8, fonte: 'medido' } } }
-  const comErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, erroMedidaParcelas: erro })
+  const comErro = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true, erroMedidaParcelas: erro })
   const b = comErro.lobes[0]
   assert.ok(Math.abs(b.incerteza.medida - 0.016 / 0.08) < 1e-6, 'erro de medida em z = CV / σ')
   assert.ok(b.ic90[1] - b.ic90[0] > a.ic90[1] - a.ic90[0])
@@ -141,7 +141,7 @@ test('intervalo de 90%: sítio e curva sempre; erro de medida só com o arquivo 
   assert.equal(comErro.proveniencia.parcelas.erroMedida.medido, true)
   // a calibração de sítio das 26 medidas não toca as parcelas
   const cal = { n: 20, estruturas: { CortexVol: { n: 20, media: 0.5, dp: 1, ep: 0.2 } } }
-  const c = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, calibracao: cal })
+  const c = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true, calibracao: cal })
   assert.equal(c.lobes[0].calibrado, undefined)
   assert.ok(Math.abs(c.lobes[0].z - a.z) < 1e-12)
 })
@@ -149,7 +149,7 @@ test('intervalo de 90%: sítio e curva sempre; erro de medida só com o arquivo 
 test('exportações: z de lobos, parcelas e espessura no CSV, no JSON e na planilha larga', async () => {
   const { statsToCSV, statsToJSON, statsToWideRow } = await import('../../lib/stats.js')
   const st = { ...stats, pairs: [], brainVol: 1e6, rows: stats.rows.map((r, i) => ({ ...r, index: 1000 + i, pctBrain: 1 })) }
-  const norms = N.compareToNorms(st, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  const norms = N.compareToNorms(st, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true })
   const meta = { subject: 'x', age: 60, sex: 'F', norms, espessura: { ...espessura, regioes: espessura.regioes.map(r => ({ ...r, espessura_dp_mm: 0.5, area_superficie_media_mm2: 100 })) } }
   const linhas = statsToCSV(st, meta).replace(/^﻿/, '').trim().split('\r\n').map(l => l.split(','))
   const cab = linhas[0]
@@ -265,7 +265,7 @@ test('multiplicidade medida nos controles: contagens por controle e uso só no m
   // no app: a referência só vale com o mesmo conjunto e o mesmo número de medidas
   const ref = (medidas) => ({ medidas, n: 1006, incompletos: 0, abs2: { media: 7, mediana: 5, p90: 14, p95: 19, maximo: 60 }, abs3: { comUmaOuMais: 0.31, media: 0.9, mediana: 0, p90: 2, p95: 4, maximo: 20 } })
   const comRef = { ...NPP, multiplicidadeControles: { conjuntos: { todas: ref(8), volumes: ref(5) } } }
-  const n1 = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: comRef, espessura })
+  const n1 = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: comRef, espessura, zDaEspessura: true })
   assert.equal(n1.multiplicidadeParcelas.controles.conjunto, 'todas')
   assert.match(N.fraseMultiplicidadeParcelas(n1.multiplicidadeParcelas), /^8 medidas nesta família; \d+ com \|z\| > 2 neste exame\. Nos 1\.006 controles das normas, cada um avaliado sem o sítio dele no ajuste, a mediana foi de 5 e 95% tiveram até 19; 31% tiveram ao menos uma medida com \|z\| >= 3\.$/)
   const n2 = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: comRef })
@@ -276,7 +276,7 @@ test('multiplicidade medida nos controles: contagens por controle e uso só no m
   assert.equal(n3.multiplicidadeParcelas.controles, null)
   assert.match(N.fraseMultiplicidadeParcelas(n3.multiplicidadeParcelas), /^4 medidas nesta família: por acaso, espera-se ~0,2 com \|z\| > 2; observadas \d+\.$/)
   // arquivo sem a referência: nada muda
-  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).multiplicidadeParcelas.controles, null)
+  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true }).multiplicidadeParcelas.controles, null)
   assert.equal(N.fraseMultiplicidadeParcelas(null), '')
 })
 
@@ -303,7 +303,16 @@ test('calibração dos centis em sítio não visto: regra, contagem por família
   const { amostraDosCentis } = await import('../../tools/parcelas_centis_resumo.mjs')
   assert.deepEqual(amostraDosCentis(csv), { controles: 1006, sitios: 32 })
   assert.match(N.fraseCentisParcelas({ ...centis, controles: 1006, sitios: 32 }), /^Em sítio não visto \(1\.006 controles de 32 sítios\), os centis P5 e P95 ficaram calibrados em 1 de 2 volumes de parcela, /)
-  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: { ...NPP, centisSitioNaoVisto: centis }, espessura })
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: { ...NPP, centisSitioNaoVisto: centis }, espessura, zDaEspessura: true })
   assert.deepEqual(n.proveniencia.parcelas.centis.familias, fam)
-  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura }).proveniencia.parcelas.centis, null)
+  assert.equal(N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura, zDaEspessura: true }).proveniencia.parcelas.centis, null)
+})
+
+test('z da espessura desligado no app (DEC-21): sem a opção, a espessura fica fora da comparação', () => {
+  const n = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasParcelas: NPP, espessura })
+  assert.equal(n.espessura, undefined); assert.equal(n.multiplicidadeParcelas.m, 5, 'só parcelas e lobos')
+  assert.ok(!N.indiceNormativo(n).has('esp-lh'))
+  const fam = { volumeParcelas: { medidas: 62, calibradas: 40 }, volumeLobos: { medidas: 10, calibradas: 9 }, espessuraParcelas: { medidas: 62, calibradas: 15 }, espessuraHemisferios: { medidas: 2, calibradas: 0 } }
+  assert.equal(N.fraseCentisParcelas({ familias: fam }, false), 'Em sítio não visto, os centis P5 e P95 ficaram calibrados em 40 de 62 volumes de parcela e 9 de 10 volumes de lobo.')
+  assert.match(N.fraseCentisParcelas({ familias: fam }), /espessuras por hemisfério/)
 })

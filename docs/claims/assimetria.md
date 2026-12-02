@@ -1,6 +1,6 @@
 # Índice de assimetria (IA) dos pares esquerdo e direito
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.7.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.8.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 

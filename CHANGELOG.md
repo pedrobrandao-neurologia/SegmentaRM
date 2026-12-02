@@ -4,6 +4,24 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.4.0] — 2026-12-02
+
+**Esta versão retira um número da tela:** o z da espessura cortical (decisão DEC-21, de
+02/12/2026).
+
+### Mudou — espessura cortical só em mm
+- O app deixa de calcular e de mostrar o z, o percentil e o intervalo da espessura por parcela e
+  por hemisfério, no painel, no PDF, no CSV, no JSON e na planilha larga. A espessura em mm
+  continua onde estava.
+- Motivo, medido na 2.1.0 (`docs/validacao/versao_2_1.md`, seção 3): em sítio não visto, só 15
+  das 64 medidas de espessura têm os centis calibrados; na espessura por hemisfério, o desvio
+  entre sítios equivale a cerca de 1 z, e não há calibração de sítio para essa medida.
+- A página do PDF passa a se chamar "Parcelas e lobos". A conta de multiplicidade dessa família
+  usa só os 72 volumes.
+- As normas da espessura continuam nos arquivos `normas_parcelas*.json`, sem uso pelo app
+  (nenhum hash de norma muda). Voltam a ser usadas se houver calibração de sítio validada.
+- Registro de claims 1.8.0 e painéis 1.3.1: textos da espessura atualizados.
+
 ## [2.3.1] — 2026-12-02
 
 ### Mudou — a contagem medida dos pares de assimetria aparece no app

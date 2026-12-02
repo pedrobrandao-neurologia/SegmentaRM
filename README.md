@@ -519,6 +519,8 @@ Cada tabela leva um **selo de proveniência**:
 A menos de 5 anos do limite da norma, z e percentil ficam **em cinza** (estimativa instável).
 Percentis extremos aparecem como "< 1", "< 0,1", "> 99" e "> 99,9".
 
+**Desde a 2.4.0 a espessura aparece só em mm, sem z** (ela depende muito do equipamento e não há calibração de sítio para ela); o que este trecho diz sobre o z da espessura vale para as versões 2.1.0 a 2.3.1.
+
 **Parcelas, lobos e espessura (desde a 2.1.0).** Com o passo de parcelação DKT aplicado e as
 normas SegmentaRM ativas, o volume das 62 parcelas e dos 10 lobos e a espessura das 62 parcelas
 e dos 2 hemisférios têm z pelas **normas das parcelas**

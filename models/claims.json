@@ -1,5 +1,5 @@
 {
- "versao": "1.7.0",
+ "versao": "1.8.0",
  "atualizado": "2026-12-02",
  "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
@@ -610,7 +610,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer."
+   "notaNorma": "Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer. Desde a versão 2.4.0 do app o z da espessura não é exibido (decisão DEC-21): a espessura aparece só em mm."
   },
   {
    "id": "variacao-longitudinal",

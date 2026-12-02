@@ -1,6 +1,6 @@
 # Espessura cortical por parcela e por hemisfério (método volumétrico)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.7.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.8.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -108,7 +108,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer.
+Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer. Desde a versão 2.4.0 do app o z da espessura não é exibido (decisão DEC-21): a espessura aparece só em mm.
 
 Calibração dos centis (`docs/validacao/normas_parcelas_centis.md`):
 

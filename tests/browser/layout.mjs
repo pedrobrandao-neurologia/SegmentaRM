@@ -70,7 +70,7 @@ export async function testeLayout () {
     R.ok(nm.lobos > 0 && nm.parcelas > 0, `normas das parcelas: z de lobos e de parcelas pelo mesmo método (${nm.lobos} lobos, ${nm.parcelas} parcelas)`)
     // conjunto incompleto de medidas: a contagem medida nos controles não se aplica e fica a conta teórica
     R.ok(nm.multP && nm.multP.m === nm.lobos + nm.parcelas && nm.multP.m < 72 && nm.multP.controles === null && nm.bandeirasP === 0, 'parcelas e lobos: multiplicidade própria, fora das bandeiras; com o conjunto incompleto, sem a contagem dos controles' + (nm.multP ? ` (m ${nm.multP.m})` : ''))
-    R.ok(/Parcelas, lobos e espessura/.test(nm.nota) && /medidas nesta família: por acaso/.test(nm.nota) && /centis P5 e P95 ficaram calibrados/.test(nm.nota) && /não entram nas bandeiras/.test(nm.nota), 'nota do painel: normas das parcelas, multiplicidade da família e calibração dos centis por família')
+    R.ok(/Parcelas e lobos: /.test(nm.nota) && /espessura aparece só em mm, sem z/.test(nm.nota) && !/espessuras por/.test(nm.nota) && /medidas nesta família: por acaso/.test(nm.nota) && /centis P5 e P95 ficaram calibrados/.test(nm.nota) && /não entram nas bandeiras/.test(nm.nota), 'nota do painel: normas das parcelas, multiplicidade da família e calibração dos centis por família')
     R.ok(nm.mult && nm.mult.m > 0 && /espera-se/.test(nm.nota), 'multiplicidade explicada no painel')
     // assimetria: lobos e parcelas com z pela referência medida com o passo DKT, fora do alerta
     const ia = await p.evaluate(() => {
@@ -212,9 +212,9 @@ export async function testeLayout () {
     await p.click('#run-surf'); await p.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000 })
     const th = await p.evaluate(() => ({ ok: !!window.__segrm.thick, n: window.__segrm.thick ? window.__segrm.thick.regioes.length : 0, rows: document.querySelectorAll('#surf-table tbody tr').length }))
     R.ok(th.ok && th.rows === th.n && th.n > 0, 'espessura volumétrica calculada e tabelada por região')
-    await p.waitForFunction(() => window.__segrm.norms && (window.__segrm.norms.espessura || []).length > 0, null, { timeout: 60000 }).catch(() => {})
+    await p.waitForTimeout(1500)
     const espN = await p.evaluate(() => ({ n: (window.__segrm.norms.espessura || []).length, mm: (window.__segrm.norms.espessura || []).every(g => g.unidade === 'mm' && g.familia === 'segmentarm-parcelas'), c: window.__segrm.norms.multiplicidadeParcelas && window.__segrm.norms.multiplicidadeParcelas.controles }))
-    R.ok(espN.n > 2 && espN.mm && espN.c === null, `z da espessura por parcela e por hemisfério, em mm, pelas normas das parcelas (${espN.n} medidas)`)
+    R.ok(espN.n === 0, `espessura só em mm: sem z da espessura depois do passo 05 (DEC-21; ${espN.n} medidas com z)`)
     await p.selectOption('#surf-show-kind', 'both')
     let kinds = 0
     for (let i = 0; i < 20 && kinds < 4; i++) { await p.waitForTimeout(500); kinds = await p.evaluate(() => window.__segrm.nv.meshes.length) }
@@ -262,7 +262,7 @@ export async function testeLayout () {
       R.ok(await p.evaluate(() => window.__segrm.exameAnterior === null && document.getElementById('long-corpo').hidden), 'comparação removida a pedido')
     }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
-    R.ok(json.normativo.lobos && json.normativo.lobos.length > 0 && json.normativo.espessura && json.normativo.espessura.length > 2 && json.normativo.multiplicidade_parcelas && json.normativo.multiplicidade_parcelas.m > 0 && json.normativo.proveniencia.parcelas && json.normativo.proveniencia.parcelas.centis && json.normativo.proveniencia.parcelas.centis.familias.volumeParcelas.medidas === 62, 'JSON com z de lobos e espessura, multiplicidade das parcelas e calibração dos centis por família')
+    R.ok(json.normativo.lobos && json.normativo.lobos.length > 0 && json.normativo.espessura == null && json.normativo.multiplicidade_parcelas && json.normativo.multiplicidade_parcelas.m > 0 && json.normativo.proveniencia.parcelas && json.normativo.proveniencia.parcelas.centis && json.normativo.proveniencia.parcelas.centis.familias.volumeParcelas.medidas === 62, 'JSON com z de lobos, sem z da espessura, com a multiplicidade das parcelas e a calibração dos centis por família')
     R.ok(/,SegmentaRM \(parcelas\),/.test(csv), 'CSV com z das parcelas pelas normas das parcelas')
     R.ok(json.nitidez && json.nitidez.larguraMm === 0.7 && json.nitidez.comparavel === true && json.nitidez.percentilTxt, 'JSON leva a nitidez da imagem e a posição entre os controles')
     R.ok(json.normativo.globais.some(g => Array.isArray(g.ic90) && g.incerteza) && /ic90/.test(json.normativo.nota_intervalo), 'JSON com intervalo de 90% e componentes da incerteza')
@@ -278,7 +278,7 @@ export async function testeLayout () {
     R.ok(/Espessura cortical/.test(txt) && /Sobre o método/.test(txt) && !/Superfície cortical/.test(txt), 'PDF: espessura com aviso, sem página de malha')
     R.ok(/Como ler esta página/.test(txt) && /NÃO calibrado/.test(txt) && /não validado/.test(txt) && /Reprodutibilidade/.test(txt), 'PDF: como ler, selo, índice não validado e reprodutibilidade')
     R.ok(/Destaques normativos/.test(txt) && /Normas SegmentaRM/.test(txt) && /mesmo SynthSeg/.test(txt), 'PDF: destaques normativos na capa e normas SegmentaRM')
-    R.ok(/Volumes por região/.test(txt) && /Parcelas, lobos e espessura/.test(txt) && /Volume por lobo/.test(txt) && /Espessura por parcela/.test(txt), 'PDF: regiões por lobo e página das normas das parcelas (lobos, parcelas e espessura)')
+    R.ok(/Volumes por região/.test(txt) && /Parcelas e lobos/.test(txt) && /Volume por lobo/.test(txt) && !/Espessura por parcela/.test(txt) && !/Parcelas, lobos e espessura/.test(txt), 'PDF: regiões por lobo e página das normas das parcelas (lobos e parcelas; espessura só em mm)')
     R.ok(/medidas nesta família/.test(txt) && /centis P5 e P95 ficaram calibrados/.test(txt), 'PDF: multiplicidade das parcelas e calibração dos centis por família')
     R.ok(/IC 90%/.test(txt) && /z IA/.test(txt) && !/em laranja, \|IA\| > 10%/.test(txt), 'PDF: intervalo do z e z da assimetria (sem o corte fixo de 10%)')
     const txt1 = txt.replace(/\s+/g, ' ') // o texto extraído guarda as quebras de linha do PDF

@@ -9,6 +9,12 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.4.0
+
+- **A espessura cortical aparece só em mm, sem z.** Ela depende muito do equipamento, e o z
+  podia refletir o aparelho, não a pessoa. O z das parcelas e dos lobos (volume) e o da
+  assimetria continuam.
+
 ## O que mudou na versão 2.3.0
 
 - **Assimetria dos lobos e das parcelas com z.** Depois do passo de parcelação DKT, o gráfico de
