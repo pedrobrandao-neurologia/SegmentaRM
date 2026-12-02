@@ -1,6 +1,6 @@
 {
- "versao": "1.1.0",
- "atualizado": "2026-11-29",
+ "versao": "1.1.1",
+ "atualizado": "2026-12-02",
  "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
  "paineis": [
   {
@@ -95,7 +95,7 @@
     },
     {
      "nome": "Córtex entorrinal e giro para-hipocampal",
-     "motivo": "O app tem parcelas corticais DKT, mas sem norma pelo mesmo método e sem erro de medida, e elas não entram neste painel.",
+     "motivo": "Desde a 2.1.0 o app tem, para o volume das parcelas DKT, norma pelo mesmo método e erro de medida, como medidas experimentais (página \"Parcelas, lobos e espessura\"). Elas ainda não entram neste painel.",
      "referencias": []
     }
    ],
@@ -512,7 +512,7 @@
    "naoDisponiveis": [
     {
      "nome": "Volumes lobares agregados (frontal e temporal)",
-     "motivo": "O app não soma parcelas em lobos nem tem norma lobar; a parcelação DKT é experimental, sem norma do mesmo método.",
+     "motivo": "Desde a 2.1.0 o app soma as parcelas DKT em lobos por hemisfério e tem norma lobar pelo mesmo método, como medida experimental. Os lobos ainda não entram neste painel.",
      "referencias": [
       "10.1016/j.nicl.2019.101711",
       "10.1016/S1474-4422(14)70324-2",
@@ -530,7 +530,7 @@
     },
     {
      "nome": "Volume da ínsula",
-     "motivo": "A ínsula é parcela própria do atlas DKT do app, mas experimental e sem norma do mesmo método.",
+     "motivo": "A ínsula é parcela própria do atlas DKT do app; desde a 2.1.0 tem norma pelo mesmo método, como medida experimental. Ainda não entra neste painel.",
      "referencias": [
       "10.1016/S1474-4422(14)70324-2",
       "10.1002/alz.12975",
@@ -555,7 +555,7 @@
     },
     {
      "nome": "Espessura cortical com norma",
-     "motivo": "O app mede espessura por parcela, mas sem norma do mesmo método.",
+     "motivo": "Desde a 2.1.0 o app tem norma pelo mesmo método para a espessura por parcela e por hemisfério, como medida experimental. A espessura depende muito do equipamento (docs/validacao/versao_2_1.md) e não entra neste painel.",
      "referencias": [
       "10.1093/brain/aww313",
       "10.1111/ene.70275"

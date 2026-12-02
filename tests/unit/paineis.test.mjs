@@ -142,3 +142,12 @@ test('medida ausente no exame aparece com nome em português, não com a chave t
   assert.equal(rotuloPadrao('Left-Thalamus'), 'Tálamo — esquerdo')
   assert.equal(rotuloPadrao('SubCortGrayVol'), 'Cinzenta subcortical')
 })
+
+test('o que os painéis dizem que falta não contradiz as normas embarcadas', () => {
+  // com as normas das parcelas no app (2.1.0), nenhum painel pode dizer que parcelas, lobos ou
+  // espessura estão sem norma do mesmo método
+  if (!fs.existsSync(new URL('../../models/normative/normas_parcelas_ampliadas.json', import.meta.url))) return
+  for (const p of reg.paineis) {
+    for (const x of p.naoDisponiveis) assert.ok(!/sem norma (pelo|do) mesmo método|nem tem norma lobar|não soma parcelas/.test(x.motivo), `${p.id}: "${x.nome}" diz que não há norma`)
+  }
+})

@@ -60,6 +60,11 @@ normas SegmentaRM, bandeiras, calibração de sítio e erro de medida dessas med
   é nova. As três continuam experimentais: falta o gate de QC, e a parcelação não foi comparada
   com rótulos manuais.
 
+### Painéis por contexto 1.1.1
+- Quatro itens da lista "o que falta" diziam que parcelas, lobos, ínsula e espessura não tinham
+  norma pelo mesmo método. O texto foi corrigido: a norma existe desde esta versão, como medida
+  experimental, e essas medidas ainda não entram nos painéis.
+
 ### Teste-reteste das parcelas (medido antes desta versão, usado nela)
 - 1.140 exames repetidos de 221 pessoas (`dados/parcelas_reteste/`). No mesmo scanner em outro
   dia (35 pessoas), mediana entre as medidas: variação intrassujeito de 2,43% no volume das
