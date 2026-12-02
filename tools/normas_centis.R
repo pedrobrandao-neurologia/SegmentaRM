@@ -26,7 +26,16 @@ ORDEM <- c(intersect(ORDEM, unique(d$fenotipo)), setdiff(unique(d$fenotipo), ORD
 PT <- c(CortexVol = "Córtex cerebral", CerebralWhiteMatterVol = "Substância branca", SubCortGrayVol = "Cinzenta subcortical", TCV = "Cérebro total", VentricleVol = "Ventrículos (total)",
   CerebellumVol = "Cerebelo", BrainStemVol = "Tronco", vic = "VIC (eTIV)", Thalamus = "Tálamo", Caudate = "Caudado", Putamen = "Putâmen", Pallidum = "Pálido", Hippocampus = "Hipocampo",
   Amygdala = "Amígdala", `Accumbens-area` = "Accumbens", `Inf-Lat-Vent` = "Corno temporal", `Lateral-Ventricle` = "Ventrículo lateral")
+# NORMAS_ROTULOS: CSV com as colunas chave e rotulo (tools/parcelas_rotulos.mjs), para medidas
+# cujo nome em português não está na lista acima; a ordem das linhas é a ordem das tabelas
+ROTULOS <- character(0)
+if (nzchar(Sys.getenv("NORMAS_ROTULOS", ""))) {
+  r <- read.csv(Sys.getenv("NORMAS_ROTULOS"), stringsAsFactors = FALSE, encoding = "UTF-8")
+  ROTULOS <- setNames(r$rotulo, r$chave)
+  ORDEM <- c(intersect(r$chave, ORDEM), setdiff(ORDEM, r$chave))
+}
 nome <- function(f) {
+  if (f %in% names(ROTULOS)) return(ROTULOS[[f]])
   m <- regmatches(f, regexec("^(Left|Right)-(.+)$", f))[[1]]
   if (length(m) && m[3] %in% names(PT)) return(paste(PT[[m[3]]], if (m[2] == "Left") "E" else "D"))
   if (f %in% names(PT)) return(PT[[f]])
@@ -74,10 +83,13 @@ if (length(args) >= 4 && file.exists(args[4])) {
 
 # ---------- figura: proporção observada nas duas caudas, por medida ----------
 dir.create(dirname(args[3]), recursive = TRUE, showWarnings = FALSE)
-svg(args[3], width = 9, height = max(7.6, 7.6 * length(ORDEM) / 26), family = "sans")  # 7,6 pol. até 26 medidas; cresce com a lista
+# margem esquerda: 9,5 linhas cabem até uns 22 caracteres; rótulos mais longos alargam a margem
+# e a figura na mesma medida (uma linha de margem = 0,17 pol. com dois painéis)
+MARGEM <- max(9.5, 0.45 * max(nchar(sapply(ORDEM, nome))))
+svg(args[3], width = 9 + (MARGEM - 9.5) * 0.17, height = max(7.6, 7.6 * length(ORDEM) / 26), family = "sans")  # 7,6 pol. até 26 medidas; cresce com a lista
 AZUL <- "#257de0"; TEXTO <- "#191919"; SEC <- "#666666"; GRADE <- "#e6e6e6"
 nf <- length(ORDEM); yy <- rev(seq_len(nf))
-par(mfrow = c(1, 2), oma = c(0, 9.5, 2.6, 0.5), mar = c(3.6, 0.6, 1.6, 0.8), col.axis = SEC, col.lab = SEC, fg = SEC, cex.axis = 0.8)
+par(mfrow = c(1, 2), oma = c(0, MARGEM, 2.6, 0.5), mar = c(3.6, 0.6, 1.6, 0.8), col.axis = SEC, col.lab = SEC, fg = SEC, cex.axis = 0.8)
 xmax <- max(12, ceiling(max(cauda$baixo_sup, cauda$alto_sup)))
 painel <- function(v, lo, hi, titulo, rotulos) {
   plot(NA, xlim = c(0, xmax), ylim = c(0.5, nf + 0.5), yaxt = "n", xlab = "", ylab = "", bty = "n", xaxs = "i")
@@ -97,7 +109,7 @@ invisible(dev.off())
 # ---------- documento ----------
 L <- character(0); w <- function(...) L[[length(L) + 1]] <<- paste0(...)
 ampliada <- grepl("ampliadas", args[1])
-w("# Calibração dos centis das normas SegmentaRM em sítio não visto"); w("")
+w(paste0("# ", Sys.getenv("NORMAS_TITULO", "Calibração dos centis das normas SegmentaRM em sítio não visto"))); w("")
 w("> Gerado por `tools/normas_centis.R`. Não edite à mão."); w("")
 w(sprintf("Amostra %s: %d controles de %d sítios com pelo menos 10 exames. Cada controle foi avaliado com as normas ajustadas **sem** o sítio dele, pela curva populacional, que é o que o app usa num sítio não calibrado. Intervalos de 95%% por bootstrap de sítios (%d reamostragens).",
   if (ampliada) "ampliada" else "só CC0", length(unique(d$id)), length(unique(d$sitio)), B)); w("")

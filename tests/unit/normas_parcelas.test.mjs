@@ -180,3 +180,14 @@ test('exportações: z de lobos, parcelas e espessura no CSV, no JSON e na plani
   assert.match(labels.z_esp_lh_entorhinal, /espessura, Entorrinal/)
   assert.doesNotMatch(labels.z_ctx_lh_entorhinal, /espessura/)
 })
+
+test('rótulos das medidas para os relatórios em R: português, ordem de leitura e nenhuma chave perdida', async () => {
+  const { rotulosDasParcelas } = await import('../../tools/parcelas_rotulos.mjs')
+  const chaves = ['esp-rh-cuneus', 'ctx-rh-entorhinal', 'esp-lh', 'lobo-rh-frontal', 'ctx-lh-entorhinal', 'lobo-lh-frontal', 'esp-rh', 'ctx-lh-cuneus', 'outra-coisa']
+  const r = rotulosDasParcelas(chaves)
+  assert.deepEqual(r.map(x => x[0]), ['lobo-lh-frontal', 'lobo-rh-frontal', 'esp-lh', 'esp-rh', 'ctx-lh-cuneus', 'ctx-lh-entorhinal', 'ctx-rh-entorhinal', 'esp-rh-cuneus', 'outra-coisa'])
+  const rot = Object.fromEntries(r)
+  assert.equal(rot['lobo-lh-frontal'], 'Lobo frontal E'); assert.equal(rot['esp-rh'], 'Espessura: hemisfério D')
+  assert.match(rot['ctx-rh-entorhinal'], /entorrinal D$/i); assert.match(rot['esp-rh-cuneus'], /^Espessura: .+ D$/)
+  assert.equal(rot['outra-coisa'], 'outra-coisa')
+})

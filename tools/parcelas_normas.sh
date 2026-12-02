@@ -64,5 +64,7 @@ if quer relatorios; then
   node tools/parcelas_normas_relatorio.mjs "$W/amp/normas.json" "$W/amp/val/loso_z.csv" "$W/docs/normas_parcelas_ampliadas.md" --amostra ampliada
   node tools/parcelas_normas_relatorio.mjs "$W/cc0/normas.json" "$W/cc0/val/loso_z.csv" "$W/docs/normas_parcelas.md" --amostra "só CC0"
   gzip -c "$W/amp/val/loso_z.csv" > "$W/loso_z_parcelas_ampliadas.csv.gz"; gzip -c "$W/cc0/val/loso_z.csv" > "$W/loso_z_parcelas_cc0.csv.gz"
-  Rscript tools/normas_centis.R "$W/loso_z_parcelas_ampliadas.csv.gz" "$W/docs/normas_parcelas_centis.md" "$W/docs/figuras/normas_parcelas_centis.svg" "$W/amp/tabela.csv"
+  node tools/parcelas_rotulos.mjs "$W/amp/normas.json" > "$W/rotulos.csv"
+  NORMAS_TITULO="Calibração dos centis das normas das parcelas, dos lobos e da espessura em sítio não visto" \
+  NORMAS_ROTULOS="$W/rotulos.csv" Rscript tools/normas_centis.R "$W/loso_z_parcelas_ampliadas.csv.gz" "$W/docs/normas_parcelas_centis.md" "$W/docs/figuras/normas_parcelas_centis.svg" "$W/amp/tabela.csv"
 fi
