@@ -74,7 +74,7 @@ test('laudo: Como ler, selo de proveniência, índice não validado e alertas', 
   }
   const norms = N.compareToNorms(stats, { age: 89, sex: 'M' }, { ferramentaPaciente: 'SynthSeg 1.0', metodoVolume: 'suave' })
   const meta = {
-    tool: 'SegmentaRM', version: '1.1.0', subject: 't', age: 89, sex: 'M', date: '2026-09-27', norms,
+    tool: 'CUCA', version: '1.1.0', subject: 't', age: 89, sex: 'M', date: '2026-09-27', norms,
     qc: { resumo: { escoreMinimo: 0.9, escoreMedio: 0.95, gruposEmAlerta: [] }, grupos: [{ pt: 'hipocampo', voxels: 10, escore: 0.9, confianca: 0.9, coesao: 1, simetria: 1 }] },
     inspecao: { alertas: [{ id: 'x', titulo: 'Teste de alerta', severidade: 'atencao', mensagem: 'm', recomendacao: 'r', status: 'provisório' }], imagens: [], hoc: ocupacaoHipocampal({ rows }) },
     hoc: { E: { hoc: 0.78, z: -2.4, esperado: 0.84, hip: 4700, cornoTemporal: 1300 }, D: { hoc: 0.93, z: 1.1, esperado: 0.85, hip: 4300, cornoTemporal: 300 } },

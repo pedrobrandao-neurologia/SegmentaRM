@@ -120,7 +120,7 @@ test('com o arquivo: z do mesmo método para parcelas, lobos e espessura', () =>
   assert.match(N.seloNorma(n.proveniencia.parcelas, n.proveniencia), /NÃO calibrado para este sítio/)
   const idx = N.indiceNormativo(n)
   for (const k of ['ctx-lh-entorhinal', 'lobo-lh-temporal', 'esp-lh', 'esp-lh-entorhinal']) assert.ok(idx.has(k), k)
-  assert.equal(N.normaDoItem(idx.get('esp-lh')), 'SegmentaRM (parcelas)')
+  assert.equal(N.normaDoItem(idx.get('esp-lh')), 'CUCA (parcelas)')
   // bandeiras e multiplicidade do laudo não mudam; a família tem a sua multiplicidade
   assert.equal(n.flags.length, 0)
   assert.equal(n.multiplicidadeParcelas.m, 8)
@@ -155,11 +155,11 @@ test('exportações: z de lobos, parcelas e espessura no CSV, no JSON e na plani
   const cab = linhas[0]
   const de = (tipo, rotulo) => { const l = linhas.find(x => x[cab.indexOf('tipo')] === tipo && x[cab.indexOf('rotulo')] === rotulo); return l ? Object.fromEntries(cab.map((k, i) => [k, l[i]])) : null }
   const lobo = de('lobo', 'Lobe_temporal_L')
-  assert.equal(lobo.norma, 'SegmentaRM (parcelas)')
+  assert.equal(lobo.norma, 'CUCA (parcelas)')
   assert.equal(lobo.z, norms.lobes[0].z.toFixed(2))
   assert.ok(lobo.ic90_z_inf !== '' && lobo.mediana_esperada_mm3 !== '')
   assert.equal(de('lobo', 'Lobe_frontal_L').z, '', 'lobo sem norma fica sem z')
-  assert.equal(de('estrutura', 'ctx-lh-entorhinal').norma, 'SegmentaRM (parcelas)')
+  assert.equal(de('estrutura', 'ctx-lh-entorhinal').norma, 'CUCA (parcelas)')
   assert.equal(de('estrutura', 'ctx-lh-precuneus').z, '')
   // espessura: linha do hemisfério (nova) e da parcela, com z e sem "mediana esperada" em mm³
   const eh = de('espessura_volumetrica', 'esp-lh')

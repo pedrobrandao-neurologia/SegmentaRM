@@ -1,6 +1,6 @@
 # Índice de assimetria (IA) dos lobos e das parcelas corticais
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.8.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.9.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -53,7 +53,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Referência do mesmo método, multissítio, medida com o passo DKT do app (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 4 dos 5 lobos e 28 das 31 parcelas estão calibrados (amostra ampliada; docs/validacao/assimetria_parcelas_ampliada.md). O z destes pares não tem intervalo e não gera alerta. A parcelação não foi comparada com rótulos manuais.
+Referência do mesmo método, multissítio, medida com o passo DKT do app (controles das normas CUCA, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 4 dos 5 lobos e 28 das 31 parcelas estão calibrados (amostra ampliada; docs/validacao/assimetria_parcelas_ampliada.md). O z destes pares não tem intervalo e não gera alerta. A parcelação não foi comparada com rótulos manuais.
 
 ## (f) Evidência da literatura
 

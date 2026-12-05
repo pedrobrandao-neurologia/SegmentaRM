@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SegmentaRM — segmentação e volumetria de RM no navegador</title>
+<title>CUCA — Cerebral Unsupervised Computational Anatomy</title>
 <meta name="description" content="Converte DICOM, segmenta o encéfalo (SynthSeg, aparc+aseg, DKT) e exporta estatísticas em CSV, JSON, SPSS e PDF — tudo no seu dispositivo.">
 <meta name="theme-color" content="#0B0C0F">
 <!-- Nada sai do dispositivo: a página só carrega e só se conecta ao próprio endereço (connect-src),
@@ -19,7 +19,7 @@
 
   <!-- barra superior: marca, ações de abertura, estado do dispositivo -->
   <header class="bar">
-    <div class="brand">Segmenta<span class="rm">RM</span> <small>segmentação e volumetria no navegador</small></div>
+    <div class="brand">CUCA<span class="rm">.</span> <small>Cerebral Unsupervised Computational Anatomy</small></div>
     <div class="btn-row">
       <button class="btn sm" id="pick-folder" title="Selecionar uma pasta com arquivos DICOM">Pasta DICOM</button>
       <button class="btn sm" id="pick-file" title="Abrir .nii ou .nii.gz">Arquivo NIfTI</button>
@@ -334,11 +334,11 @@
         <h3>Normativo — idade e sexo</h3>
         <p class="note" id="norm-qc-status" hidden></p>
         <label class="check" id="modo-wrap" title="Pesquisa: mostra todas as comparações normativas e marca como experimentais (exp.) as medidas que ainda não cumprem os cinco critérios de validação. Clínico: mostra só as medidas com claim validada (hoje, nenhuma).">modo <select id="modo-exibicao" aria-label="Modo de exibição das comparações normativas"><option value="pesquisa">pesquisa</option><option value="clinico">clínico</option></select></label>
-        <label class="check" id="normas-proprias-wrap" hidden title="Normas ajustadas em volumes medidos com o MESMO SynthSeg do app (volume suave) em adultos saudáveis de bases abertas, com o sítio modelado: sem calibração local, a variância entre sítios entra no intervalo de 90% do z. Substituem BrainChart e CentileBrain nas medidas que cobrem."><input type="checkbox" id="opt-normas-proprias"> normas SegmentaRM (mesmo SynthSeg, sítio modelado)</label>
-        <label class="check" id="normas-amostra-wrap" hidden title="Amostra de controles das normas SegmentaRM. A ampliada soma às bases CC0 sítios de outros países (1000 Functional Connectomes), cujos dados são de uso não comercial; a amostra só CC0 não tem essa restrição.">amostra <select id="normas-amostra" aria-label="Amostra das normas SegmentaRM"></select></label>
+        <label class="check" id="normas-proprias-wrap" hidden title="Normas ajustadas em volumes medidos com o MESMO SynthSeg do app (volume suave) em adultos saudáveis de bases abertas, com o sítio modelado: sem calibração local, a variância entre sítios entra no intervalo de 90% do z. Substituem BrainChart e CentileBrain nas medidas que cobrem."><input type="checkbox" id="opt-normas-proprias"> normas CUCA (mesmo SynthSeg, sítio modelado)</label>
+        <label class="check" id="normas-amostra-wrap" hidden title="Amostra de controles das normas CUCA. A ampliada soma às bases CC0 sítios de outros países (1000 Functional Connectomes), cujos dados são de uso não comercial; a amostra só CC0 não tem essa restrição.">amostra <select id="normas-amostra" aria-label="Amostra das normas CUCA"></select></label>
         <label class="check" id="recentragem-wrap" hidden title="Desconta do z o desvio que controles saudáveis medidos com o MESMO SynthSeg têm contra cada norma, por idade e sexo (nível A do plano metodológico); a escala do z continua a da norma e a incerteza entra no intervalo de 90%"><input type="checkbox" id="opt-recentragem"> recentragem pelo método (controles do mesmo SynthSeg)</label>
         <div class="tablewrap" style="max-height:260px"><table id="norm-table"><thead></thead><tbody></tbody></table></div>
-        <p class="note" id="norm-note">Normas SegmentaRM (controles medidos com o mesmo SynthSeg; padrão com volume suave) ou,
+        <p class="note" id="norm-note">Normas CUCA (controles medidos com o mesmo SynthSeg; padrão com volume suave) ou,
         desmarcando a caixa e nas outras redes, BrainChart (Bethlehem et al., Nature 2022) e CentileBrain (Ge et al., 2024),
         que são de volumes FreeSurfer. Pesquisa e QC, não clínico; |z| ≥ 4 pede conferência da segmentação.</p>
         <p class="note" id="norm-sub-note" hidden></p>
@@ -375,7 +375,7 @@
           <ul class="alertas" id="long-avisos"></ul>
           <div class="tablewrap" style="max-height:280px"><table id="long-table"><thead></thead><tbody></tbody></table></div>
         </div>
-        <p class="note" id="long-nota">Abra o JSON que o SegmentaRM exportou no exame anterior da mesma pessoa: o arquivo é lido
+        <p class="note" id="long-nota">Abra o JSON que o CUCA exportou no exame anterior da mesma pessoa: o arquivo é lido
         aqui e não é guardado. A variação é comparada à mínima mudança detectável (MDC95 = 2,77 × erro de
         medida): abaixo dela, a diferença não se distingue do erro de medida. <span id="long-nota-erro">O erro usado foi medido pelo projeto em exames
         repetidos de voluntários saudáveis de bases abertas (docs/validacao/desempenho_tecnico.md).</span> Não é conclusão diagnóstica.</p>
@@ -439,7 +439,7 @@
         <button class="btn sm ghost" id="calib-exportar" disabled title="Só estatísticas agregadas (n, média, DP, IC) — nenhum volume individual">Exportar</button>
         <label class="btn sm ghost" style="cursor:pointer">Importar<input type="file" id="calib-importar" accept=".json,application/json" hidden></label>
       </div>
-      <p class="note">Com 10 controles ou mais. Normas SegmentaRM: o z é corrigido pela média dos controles,
+      <p class="note">Com 10 controles ou mais. Normas CUCA: o z é corrigido pela média dos controles,
       encolhida conforme o número deles; a escala não é corrigida. Normas de literatura: corrige o
       deslocamento e, com 30 ou mais, também a escala. Use só controles do mesmo equipamento e protocolo,
       medidos nesta versão — calibração com outro sítio não se transfere.</p>

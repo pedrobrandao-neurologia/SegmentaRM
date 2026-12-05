@@ -1,4 +1,4 @@
-// SegmentaRM — orquestrador.
+// CUCA — orquestrador.
 // Fluxo: entrada (DICOM→dcm2niix WASM | NIfTI) → régua de qualidade → pipeline
 // (padrão: conformação | robusto: reamostragem cúbica + correção de viés → conformação)
 // → segmentação (worker brainchop, tfjs) → estatísticas → exportações e coorte.
@@ -12,6 +12,7 @@ import { GROUP_PT, ptNameOf } from './lib/labels.js'
 import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
 import { buildReport } from './lib/report.js'
+import { buildCucaReportData } from './lib/cuca-dados.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
@@ -248,7 +249,7 @@ function recordError (etapa, err, diagnostico = null) {
 
 function errorLogText () {
   const L = []
-  L.push('SegmentaRM — log de erros (para diagnóstico e reprocessamento)')
+  L.push('CUCA — log de erros (para diagnóstico e reprocessamento)')
   L.push(`Gerado em ${new Date().toISOString()} · versão ${VERSION} · ${errorLog.length} registro(s)`)
   L.push('Anexe este arquivo ao reportar o problema (issue no GitHub ou ao desenvolvedor).')
   L.push('='.repeat(72))
@@ -2103,7 +2104,7 @@ function renderTable () {
   const tbody = $('table').querySelector('tbody')
   const suave = !!s.volumeSoft
   thead.innerHTML = '<tr><th>Estrutura</th><th>Hemisfério</th>' +
-    `<th style="text-align:right" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede, com os 3 maiores posteriores por voxel (a medida das normas SegmentaRM; fica abaixo do volume do SynthSeg oficial em estruturas finas)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
+    `<th style="text-align:right" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede, com os 3 maiores posteriores por voxel (a medida das normas CUCA; fica abaixo do volume do SynthSeg oficial em estruturas finas)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
     (suave ? '<th style="text-align:right" title="Auditoria: contagem de voxels do argmax (volume rígido)">Rígido</th>' : '') +
     '<th style="text-align:right" title="Percentual do total rotulado (todos os rótulos, com tronco e líquor) — o mesmo denominador do CSV e do PDF">% total rotulado</th><th style="text-align:right">Intensidade média</th>' +
     (vic ? '<th style="text-align:right" title="Percentual do volume intracraniano estimado (eTIV) — volume normalizado pelo tamanho da cabeça">% VIC</th>' : '') + '</tr>'
@@ -2385,7 +2386,7 @@ async function updateNorms () {
     atualizarRecentragem()
     atualizarCalibracao() // a calibração depende do modo (com/sem recentragem)
     // normas das parcelas e referência de assimetria dos lobos e das parcelas: basta o exame ter a
-    // parcelação com que foram medidas (a assimetria não depende de as normas SegmentaRM estarem ativas)
+    // parcelação com que foram medidas (a assimetria não depende de as normas CUCA estarem ativas)
     if (parcelacaoDasNormas(state.modelUsed)) await carregarNormasDasParcelas()
     state.norms = compareToNorms(state.stats, { age, sex }, normOpts())
     renderNorms()
@@ -2487,7 +2488,7 @@ async function capturarCortes (alvos) {
         const bin = atob(url.split(',')[1])
         const bytes = new Uint8Array(bin.length)
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-        out.push({ bytes, w: nv.canvas.width, h: nv.canvas.height, legenda: a.legenda })
+        out.push({ bytes, url, w: nv.canvas.width, h: nv.canvas.height, legenda: a.legenda, plano: a.plano })
       } catch { /* corte fora do volume */ }
     }
   } finally {
@@ -2500,7 +2501,7 @@ async function capturarCortes (alvos) {
   return out
 }
 
-// normas das parcelas (models/normative/normas_parcelas*.json): mesma amostra das normas SegmentaRM em
+// normas das parcelas (models/normative/normas_parcelas*.json): mesma amostra das normas CUCA em
 // uso; carregadas na primeira vez em que o exame tem a parcelação com que elas foram medidas
 let normasParcelasP = null
 function carregarNormasDasParcelas () {
@@ -2560,8 +2561,8 @@ function renderNorms () {
   const sub = n.subcorticais || []
   const pv = n.proveniencia || {}
   const np = pv.segmentarm
-  const todas = [{ sep: np ? 'Globais — normas SegmentaRM (mesmo método)' : 'Globais — BrainChart', selo: seloNorma(np || pv.brainchart, pv) }, ...n.globals,
-    ...(sub.length ? [{ sep: np ? 'Subcorticais e ventrículos — normas SegmentaRM (por hemisfério)' : 'Subcorticais — CentileBrain (por hemisfério)', selo: seloNorma(np || pv.centilebrain, pv) }] : []), ...sub]
+  const todas = [{ sep: np ? 'Globais — normas CUCA (mesmo método)' : 'Globais — BrainChart', selo: seloNorma(np || pv.brainchart, pv) }, ...n.globals,
+    ...(sub.length ? [{ sep: np ? 'Subcorticais e ventrículos — normas CUCA (por hemisfério)' : 'Subcorticais — CentileBrain (por hemisfério)', selo: seloNorma(np || pv.centilebrain, pv) }] : []), ...sub]
   // parcelas DKT, lobos e espessura (normas das parcelas): lobos e hemisférios sempre à vista; as
   // 62 parcelas e as 62 espessuras ficam em grupos que abrem com um clique no título
   const ppv = pv.parcelas
@@ -2570,11 +2571,11 @@ function renderNorms () {
     const porNome = (a, b) => String(a.pt).replace(/ — (esquerd|direit)[oa]$/, '').localeCompare(String(b.pt).replace(/ — (esquerd|direit)[oa]$/, ''), 'pt-BR') || (a.hemi === 'E' ? -1 : 1) - (b.hemi === 'E' ? -1 : 1)
     const esp = n.espessura || []
     const grupo = (id, titulo, itens) => itens.length ? [{ sep: `${titulo} (${itens.length})`, selo: seloP, grupo: id }, ...itens.slice().sort(porNome).map(g => ({ ...g, grupo: id }))] : []
-    if (n.lobes.length) todas.push({ sep: 'Lobos corticais — normas SegmentaRM das parcelas (mesmo método)', selo: seloP }, ...n.lobes)
+    if (n.lobes.length) todas.push({ sep: 'Lobos corticais — normas CUCA das parcelas (mesmo método)', selo: seloP }, ...n.lobes)
     const espH = esp.filter(g => g.nivel === 'hemisferio')
-    if (espH.length) todas.push({ sep: 'Espessura cortical média — normas SegmentaRM das parcelas', selo: seloP }, ...espH)
-    todas.push(...grupo('parcelas', 'Volume das parcelas corticais — normas SegmentaRM das parcelas', n.parcels))
-    todas.push(...grupo('espessura', 'Espessura por parcela — normas SegmentaRM das parcelas', esp.filter(g => g.nivel === 'parcela')))
+    if (espH.length) todas.push({ sep: 'Espessura cortical média — normas CUCA das parcelas', selo: seloP }, ...espH)
+    todas.push(...grupo('parcelas', 'Volume das parcelas corticais — normas CUCA das parcelas', n.parcels))
+    todas.push(...grupo('espessura', 'Espessura por parcela — normas CUCA das parcelas', esp.filter(g => g.nivel === 'parcela')))
   }
   // estado do QC antes dos números
   const qs = $('norm-qc-status')
@@ -2645,7 +2646,7 @@ function renderNorms () {
       }
     }
     if (nExp) partes.push(`${nExp} de ${medidas.length} medidas são experimentais (exp.): ainda não cumprem os cinco critérios de validação; o z serve a pesquisa e controle de qualidade.`)
-    if (np) partes.push(`Normas SegmentaRM: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles.${ppv ? '' : ' Parcelas corticais continuam no BrainChart.'}`)
+    if (np) partes.push(`Normas CUCA: controles saudáveis medidos com o mesmo SynthSeg do app, com o sítio modelado (validação em ${pv.segmentarm.validacao || 'docs/validacao/normas.md'}). Sem calibração local, o IC 90% inclui a variância entre sítios e o erro da curva; com calibração, o deslocamento do sítio é estimado. z em cinza: década de idade com poucos controles.${ppv ? '' : ' Parcelas corticais continuam no BrainChart.'}`)
     if (ppv) {
       const mp = n.multiplicidadeParcelas
       const comEsp = !!(n.espessura && n.espessura.length)
@@ -2786,7 +2787,7 @@ function referenciaAssimetriaMeta () {
 
 function metaNow () {
   return {
-    tool: 'SegmentaRM',
+    tool: 'CUCA',
     version: VERSION,
     idadeFonte: state.idadeFonte || null,
     controle: !!($('coorte-controle') && $('coorte-controle').checked),
@@ -2875,6 +2876,48 @@ async function snapshotJpeg () {
   } catch { return null }
 }
 
+// ---------- relatório CUCA (template de docs/relatorio; impressão do navegador) ----------
+// Os números vêm de metaNow(); as imagens da inspeção guiada, dos mesmos cortes do relatório antigo.
+async function dadosDoRelatorioCuca (meta) {
+  const alvos = alvosDeCaptura(state.alertasQC || [], state.stats)
+  const cortes = alvos.length ? await capturarCortes(alvos) : []
+  const inspecao = cortes.length
+    ? { estrutura: String(cortes[0].legenda || '').replace(/ — .*$/, '').toLowerCase(), imagens: cortes.slice(0, 3).map(c => ({ plano: c.plano || String(c.legenda || '').replace(/^.* — /, ''), src: c.url })) }
+    : null
+  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims }, imagens: { inspecao } })
+}
+
+// Abre a página do relatório num quadro oculto, entrega os dados e chama a impressão do navegador.
+async function imprimirRelatorioCuca (dados) {
+  const velho = $('cuca-quadro'); if (velho) velho.remove()
+  const q = document.createElement('iframe')
+  q.id = 'cuca-quadro'; q.setAttribute('aria-hidden', 'true'); q.tabIndex = -1
+  q.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0'
+  q.src = './relatorio/cuca.html'
+  await new Promise((resolve, reject) => { q.onload = resolve; q.onerror = () => reject(new Error('a página do relatório não carregou')); document.body.appendChild(q) })
+  const w = q.contentWindow
+  const r = w.cucaRender(dados)
+  if (w.document.fonts && w.document.fonts.ready) await w.document.fonts.ready
+  await Promise.all([...w.document.images].map(im => im.decode ? im.decode().catch(() => {}) : null))
+  state.cucaRelatorio = { dados, marcadas: r.flags.length } // gancho de diagnóstico e dos testes
+  if (!window.__cucaSemImprimir) { w.focus(); w.print() }
+}
+
+// Página do relatório num arquivo só (CSS, fontes, renderizador e dados embutidos), para os pacotes:
+// abre em qualquer navegador, sem rede, e imprime igual.
+async function relatorioCucaAutocontido (dados) {
+  const texto = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error('falta ' + u); return r.text() }
+  let css = await texto('./relatorio/cuca.css')
+  for (const m of [...css.matchAll(/url\('\.\.\/assets\/fonts\/([^']+)'\)/g)]) {
+    const buf = new Uint8Array(await (await fetch('./assets/fonts/' + m[1])).arrayBuffer())
+    let bin = ''; for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i])
+    css = css.replace(m[0], `url(data:font/woff2;base64,${btoa(bin)})`)
+  }
+  const js = await texto('./relatorio/cuca-render.js')
+  const json = JSON.stringify(dados).replace(/</g, '\\u003c')
+  return `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<title>CUCA — relatório volumétrico</title>\n<style>${css}</style>\n</head>\n<body>\n<div id="report"></div>\n<script type="application/json" id="cuca-data">${json}</` + `script>\n<script>${js.replace(/<\/script/g, '<\\/script')}</` + `script>\n</body>\n</html>\n`
+}
+
 async function makeExports () {
   const meta = metaNow()
   const dec = $('decimal').value
@@ -2887,7 +2930,7 @@ async function makeExports () {
     proveniencia: () => JSON.stringify(proveniencia(meta), null, 2) + '\n',
     sav: () => {
       const { row, labels } = statsToWideRow(state.stats, meta)
-      return tableToSav([row], labels, 'SegmentaRM ' + meta.subject)
+      return tableToSav([row], labels, 'CUCA ' + meta.subject)
     },
     pdf: async () => {
       const snapshot = await snapshotJpeg()
@@ -2896,6 +2939,9 @@ async function makeExports () {
       const imagens = alvos.length ? await capturarCortes(alvos) : []
       return buildReport({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, inspecao: { alertas: state.alertasQC || [], imagens, hoc: state.hoc || null } }, snapshot, fonts: await loadReportFonts() })
     },
+    // relatório CUCA: os dados que o template lê (lib/cuca-dados.js) e a página autocontida
+    cuca: async () => dadosDoRelatorioCuca(meta),
+    relatorioHtml: async () => relatorioCucaAutocontido(await dadosDoRelatorioCuca(meta)),
     // DICOM SEG + SR: gerados juntos, porque o SR cita o SEG pelo UID
     dicom: () => {
       const rotulos = state.labelsMap
@@ -2968,14 +3014,14 @@ async function handleExport (kind) {
         const conf = await ex.niiConf()
         const arquivos = arquivosBids({
           sujeito: $('subject').value, versao: VERSION, rede: state.segKind || 'seg', stats: state.stats, meta: ex.meta,
-          niiSeg: new Uint8Array(await ex.niiSeg()), niiConformado: conf ? new Uint8Array(conf) : null, pdf: new Uint8Array(await ex.pdf())
+          niiSeg: new Uint8Array(await ex.niiSeg()), niiConformado: conf ? new Uint8Array(conf) : null, relatorioHtml: await ex.relatorioHtml()
         })
         saveBlob(makeZip(arquivos), `sub-${rotuloBids($('subject').value)}_segmentarm_bids.zip`, 'application/zip')
         log(`Pacote BIDS-derivatives com ${arquivos.length} arquivos.`, 'ok')
         break
       }
       case 'sav': saveBlob(ex.sav(), `${sub}_volumes.sav`); break
-      case 'pdf': saveBlob(await ex.pdf(), `${sub}_relatorio.pdf`, 'application/pdf'); break
+      case 'pdf': await imprimirRelatorioCuca(await ex.cuca()); log('Relatório CUCA aberto para impressão: escolha "Salvar como PDF" no diálogo do navegador.'); break
       case 'nii-seg': saveBlob(await ex.niiSeg(), `${sub}_segmentacao.nii.gz`); break
       case 'dicom': {
         if (!state.origemDicom) { log('DICOM SEG e SR só são gerados quando a entrada é uma série DICOM com os identificadores do estudo, da série e das imagens.', 'err'); break }
@@ -3052,7 +3098,8 @@ async function handleExport (kind) {
           { name: `${sub}_volumes_longo.tsv`, data: ex.tsv() },
           { name: `${sub}_proveniencia.json`, data: ex.proveniencia() },
           { name: `${sub}_volumes.sav`, data: new Uint8Array(ex.sav()) },
-          { name: `${sub}_relatorio.pdf`, data: new Uint8Array(await ex.pdf()) },
+          { name: `${sub}_relatorio.html`, data: await ex.relatorioHtml() },
+          { name: `${sub}_relatorio_dados.json`, data: JSON.stringify(await ex.cuca(), null, 1) },
           { name: `${sub}_segmentacao.nii.gz`, data: new Uint8Array(await ex.niiSeg()) },
           { name: `${sub}_conformado.nii.gz`, data: new Uint8Array(await ex.niiConf()) }
         ]
@@ -3087,7 +3134,7 @@ async function handleExport (kind) {
       case 'cohort-csv': saveBlob(cohortCSV(), 'coorte_volumes.csv', 'text/csv;charset=utf-8'); break
       case 'cohort-sav': {
         const labels = Object.assign({}, ...state.cohort.map(e => e.labels))
-        saveBlob(tableToSav(state.cohort.map(e => e.row), labels, 'Coorte SegmentaRM'), 'coorte_volumes.sav')
+        saveBlob(tableToSav(state.cohort.map(e => e.row), labels, 'Coorte CUCA'), 'coorte_volumes.sav')
         break
       }
       case 'cohort-clear': state.cohort = []; persistCohort(); renderCohort(); break
@@ -3140,13 +3187,13 @@ function atualizarRecentragem () {
   const recMetodoOk = !t || metodoDoVolumeDaNorma(t) === medido
   if (origemOk && (!npMetodoOk || !recMetodoOk) && !state.avisouMetodoDaNorma) {
     state.avisouMetodoDaNorma = true
-    log(`${!npMetodoOk ? 'As normas SegmentaRM' : 'A recentragem'} carregada(s) foram medidas com outro método de volume suave (${metodoDoVolumeDaNorma(!npMetodoOk ? np : t)}; este exame foi medido com ${medido}) e não são usadas. Recarregue a página para atualizar os arquivos.`, 'err')
+    log(`${!npMetodoOk ? 'As normas CUCA' : 'A recentragem'} carregada(s) foram medidas com outro método de volume suave (${metodoDoVolumeDaNorma(!npMetodoOk ? np : t)}; este exame foi medido com ${medido}) e não são usadas. Recarregue a página para atualizar os arquivos.`, 'err')
   }
   state.normasPropriasAtivas = !!(np && state.normasPropriasPreferidas && origemOk && npMetodoOk)
   state.recentragemAtiva = !!(t && state.recentragemPreferida && origemOk && recMetodoOk && !state.normasPropriasAtivas)
   const wrap = $('recentragem-wrap')
   if (wrap && t) {
-    wrap.title = `${t.fonte || ''} — n = ${t.n || '?'}; idades ${(t.idadeFaixa || []).join('–')}. ${t.metodo || ''}` + (origemOk ? '' : ' · indisponível para esta segmentação (só SynthSeg com volume suave)') + (state.normasPropriasAtivas ? ' · sem efeito com as normas SegmentaRM' : '')
+    wrap.title = `${t.fonte || ''} — n = ${t.n || '?'}; idades ${(t.idadeFaixa || []).join('–')}. ${t.metodo || ''}` + (origemOk ? '' : ' · indisponível para esta segmentação (só SynthSeg com volume suave)') + (state.normasPropriasAtivas ? ' · sem efeito com as normas CUCA' : '')
     const cb = $('opt-recentragem'); if (cb) cb.disabled = state.normasPropriasAtivas
   }
   const wnp = $('normas-proprias-wrap')
@@ -3244,7 +3291,7 @@ function atualizarCalibracao () {
     (n < N_MIN_DESLOCAMENTO ? ` (mínimo ${N_MIN_DESLOCAMENTO}).` : '.') +
     (outros ? ` Outros ${outros} controle(s) deste protocolo foram medidos com outro método (rede ou conta do volume) e não entram na calibração.` : '') +
     (c ? ` Calibração ativa: n = ${c.n} (${state.normasPropriasAtivas && normaComMediaEncolhida(state.normasProprias) ? 'média encolhida pela variância entre sítios, sem correção de escala' : c.n >= N_MIN_ESCALA ? 'deslocamento + escala' : 'só deslocamento'}), criada em ${c.criada}.` + resumoControles(c)
-      : calibracaoDesatualizada(fam, state.recentragemAtiva ? state.recentragem : null, metodoAtual(), state.normasPropriasAtivas ? state.normasProprias : null) ? ` A calibração guardada foi feita com outra versão ${state.normasPropriasAtivas ? 'das normas SegmentaRM' : 'da recentragem pelo método'} — recalcule-a com os controles.`
+      : calibracaoDesatualizada(fam, state.recentragemAtiva ? state.recentragem : null, metodoAtual(), state.normasPropriasAtivas ? state.normasProprias : null) ? ` A calibração guardada foi feita com outra versão ${state.normasPropriasAtivas ? 'das normas CUCA' : 'da recentragem pelo método'} — recalcule-a com os controles.`
         : ' Sem calibração: os z deste exame saem com o selo "não calibrado para este sítio".') +
     (state.protocolo.semDicom ? ' Atenção: entrada sem cabeçalho DICOM — o protocolo não pôde ser identificado.' : '')
 }
@@ -3637,7 +3684,7 @@ async function main () {
     renderPainel()
   }).catch(() => {})
   carregarNormasProprias()
-  log('SegmentaRM ' + VERSION + ' pronto. Nenhuma imagem sai do dispositivo.')
+  log('CUCA ' + VERSION + ' pronto. Nenhuma imagem sai do dispositivo.')
 }
 
 main().catch(e => log('Falha na inicialização: ' + e.message, 'err'))

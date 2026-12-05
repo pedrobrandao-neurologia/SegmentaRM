@@ -1,6 +1,6 @@
 {
-  "name": "SegmentaRM — segmentação e volumetria de RM",
-  "short_name": "SegmentaRM",
+  "name": "CUCA — Cerebral Unsupervised Computational Anatomy",
+  "short_name": "CUCA",
   "description": "Converte DICOM, segmenta o encéfalo e exporta estatísticas em CSV, JSON, SPSS e PDF — tudo no dispositivo.",
   "lang": "pt-BR",
   "start_url": "./",

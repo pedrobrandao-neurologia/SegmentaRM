@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.4.0'
+const CACHE = 'segmentarm-2.5.0'
 const SHELL = [
   './',
   './index.html',
@@ -26,6 +26,9 @@ const SHELL = [
   './models/normative/erro_medida.json', './models/normative/recentragem_synthseg.json',
   './models/normative/normas_segmentarm.json', './models/normative/normas_segmentarm_ampliadas.json',
   './models/normative/normas_parcelas.json', './models/normative/normas_parcelas_ampliadas.json', './models/normative/erro_medida_parcelas.json',
+  './lib/cuca-dados.js', './relatorio/cuca.html', './relatorio/cuca.css', './relatorio/cuca-render.js',
+  './assets/fonts/SourceSans3-400.woff2', './assets/fonts/SourceSans3-400-italic.woff2', './assets/fonts/SourceSans3-600.woff2', './assets/fonts/SourceSans3-600-italic.woff2',
+  './assets/fonts/SourceSans3-700.woff2', './assets/fonts/SourceSans3-700-italic.woff2', './assets/fonts/PlexMono-400.woff2', './assets/fonts/PlexMono-500.woff2',
   './models/normative/referencia_assimetria_parcelas.json', './models/normative/referencia_assimetria_parcelas_ampliada.json',
   './models/normative/referencia_mesmo_metodo.json', './models/normative/referencia_mesmo_metodo_ampliada.json',
   './brainchop/brainchop-webworker.js', './brainchop/brainchop-parameters.js',

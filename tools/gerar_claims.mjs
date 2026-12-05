@@ -84,7 +84,7 @@ function populacao (m) {
     const s = f ? f.nSitios : np.nSitios
     const dec = f && f.nPorDecada ? Object.entries(f.nPorDecada).filter(([, k]) => k > 0).map(([d, k]) => `${d}: ${k}`).join('; ') : null
     return [
-      `Normas SegmentaRM v${np.versao}: ${n} adultos saudáveis de ${s} sítios, ${np.faixa[0]} a ${np.faixa[1]} anos, de bases públicas; licença dos dados: ${np.licenca}.`,
+      `Normas CUCA v${np.versao}: ${n} adultos saudáveis de ${s} sítios, ${np.faixa[0]} a ${np.faixa[1]} anos, de bases públicas; licença dos dados: ${np.licenca}.`,
       textoCamposDosSitios(camposDosSitios(np)) + ' Nenhum sítio brasileiro.',
       dec ? `Controles por década: ${dec}.` : null,
       'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.'
@@ -94,7 +94,7 @@ function populacao (m) {
     const f = npp.fenotipos[m.chaves.find(k => npp.fenotipos[k])]
     const dec = f && f.nPorDecada ? Object.entries(f.nPorDecada).filter(([, k]) => k > 0).map(([d, k]) => `${d}: ${k}`).join('; ') : null
     return [
-      `Normas SegmentaRM das parcelas v${npp.versao}: ${npp.n} adultos saudáveis de ${npp.nSitios} sítios, ${npp.faixa[0]} a ${npp.faixa[1]} anos, de bases públicas (os controles das normas SegmentaRM), medidos com o passo DKT do app; licença dos dados: ${npp.licenca}.`,
+      `Normas CUCA das parcelas v${npp.versao}: ${npp.n} adultos saudáveis de ${npp.nSitios} sítios, ${npp.faixa[0]} a ${npp.faixa[1]} anos, de bases públicas (os controles das normas CUCA), medidos com o passo DKT do app; licença dos dados: ${npp.licenca}.`,
       textoCamposDosSitios(camposDosSitios(npp)) + ' Nenhum sítio brasileiro.',
       dec ? `Controles por década: ${dec}.` : null,
       'A norma vale só para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg). Não há calibração de sítio para estas medidas.',
@@ -258,7 +258,7 @@ function documento (m) {
 
 for (const m of reg.medidas) fs.writeFileSync(path.join(DIR, m.id + '.md'), documento(m))
 const indice = [
-  '# Claims das medidas do SegmentaRM',
+  '# Claims das medidas do CUCA',
   '',
   `> Gerado por \`tools/gerar_claims.mjs\` a partir de \`models/claims.json\` (versão ${reg.versao}, ${reg.atualizado}). Não edite à mão.`,
   '',
