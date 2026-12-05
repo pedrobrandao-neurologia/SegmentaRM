@@ -1,4 +1,7 @@
-# SegmentaRM: guia rápido para quem usa
+# CUCA: guia rápido para quem usa
+
+CUCA (Cerebral Unsupervised Computational Anatomy) é o nome do programa desde a versão 2.5.0;
+antes ele se chamava SegmentaRM. O endereço do site e os nomes dos arquivos não mudaram.
 
 Escrito para a versão 2.0.0 (01/12/2026). Este guia resume o uso; os detalhes de método estão no
 `README.md` e em `docs/validacao/`.
@@ -8,6 +11,16 @@ registro na Anvisa e não substitui a leitura radiológica. Nenhuma medida do ap
 clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
+
+## O que mudou na versão 2.5.0
+
+- **Nome novo e relatório novo.** O botão PDF abre o relatório e a janela de impressão do
+  navegador: escolha "Salvar como PDF", folha A4. O pacote .zip leva o relatório como página
+  (`_relatorio.html`), que abre em qualquer navegador sem internet.
+- **"Medidas marcadas\*".** O relatório marca como limítrofe o que tem P < 10 ou z < −1,5 e como
+  alterado o que tem P < 1 ou z < −2,0, inclusive parcelas e lobos. O asterisco leva a uma nota:
+  medida fora do limite normativo não é evidência de doença. Em 1.004 controles saudáveis, 79%
+  tiveram ao menos um volume de parcela ou lobo marcado e 44% ao menos um "alterado".
 
 ## O que mudou na versão 2.4.0
 
@@ -81,7 +94,7 @@ Os números estão em `docs/validacao/versao_2_mudanca.md` e em
 6. **Leia os resultados** (seção 2).
 7. **Opcional:** escolha um contexto no "Painel por contexto clínico"; abra o JSON de um exame
    anterior na "Comparação com exame anterior".
-8. **Exporte**: PDF, CSV, JSON, TSV, SPSS, pacote BIDS e, com entrada DICOM, DICOM SEG + SR.
+8. **Exporte**: relatório (botão PDF, depois "Salvar como PDF" na impressão), CSV, JSON, TSV, SPSS, pacote BIDS e, com entrada DICOM, DICOM SEG + SR.
    Guarde o JSON se pretender comparar com um exame futuro.
 
 O **DICOM SEG + SR** é um `.zip` com dois arquivos: a segmentação (SEG) e os volumes por

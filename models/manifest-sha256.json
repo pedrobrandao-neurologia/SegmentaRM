@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-02",
+ "gerado": "2026-12-05",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -259,11 +259,11 @@
   },
   "regras_qc": {
    "descricao": "Regras declarativas de QC",
-   "sha256": "459078ad33ade747a4cd1af8df0ca4984916ae1629cf33c12295255317cf649a",
+   "sha256": "f9fc42fecf3649f3d4c643e15bb7b15effb7eac095ec41234a934e1d9c187b9c",
    "arquivos": [
     {
      "arquivo": "models/qc_rules.json",
-     "sha256": "ab413e25c33c38bcbdf24998ee372ecc12b794e3e7e8d0dab24c3c1c0dff3a45"
+     "sha256": "2770b84bd462da56fb2af8ec0fb60615f00f63ef625f6b505cc8b5f7ac80b4a4"
     }
    ]
   },
@@ -289,21 +289,21 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "fb8282528956452306f5092f0ef8d817948548858eb1ad6e969bb0fc9ee465d4",
+   "sha256": "7b4398522a4cfb007a9cadfc70c81f8af87ccd76c8bbc6e09f3b04d7620e8cf0",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "9ab05f1f13e40460260b1d581df0396e26d95756dd0369be316ca7f541586e50"
+     "sha256": "080625a27e2bd7fca336c8817313e7ead70ae0e60daff9778cb5740caa1ed5dd"
     }
    ]
   },
   "paineis": {
    "descricao": "Painéis por contexto clínico: medidas reunidas a partir das revisões de literatura (sem limiar)",
-   "sha256": "539295ae6307c8576687584f9c8b002cf525814184c165950c84532866020919",
+   "sha256": "3639fd0be2c39b32ccecd088265658d5a810e551f9762f2e3f1009292842927f",
    "arquivos": [
     {
      "arquivo": "models/paineis.json",
-     "sha256": "91425e355de6ca622d3c7f9b4931e5da52d84d3d2da914505bdef357c1d6d570"
+     "sha256": "53673c63a68d4c23791c7a013984175bf64766d08e68af974e27ad02bac10f1d"
     }
    ]
   }

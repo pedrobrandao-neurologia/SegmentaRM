@@ -1,6 +1,6 @@
 # Volume das parcelas corticais (atlas DKT)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.8.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.9.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -17,7 +17,7 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): cognição e doença
 
 ## (c) População e aquisições em que foi avaliada
 
-- Normas SegmentaRM das parcelas v1.0: 1026 adultos saudáveis de 35 sítios, 18 a 89 anos, de bases públicas (os controles das normas SegmentaRM), medidos com o passo DKT do app; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
+- Normas CUCA das parcelas v1.0: 1026 adultos saudáveis de 35 sítios, 18 a 89 anos, de bases públicas (os controles das normas CUCA), medidos com o passo DKT do app; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
 - Campo magnético informado em 14 dos 35 sítios da norma (3 T); nos outros 21 não é informado nas planilhas públicas. Nenhum sítio brasileiro.
 - Controles por década: [18,30): 311; [30,40): 101; [40,50): 89; [50,60): 160; [60,70): 156; [70,80): 146; [80,90): 63.
 - A norma vale só para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg). Não há calibração de sítio para estas medidas.
@@ -106,7 +106,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 40 das 62 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais.
+Norma pelo mesmo método: normas CUCA das parcelas v1.0. Em sítio não visto, 40 das 62 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais.
 
 Calibração dos centis (`docs/validacao/normas_parcelas_centis.md`):
 

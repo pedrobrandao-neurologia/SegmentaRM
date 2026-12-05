@@ -1,4 +1,4 @@
-// Normas próprias do SegmentaRM (models/normative/normas_segmentarm.json): z SHASHo em forma
+// Normas próprias do CUCA (models/normative/normas_segmentarm.json): z SHASHo em forma
 // fechada contra o R, mediana e inverso, substituição de BrainChart/CentileBrain sem recentragem,
 // variância do sítio no IC enquanto o sítio não está calibrado e calibração com chave própria.
 import { test } from 'node:test'
@@ -71,7 +71,7 @@ test('com as normas próprias: substituem BrainChart/CentileBrain, sem recentrag
   // ventrículo extra (sem norma no CentileBrain) entra nas subcorticais
   assert.ok(n.subcorticais.find(r => r.chave === 'Left-Inf-Lat-Vent'))
   assert.ok(n.proveniencia.segmentarm && !n.proveniencia.centilebrain && !n.proveniencia.recentragem)
-  assert.match(N.seloNorma(n.proveniencia.segmentarm, n.proveniencia), /Normas SegmentaRM.*NÃO calibrado.*variância entre sítios/)
+  assert.match(N.seloNorma(n.proveniencia.segmentarm, n.proveniencia), /Normas CUCA.*NÃO calibrado.*variância entre sítios/)
   // com calibração (n ≥ 30): o sítio é estimado — sai do IC
   const cal = { n: 40, estruturas: { CortexVol: { n: 40, media: 0.3, dp: 1, ep: 0.16 } } }
   const c = N.compareToNorms(stats, { age: 60, sex: 'F' }, { normasProprias: NP, calibracao: cal }).globals.find(g => g.chave === 'CortexVol')
@@ -179,21 +179,21 @@ test('normas próprias nos relatórios: CSV, planilha larga, JSON e PDF', { skip
   const csv = statsToCSV(stats, meta).replace(/^\uFEFF/, '').split('\r\n').filter(Boolean).map(campos)
   const H = csv[0]; const lin = (rot) => csv.find(c => c[H.indexOf('rotulo')] === rot)
   const hip = lin('Left-Hippocampus')
-  assert.equal(hip[H.indexOf('norma')], 'SegmentaRM')
+  assert.equal(hip[H.indexOf('norma')], 'CUCA')
   assert.ok(Math.abs(+hip[H.indexOf('z')] - norms.subcorticais.find(x => x.chave === 'Left-Hippocampus').z) < 0.006)
   assert.ok(+hip[H.indexOf('ic90_z_inf')] < +hip[H.indexOf('z')] && +hip[H.indexOf('mediana_esperada_mm3')] > 0)
-  assert.ok(lin('TCV')[H.indexOf('z')] !== '' && lin('eTIV')[H.indexOf('norma')] === 'SegmentaRM')
+  assert.ok(lin('TCV')[H.indexOf('z')] !== '' && lin('eTIV')[H.indexOf('norma')] === 'CUCA')
   // planilha larga da coorte: z, percentil e IC por medida + norma usada
   const { row } = statsToWideRow(stats, meta)
-  assert.equal(row.norma_referencia, 'SegmentaRM')
+  assert.equal(row.norma_referencia, 'CUCA')
   assert.ok(isFinite(row.z_Left_Hippocampus) && isFinite(row.pct_TCV) && isFinite(row.z_vic) && isFinite(row.zinf_CortexVol))
   // JSON: referência e notas da norma própria
   const js = JSON.parse(statsToJSON(stats, meta))
-  assert.match(js.normativo.referencia, /Normas SegmentaRM/)
+  assert.match(js.normativo.referencia, /Normas CUCA/)
   assert.match(js.normativo.nota_normas_proprias, /sinh/)
   // PDF: destaques normativos na capa e texto do "Como ler" das normas próprias
   const buf = Buffer.from(await buildReport({ stats, meta, snapshot: null }))
   if (process.env.SALVAR_PDF_NP) fs.writeFileSync(process.env.SALVAR_PDF_NP, buf)
   const t = buf.toString('latin1')
-  for (const frase of ['Destaques normativos', 'Normas SegmentaRM', 'mesmo SynthSeg']) assert.ok(t.includes(frase), `laudo sem "${frase}"`)
+  for (const frase of ['Destaques normativos', 'Normas CUCA', 'mesmo SynthSeg']) assert.ok(t.includes(frase), `laudo sem "${frase}"`)
 })

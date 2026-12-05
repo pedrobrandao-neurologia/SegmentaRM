@@ -1,6 +1,6 @@
 # Volume intracraniano estimado (eTIV)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.8.0, 2026-12-02). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.9.0, 2026-12-02). Não edite à mão.
 
 **Situação: experimental.** Falta: Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -17,7 +17,7 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): covariável de taman
 
 ## (c) População e aquisições em que foi avaliada
 
-- Normas SegmentaRM v3.0: 915 adultos saudáveis de 33 sítios, 18 a 89 anos, de bases públicas; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
+- Normas CUCA v3.0: 915 adultos saudáveis de 33 sítios, 18 a 89 anos, de bases públicas; licença dos dados: inclui bases de uso não comercial (ver bases): uso não comercial.
 - Campo magnético informado em 14 dos 35 sítios da norma (3 T); nos outros 21 não é informado nas planilhas públicas. Nenhum sítio brasileiro.
 - Controles por década: [18,30): 282; [30,40): 89; [40,50): 82; [50,60): 150; [60,70): 139; [70,80): 119; [80,90): 54.
 - Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi avaliado.

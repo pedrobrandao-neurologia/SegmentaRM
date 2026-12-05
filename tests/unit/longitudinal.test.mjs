@@ -12,7 +12,7 @@ const r = (name, v) => ({ name, ptName: name, volMm3: v, group: 'subcortical', p
 const exame = ({ hip = 3600, idade = 70, familia = 'abc', modelo = 'SynthSeg 1.0', versao = '1.8.0', suave = true, inspecao = null, pesos = 'a'.repeat(64), z = -0.5, volumeSuave = undefined } = {}) => {
   const stats = { rows: [r('Left-Hippocampus', hip), r('Right-Hippocampus', 3900), r('Left-Putamen', 4500)], composites: [{ id: 'TCV', ptName: 'Cérebro total', volMm3: 1.1e6 }, { id: 'VentricleVol', ptName: 'Ventrículos', volMm3: 30e3 }], lobes: [], pairs: [], brainVol: 1.2e6, volumeSoft: suave, volumeSuave }
   const meta = {
-    tool: 'SegmentaRM', version: versao, subject: 'p1', date: '2026-11-29', model: modelo, pipeline: 'padrão', quality: { grade: 'A' },
+    tool: 'CUCA', version: versao, subject: 'p1', date: '2026-11-29', model: modelo, pipeline: 'padrão', quality: { grade: 'A' },
     protocolo: familia ? { familia, familiaTxt: 'MPRAGE 1 mm ' + familia } : null, inspecaoVisual: inspecao,
     reprodutibilidade: { synthsegBloco: 128, componentes: pesos ? [{ nome: 'synthseg1', sha256: pesos }] : [] },
     norms: { available: true, age: idade, sex: 'F', globals: [{ chave: 'TCV', pt: 'Cérebro total', z: 0.1 }], subcorticais: [{ chave: 'Left-Hippocampus', pt: 'Hipocampo — esquerdo', z }], parcels: [], flags: [], proveniencia: {} },
@@ -23,7 +23,7 @@ const exame = ({ hip = 3600, idade = 70, familia = 'abc', modelo = 'SynthSeg 1.0
 
 test('leitura: só aceita a exportação do próprio app e tira volumes, z e método', () => {
   assert.throws(() => lerExame('{não é json'), /JSON válido/)
-  assert.throws(() => lerExame('{"ferramenta":"outra","estruturas":[]}'), /exportação JSON do SegmentaRM/)
+  assert.throws(() => lerExame('{"ferramenta":"outra","estruturas":[]}'), /exportação JSON do CUCA/)
   const e = lerExame(exame())
   assert.equal(e.volumes['Left-Hippocampus'], 3600); assert.equal(e.volumes.TCV, 1.1e6); assert.equal(e.volumes.vic, 1.45e6)
   // sem o agregado TCV na exportação (caso do app), ele sai de córtex + substância branca, como nas normas
@@ -132,7 +132,7 @@ test('PDF e JSON: a página da comparação só existe com um exame anterior abe
   const nao = compararExames(lerExame(exame()), lerExame(exame({ modelo: 'FastSurfer' })), { intervaloAnos: 1, erro })
   const t2 = await pdf({ ...base, longitudinal: { ...nao, exameAnterior: 'p1' } })
   assert.ok(t2.includes('o realizada') && t2.includes('modelos diferentes') && !t2.includes('MDC95 %'))
-  const js = JSON.parse(statsToJSON(stats, { ...base, tool: 'SegmentaRM', longitudinal: c }))
+  const js = JSON.parse(statsToJSON(stats, { ...base, tool: 'CUCA', longitudinal: c }))
   assert.equal(js.comparacao_longitudinal.linhas.length, c.linhas.length)
-  assert.equal(JSON.parse(statsToJSON(stats, { ...base, tool: 'SegmentaRM' })).comparacao_longitudinal, null)
+  assert.equal(JSON.parse(statsToJSON(stats, { ...base, tool: 'CUCA' })).comparacao_longitudinal, null)
 })

@@ -1,6 +1,6 @@
 {
   "versao": "1.1.0",
-  "descricao": "Regras declarativas de QC do SegmentaRM. Os limiares ficam aqui (editáveis); a lógica de cada tipo está em lib/qcrules.js. status 'provisório' = limiar escolhido por raciocínio anatômico/estatístico e ainda não calibrado em teste-reteste ou em controles do sítio.",
+  "descricao": "Regras declarativas de QC do CUCA. Os limiares ficam aqui (editáveis); a lógica de cada tipo está em lib/qcrules.js. status 'provisório' = limiar escolhido por raciocínio anatômico/estatístico e ainda não calibrado em teste-reteste ou em controles do sítio.",
   "regras": [
     {
       "id": "z_extremo",
@@ -16,7 +16,7 @@
         "estrutura"
       ],
       "status": "provisório",
-      "fonte": "convenção do SegmentaRM (|z| ≥ 4)"
+      "fonte": "convenção do CUCA (|z| ≥ 4)"
     },
     {
       "id": "desvios_em_bloco",
@@ -68,7 +68,7 @@
         "hipocampo"
       ],
       "status": "provisório",
-      "fonte": "HOC = V_hip / (V_hip + V_corno_temporal). Com a referência do mesmo método (SynthSeg 1.0 do SegmentaRM nos controles das normas, com o sítio modelado; models/normative/referencia_mesmo_metodo*.json), o corte é z da HOC ≤ −2 para a idade; sem ela, o corte provisório fixo 0,83 (corno ≥ 20% do hipocampo)."
+      "fonte": "HOC = V_hip / (V_hip + V_corno_temporal). Com a referência do mesmo método (SynthSeg 1.0 do CUCA nos controles das normas, com o sítio modelado; models/normative/referencia_mesmo_metodo*.json), o corte é z da HOC ≤ −2 para a idade; sem ela, o corte provisório fixo 0,83 (corno ≥ 20% do hipocampo)."
     },
     {
       "id": "idade_borda",

@@ -1,6 +1,6 @@
 // Regressões da revisão por áreas (nov/2026): volume com NaN zerava a imagem do SynthSeg, data
 // DICOM anonimizada deslocava a idade, fórmula em CSV, colisão thick_ na planilha larga, alerta
-// de idade na borda com as normas SegmentaRM e registro durável do lote das normas.
+// de idade na borda com as normas CUCA e registro durável do lote das normas.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -56,14 +56,14 @@ test('planilha larga: espessura da malha não sobrescreve a volumétrica de mesm
   assert.equal(row.thicksurf_lh_precentral, 3.1)
 })
 
-test('QC: idade na borda dispara com as normas SegmentaRM (década com poucos controles)', () => {
+test('QC: idade na borda dispara com as normas CUCA (década com poucos controles)', () => {
   const regras = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/qc_rules.json'), 'utf8'))
   const ctx = (pv) => ({ idade: 85, sexo: 'F', normas: { globals: [], subcorticais: [], proveniencia: pv } })
-  const a = avaliarRegras(regras, ctx({ brainchart: { norma: 'BrainChart', borda: false }, segmentarm: { norma: 'Normas SegmentaRM (n = 641, 14 sítios)', borda: true } }))
+  const a = avaliarRegras(regras, ctx({ brainchart: { norma: 'BrainChart', borda: false }, segmentarm: { norma: 'Normas CUCA (n = 641, 14 sítios)', borda: true } }))
   const hit = a.find(x => x.id === 'idade_borda')
-  assert.ok(hit && /SegmentaRM/.test(hit.mensagem) && /poucos controles/.test(hit.mensagem), JSON.stringify(hit))
+  assert.ok(hit && /CUCA/.test(hit.mensagem) && /poucos controles/.test(hit.mensagem), JSON.stringify(hit))
   // com as normas próprias em uso, a borda do BrainChart (só parcelas) não dispara o alerta
-  const b = avaliarRegras(regras, ctx({ brainchart: { norma: 'BrainChart', borda: true }, segmentarm: { norma: 'Normas SegmentaRM', borda: false } }))
+  const b = avaliarRegras(regras, ctx({ brainchart: { norma: 'BrainChart', borda: true }, segmentarm: { norma: 'Normas CUCA', borda: false } }))
   assert.equal(b.find(x => x.id === 'idade_borda'), undefined)
 })
 

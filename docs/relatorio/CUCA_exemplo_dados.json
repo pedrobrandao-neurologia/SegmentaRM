@@ -1,0 +1,1615 @@
+{
+  "versao_schema": "1.0",
+  "meta": {
+    "app": "CUCA",
+    "versao": "2.4.0",
+    "serie": "0.04-CRANIO_PARKINSON_2_3D_Sag_T1_MP-RAGE",
+    "data_relatorio": "2026-12-03",
+    "idade": 52.1,
+    "sexo": "feminino",
+    "idade_fonte": "idade na data do exame (DICOM)",
+    "aquisicao": {
+      "fabricante": "GE",
+      "equipamento": "SIGNA Victor",
+      "campo_T": 1.5,
+      "sequencia": "3D Sag T1 MP-RAGE",
+      "TR_ms": 2244.4,
+      "TE_ms": 3.18,
+      "TI_ms": 805,
+      "flip_graus": 12
+    },
+    "voxel_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "conformacao": "conformado a 256³, 1 mm",
+    "entrada": {
+      "caminho": "DICOM › NIfTI",
+      "nivel": "A",
+      "descricao": "volumétrico, pipeline padrão"
+    },
+    "modelo": {
+      "nome": "SynthSeg 1.0 + DKT",
+      "detalhe": "FastSurfer, 3 vistas"
+    },
+    "pipeline": {
+      "nome": "reorientação RAS › conformação",
+      "detalhe": "direta"
+    },
+    "correcao_distorcao": "não verificada",
+    "chips": [
+      "entrada nível A",
+      "norma n = 1026 · 35 sítios",
+      "modo pesquisa"
+    ]
+  },
+  "flags": {
+    "limitrofe": {
+      "P": 10,
+      "z": -1.5
+    },
+    "alterado": {
+      "P": 1,
+      "z": -2.0
+    }
+  },
+  "cartoes": [
+    {
+      "ref": "etiv",
+      "rotulo": "Volume intracraniano (eTIV)",
+      "extra": "registro afim MNI152"
+    },
+    {
+      "ref": "vol_seg",
+      "rotulo": "Volume encefálico segmentado"
+    },
+    {
+      "ref": "gmv",
+      "rotulo": "Córtex cerebral total"
+    },
+    {
+      "ref": "wmv",
+      "rotulo": "Substância branca cerebral"
+    },
+    {
+      "ref": "ventriculos",
+      "rotulo": "Ventrículos totais"
+    }
+  ],
+  "destaques": [
+    "<b>1 medida com |z| ≥ 3:</b> putâmen esquerdo, z −3,51. É a única que permanece após a correção de Holm.",
+    "<b>Alerta de QC:</b> assimetria do putâmen fora da referência, IA −13,4% (z −4,47). Conferir nos cortes a fronteira entre estruturas vizinhas, em especial com assimetrias de sinais opostos (limiar provisório).",
+    "<b>Inspeção visual:</b> não registrada. Com |z| ≥ 4, a inspeção é exigida antes de usar o número. O QC automático avisa e não bloqueia."
+  ],
+  "qc": {
+    "grupos": [
+      {
+        "nome": "Substância branca (com caudado, accumbens…)",
+        "indice": 0.89,
+        "confianca": 0.89,
+        "coesao": 1.0,
+        "simetria": 1.0
+      },
+      {
+        "nome": "Substância cinzenta cortical",
+        "indice": 0.82,
+        "confianca": 0.82,
+        "coesao": 1.0,
+        "simetria": 1.0
+      },
+      {
+        "nome": "Líquor (ventrículos)",
+        "indice": 0.87,
+        "confianca": 0.89,
+        "coesao": 0.98,
+        "simetria": null
+      },
+      {
+        "nome": "Cerebelo",
+        "indice": 0.86,
+        "confianca": 0.86,
+        "coesao": 1.0,
+        "simetria": 1.0
+      },
+      {
+        "nome": "Tronco encefálico",
+        "indice": 0.92,
+        "confianca": 0.92,
+        "coesao": 1.0,
+        "simetria": null
+      },
+      {
+        "nome": "Tálamo",
+        "indice": 0.9,
+        "confianca": 0.9,
+        "coesao": 1.0,
+        "simetria": 1.0
+      },
+      {
+        "nome": "Putâmen e pálido",
+        "indice": 0.84,
+        "confianca": 0.84,
+        "coesao": 1.0,
+        "simetria": 1.0
+      },
+      {
+        "nome": "Hipocampo e amígdala",
+        "indice": 0.84,
+        "confianca": 0.84,
+        "coesao": 1.0,
+        "simetria": 1.0
+      }
+    ],
+    "indice_min": 0.82,
+    "indice_medio": 0.87,
+    "corte": 0.65,
+    "abaixo_corte": 0,
+    "nitidez": {
+      "largura_mm": 0.63,
+      "mediana_controles_mm": 0.58,
+      "percentil": 71,
+      "aviso_mm": 0.84
+    },
+    "inspecao": {
+      "estrutura": "putâmen esquerdo",
+      "imagens": [
+        {
+          "plano": "coronal",
+          "src": "data:image/jpeg;base64,…"
+        },
+        {
+          "plano": "axial",
+          "src": "data:image/jpeg;base64,…"
+        },
+        {
+          "plano": "sagital",
+          "src": "data:image/jpeg;base64,…"
+        }
+      ]
+    }
+  },
+  "globais": [
+    {
+      "id": "gmv",
+      "nome": "Córtex cerebral total (GMV)",
+      "cm3": 437.9,
+      "mediana": 477.6,
+      "P": 14.0,
+      "z": -1.08,
+      "ic": [
+        -1.6,
+        -0.6
+      ],
+      "pct_vic": 32.1
+    },
+    {
+      "id": "wmv",
+      "nome": "Substância branca cerebral (WMV)",
+      "cm3": 384.8,
+      "mediana": 412.3,
+      "P": 24.0,
+      "z": -0.69,
+      "ic": [
+        -1.1,
+        -0.3
+      ],
+      "pct_vic": 28.2
+    },
+    {
+      "id": "sgmv",
+      "nome": "Cinzenta subcortical (sGMV)",
+      "cm3": 46.5,
+      "mediana": 53.3,
+      "P": 4.0,
+      "z": -1.77,
+      "ic": [
+        -2.5,
+        -1.1
+      ],
+      "pct_vic": 3.41,
+      "E_mm3": 22642.0,
+      "D_mm3": 23878.0,
+      "IA": -5.3
+    },
+    {
+      "id": "cerebro",
+      "nome": "Cérebro total (GMV+WMV)",
+      "cm3": 822.6,
+      "mediana": 884.3,
+      "P": 20.0,
+      "z": -0.84,
+      "ic": [
+        -1.2,
+        -0.4
+      ]
+    },
+    {
+      "id": "ventriculos",
+      "nome": "Ventrículos totais",
+      "cm3": 27.1,
+      "mediana": 20.9,
+      "P": 76.0,
+      "z": 0.71,
+      "ic": [
+        0.6,
+        0.9
+      ],
+      "pct_vic": 1.99,
+      "E_mm3": 13130.0,
+      "D_mm3": 10894.0,
+      "IA": 18.6,
+      "prespec": true
+    },
+    {
+      "id": "cerebelo",
+      "nome": "Cerebelo total",
+      "cm3": 127.1,
+      "mediana": 133.7,
+      "P": 29.0,
+      "z": -0.56,
+      "ic": [
+        -1.1,
+        -0.1
+      ],
+      "pct_vic": 9.33,
+      "E_mm3": 63135.0,
+      "D_mm3": 63925.0,
+      "IA": -1.2
+    },
+    {
+      "id": "tronco",
+      "nome": "Tronco encefálico",
+      "cm3": 19.8,
+      "mediana": 20.3,
+      "P": 40.0,
+      "z": -0.25,
+      "ic": [
+        -0.7,
+        0.2
+      ],
+      "pct_vic": 1.45
+    },
+    {
+      "id": "etiv",
+      "nome": "Volume intracraniano (eTIV)",
+      "cm3": 1362.2,
+      "mediana": 1413.2,
+      "P": 33.0,
+      "z": -0.44,
+      "ic": [
+        -1.0,
+        0.1
+      ],
+      "pct_vic": 100.0
+    },
+    {
+      "id": "vol_seg",
+      "nome": "Volume encefálico segmentado",
+      "cm3": 1023.3,
+      "pct_vic": 75.1
+    },
+    {
+      "id": "v3",
+      "nome": "Terceiro ventrículo",
+      "cm3": 0.995,
+      "pct_vic": 0.07,
+      "dec": 3
+    },
+    {
+      "id": "v4",
+      "nome": "Quarto ventrículo",
+      "cm3": 2.033,
+      "pct_vic": 0.15,
+      "dec": 3
+    }
+  ],
+  "subcorticais": [
+    {
+      "nome": "Tálamo",
+      "E": {
+        "mm3": 6417,
+        "mediana": 6.6,
+        "P": 39.0,
+        "z": -0.29,
+        "ic": [
+          -1.2,
+          0.6
+        ]
+      },
+      "D": {
+        "mm3": 6552,
+        "mediana": 6.4,
+        "P": 60.0,
+        "z": 0.26,
+        "ic": [
+          -0.5,
+          1.0
+        ]
+      },
+      "total_mm3": 12968,
+      "pct_vic": 0.95,
+      "IA": -2.1,
+      "zIA": -1.2,
+      "prespec": true
+    },
+    {
+      "nome": "Hipocampo",
+      "E": {
+        "mm3": 3793,
+        "mediana": 4.1,
+        "P": 19.0,
+        "z": -0.87,
+        "ic": [
+          -1.6,
+          -0.1
+        ]
+      },
+      "D": {
+        "mm3": 4001,
+        "mediana": 4.2,
+        "P": 28.0,
+        "z": -0.57,
+        "ic": [
+          -1.3,
+          0.2
+        ]
+      },
+      "total_mm3": 7795,
+      "pct_vic": 0.57,
+      "IA": -5.3,
+      "zIA": -0.5,
+      "prespec": true
+    },
+    {
+      "nome": "Amígdala",
+      "E": {
+        "mm3": 1389,
+        "mediana": 1.6,
+        "P": 12.0,
+        "z": -1.17,
+        "ic": [
+          -2.1,
+          -0.2
+        ]
+      },
+      "D": {
+        "mm3": 1561,
+        "mediana": 1.7,
+        "P": 28.0,
+        "z": -0.59,
+        "ic": [
+          -1.6,
+          0.4
+        ]
+      },
+      "total_mm3": 2950,
+      "pct_vic": 0.22,
+      "IA": -11.7,
+      "zIA": -1.0,
+      "prespec": true
+    },
+    {
+      "nome": "Putâmen",
+      "E": {
+        "mm3": 3258,
+        "mediana": 5.1,
+        "P": 0.1,
+        "P_lt": true,
+        "z": -3.51,
+        "ic": [
+          -4.0,
+          -3.1
+        ]
+      },
+      "D": {
+        "mm3": 3727,
+        "mediana": 4.9,
+        "P": 1.0,
+        "P_lt": true,
+        "z": -2.44,
+        "ic": [
+          -2.9,
+          -1.9
+        ]
+      },
+      "total_mm3": 6985,
+      "pct_vic": 0.51,
+      "IA": -13.4,
+      "zIA": -4.5,
+      "prespec": true,
+      "holm": {
+        "E": true
+      }
+    },
+    {
+      "nome": "Núcleo caudado",
+      "E": {
+        "mm3": 2724,
+        "mediana": 3.6,
+        "P": 1.0,
+        "P_lt": true,
+        "z": -2.47,
+        "ic": [
+          -2.9,
+          -2.1
+        ]
+      },
+      "D": {
+        "mm3": 2867,
+        "mediana": 3.7,
+        "P": 1.0,
+        "z": -2.17,
+        "ic": [
+          -2.6,
+          -1.8
+        ]
+      },
+      "total_mm3": 5591,
+      "pct_vic": 0.41,
+      "IA": -5.1,
+      "zIA": -0.9
+    },
+    {
+      "nome": "Globo pálido",
+      "E": {
+        "mm3": 1123,
+        "mediana": 1.4,
+        "P": 7.0,
+        "z": -1.49,
+        "ic": [
+          -2.1,
+          -0.9
+        ]
+      },
+      "D": {
+        "mm3": 1236,
+        "mediana": 1.5,
+        "P": 8.0,
+        "z": -1.39,
+        "ic": [
+          -2.1,
+          -0.7
+        ]
+      },
+      "total_mm3": 2360,
+      "pct_vic": 0.17,
+      "IA": -9.6,
+      "zIA": -0.9
+    },
+    {
+      "nome": "Núcleo accumbens",
+      "E": {
+        "mm3": 507,
+        "mediana": 0.7,
+        "P": 4.0,
+        "z": -1.78,
+        "ic": [
+          -2.3,
+          -1.3
+        ]
+      },
+      "D": {
+        "mm3": 468,
+        "mediana": 0.7,
+        "P": 1.0,
+        "P_lt": true,
+        "z": -2.49,
+        "ic": [
+          -3.0,
+          -1.9
+        ]
+      },
+      "total_mm3": 975,
+      "pct_vic": 0.07,
+      "IA": 8.0,
+      "zIA": 0.8
+    },
+    {
+      "nome": "Diencéfalo ventral",
+      "E": {
+        "mm3": 3431
+      },
+      "D": {
+        "mm3": 3465
+      },
+      "total_mm3": 6896,
+      "pct_vic": 0.51,
+      "IA": -1.0,
+      "zIA": -0.6
+    },
+    {
+      "nome": "Ventrículo lateral",
+      "E": {
+        "mm3": 12509,
+        "mediana": 8.8,
+        "P": 79.0,
+        "z": 0.82,
+        "ic": [
+          0.6,
+          1.0
+        ]
+      },
+      "D": {
+        "mm3": 10038,
+        "mediana": 8.2,
+        "P": 68.0,
+        "z": 0.48,
+        "ic": [
+          0.3,
+          0.7
+        ]
+      },
+      "total_mm3": 22546,
+      "pct_vic": 1.66,
+      "IA": 21.9,
+      "zIA": 0.9
+    },
+    {
+      "nome": "Corno temporal do VL",
+      "E": {
+        "mm3": 622,
+        "mediana": 0.6,
+        "P": 53.0,
+        "z": 0.06,
+        "ic": [
+          -0.6,
+          0.7
+        ]
+      },
+      "D": {
+        "mm3": 856,
+        "mediana": 0.6,
+        "P": 92.0,
+        "z": 1.39,
+        "ic": [
+          1.0,
+          1.8
+        ]
+      },
+      "total_mm3": 1478,
+      "pct_vic": 0.11,
+      "IA": -31.7,
+      "zIA": -1.9
+    },
+    {
+      "nome": "Córtex cerebelar",
+      "E": {
+        "mm3": 47023
+      },
+      "D": {
+        "mm3": 48018
+      },
+      "total_mm3": 95041,
+      "pct_vic": 6.98,
+      "IA": -2.1,
+      "zIA": -0.9
+    },
+    {
+      "nome": "Substância branca cerebelar",
+      "E": {
+        "mm3": 16112
+      },
+      "D": {
+        "mm3": 15908
+      },
+      "total_mm3": 32020,
+      "pct_vic": 2.35,
+      "IA": 1.3,
+      "zIA": 0.3
+    },
+    {
+      "nome": "Substância branca cerebral",
+      "E": {
+        "mm3": 191906
+      },
+      "D": {
+        "mm3": 192872
+      },
+      "total_mm3": 384777,
+      "pct_vic": 28.2,
+      "IA": -0.5,
+      "zIA": -0.4
+    }
+  ],
+  "hipocampo": [
+    {
+      "nome": "Ocupação hipocampal (HOC) — esquerda",
+      "valor": 0.859,
+      "esperado": 0.863,
+      "z": -0.13,
+      "dec": 3,
+      "flag": true
+    },
+    {
+      "nome": "Ocupação hipocampal (HOC) — direita",
+      "valor": 0.824,
+      "esperado": 0.868,
+      "z": -1.28,
+      "dec": 3,
+      "flag": true
+    },
+    {
+      "nome": "Assimetria do hipocampo (IA %)",
+      "valor": -5.3,
+      "esperado": -2.8,
+      "z": -0.49,
+      "dec": 1
+    },
+    {
+      "nome": "Assimetria do corno temporal (IA %)",
+      "valor": -31.7,
+      "esperado": 0.8,
+      "z": -1.88,
+      "dec": 1
+    }
+  ],
+  "multiplicidade": [
+    "<b>Estruturas (26 medidas):</b> esperado ~1,2 com |z| &gt; 2 por acaso; observadas 5; após Holm (α 5%), 1.",
+    "<b>Parcelas e lobos (72 medidas):</b> 1 com |z| &gt; 2. Nos 1.004 controles (cada um sem o próprio sítio no ajuste): mediana 2, P95 até 19; 19% com ao menos uma |z| ≥ 3. Fora das bandeiras e da conta de Holm.",
+    "<b>Pares de assimetria de lobos e parcelas (35 com z):</b> 2 com |z| &gt; 2. Nos 1.006 controles: mediana 1, P95 até 5; 15% com ao menos um par |z| ≥ 3. Não geram alerta.",
+    "<b>Validação:</b> 0 de 26 medidas com claim validada; 26/26 e 72/72 experimentais. Critérios: claim documentada, repetibilidade com o próprio método, norma do mesmo método com centis avaliados, gate de QC, rastreabilidade. Registro de claims 1.8.0 · modo pesquisa.",
+    "z instável (cinza): década com &lt; 30 controles ou &lt; 3 sítios (hoje, ≥ 80 anos)."
+  ],
+  "curvas": {
+    "src": "data:image/png;base64,…",
+    "subtitulo": "norma feminina, volume por idade"
+  },
+  "parcelas": [
+    {
+      "lobo": "Lobo frontal",
+      "soma": {
+        "nome": "Lobo frontal (soma)",
+        "E": {
+          "mm3": 80934,
+          "z": -1.33,
+          "ic": [
+            -2.1,
+            -0.6
+          ]
+        },
+        "D": {
+          "mm3": 80806,
+          "z": -1.32,
+          "ic": [
+            -2.0,
+            -0.7
+          ]
+        },
+        "total_mm3": 161740,
+        "pct_vic": 11.9,
+        "IA": 0.2,
+        "zIA": 0.1
+      },
+      "parcelas": [
+        {
+          "nome": "Cíngulo anterior caudal",
+          "E": {
+            "mm3": 2725,
+            "z": -0.57,
+            "ic": [
+              -1.4,
+              0.2
+            ]
+          },
+          "D": {
+            "mm3": 1691,
+            "z": -1.38,
+            "ic": [
+              -2.0,
+              -0.8
+            ]
+          },
+          "total_mm3": 4416,
+          "pct_vic": 0.32,
+          "IA": 46.8,
+          "zIA": 0.9
+        },
+        {
+          "nome": "Cíngulo anterior rostral",
+          "E": {
+            "mm3": 2604,
+            "z": -1.34,
+            "ic": [
+              -1.9,
+              -0.7
+            ]
+          },
+          "D": {
+            "mm3": 1829,
+            "z": -1.4,
+            "ic": [
+              -1.9,
+              -0.9
+            ]
+          },
+          "total_mm3": 4434,
+          "pct_vic": 0.33,
+          "IA": 35.0,
+          "zIA": 0.1
+        },
+        {
+          "nome": "Frontal médio caudal",
+          "E": {
+            "mm3": 5061,
+            "z": -1.52,
+            "ic": [
+              -2.6,
+              -0.5
+            ]
+          },
+          "D": {
+            "mm3": 4464,
+            "z": -1.62,
+            "ic": [
+              -2.8,
+              -0.4
+            ]
+          },
+          "total_mm3": 9525,
+          "pct_vic": 0.7,
+          "IA": 12.5,
+          "zIA": 0.3
+        },
+        {
+          "nome": "Frontal médio rostral",
+          "E": {
+            "mm3": 9985,
+            "z": -1.12,
+            "ic": [
+              -2.7,
+              0.4
+            ]
+          },
+          "D": {
+            "mm3": 10618,
+            "z": -0.75,
+            "ic": [
+              -1.5,
+              0.0
+            ]
+          },
+          "total_mm3": 20603,
+          "pct_vic": 1.51,
+          "IA": -6.1,
+          "zIA": -0.3
+        },
+        {
+          "nome": "Frontal superior",
+          "E": {
+            "mm3": 21399,
+            "z": -1.35,
+            "ic": [
+              -2.3,
+              -0.4
+            ]
+          },
+          "D": {
+            "mm3": 23510,
+            "z": -1.26,
+            "ic": [
+              -2.1,
+              -0.4
+            ]
+          },
+          "total_mm3": 44909,
+          "pct_vic": 3.3,
+          "IA": -9.4,
+          "zIA": 0.2
+        },
+        {
+          "nome": "Giro pré-central",
+          "E": {
+            "mm3": 11421,
+            "z": -1.4,
+            "ic": [
+              -2.2,
+              -0.6
+            ]
+          },
+          "D": {
+            "mm3": 11560,
+            "z": -1.08,
+            "ic": [
+              -1.9,
+              -0.2
+            ]
+          },
+          "total_mm3": 22981,
+          "pct_vic": 1.69,
+          "IA": -1.2,
+          "zIA": -0.6
+        },
+        {
+          "nome": "Lóbulo paracentral",
+          "E": {
+            "mm3": 4749,
+            "z": 1.17,
+            "ic": [
+              0.6,
+              1.7
+            ]
+          },
+          "D": {
+            "mm3": 4606,
+            "z": 0.9,
+            "ic": [
+              0.4,
+              1.4
+            ]
+          },
+          "total_mm3": 9355,
+          "pct_vic": 0.69,
+          "IA": 3.0,
+          "zIA": 0.2
+        },
+        {
+          "nome": "Orbitofrontal lateral",
+          "E": {
+            "mm3": 8096,
+            "z": -1.42,
+            "ic": [
+              -2.1,
+              -0.8
+            ]
+          },
+          "D": {
+            "mm3": 8210,
+            "z": -1.41,
+            "ic": [
+              -2.4,
+              -0.4
+            ]
+          },
+          "total_mm3": 16307,
+          "pct_vic": 1.2,
+          "IA": -1.4,
+          "zIA": 0.1
+        },
+        {
+          "nome": "Orbitofrontal medial",
+          "E": {
+            "mm3": 4465,
+            "z": 0.02,
+            "ic": [
+              -0.9,
+              1.0
+            ]
+          },
+          "D": {
+            "mm3": 4235,
+            "z": -0.51,
+            "ic": [
+              -1.4,
+              0.4
+            ]
+          },
+          "total_mm3": 8700,
+          "pct_vic": 0.64,
+          "IA": 5.3,
+          "zIA": 0.7
+        },
+        {
+          "nome": "Pars opercular",
+          "E": {
+            "mm3": 4368,
+            "z": 0.15,
+            "ic": [
+              -0.5,
+              0.8
+            ]
+          },
+          "D": {
+            "mm3": 4151,
+            "z": -0.41,
+            "ic": [
+              -1.0,
+              0.2
+            ]
+          },
+          "total_mm3": 8519,
+          "pct_vic": 0.63,
+          "IA": 5.1,
+          "zIA": 0.5
+        },
+        {
+          "nome": "Pars orbital",
+          "E": {
+            "mm3": 1696,
+            "z": -1.65,
+            "ic": [
+              -2.5,
+              -0.8
+            ]
+          },
+          "D": {
+            "mm3": 1997,
+            "z": -0.78,
+            "ic": [
+              -1.5,
+              -0.1
+            ]
+          },
+          "total_mm3": 3693,
+          "pct_vic": 0.27,
+          "IA": -16.3,
+          "zIA": -0.9
+        },
+        {
+          "nome": "Pars triangular",
+          "E": {
+            "mm3": 4365,
+            "z": -0.01,
+            "ic": [
+              -0.6,
+              0.5
+            ]
+          },
+          "D": {
+            "mm3": 3933,
+            "z": -0.12,
+            "ic": [
+              -1.0,
+              0.8
+            ]
+          },
+          "total_mm3": 8299,
+          "pct_vic": 0.61,
+          "IA": 10.4,
+          "zIA": 0.1
+        }
+      ]
+    },
+    {
+      "lobo": "Lobo temporal",
+      "soma": {
+        "nome": "Lobo temporal (soma)",
+        "E": {
+          "mm3": 50671,
+          "z": -1.05,
+          "ic": [
+            -1.6,
+            -0.5
+          ]
+        },
+        "D": {
+          "mm3": 49498,
+          "z": -1.01,
+          "ic": [
+            -1.6,
+            -0.4
+          ]
+        },
+        "total_mm3": 100168,
+        "pct_vic": 7.35,
+        "IA": 2.3,
+        "zIA": 0.0
+      },
+      "parcelas": [
+        {
+          "nome": "Córtex entorrinal",
+          "E": {
+            "mm3": 1928,
+            "z": 0.01,
+            "ic": [
+              -1.0,
+              1.0
+            ]
+          },
+          "D": {
+            "mm3": 2310,
+            "z": 2.73,
+            "ic": [
+              1.8,
+              3.6
+            ]
+          },
+          "total_mm3": 4239,
+          "pct_vic": 0.31,
+          "IA": -18.0,
+          "zIA": -2.1
+        },
+        {
+          "nome": "Giro fusiforme",
+          "E": {
+            "mm3": 7319,
+            "z": -0.23,
+            "ic": [
+              -1.1,
+              0.6
+            ]
+          },
+          "D": {
+            "mm3": 6291,
+            "z": -1.26,
+            "ic": [
+              -2.0,
+              -0.5
+            ]
+          },
+          "total_mm3": 13610,
+          "pct_vic": 1.0,
+          "IA": 15.1,
+          "zIA": 1.4
+        },
+        {
+          "nome": "Giro para-hipocampal",
+          "E": {
+            "mm3": 1713,
+            "z": -1.82,
+            "ic": [
+              -2.6,
+              -1.0
+            ]
+          },
+          "D": {
+            "mm3": 2273,
+            "z": 1.11,
+            "ic": [
+              0.5,
+              1.7
+            ]
+          },
+          "total_mm3": 3986,
+          "pct_vic": 0.29,
+          "IA": -28.1,
+          "zIA": -3.3
+        },
+        {
+          "nome": "Temporal inferior",
+          "E": {
+            "mm3": 10351,
+            "z": -1.6,
+            "ic": [
+              -2.2,
+              -1.0
+            ]
+          },
+          "D": {
+            "mm3": 10682,
+            "z": -1.25,
+            "ic": [
+              -2.0,
+              -0.5
+            ]
+          },
+          "total_mm3": 21033,
+          "pct_vic": 1.54,
+          "IA": -3.1,
+          "zIA": -0.4
+        },
+        {
+          "nome": "Temporal médio",
+          "E": {
+            "mm3": 12866,
+            "z": -0.47,
+            "ic": [
+              -1.0,
+              0.1
+            ]
+          },
+          "D": {
+            "mm3": 12202,
+            "z": -0.89,
+            "ic": [
+              -1.5,
+              -0.3
+            ]
+          },
+          "total_mm3": 25068,
+          "pct_vic": 1.84,
+          "IA": 5.3,
+          "zIA": 0.8
+        },
+        {
+          "nome": "Temporal superior",
+          "E": {
+            "mm3": 15299,
+            "z": -0.96,
+            "ic": [
+              -2.3,
+              0.4
+            ]
+          },
+          "D": {
+            "mm3": 14775,
+            "z": -0.91,
+            "ic": [
+              -2.4,
+              0.5
+            ]
+          },
+          "total_mm3": 30074,
+          "pct_vic": 2.21,
+          "IA": 3.5,
+          "zIA": -0.1
+        },
+        {
+          "nome": "Temporal transverso (Heschl)",
+          "E": {
+            "mm3": 1195,
+            "z": -0.07,
+            "ic": [
+              -0.8,
+              0.6
+            ]
+          },
+          "D": {
+            "mm3": 964,
+            "z": 0.18,
+            "ic": [
+              -0.8,
+              1.1
+            ]
+          },
+          "total_mm3": 2159,
+          "pct_vic": 0.16,
+          "IA": 21.3,
+          "zIA": -0.2
+        }
+      ]
+    },
+    {
+      "lobo": "Lobo parietal",
+      "soma": {
+        "nome": "Lobo parietal (soma)",
+        "E": {
+          "mm3": 53295,
+          "z": -1.16,
+          "ic": [
+            -1.9,
+            -0.4
+          ]
+        },
+        "D": {
+          "mm3": 54524,
+          "z": -1.16,
+          "ic": [
+            -1.8,
+            -0.5
+          ]
+        },
+        "total_mm3": 107819,
+        "pct_vic": 7.91,
+        "IA": -2.3,
+        "zIA": -0.2
+      },
+      "parcelas": [
+        {
+          "nome": "Cíngulo posterior",
+          "E": {
+            "mm3": 3365,
+            "z": 0.12,
+            "ic": [
+              -0.5,
+              0.7
+            ]
+          },
+          "D": {
+            "mm3": 3264,
+            "z": -0.0,
+            "ic": [
+              -0.6,
+              0.6
+            ]
+          },
+          "total_mm3": 6629,
+          "pct_vic": 0.49,
+          "IA": 3.0,
+          "zIA": 0.1
+        },
+        {
+          "nome": "Giro pós-central",
+          "E": {
+            "mm3": 9611,
+            "z": -1.33,
+            "ic": [
+              -1.9,
+              -0.7
+            ]
+          },
+          "D": {
+            "mm3": 9309,
+            "z": -0.94,
+            "ic": [
+              -1.5,
+              -0.4
+            ]
+          },
+          "total_mm3": 18920,
+          "pct_vic": 1.39,
+          "IA": 3.2,
+          "zIA": -0.5
+        },
+        {
+          "nome": "Giro supramarginal",
+          "E": {
+            "mm3": 10442,
+            "z": 0.26,
+            "ic": [
+              -0.5,
+              1.0
+            ]
+          },
+          "D": {
+            "mm3": 8114,
+            "z": -1.09,
+            "ic": [
+              -2.0,
+              -0.2
+            ]
+          },
+          "total_mm3": 18556,
+          "pct_vic": 1.36,
+          "IA": 25.1,
+          "zIA": 1.5
+        },
+        {
+          "nome": "Istmo do cíngulo",
+          "E": {
+            "mm3": 2170,
+            "z": -0.64,
+            "ic": [
+              -1.2,
+              -0.1
+            ]
+          },
+          "D": {
+            "mm3": 1811,
+            "z": -1.48,
+            "ic": [
+              -1.9,
+              -1.0
+            ]
+          },
+          "total_mm3": 3981,
+          "pct_vic": 0.29,
+          "IA": 18.0,
+          "zIA": 1.1
+        },
+        {
+          "nome": "Parietal inferior",
+          "E": {
+            "mm3": 10496,
+            "z": -0.99,
+            "ic": [
+              -1.9,
+              -0.1
+            ]
+          },
+          "D": {
+            "mm3": 14105,
+            "z": -0.02,
+            "ic": [
+              -1.0,
+              1.0
+            ]
+          },
+          "total_mm3": 24601,
+          "pct_vic": 1.81,
+          "IA": -29.3,
+          "zIA": -1.3
+        },
+        {
+          "nome": "Parietal superior",
+          "E": {
+            "mm3": 8868,
+            "z": -1.51,
+            "ic": [
+              -2.3,
+              -0.7
+            ]
+          },
+          "D": {
+            "mm3": 9721,
+            "z": -0.91,
+            "ic": [
+              -1.8,
+              -0.1
+            ]
+          },
+          "total_mm3": 18589,
+          "pct_vic": 1.36,
+          "IA": -9.2,
+          "zIA": -0.9
+        },
+        {
+          "nome": "Pré-cúneo",
+          "E": {
+            "mm3": 8343,
+            "z": -1.07,
+            "ic": [
+              -1.5,
+              -0.6
+            ]
+          },
+          "D": {
+            "mm3": 8200,
+            "z": -1.76,
+            "ic": [
+              -2.2,
+              -1.3
+            ]
+          },
+          "total_mm3": 16543,
+          "pct_vic": 1.21,
+          "IA": 1.7,
+          "zIA": 1.2
+        }
+      ]
+    },
+    {
+      "lobo": "Lobo occipital",
+      "soma": {
+        "nome": "Lobo occipital (soma)",
+        "E": {
+          "mm3": 28612,
+          "z": 0.7,
+          "ic": [
+            0.3,
+            1.1
+          ]
+        },
+        "D": {
+          "mm3": 28262,
+          "z": 0.37,
+          "ic": [
+            -0.1,
+            0.9
+          ]
+        },
+        "total_mm3": 56874,
+        "pct_vic": 4.18,
+        "IA": 1.2,
+        "zIA": 0.5
+      },
+      "parcelas": [
+        {
+          "nome": "Córtex pericalcarino",
+          "E": {
+            "mm3": 2861,
+            "z": 1.63,
+            "ic": [
+              0.8,
+              2.4
+            ]
+          },
+          "D": {
+            "mm3": 3245,
+            "z": 1.54,
+            "ic": [
+              0.7,
+              2.4
+            ]
+          },
+          "total_mm3": 6106,
+          "pct_vic": 0.45,
+          "IA": -12.6,
+          "zIA": 0.1
+        },
+        {
+          "nome": "Cúneo",
+          "E": {
+            "mm3": 4799,
+            "z": 0.86,
+            "ic": [
+              0.3,
+              1.5
+            ]
+          },
+          "D": {
+            "mm3": 4481,
+            "z": 0.33,
+            "ic": [
+              -0.5,
+              1.1
+            ]
+          },
+          "total_mm3": 9280,
+          "pct_vic": 0.68,
+          "IA": 6.8,
+          "zIA": 0.5
+        },
+        {
+          "nome": "Giro lingual",
+          "E": {
+            "mm3": 7744,
+            "z": 1.06,
+            "ic": [
+              0.5,
+              1.6
+            ]
+          },
+          "D": {
+            "mm3": 7418,
+            "z": 0.37,
+            "ic": [
+              -0.1,
+              0.9
+            ]
+          },
+          "total_mm3": 15162,
+          "pct_vic": 1.11,
+          "IA": 4.3,
+          "zIA": 0.8
+        },
+        {
+          "nome": "Occipital lateral",
+          "E": {
+            "mm3": 13208,
+            "z": -0.22,
+            "ic": [
+              -1.3,
+              0.9
+            ]
+          },
+          "D": {
+            "mm3": 13117,
+            "z": -0.3,
+            "ic": [
+              -1.0,
+              0.4
+            ]
+          },
+          "total_mm3": 26325,
+          "pct_vic": 1.93,
+          "IA": 0.7,
+          "zIA": 0.1
+        }
+      ]
+    },
+    {
+      "lobo": "Ínsula",
+      "soma": {
+        "nome": "Ínsula",
+        "E": {
+          "mm3": 5415,
+          "z": -1.13,
+          "ic": [
+            -1.7,
+            -0.6
+          ]
+        },
+        "D": {
+          "mm3": 5848,
+          "z": -0.65,
+          "ic": [
+            -1.2,
+            -0.1
+          ]
+        },
+        "total_mm3": 11263,
+        "pct_vic": 0.83,
+        "IA": -7.7,
+        "zIA": -0.8
+      },
+      "parcelas": []
+    }
+  ],
+  "painel": {
+    "titulo": "Painel: parkinsonismos atípicos (PSP e AMS)",
+    "subtitulo": "Por contexto clínico · sem limiar · não é conclusão diagnóstica",
+    "intro": "Contexto escolhido por quem gerou o relatório. O painel não classifica o exame e não tem limiar; nenhuma medida tem validade clínica avaliada com o método do CUCA. Valores nas tabelas: tronco encefálico, cerebelo total, putâmen E/D, tálamo E/D.",
+    "literatura": [
+      "<b>Tronco:</b> mesencéfalo, ponte e PCS separados por FreeSurfer; não o tronco como rótulo único.",
+      "<b>Cerebelo:</b> volume do cerebelo e da SB cerebelar na AMS-C e como nó de árvore de decisão.",
+      "<b>Putâmen:</b> volume por atlas ou FreeSurfer em AMS, PSP e DP; atrofia na AMS-P vs. controles.",
+      "<b>Tálamo:</b> variável de árvores de decisão que separam AMS, PSP e DP."
+    ],
+    "nao_calculadas": [
+      "MRPI e MRPI 2.0; áreas do mesencéfalo e da ponte e razão M/P; larguras dos PCM e PCS; larguras do 3º ventrículo e dos cornos frontais; volumes separados de mesencéfalo, ponte e PCS (o SynthSeg 1.0 não subdivide o tronco)."
+    ],
+    "limites": [
+      "Estudos com planimetria manual, redes neurais, atlas + SVM ou FreeSurfer, não com o SynthSeg.",
+      "Maioria de centros especializados, com diagnóstico clínico, sem confirmação patológica.",
+      "Cortes ajustados na própria amostra; metanálises com risco de viés alto.",
+      "Acurácia do putâmen e do cerebelo para AMS e desempenho do SynthSeg em PSP/AMS não verificados.",
+      "Texto completo lido em 4 de 12 artigos (1 em parte)."
+    ],
+    "dois": [
+      "10.1016/j.parkreldis.2020.08.004",
+      "10.1007/s00415-025-13262-2",
+      "10.1007/s12311-022-01472-7",
+      "10.1002/mds.26715",
+      "10.1148/radiol.2453061703",
+      "10.1016/j.parkreldis.2018.07.016",
+      "10.1007/s00330-016-4622-x",
+      "10.3390/neurolint16010001",
+      "10.1148/radiol.251394",
+      "10.1016/j.jns.2016.06.061",
+      "10.1148/ryai.230151"
+    ]
+  },
+  "metodos": [
+    {
+      "titulo": "Volume",
+      "texto": "Volume principal suave (soma das posteriores, mesma conta do --vol do SynthSeg oficial); volume rígido como auditoria no CSV/JSON. Em 24 exames, diferença absoluta mediana para o SynthSeg oficial de 0,25% por estrutura. Versões &lt; 2.0.0 não são comparáveis. Agregados seguem o FreeSurfer 7 (BrainSegVol exclui tronco e inclui líquor; CerebralWhiteMatterVol inclui corpo caloso); CortexVol = soma dos rótulos corticais."
+    },
+    {
+      "titulo": "Volume intracraniano",
+      "texto": "Registro afim de 12 parâmetros ao MNI152 2009c (correlação normalizada; 8, 4 e 2 mm); VIC = 2.172.000 mm³ × det(A) (escala de Buckner 2004). Em 194 controles (DLBS, FreeSurfer 5.3): r = 0,94; diferença mediana 4,1%, DP 5,9%, limites de concordância −13% a 10%; comprime a faixa (acima do FreeSurfer em cabeças pequenas, abaixo nas grandes). Usar como covariável em análise de grupo."
+    },
+    {
+      "titulo": "Normas",
+      "texto": "GAMLSS por estrutura (SHASHo sobre log; idade por P-spline; sexo; sítio = scanner × protocolo como efeito aleatório), bases públicas (inclui uso não comercial). Campo informado em 14 de 35 sítios (3 T); 21 sem informação. Nenhum sítio brasileiro: calibração com controles locais recomendada."
+    },
+    {
+      "titulo": "IC 90% do z",
+      "texto": "Erro teste-reteste do projeto + variância entre sítios + erro da curva (bootstrap por sítio), em quadratura; com calibração, a incerteza da calibração substitui a variância entre sítios. Não inclui a incerteza do modelo normativo."
+    },
+    {
+      "titulo": "Normas de literatura",
+      "texto": "Opção: BrainChart (Bethlehem 2022) e CentileBrain (Ge 2024), estimadas em FreeSurfer, como aproximação para triagem e QC. Recentragem pelo DLBS (ds004856, 21–89 anos): z + (a + c·t + d·t² + e·[M]); não se aplica às normas CUCA. Controles medidos no FreeSurfer 5.3/6.0.1 ficam 1,5–1,9 DP abaixo da GMV do BrainChart."
+    },
+    {
+      "titulo": "Inspeção e privacidade",
+      "texto": "Inspeção por cortes padronizados; nota do avaliador (aprovada / com ressalvas / reprovada), sem concordância entre avaliadores; reprovação retira z e percentis. Todo o processamento é local (dcm2niix WASM, segmentação, estatística e relatório)."
+    }
+  ],
+  "reprodutibilidade": {
+    "texto": "CUCA 2.4.0 · normas v3.0 · sem calibração de sítio. Segmentação: WebGL, texturas 32 bits, Apple M2 Max (ANGLE Metal), TensorFlow.js 4.22.0, 121 s; parcelação: idem, 54 s. Chrome 158.0.0.0 (macOS). Protocolo: família e2e4e1a30c5e, exato 5dfea50bed7d. SynthSeg em blocos de 128³ com sobreposição.",
+    "hashes": [
+      {
+        "nome": "synthseg1",
+        "sha256": "4cbc418814a52d0f81f7ab8c8efee722cd118073811f584c7502220b084c9dc1"
+      },
+      {
+        "nome": "fastsurfer",
+        "sha256": "e38b78bc88ef5a8c3be8fe1a0c007180b33b849990b52ad837463d7a9ad8449c"
+      },
+      {
+        "nome": "normas_segmentarm_ampliadas",
+        "sha256": "f718da26f315285e889c847c26a6b2293333c5866409c40d4ce2080e4d5eafe5"
+      },
+      {
+        "nome": "normas_parcelas_ampliadas",
+        "sha256": "0baba961622258b46e2e7ba9099385ce1038854aedf73324b86059a8b47bd541"
+      },
+      {
+        "nome": "erro_medida_parcelas",
+        "sha256": "7e9c925c2452c2ba42d4a85fdb0b42cfbe23ac75718adcd663ee3d1f5c78942b"
+      },
+      {
+        "nome": "vic_template",
+        "sha256": "0c8cbe32e304eca6ab3940fb281e58a2203fdaa7688cf18d27098b66d7f342ef"
+      },
+      {
+        "nome": "vic_validacao",
+        "sha256": "7a8517c266435766465794ca64b04719671ed8f9a81756d764ae0503f0ccba41"
+      },
+      {
+        "nome": "erro_medida",
+        "sha256": "87d86b0cbea4e1c10bf94d02492539ac0e73e0506978f707205468ae84662c1b"
+      },
+      {
+        "nome": "referencia_mesmo_metodo_ampliada",
+        "sha256": "1cff9c9b2dc6db4e3b8bc0c837fae81a5a8d7985270748a09925aa9ed0a69f2c"
+      },
+      {
+        "nome": "referencia_assimetria_parcelas_ampliada",
+        "sha256": "735f11e1841f932e2fa9f26574fff3b10ff5542c95d8ad8bfa977d89d93859e1"
+      },
+      {
+        "nome": "regras_qc",
+        "sha256": "459078ad33ade747a4cd1af8df0ca4984916ae1629cf33c12295255317cf649a"
+      },
+      {
+        "nome": "claims",
+        "sha256": "fb8282528956452306f5092f0ef8d817948548858eb1ad6e969bb0fc9ee465d4"
+      },
+      {
+        "nome": "paineis",
+        "sha256": "539295ae6307c8576687584f9c8b002cf525814184c165950c84532866020919"
+      }
+    ],
+    "creditos": "SynthSeg (Billot, Iglesias; Apache 2.0) · FastSurfer (Henschel, Reuter; Apache 2.0) · brainchop/brain2print (Masoud, Hu, Plis; grupo Rorden; MIT) · NiiVue · dcm2niix · brain charts (Bethlehem, Seidlitz, Nature 2022) · CentileBrain (Ge 2024) · DLBS (Park, Sci Data 2025; CC0) · OpenNeuro ds004856, ds007522, ds005752, ds003592, ds000030, ds004173, AOMIC ds002785/ds002790/ds003097 · 1000 Functional Connectomes (Biswal, PNAS 2010; CC BY-NC) · MNI152 2009c (Fonov, Collins). Cite os artigos originais."
+  },
+  "notas": {
+    "qc": "Índice mínimo 0,82 · médio 0,87 · 0 grupos abaixo do corte de 0,65. Índice <b>interno, não validado</b> = confiança (posterior máxima) × coesão (maior componente conexo) × simetria (excesso E/D). Não é o Dice predito do regressor do SynthSeg 2.0 (Billot et al., PNAS 2023); o corte de 0,65 serve só de referência.",
+    "globais": "Norma CUCA v3.0 (n = 1026, 35 sítios, 18–89 anos), medida com o mesmo SynthSeg 1.0 (volume suave, blocos 128³), sítio modelado; <b>não calibrada para este sítio</b> (variância entre sítios incluída no IC 90%). 3º e 4º ventrículos sem norma.",
+    "subcorticais": "• estrutura pré-especificada · * permanece após Holm (α 5%) · Med. = mediana esperada (cm³) · IA = 200·(E − D)/(E + D), positivo = esquerda maior; z IA contra controles do mesmo método, por idade · volumes suaves (rígidos no CSV/JSON).",
+    "hipocampo": "HOC = hipocampo ÷ (hipocampo + corno temporal). Não há teste-reteste publicado destas razões.",
+    "curvas": "Faixa clara P5–P95; escura P25–P75; linha P50. Ponto: este exame (52,1 anos); barra: IC 90% do z convertido em volume. Curvas populacionais, sem efeito de sítio; fora de 18–89 anos o ponto fica na borda. Feminino · cm³ por idade · todas experimentais.",
+    "parcelas": "Lobo = soma das parcelas (cíngulo anterior no frontal; posterior e istmo no parietal). Córtex suave do hemisfério redistribuído entre as parcelas DKT na proporção do volume rígido. Norma das parcelas: mesmo modelo e mesma parcelação (FastSurferCNN 3 vistas na fita cortical do SynthSeg 1.0), n = 1026, 35 sítios, sem calibração de sítio; em sítio não visto (1.006 controles, 32 sítios), P5 e P95 calibrados em 40 de 62 volumes de parcela e 9 de 10 de lobo. Espessura cortical só em mm, sem z. z IA de lobos e parcelas: referência própria do passo DKT. Estas medidas não entram nas bandeiras."
+  }
+}

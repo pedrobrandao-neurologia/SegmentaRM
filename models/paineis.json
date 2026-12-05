@@ -1,5 +1,5 @@
 {
- "versao": "1.3.1",
+ "versao": "1.3.2",
  "atualizado": "2026-12-02",
  "descricao": "Painéis de biomarcadores por contexto clínico que organizam as medidas já calculadas pelo app e as citadas na literatura e ainda não calculadas, sem emitir conclusão diagnóstica.",
  "paineis": [
@@ -133,7 +133,7 @@
     "O desfecho do estudo de ocupação hipocampal é comprometimento objetivo de memória e não a doença de Alzheimer.",
     "O documento não encontrou a definição original da ocupação hipocampal na literatura.",
     "A razão de Wittens e colegas usa corno temporal sobre hipocampo, e a ocupação hipocampal do app usa hipocampo sobre a soma dos dois.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA.",
     "Parcelas e lobos vêm do passo de parcelação DKT do app, que não foi comparado com rótulos manuais; os estudos citados delimitam essas regiões por outros métodos."
    ]
   },
@@ -235,7 +235,7 @@
     "As medidas mais estudadas são o índice de Evans e o ângulo calosal, que o app não calcula.",
     "O documento não encontrou dado sobre o app em HPN.",
     "Os estudos de resposta à derivação não encontraram marcador consistente além do ângulo calosal.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   },
   {
@@ -370,7 +370,7 @@
     "Os dados por hemisfério vêm de estudo pós-morte com amostra pequena, e nenhum estudo in vivo lido separa os lados.",
     "Controles também perdem volume ao longo do tempo no PREDICT-HD.",
     "Os centis do putâmen no app ficaram fora do esperado em sítio não visto.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   },
   {
@@ -442,7 +442,7 @@
     "Nenhum estudo lido usa SynthSeg ou FastSurfer em esclerose hipocampal.",
     "A norma do app não contém pacientes nem aquisições clínicas de rotina.",
     "Os estudos medem a separação entre pacientes selecionados e controles saudáveis.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   },
   {
@@ -654,7 +654,7 @@
     "O diagnóstico nos estudos de acurácia lidos é clínico, sem confirmação neuropatológica, e a validação independente teve poucos casos de afasia progressiva primária.",
     "Os índices de assimetria lidos são corticais; o IA do app é subcortical, apesar de a fórmula ser a mesma.",
     "Acurácia de volumes lobares isolados, tamanho de efeito agrupado das metanálises e desempenho do método do app em atrofia frontotemporal não foram verificados.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.",
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA.",
     "Parcelas e lobos vêm do passo de parcelação DKT do app, que não foi comparado com rótulos manuais; os estudos citados delimitam essas regiões por outros métodos.",
     "A assimetria dos lobos usa a referência medida com o passo DKT do app; os estudos citados calculam os seus índices com outra segmentação e, num deles, com outra fórmula (logaritmo da razão entre os lados)."
    ]
@@ -762,7 +762,7 @@
     "Os pontos de corte dos estudos foram ajustados na própria amostra, e as metanálises lidas apontam risco de viés alto.",
     "Acurácia do volume de putâmen e de cerebelo para AMS e o desempenho do SynthSeg em PSP e AMS não foram verificados.",
     "Apenas quatro dos doze artigos tiveram o texto completo lido, um deles em parte.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   },
   {
@@ -921,7 +921,7 @@
     "O limiar de perda encefálica e as taxas de envelhecimento saudável vêm de artigos originais que não foram lidos, e nenhuma acurácia contra desfecho clínico foi verificada.",
     "Pseudoatrofia, troca de scanner e hidratação alteram o volume medido, e o app não registra tratamento nem protocolo.",
     "O app não mede carga de lesões.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   },
   {
@@ -1071,7 +1071,7 @@
     "O tamanho de efeito do estudo de SCA3 multicêntrico vem de dados transversais e não é comparável ao de seguimento do READISCA, e as imagens do READISCA são todas de scanners Siemens.",
     "Taxa anual do cerebelo inteiro, volume cerebelar em SCA6 e acurácia diagnóstica não foram verificados.",
     "A norma do app é de adultos saudáveis, e a ataxia de Friedreich do estudo TRACK-FA inclui crianças.",
-    "Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM."
+    "Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA."
    ]
   }
  ]

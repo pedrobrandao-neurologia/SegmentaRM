@@ -15,10 +15,10 @@ const stats = {
   pairs: [{ base: 'Hippocampus', ptName: 'Hipocampo', ai: -4.99 }]
 }
 const meta = {
-  tool: 'SegmentaRM', version: '9.9.9', subject: 'Caso 01/ção', date: '2026-11-29', input: 'T1.nii.gz', model: 'SynthSeg 1.0',
+  tool: 'CUCA', version: '9.9.9', subject: 'Caso 01/ção', date: '2026-11-29', input: 'T1.nii.gz', model: 'SynthSeg 1.0',
   icv: { vic_mm3: 1500000 },
   norms: {
-    available: true, age: 70, sex: 'F', proveniencia: { segmentarm: { id: 'segmentarm', norma: 'Normas SegmentaRM (n = 1026, 35 sítios)' } },
+    available: true, age: 70, sex: 'F', proveniencia: { segmentarm: { id: 'segmentarm', norma: 'Normas CUCA (n = 1026, 35 sítios)' } },
     globals: [{ chave: 'CortexVol', z: -1.234, percentile: 10.9, ic90: [-1.9, -0.6], median: 500000, familia: 'segmentarm' }],
     subcorticais: [{ chave: 'Left-Hippocampus', z: -2.5, percentile: 0.6, ic90: [-3.1, -1.9], median: 4300, familia: 'segmentarm' }]
   },
@@ -43,7 +43,7 @@ test('tabela longa: uma linha por estrutura × medida, com normativas só onde h
   assert.equal(de('Left-Hippocampus', 'pct_vic')[0].valor, (100 * 3900.5 / 1500000).toFixed(4))
   assert.equal(de('Left-Hippocampus', 'z')[0].valor, '-2.500')
   assert.equal(de('Left-Hippocampus', 'ic90_z_inf')[0].valor, '-3.100')
-  assert.match(de('Left-Hippocampus', 'z')[0].norma, /SegmentaRM/)
+  assert.match(de('Left-Hippocampus', 'z')[0].norma, /CUCA/)
   assert.equal(de('Right-Hippocampus', 'z').length, 0, 'sem norma, sem linha de z')
   assert.equal(de('CortexVol', 'percentil')[0].valor, '10.90')
   assert.equal(de('eTIV', 'volume')[0].unidade, 'mm3')

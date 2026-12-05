@@ -4,6 +4,46 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.5.0] — 2026-12-05
+
+**O programa passa a se chamar CUCA (Cerebral Unsupervised Computational Anatomy) e o relatório
+é outro.** Nenhuma norma, regra de QC, cálculo ou limiar que já existia muda; os hashes das
+normas e dos pesos são os mesmos.
+
+### Mudou — nome
+- Título, cabeçalho, manifesto do PWA e textos do app, dos painéis, do registro de claims e das
+  regras de QC dizem CUCA. Não mudam: nomes de arquivo, chaves dos JSON, identificadores da
+  lista de hashes (`normas_segmentarm` etc.), sufixos `desc-segmentarm` do pacote BIDS, nome
+  do repositório e endereço do site.
+
+### Mudou — relatório
+- O botão PDF abre o relatório novo (modelo em `docs/relatorio/`) e chama a impressão do
+  navegador: escolha "Salvar como PDF". Folha A4, rodapé "CUCA. 2.5.0 · uso em pesquisa e
+  ensino — não é dispositivo médico nem substitui a leitura radiológica" e "página N / total".
+- `lib/cuca-dados.js` (`buildCucaReportData`) monta os dados no formato de
+  `docs/relatorio/CUCA_exemplo_dados.json`; `relatorio/cuca-render.js` desenha a página. Fontes
+  Source Sans 3 e IBM Plex Mono locais em `assets/fonts/` (SIL OFL 1.1), sem CDN.
+- O pacote .zip e o pacote BIDS levam o relatório como página autocontida (`_relatorio.html`),
+  no lugar do PDF; o .zip leva também `_relatorio_dados.json`.
+- `tools/cuca_comparar.mjs` compara dois arquivos de dados do relatório campo a campo.
+
+### Novo — "Medidas marcadas" (regra do modelo do relatório, decisão de Pedro em 05/12/2026)
+- Limítrofe: P < 10 ou z < −1,5. Alterado: P < 1 ou z < −2,0. Vale para volumes globais,
+  subcorticais, hipocampo, parcelas e lobos. É uma regra de apresentação do relatório: os
+  alertas, as bandeiras e as cores da tela do app seguem como estavam.
+- Asterisco e nota técnica sob o quadro e sob a tabela das parcelas: medida fora do limite
+  normativo não é evidência de doença cerebral. Medido nos controles das normas em sítio não
+  visto (amostra ampliada, 1.004 controles, 72 volumes): 78,7% têm ao menos um volume marcado
+  e 44,2% ao menos um marcado como alterado (`tools/cuca_marcadas_controles.mjs`;
+  `docs/validacao/versao_2_5.md`).
+- Sem P e sem z não há marca: no modo clínico, com inspeção reprovada ou sem norma, a medida
+  aparece só com o volume.
+
+### Saiu
+- O laudo PDF antigo (`lib/report.js`, `lib/pdf.js`) deixa de ser gerado pelos botões. Os dois
+  arquivos continuam no repositório e nos testes.
+- Registro de claims 1.9.0 e painéis 1.3.2: só a troca do nome nos textos.
+
 ## [2.4.0] — 2026-12-02
 
 **Esta versão retira um número da tela:** o z da espessura cortical (decisão DEC-21, de

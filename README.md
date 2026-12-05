@@ -1,4 +1,8 @@
-# SegmentaRM
+# CUCA — Cerebral Unsupervised Computational Anatomy
+
+> Até a versão 2.4.0 o programa se chamava **SegmentaRM**. O repositório, o endereço do site, os
+> nomes de arquivo e os identificadores de hash mantêm o nome antigo; o restante deste documento
+> ainda o usa em vários trechos.
 
 PWA de **segmentação e morfometria cerebral 100% no navegador** — nenhuma imagem sai do
 dispositivo, nenhum servidor, nenhuma instalação. Converte **DICOM**, sintetiza um
@@ -739,7 +743,13 @@ distingue do erro de medida.
   (`docs/validacao/dicom_seg_sr.md`)
 - **SPSS `.sav`** — escritor próprio (nomes longos, rótulos em português UTF-8), incluindo
   `eTIV` e `thick_*`; abre no SPSS, `haven::read_sav()` e `pyreadstat`
-- **PDF** — laudo diagramado no estilo Apple (hierarquia por peso e tamanho, cartões
+- **Relatório (desde a 2.5.0)** — o botão PDF monta o relatório CUCA (`relatorio/`, dados por
+  `buildCucaReportData` em `lib/cuca-dados.js`, modelo em `docs/relatorio/`) e chama a impressão
+  do navegador ("Salvar como PDF", A4). O .zip e o pacote BIDS levam `_relatorio.html`
+  autocontido. Regra das "Medidas marcadas" e o que foi medido nos controles:
+  `docs/validacao/versao_2_5.md`. O item abaixo descreve o laudo antigo, que não é mais gerado
+  pelos botões.
+- **PDF (até a 2.4.0)** — laudo diagramado no estilo Apple (hierarquia por peso e tamanho, cartões
   arredondados, cor só com função: azul informa, laranja marca o atípico, vermelho o
   possível erro): capa com ficha do exame, captura, mostradores com percentil e z e um quadro
   de **destaques normativos** (hipocampo, amígdala e corno temporal E/D, cérebro total,

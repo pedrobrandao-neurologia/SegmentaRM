@@ -40,7 +40,7 @@ test('definições dos painéis: campos, chaves que o app calcula e documento ex
       // a espessura não entra em painel: depende muito do equipamento (docs/validacao/versao_2_1.md)
       assert.ok(!/^esp-/.test(m.chave), `${p.id}: espessura em painel`)
     }
-    assert.ok(p.limites.includes('Nenhuma destas medidas tem validade clínica avaliada com o método do SegmentaRM.'), `${p.id}: frase de limite obrigatória`)
+    assert.ok(p.limites.includes('Nenhuma destas medidas tem validade clínica avaliada com o método do CUCA.'), `${p.id}: frase de limite obrigatória`)
   }
 })
 

@@ -1,7 +1,7 @@
 {
- "versao": "1.8.0",
+ "versao": "1.9.0",
  "atualizado": "2026-12-02",
- "descricao": "Registro das medidas exibidas pelo SegmentaRM e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
+ "descricao": "Registro das medidas exibidas pelo CUCA e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
   "claim": "Claim documentada em docs/claims/.",
   "desempenhoTecnico": "Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2).",
@@ -31,7 +31,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "amigdala",
@@ -53,7 +53,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "talamo",
@@ -74,7 +74,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "caudado",
@@ -95,7 +95,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "putamen",
@@ -116,7 +116,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "palido",
@@ -135,7 +135,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "accumbens",
@@ -154,7 +154,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "corno-temporal",
@@ -175,7 +175,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "ventriculo-lateral",
@@ -196,7 +196,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "ventriculos",
@@ -217,7 +217,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "cortex",
@@ -237,7 +237,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "substancia-branca",
@@ -255,7 +255,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "cinzenta-subcortical",
@@ -273,7 +273,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "cerebro-total",
@@ -293,7 +293,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "cerebelo",
@@ -313,7 +313,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "tronco",
@@ -334,7 +334,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: sim (normas SegmentaRM)."
+   "notaNorma": "Norma pelo mesmo método: sim (normas CUCA)."
   },
   {
    "id": "vic",
@@ -374,7 +374,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório), na escala −ln(1 − HOC)."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas CUCA, sítio como efeito aleatório), na escala −ln(1 − HOC)."
   },
   {
    "id": "assimetria",
@@ -395,7 +395,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Referência do mesmo método, multissítio (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. Os lobos e as parcelas corticais têm referência própria, medida com o passo DKT (medida assimetria-cortical)."
+   "notaNorma": "Referência do mesmo método, multissítio (controles das normas CUCA, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 10 dos 14 pares estão calibrados. Os lobos e as parcelas corticais têm referência própria, medida com o passo DKT (medida assimetria-cortical)."
   },
   {
    "id": "assimetria-cortical",
@@ -415,7 +415,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Referência do mesmo método, multissítio, medida com o passo DKT do app (controles das normas SegmentaRM, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 4 dos 5 lobos e 28 das 31 parcelas estão calibrados (amostra ampliada; docs/validacao/assimetria_parcelas_ampliada.md). O z destes pares não tem intervalo e não gera alerta. A parcelação não foi comparada com rótulos manuais."
+   "notaNorma": "Referência do mesmo método, multissítio, medida com o passo DKT do app (controles das normas CUCA, sítio como efeito aleatório). Pela regra dos centis em sítio não visto, 4 dos 5 lobos e 28 das 31 parcelas estão calibrados (amostra ampliada; docs/validacao/assimetria_parcelas_ampliada.md). O z destes pares não tem intervalo e não gera alerta. A parcelação não foi comparada com rótulos manuais."
   },
   {
    "id": "parcelas-corticais",
@@ -498,7 +498,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 40 das 62 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais."
+   "notaNorma": "Norma pelo mesmo método: normas CUCA das parcelas v1.0. Em sítio não visto, 40 das 62 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais."
   },
   {
    "id": "lobos-corticais",
@@ -528,7 +528,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 9 das 10 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais."
+   "notaNorma": "Norma pelo mesmo método: normas CUCA das parcelas v1.0. Em sítio não visto, 9 das 10 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais."
   },
   {
    "id": "espessura-cortical",
@@ -610,7 +610,7 @@
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: normas SegmentaRM das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer. Desde a versão 2.4.0 do app o z da espessura não é exibido (decisão DEC-21): a espessura aparece só em mm."
+   "notaNorma": "Norma pelo mesmo método: normas CUCA das parcelas v1.0. Em sítio não visto, 15 das 64 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_parcelas_centis.md). Não há calibração de sítio para estas medidas: o intervalo do z inclui sempre a variação entre sítios. A parcelação não foi comparada com rótulos manuais. Os valores absolutos podem diferir dos de métodos de superfície; a espessura não foi comparada com a do FreeSurfer. Desde a versão 2.4.0 do app o z da espessura não é exibido (decisão DEC-21): a espessura aparece só em mm."
   },
   {
    "id": "variacao-longitudinal",

@@ -4,7 +4,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { RAIZ, servidor, navegador, relator } from './comum.mjs'
 import { VOLUME_SUAVE } from '../../lib/versao.js'
-import { textoDoPdf } from '../pdftexto.mjs'
 
 export async function testeLayout () {
   const R = relator('LAYOUT')
@@ -86,7 +85,7 @@ export async function testeLayout () {
     R.ok(nm.borda === true && /NÃO calibrado/.test(nm.selo), 'selo de proveniência com borda etária e sítio não calibrado' + (nm.borda === true && /NÃO calibrado/.test(nm.selo) ? '' : ` (borda ${nm.borda}; selo "${nm.selo.slice(0, 200)}")`))
     R.ok(nm.alertas, 'painel de alertas de QC visível')
     R.ok(nm.ic90, 'z com intervalo de 90% na tabela normativa' + (nm.ic90 ? '' : ` (${nm.ic90diag})`))
-    R.ok(nm.proprias && /Normas SegmentaRM/.test(nm.selo) && nm.icSitio, 'normas SegmentaRM por padrão (SynthSeg suave), com ventrículo lateral por hemisfério e variância do sítio no IC' + (nm.proprias && /Normas SegmentaRM/.test(nm.selo) && nm.icSitio ? '' : ` (${nm.diagNP.slice(0, 600)})`))
+    R.ok(nm.proprias && /Normas CUCA/.test(nm.selo) && nm.icSitio, 'normas CUCA por padrão (SynthSeg suave), com ventrículo lateral por hemisfério e variância do sítio no IC' + (nm.proprias && /Normas CUCA/.test(nm.selo) && nm.icSitio ? '' : ` (${nm.diagNP.slice(0, 600)})`))
     // modos de exibição: em pesquisa, medidas marcadas como experimentais; em clínico, só as validadas (hoje, nenhuma)
     const md = await p.evaluate(async () => {
       const sel = document.getElementById('modo-exibicao')
@@ -188,23 +187,23 @@ export async function testeLayout () {
     await p.evaluate(() => { window.__segrm.nitidez = { ...window.__segrm.nitidez, larguraMm: 0.7, razao: 0.7035 } })
 
     // método do volume suave: exame medido com outro método que o das normas embarcadas → as normas
-    // SegmentaRM, a recentragem e a referência de assimetria deixam de valer, e o motivo vai para o log
+    // CUCA, a recentragem e a referência de assimetria deixam de valer, e o motivo vai para o log
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.available, null, { timeout: 30000 })
     const mv0 = await p.evaluate(() => ({ metodo: window.__segrm.stats.volumeSuave, np: window.__segrm.normasPropriasAtivas, fam: window.__segrm.norms.proveniencia && !!window.__segrm.norms.proveniencia.segmentarm, zIA: (window.__segrm.assimetria || []).some(a => a.zIA != null) }))
-    R.ok(mv0.metodo === VOLUME_SUAVE && mv0.np && mv0.fam, `exame medido com o método do app (${mv0.metodo}): normas SegmentaRM ativas`)
+    R.ok(mv0.metodo === VOLUME_SUAVE && mv0.np && mv0.fam, `exame medido com o método do app (${mv0.metodo}): normas CUCA ativas`)
     const outroMetodo = VOLUME_SUAVE === 'top3' ? 'exato' : 'top3'
     await p.evaluate((m) => { window.__segrm.stats.volumeSuave = m }, outroMetodo)
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => window.__segrm.normasPropriasAtivas === false, null, { timeout: 30000 }).catch(() => {})
     const mv1 = await p.evaluate(() => ({ np: window.__segrm.normasPropriasAtivas, rec: window.__segrm.recentragemAtiva, fam: !!(window.__segrm.norms && window.__segrm.norms.proveniencia && window.__segrm.norms.proveniencia.segmentarm), zIA: (window.__segrm.assimetria || []).some(a => a.zIA != null), log: document.getElementById('console').textContent }))
-    R.ok(!mv1.np && !mv1.rec && !mv1.fam, 'exame de outro método de volume: normas SegmentaRM e recentragem não são usadas')
+    R.ok(!mv1.np && !mv1.rec && !mv1.fam, 'exame de outro método de volume: normas CUCA e recentragem não são usadas')
     R.ok(!mv1.zIA, 'exame de outro método de volume: assimetria sem z')
     R.ok(/outro método de volume suave/.test(mv1.log), 'o motivo aparece no registro da tela')
     await p.evaluate((m) => { window.__segrm.stats.volumeSuave = m }, VOLUME_SUAVE)
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => window.__segrm.normasPropriasAtivas === true, null, { timeout: 30000 }).catch(() => {})
-    R.ok(await p.evaluate(() => window.__segrm.normasPropriasAtivas && !!window.__segrm.norms.proveniencia.segmentarm), 'de volta ao método do app: normas SegmentaRM ativas de novo')
+    R.ok(await p.evaluate(() => window.__segrm.normasPropriasAtivas && !!window.__segrm.norms.proveniencia.segmentarm), 'de volta ao método do app: normas CUCA ativas de novo')
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => !(window.__segrm.alertasQC || []).some(a => a.id === 'imagem_borrada'), null, { timeout: 30000 }).catch(() => {})
 
@@ -234,7 +233,7 @@ export async function testeLayout () {
     R.ok(!/,superficie,/.test(csv) && /,espessura_volumetrica,/.test(csv) && /,nota_metodologica,/.test(csv), 'CSV com espessura + nota metodológica, sem malha')
     R.ok(/volume_rigido_mm3,metodo_volume/.test(csv.split('\r\n')[0]), 'CSV com volume rígido de auditoria e método')
     R.ok(/,z_assimetria,/.test(csv.split('\r\n')[0]), 'CSV com coluna de z da assimetria')
-    R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3$/.test(csv.split('\r\n')[0]) && /,SegmentaRM,/.test(csv), 'CSV com z, percentil e IC das normas SegmentaRM')
+    R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3$/.test(csv.split('\r\n')[0]) && /,CUCA,/.test(csv), 'CSV com z, percentil e IC das normas CUCA')
     const json = JSON.parse((await dl('json')).toString('utf8'))
     R.ok(json.superficie == null && json.espessura_volumetrica && /VOLUMÉTRICO/.test(json.espessura_volumetrica.aviso_metodologico), 'JSON sem malha; espessura com aviso')
     // comparação com exame anterior: o JSON deste exame, com uma medida 10% maior e 2 anos a menos, como "anterior"
@@ -263,7 +262,7 @@ export async function testeLayout () {
     }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
     R.ok(json.normativo.lobos && json.normativo.lobos.length > 0 && json.normativo.espessura == null && json.normativo.multiplicidade_parcelas && json.normativo.multiplicidade_parcelas.m > 0 && json.normativo.proveniencia.parcelas && json.normativo.proveniencia.parcelas.centis && json.normativo.proveniencia.parcelas.centis.familias.volumeParcelas.medidas === 62, 'JSON com z de lobos, sem z da espessura, com a multiplicidade das parcelas e a calibração dos centis por família')
-    R.ok(/,SegmentaRM \(parcelas\),/.test(csv), 'CSV com z das parcelas pelas normas das parcelas')
+    R.ok(/,CUCA \(parcelas\),/.test(csv), 'CSV com z das parcelas pelas normas das parcelas')
     R.ok(json.nitidez && json.nitidez.larguraMm === 0.7 && json.nitidez.comparavel === true && json.nitidez.percentilTxt, 'JSON leva a nitidez da imagem e a posição entre os controles')
     R.ok(json.normativo.globais.some(g => Array.isArray(g.ic90) && g.incerteza) && /ic90/.test(json.normativo.nota_intervalo), 'JSON com intervalo de 90% e componentes da incerteza')
     R.ok(json.reprodutibilidade && json.reprodutibilidade.componentes.some(c => c.nome === 'synthseg1' && /^[0-9a-f]{64}$/.test(c.sha256)), 'JSON com SHA-256 dos pesos usados')
@@ -272,18 +271,29 @@ export async function testeLayout () {
     const zip = await dl('zip')
     const zm = /\.mz3|talairach\.xfm|norm_sintetico/.exec(zip.toString('latin1'))
     R.ok(!zm, 'ZIP sem malhas, talairach.xfm nem norm sintético' + (zm ? ` (achou "${zip.toString('latin1').slice(Math.max(0, zm.index - 60), zm.index + 40).replace(/[^\x20-\x7e]/g, '.')}")` : ''))
-    const pdf = await dl('pdf')
-    if (process.env.SALVAR_PDF) fs.writeFileSync(process.env.SALVAR_PDF, pdf) // inspeção visual
-    const txt = textoDoPdf(pdf)
-    R.ok(/Espessura cortical/.test(txt) && /Sobre o método/.test(txt) && !/Superfície cortical/.test(txt), 'PDF: espessura com aviso, sem página de malha')
-    R.ok(/Como ler esta página/.test(txt) && /NÃO calibrado/.test(txt) && /não validado/.test(txt) && /Reprodutibilidade/.test(txt), 'PDF: como ler, selo, índice não validado e reprodutibilidade')
-    R.ok(/Destaques normativos/.test(txt) && /Normas SegmentaRM/.test(txt) && /mesmo SynthSeg/.test(txt), 'PDF: destaques normativos na capa e normas SegmentaRM')
-    R.ok(/Volumes por região/.test(txt) && /Parcelas e lobos/.test(txt) && /Volume por lobo/.test(txt) && !/Espessura por parcela/.test(txt) && !/Parcelas, lobos e espessura/.test(txt), 'PDF: regiões por lobo e página das normas das parcelas (lobos e parcelas; espessura só em mm)')
-    R.ok(/medidas nesta família/.test(txt) && /centis P5 e P95 ficaram calibrados/.test(txt), 'PDF: multiplicidade das parcelas e calibração dos centis por família')
-    R.ok(/IC 90%/.test(txt) && /z IA/.test(txt) && !/em laranja, \|IA\| > 10%/.test(txt), 'PDF: intervalo do z e z da assimetria (sem o corte fixo de 10%)')
-    const txt1 = txt.replace(/\s+/g, ' ') // o texto extraído guarda as quebras de linha do PDF
-    R.ok(/Lobos e parcelas: \d+ pares com z; \d+ com \|z\| > 2 neste exame\. /.test(txt1) && !/\.\. /.test(txt1.replace(/\.{3,}/g, '')), 'PDF: contagem dos pares de lobos e parcelas na nota da assimetria, sem ponto duplicado')
-    R.ok(/\/FontFile2/.test(pdf.toString('latin1')), 'PDF com a Inter embutida')
+    // relatório CUCA: o botão PDF monta a página do relatório num quadro e abre a impressão do navegador
+    R.ok(/_relatorio\.html/.test(zip.toString('latin1')) && !/_relatorio\.pdf/.test(zip.toString('latin1')), 'ZIP com o relatório CUCA em página autocontida')
+    await p.evaluate(() => { window.__cucaSemImprimir = true })
+    await p.click('[data-export="pdf"]')
+    await p.waitForFunction(() => window.__segrm.cucaRelatorio && document.getElementById('cuca-quadro'), null, { timeout: 120000 })
+    const cuca = await p.evaluate(() => {
+      const d = window.__segrm.cucaRelatorio.dados
+      const doc = document.getElementById('cuca-quadro').contentDocument
+      return { dados: d, txt: doc.getElementById('report').innerText, titulo: doc.title, rodape: (doc.getElementById('cuca-rodape') || {}).textContent || '', fontes: [...doc.fonts].filter(f => f.status === 'loaded').length, imgs: [...doc.images].length }
+    })
+    const D = cuca.dados; const txt = cuca.txt.replace(/\s+/g, ' ')
+    R.ok(/^CUCA — /.test(cuca.titulo) && /Cerebral Unsupervised Computational Anatomy/.test(txt) && !/SegmentaRM/.test(txt), 'relatório CUCA: nome novo no cabeçalho, sem o nome antigo')
+    R.ok(/Medidas marcadas\*/.test(txt) && /não é evidência de doença cerebral/.test(txt) && /Alterado \(\d+\)/.test(txt) && /Limítrofe \(\d+\)/.test(txt), 'relatório CUCA: quadro de medidas marcadas com a nota do asterisco')
+    R.ok(/Controle de qualidade/.test(txt) && /Córtex: lobos e parcelas DKT/.test(txt) && /Métodos e ressalvas/.test(txt) && /Reprodutibilidade/.test(txt) && /SHA-256/.test(txt), 'relatório CUCA: seções de QC, parcelas, métodos e reprodutibilidade')
+    R.ok(D.globais.length >= 5 && D.cartoes.every(c => D.globais.some(g => g.id === c.ref)) && D.subcorticais.length > 0 && D.parcelas.length > 0 && D.reprodutibilidade.hashes.some(h => /^normas_segmentarm/.test(h.nome)), `relatório CUCA: dados com ${D.globais.length} globais, ${D.subcorticais.length} pares subcorticais e ${D.parcelas.length} lobos; cartões leem de globais; hashes com os nomes dos arquivos`)
+    R.ok(/Espessura cortical só em mm, sem z/.test(txt) && !D.parcelas.some(l => /spessura/.test(l.lobo)), 'relatório CUCA: espessura sem z')
+    R.ok(/@bottom-left/.test(cuca.rodape) && /uso em pesquisa e ensino — não é dispositivo médico/.test(cuca.rodape) && /counter\(page\) " \/ " counter\(pages\)/.test(cuca.rodape), 'relatório CUCA: rodapé paginado para a impressão')
+    R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
+    if (process.env.SALVAR_PDF) { // inspeção visual: a mesma página, impressa pelo Chromium
+      const p2 = await b.newPage(); await p2.goto(url + '/relatorio/cuca.html'); await p2.evaluate((d) => window.cucaRender(d), D)
+      await p2.evaluate(() => document.fonts.ready)
+      fs.writeFileSync(process.env.SALVAR_PDF, await p2.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })); await p2.close()
+    }
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
     R.ok(errs.length === 0, 'sem erros de página ' + errs.slice(0, 3).join(' | '))
   } finally {
