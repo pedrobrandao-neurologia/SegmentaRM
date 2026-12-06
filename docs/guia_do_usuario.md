@@ -12,6 +12,14 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.6.0
+
+- **O relatório ganhou figuras.** Na primeira página, três cortes da segmentação (axial nos
+  núcleos da base, coronal nos hipocampos, sagital mediano). Depois das tabelas, as curvas de
+  centil por idade com a posição do exame. Os cortes são escolhidos automaticamente: confira se
+  caíram no nível esperado antes de usá-los para julgar a segmentação.
+- **Menos páginas em branco** e referências completas no final.
+
 ## O que mudou na versão 2.5.0
 
 - **Nome novo e relatório novo.** O botão PDF abre o relatório e a janela de impressão do
