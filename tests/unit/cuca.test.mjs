@@ -165,3 +165,67 @@ test('comparador de dados do relatório: lista as diferenças sem ajustar', asyn
   assert.equal(d.length, 3)
   assert.ok(d.some(l => /^globais\[.+\]\.z: .+ → 9\.99$/.test(l)) && d.some(l => /^meta\.versao: só no primeiro/.test(l)) && d.some(l => /^novo: só no segundo/.test(l)))
 })
+
+// ---------- 2.6.0: curvas de centil, figura da segmentação, referências, fluxo das seções ----------
+test('curvas de centil: saem dos parâmetros da norma, só para medidas com z visível', async () => {
+  const np = JSON.parse(fs.readFileSync(new URL('../../models/normative/normas_segmentarm_ampliadas.json', import.meta.url), 'utf8'))
+  const { volumeProprioNoZ } = await import('../../lib/normative.js')
+  const m = meta({ normasProprias: np })
+  m.norms.globals[0].familia = 'segmentarm' // córtex pelas normas do mesmo método
+  const D = buildCucaReportData({ stats, meta: m })
+  assert.deepEqual(D.curvas.graficos.map(g => g.id), ['CortexVol'], 'só o córtex tem norma do mesmo método neste exame')
+  const g = D.curvas.graficos[0]; const i = D.curvas.idades.indexOf(52) >= 0 ? D.curvas.idades.indexOf(52) : 0
+  assert.equal(g.p50[i], +(volumeProprioNoZ(np, 'CortexVol', 'F', D.curvas.idades[i], 0) / 1000).toFixed(3))
+  assert.ok(g.p5.every((v, k) => v < g.p25[k] && g.p25[k] < g.p50[k] && g.p50[k] < g.p75[k] && g.p75[k] < g.p95[k]), 'centis em ordem em toda idade')
+  assert.deepEqual([g.exame.idade, g.exame.cm3, g.exame.z, g.exame.P], [52.1, 437.9, -1.08, 14])
+  assert.ok(g.exame.ic_cm3[0] < g.exame.cm3 && g.exame.cm3 < g.exame.ic_cm3[1], 'o IC 90% do z, em volume, contém o exame')
+  assert.equal(D.curvas.subtitulo, 'norma feminina, volume por idade')
+  const r = cucaMontar(JSON.parse(JSON.stringify(D)))
+  assert.ok(/Curvas de centil por idade/.test(r.html) && (r.html.match(/<figure class="graf">/g) || []).length === 1 && /<polygon /.test(r.html) && !/NaN/.test(r.html))
+  // modo clínico sem claim validada: sem z, sem curva; sem as normas do método, sem curva
+  assert.ok(!('curvas' in buildCucaReportData({ stats, meta: { ...m, modo: 'clinico' } })))
+  assert.ok(!('curvas' in buildCucaReportData({ stats, meta: meta() })))
+})
+
+test('figura da segmentação: níveis dos três cortes pelos centroides', async () => {
+  const { alvosDaFigura } = await import('../../lib/qcrules.js')
+  const row = (name, c, v = 1000) => ({ name, index: 1, volMm3: v, centroid: c })
+  const rows = [
+    row('Left-Caudate', [-14, 10, 12]), row('Right-Caudate', [16, 10, 12]), row('Left-Putamen', [-26, 4, 4]), row('Right-Putamen', [28, 4, 4]),
+    row('Left-Pallidum', [-20, 0, 2]), row('Right-Pallidum', [22, 0, 2]), row('Left-Thalamus', [-11, -18, 8]), row('Right-Thalamus', [13, -18, 8]),
+    row('Left-Hippocampus', [-27, -22, -14], 4000), row('Right-Hippocampus', [29, -22, -14], 4000), row('Left-Inf-Lat-Vent', [-33, -20, -16], 500), row('Right-Inf-Lat-Vent', [35, -20, -16], 500),
+    row('3rd-Ventricle', [1.2, -8, 2]), row('Left-Cerebral-White-Matter', [-25, -10, 20], 2e5), row('Right-Cerebral-White-Matter', [27, -10, 20], 2e5)
+  ]
+  const a = alvosDaFigura({ rows })
+  assert.deepEqual(a.map(x => x.plano), ['axial', 'coronal', 'sagital'])
+  assert.ok(Math.abs(a[0].mm[2] - 6) < 1e-9, 'axial na altura média de caudado, putâmen e pálido')
+  assert.ok(Math.abs(a[1].mm[1] - (-22 * 8000 - 20 * 1000) / 9000) < 1e-9, 'coronal no centroide de hipocampos e cornos temporais, ponderado pelo volume')
+  assert.ok(Math.abs(a[2].mm[0] - 1) < 1e-9, 'sagital no ponto médio entre os pares esquerdo e direito')
+  assert.deepEqual(a[2].mm.slice(1), [-8, 2])
+  // rede sem essas estruturas: os três cortes passam pelo centro do que foi rotulado, e a legenda diz
+  const b = alvosDaFigura({ rows: [row('Gray Matter', [2, -10, 15]), { name: 'Unknown', index: 0, volMm3: 9e6, centroid: [0, 0, 0] }] })
+  assert.equal(b.length, 3); assert.ok(b.every(x => /centro do volume segmentado/.test(x.legenda) && x.mm[0] === 2))
+  // no relatório: a figura entra antes do quadro de marcações e as figuras são numeradas em ordem
+  const D = buildCucaReportData({ stats, meta: meta(), imagens: { segmentacao: { imagens: a.map(x => ({ plano: x.plano, legenda: x.legenda, src: 'data:image/jpeg;base64,AAAA' })) } } })
+  const r = cucaMontar(JSON.parse(JSON.stringify(D)))
+  assert.ok(r.html.indexOf('Figura 1') > 0 && r.html.indexOf('Figura 1') < r.html.indexOf('Medidas marcadas*') && /Sagital mediano, fissura inter-hemisférica/.test(r.html))
+})
+
+test('estrutura editorial: sem quebra de página forçada, colunas vazias fora, referências em AMA', async () => {
+  const { REFERENCIAS } = await import('../../lib/cuca-dados.js')
+  const D = buildCucaReportData({ stats, meta: meta() })
+  const r = cucaMontar(JSON.parse(JSON.stringify(D)))
+  assert.equal((r.html.match(/class="pb"/g) || []).length, 0, 'nenhuma quebra de página forçada')
+  assert.ok(r.html.indexOf('Destaques do QC') > r.html.indexOf('Controle de qualidade'), 'os destaques do QC ficam na seção de QC')
+  assert.ok(r.html.indexOf('Multiplicidade e situação das medidas') > r.html.indexOf('Métodos e ressalvas'), 'a multiplicidade vai para os métodos')
+  assert.ok(!/E \(mm³\)/.test(r.html), 'sem valores por lado nos globais, as colunas não aparecem')
+  assert.ok(!/Tabela 4/.test(r.html), 'sem métricas hipocampais, a tabela não aparece')
+  assert.ok(/E \(mm³\)/.test(cucaMontar(EXEMPLO).html) && /Tabela 4/.test(cucaMontar(EXEMPLO).html))
+  // AMA: autores com iniciais, periódico em itálico, ano;volume(fascículo):páginas, doi
+  assert.equal(D.reprodutibilidade.referencias, REFERENCIAS)
+  const artigos = REFERENCIAS.filter(t => /<i>/.test(t))
+  assert.equal(artigos.length, 14)
+  for (const t of artigos) assert.match(t, /^[A-Z][^.]+( [A-Z]+)(, et al)?\. .+\. <i>[^<]+<\/i>\. \d{4};\d+(\(\d+\))?:[\de-]+[\dA-Za-z-]*\.( doi:10\.\S+)?$/, t)
+  assert.equal(artigos.filter(t => /doi:10\./.test(t)).length, 13)
+  assert.ok(/<h4>Referências<\/h4><ol>/.test(r.html) && (r.html.match(/<li>[^<]*<i>|<li>[A-Za-z]/g) || []).length >= 16)
+})

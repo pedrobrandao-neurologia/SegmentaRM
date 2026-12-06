@@ -288,6 +288,9 @@ export async function testeLayout () {
     R.ok(D.globais.length >= 5 && D.cartoes.every(c => D.globais.some(g => g.id === c.ref)) && D.subcorticais.length > 0 && D.parcelas.length > 0 && D.reprodutibilidade.hashes.some(h => /^normas_segmentarm/.test(h.nome)), `relatório CUCA: dados com ${D.globais.length} globais, ${D.subcorticais.length} pares subcorticais e ${D.parcelas.length} lobos; cartões leem de globais; hashes com os nomes dos arquivos`)
     R.ok(/Espessura cortical só em mm, sem z/.test(txt) && !D.parcelas.some(l => /spessura/.test(l.lobo)), 'relatório CUCA: espessura sem z')
     R.ok(/@bottom-left/.test(cuca.rodape) && /uso em pesquisa e ensino — não é dispositivo médico/.test(cuca.rodape) && /counter\(page\) " \/ " counter\(pages\)/.test(cuca.rodape), 'relatório CUCA: rodapé paginado para a impressão')
+    R.ok(D.segmentacao && D.segmentacao.imagens.length === 3 && D.segmentacao.imagens.every(i => /^data:image\/jpeg/.test(i.src)) && /Figura 1\s*Segmentação/.test(txt), `relatório CUCA: figura da segmentação com três cortes (${D.segmentacao ? D.segmentacao.imagens.map(i => i.plano).join(', ') : 'ausente'})`)
+    R.ok(D.curvas && D.curvas.graficos.length > 0 && /Curvas de centil por idade/.test(txt), `relatório CUCA: curvas de centil (${D.curvas ? D.curvas.graficos.length : 0} gráficos)`)
+    R.ok(/Referências/.test(txt) && /Med Image Anal\. 2023;86:102789/.test(txt), 'relatório CUCA: referências completas ao final')
     R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
     if (process.env.SALVAR_PDF) { // inspeção visual: a mesma página, impressa pelo Chromium
       const p2 = await b.newPage(); await p2.goto(url + '/relatorio/cuca.html'); await p2.evaluate((d) => window.cucaRender(d), D)

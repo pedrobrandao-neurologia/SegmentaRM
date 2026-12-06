@@ -125,3 +125,18 @@ svg.strip .pt.hollow { fill:#fff; }
 .hash { font-family:'PlexMono',ui-monospace,monospace; font-size:5.1pt; word-break:break-all; color:var(--mute); line-height:1.4; }
 .cred, .tiny { font-size:6.2pt; color:var(--mute); }
 .tiny { word-break:break-word; }
+
+/* 2.6.0: fluxo contínuo entre as seções, figura de segmentação, curvas em SVG e referências */
+.kick, .tcap, h4 { break-after:avoid; }
+table.data tr { break-inside:avoid; }
+.segfig { margin-top:2.2mm; }
+.segfig .imgs img { aspect-ratio:4/3; object-fit:contain; background:#000; }
+.grafs { display:grid; grid-template-columns:repeat(3,1fr); gap:2.4mm 3.2mm; margin-top:1mm; }
+.graf { break-inside:avoid; }
+.graf .gt { display:flex; justify-content:space-between; align-items:baseline; gap:2mm; font-size:7pt; }
+.graf .gt span { color:var(--mute); font-size:6.4pt; white-space:nowrap; }
+.graf svg { width:100%; display:block; }
+.graf svg text { font-family:'SourceSans3',sans-serif; font-size:6.4px; fill:#6b6b6b; }
+.refs { margin-top:2.4mm; }
+.refs ol { margin:0; padding-left:5mm; columns:2; column-gap:6mm; font-size:6.4pt; line-height:1.4; color:var(--text); }
+.refs li { break-inside:avoid; margin-bottom:.8mm; overflow-wrap:anywhere; }

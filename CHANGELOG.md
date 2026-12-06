@@ -4,6 +4,28 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.6.0] — 2026-12-06
+
+Só o relatório muda. Nenhuma norma, regra de QC, cálculo ou limiar muda; os hashes das normas e
+dos pesos são os mesmos.
+
+### Novo no relatório
+- **Curvas de centil por idade**, em SVG: P5, P25, P50, P75 e P95 da norma do mesmo método para
+  o sexo informado, com o ponto do exame e a barra do IC 90%. Entram hipocampo, amígdala e corno
+  temporal (E e D), ventrículos, cérebro total e córtex, quando o app mostra o z da medida.
+- **Figura da segmentação** na primeira página, com três cortes e os rótulos sobrepostos: axial
+  no nível dos núcleos da base, coronal no nível dos hipocampos e cornos temporais, sagital
+  mediano. Os níveis vêm dos centroides das estruturas segmentadas (`alvosDaFigura`).
+- **Referências completas em formato AMA** ao final (16 itens).
+
+### Mudou — arranjo
+- As seções passam a fluir sem página quase vazia: saiu a quebra forçada antes dos volumes
+  globais; os destaques do QC foram para a seção de QC; o quadro de multiplicidade foi para
+  "Métodos e ressalvas". Nenhuma seção força página nova; o cabeçalho das tabelas
+  se repete quando a tabela atravessa a página.
+- Na tabela dos volumes globais, as colunas E, D e IA só aparecem quando há valor. A tabela das
+  métricas hipocampais só aparece quando há medida.
+
 ## [2.5.0] — 2026-12-05
 
 **O programa passa a se chamar CUCA (Cerebral Unsupervised Computational Anatomy) e o relatório

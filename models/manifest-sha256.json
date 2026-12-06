@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-05",
+ "gerado": "2026-12-06",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",

@@ -96,15 +96,51 @@ function cucaMontar (D) {
   }
 
   function tGlobais() {
+    const lat = D.globais.some(g => g.E_mm3 != null || g.D_mm3 != null || g.IA != null);
     const rows = D.globais.map(g => {
       const lv = level(g); note(lv, g.nome, g); const f = fc(lv);
       return `<tr><td class="l fn${f}">${esc(g.nome)}${g.prespec ? ' <span class="pre">•</span>' : ''}</td><td class="${f}">${fmt(g.cm3, g.dec || 1)}</td>` +
         `<td class="mu${f}">${fmt(g.mediana, 1)}</td><td class="${f}">${pTxt(g)}</td><td class="z${f}">${sgn(g.z, 2)}${aty(g.z)}</td>` +
         `<td class="ic${f}">${ic(g.ic)}</td><td class="fc">${strip([{ m: g }])}</td><td>${pct(g.pct_vic)}</td>` +
-        `<td class="sep">${mm3(g.E_mm3)}</td><td>${mm3(g.D_mm3)}</td><td>${sgn(g.IA, 1)}</td></tr>`;
+        (lat ? `<td class="sep">${mm3(g.E_mm3)}</td><td>${mm3(g.D_mm3)}</td><td>${sgn(g.IA, 1)}</td>` : '') + '</tr>';
     }).join('');
     return `<table class="data"><thead><tr><th class="l">Medida</th><th>cm³</th><th>Mediana</th><th>P</th><th>z</th><th>IC 90% do z</th>` +
-      `<th class="fc">${SCALE}</th><th>% VIC</th><th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th></tr></thead><tbody>${rows}</tbody></table>`;
+      `<th class="fc">${SCALE}</th><th>% VIC</th>${lat ? '<th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  /* ---------- curvas de centil: um gráfico pequeno por medida, em SVG ---------- */
+  function grafico(g, C) {
+    const W = 200, H = 118, x0 = 26, x1 = 178, y0 = 8, y1 = 100;
+    const e = g.exame || {}, extra = [e.cm3].concat(e.ic_cm3 || []).filter(v => v != null);
+    let lo = Math.min.apply(null, g.p5.concat(extra)), hi = Math.max.apply(null, g.p95.concat(extra));
+    const folga = (hi - lo) * 0.08 || 1; lo = Math.max(0, lo - folga); hi += folga;
+    const a0 = C.idades[0], a1 = C.idades[C.idades.length - 1];
+    const X = a => x0 + (x1 - x0) * (Math.max(a0, Math.min(a1, a)) - a0) / (a1 - a0);
+    const Y = v => y1 - (y1 - y0) * (v - lo) / (hi - lo);
+    const n2 = v => v.toFixed(1);
+    const pts = k => C.idades.map((a, i) => n2(X(a)) + ',' + n2(Y(g[k][i])));
+    const faixa = (sup, inf) => pts(sup).concat(pts(inf).reverse()).join(' ');
+    const lv = level(e), cor = e.instavel ? '#9a9a9a' : lv === 2 ? '#8b1a1a' : lv === 1 ? '#b58a00' : '#1f1f1f';
+    const dec = hi < 20 ? 1 : 0, ult = C.idades.length - 1;
+    // rótulos diretos das curvas, afastados quando as curvas se encostam
+    const rot = [['P95', Y(g.p95[ult]) + 2], ['P50', Y(g.p50[ult]) + 2], ['P5', Y(g.p5[ult]) + 2]];
+    if (rot[1][1] - rot[0][1] < 7) rot[0][1] = rot[1][1] - 7;
+    if (rot[2][1] - rot[1][1] < 7) rot[2][1] = rot[1][1] + 7;
+    let ticks = '';
+    for (let a = Math.ceil(a0 / 20) * 20; a <= a1; a += 20) ticks += `<line x1="${n2(X(a))}" x2="${n2(X(a))}" y1="${y1}" y2="${y1 + 2}" stroke="#bdbdbd" stroke-width=".5"/><text x="${n2(X(a))}" y="${y1 + 9}" text-anchor="middle">${a}</text>`;
+    const xp = X(e.idade);
+    const barra = e.ic_cm3 ? `<line x1="${n2(xp)}" x2="${n2(xp)}" y1="${n2(Y(e.ic_cm3[0]))}" y2="${n2(Y(e.ic_cm3[1]))}" stroke="${cor}" stroke-width="1.2"/>` +
+      e.ic_cm3.map(v => `<line x1="${n2(xp - 2.4)}" x2="${n2(xp + 2.4)}" y1="${n2(Y(v))}" y2="${n2(Y(v))}" stroke="${cor}" stroke-width="1.2"/>`).join('') : '';
+    const pz = [e.P != null ? 'P ' + pTxt(e) : '', e.z != null ? 'z ' + sgn(e.z, 2) : ''].filter(Boolean).join(' · ');
+    return `<figure class="graf"><div class="gt"><b>${esc(g.titulo)}</b><span>${fmt(e.cm3, e.cm3 < 20 ? 2 : 1)} cm³${pz ? ' · ' + pz : ''}</span></div>` +
+      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.titulo)}: curvas de centil por idade e posição do exame">` +
+      `<polygon points="${faixa('p95', 'p5')}" fill="#4d6a75" fill-opacity=".13"/><polygon points="${faixa('p75', 'p25')}" fill="#4d6a75" fill-opacity=".22"/>` +
+      `<polyline points="${pts('p50').join(' ')}" fill="none" stroke="#4d6a75" stroke-width="1.4"/>` +
+      `<line x1="${x0}" x2="${x1}" y1="${y1}" y2="${y1}" stroke="#bdbdbd" stroke-width=".5"/>${ticks}` +
+      `<text x="${x0 - 3}" y="${y0 + 3}" text-anchor="end">${fmt(hi, dec)}</text><text x="${x0 - 3}" y="${y1}" text-anchor="end">${fmt(lo, dec)}</text>` +
+      rot.map(([t, y]) => `<text x="${x1 + 3}" y="${n2(y)}">${t}</text>`).join('') +
+      `<text x="${(x0 + x1) / 2}" y="${H - 1}" text-anchor="middle">idade (anos)</text>` +
+      `${barra}<circle cx="${n2(xp)}" cy="${n2(Y(e.cm3))}" r="3.6" fill="#fff"/><circle cx="${n2(xp)}" cy="${n2(Y(e.cm3))}" r="2.5" fill="${cor}"/></svg></figure>`;
   }
 
   function sideCells(m, holm, first) {
@@ -175,52 +211,54 @@ function cucaMontar (D) {
   const T = { globais: tGlobais(), sub: tSub(), hipo: tHipo(), parc: tParc() };
   const N = D.notas;
   const insp = D.qc.inspecao;
-  // seções opcionais: sem curvas ou sem painel, a numeração das seguintes recua
-  let nSec = 4;
+  const fig = D.segmentacao;
+  let nSec = 0, nFig = 0;
   const html = `
   ${header()}
   ${cards()}
-  <aside class="boxed destaque"><div class="dlab">Destaques do QC</div><div class="dtxt">${D.destaques.map(t => `<p>${t}</p>`).join('')}</div></aside>
-  <aside class="boxed" style="margin-top:1.6mm"><div class="dlab" style="margin-bottom:.4mm">Medidas marcadas*</div>${flagSummary()}</aside>
+  ${fig && fig.imagens && fig.imagens.length ? `<figure class="segfig nb">${cap('Figura ' + (++nFig), 'Segmentação', 'rótulos sobrepostos ao volume conformado')}<div class="imgs">${fig.imagens.map(i => `<figure><img src="${i.src}" alt="${esc(i.legenda || i.plano)}"><figcaption>${esc(i.legenda || i.plano)}</figcaption></figure>`).join('')}</div>${N.segmentacao ? `<p class="note">${N.segmentacao}</p>` : ''}</figure>` : ''}
+  <aside class="boxed nb" style="margin-top:1.6mm"><div class="dlab" style="margin-bottom:.4mm">Medidas marcadas*</div>${flagSummary()}</aside>
 
-  ${kick(1, 'Controle de qualidade', 'Segmentação, nitidez e inspeção guiada')}
-  <div class="cols2">
-    <div>${cap('Tabela 1', 'Índice de confiança por grupo tecidual')}${tQC()}<p class="note">${N.qc}</p></div>
+  ${kick(++nSec, 'Controle de qualidade', 'Segmentação, nitidez e inspeção guiada')}
+  <aside class="boxed destaque"><div class="dlab">Destaques do QC</div><div class="dtxt">${D.destaques.map(t => `<p>${t}</p>`).join('')}</div></aside>
+  <div class="cols2" style="margin-top:2mm">
+    <div>${cap('Tabela 1', 'Índice de confiança por grupo tecidual')}${tQC()}</div>
     <div><p class="lead"><span class="lab">Nitidez</span> Largura efetiva das bordas <b>${fmt(D.qc.nitidez.largura_mm, 2)} mm</b> · controles: mediana ${fmt(D.qc.nitidez.mediana_controles_mm, 2)} mm · percentil ${fmt(D.qc.nitidez.percentil, 0)} · aviso acima de ${fmt(D.qc.nitidez.aviso_mm, 2)} mm.</p>
-      ${insp && insp.imagens && insp.imagens.length ? `<figure>${cap('Figura 1', 'Inspeção guiada', insp.estrutura + ', segmentação sobreposta')}<div class="imgs">${insp.imagens.map(i => `<figure><img src="${i.src}" alt="${esc(i.plano)}"><figcaption>${esc(i.plano)}</figcaption></figure>`).join('')}</div></figure>` : ''}</div>
+      <p class="note">${N.qc}</p>
+      ${insp && insp.imagens && insp.imagens.length ? `<figure>${cap('Figura ' + (++nFig), 'Inspeção guiada', insp.estrutura + ', segmentação sobreposta')}<div class="imgs">${insp.imagens.map(i => `<figure><img src="${i.src}" alt="${esc(i.plano)}"><figcaption>${esc(i.plano)}</figcaption></figure>`).join('')}</div></figure>` : ''}</div>
   </div>
 
-  <div class="boxed nb" style="margin-top:3mm"><h4 style="margin-top:0">Multiplicidade e situação das medidas</h4><ul>${D.multiplicidade.map(t => `<li>${t}</li>`).join('')}</ul></div>
-
-  <section class="pb">
-  ${kick(2, 'Volumes globais', 'Comparação com a norma do mesmo método, por idade e sexo')}
+  ${kick(++nSec, 'Volumes globais', 'Comparação com a norma do mesmo método, por idade e sexo')}
   ${cap('Tabela 2', 'Volumes globais e intracraniano')}${T.globais}<p class="note">${N.globais}</p>
-  ${kick(3, 'Estruturas subcorticais, ventrículos e cerebelo', 'Por hemisfério, com assimetria')}
+
+  ${kick(++nSec, 'Estruturas subcorticais, ventrículos e cerebelo', 'Por hemisfério, com assimetria')}
   ${cap('Tabela 3', 'Volumes por hemisfério, comparação normativa e assimetria')}${T.sub}<p class="note">${N.subcorticais}</p>
-  <div class="cols2 nb">
+  ${D.hipocampo && D.hipocampo.length ? `<div class="cols2 nb">
     <div>${cap('Tabela 4', 'Métricas hipocampais', 'mesmo método, sem IC de medida')}${T.hipo}</div>
     <div><p class="note" style="margin-top:6mm">${N.hipocampo}</p></div>
-  </div>
-  </section>
+  </div>` : ''}
 
-  <section class="pb">
-  ${kick(4, 'Córtex: lobos e parcelas DKT', 'Volume por região, por hemisfério')}
+  ${D.curvas && D.curvas.graficos && D.curvas.graficos.length ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
+  <figure>${cap('Figura ' + (++nFig), 'Curvas de centil por idade', 'posição deste exame')}<div class="grafs">${D.curvas.graficos.map(g => grafico(g, D.curvas)).join('')}</div><figcaption class="note">${N.curvas}</figcaption></figure></section>`
+    : D.curvas && D.curvas.src ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
+  <figure>${cap('Figura ' + (++nFig), 'Curvas de centil', D.curvas.subtitulo)}<img class="curvas" style="width:62%;margin:0 auto" src="${D.curvas.src}" alt="Curvas de centil"><figcaption style="text-align:center">${N.curvas}</figcaption></figure></section>` : ''}
+
+  <section>
+  ${kick(++nSec, 'Córtex: lobos e parcelas DKT', 'Volume por região, por hemisfério')}
   ${cap('Tabela 5', 'Volume por lobo e por parcela DKT, comparação normativa e assimetria')}${T.parc}<p class="note">${N.parcelas}</p>${N.marcadas ? `<p class="note">* ${N.marcadas}</p>` : ''}
   </section>
 
-  <section class="pb">
-  ${D.curvas && D.curvas.src ? `${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
-  <figure class="nb">${cap('Figura 2', 'Curvas de centil', D.curvas.subtitulo)}<img class="curvas" style="width:62%;margin:0 auto" src="${D.curvas.src}" alt="Curvas de centil"><figcaption style="text-align:center">${N.curvas}</figcaption></figure>` : ''}
   ${D.painel ? `${kick(++nSec, D.painel.titulo, D.painel.subtitulo)}<p>${D.painel.intro}</p>
     <div class="cols2"><div><h4>O que a literatura mede</h4><ul>${D.painel.literatura.map(t => `<li>${t}</li>`).join('')}</ul>
       <h4>Usadas na literatura e não calculadas</h4><ul>${D.painel.nao_calculadas.map(t => `<li>${t}</li>`).join('')}</ul></div>
       <div><h4>Limites</h4><ul>${D.painel.limites.map(t => `<li>${t}</li>`).join('')}</ul><p class="tiny"><b>DOIs</b> ${D.painel.dois.map(esc).join(' · ')}</p></div></div>` : ''}
   ${kick(++nSec, 'Métodos e ressalvas', '')}
   <div class="metodos">${D.metodos.map(m => `<div><h4>${esc(m.titulo)}</h4><p>${m.texto}</p></div>`).join('')}</div>
+  <div class="boxed nb" style="margin-top:3mm"><h4 style="margin-top:0">Multiplicidade e situação das medidas</h4><ul>${D.multiplicidade.map(t => `<li>${t}</li>`).join('')}</ul></div>
   <div class="boxed repro"><h4>Reprodutibilidade</h4><p>${D.reprodutibilidade.texto}</p>
     <p class="hash">SHA-256 · ${D.reprodutibilidade.hashes.map(h => `<b>${esc(h.nome)}</b> ${esc(h.sha256)}`).join(' · ')}</p>
     <h4>Créditos</h4><p class="cred">${D.reprodutibilidade.creditos}</p></div>
-  </section>`;
+  ${D.reprodutibilidade.referencias && D.reprodutibilidade.referencias.length ? `<div class="refs"><h4>Referências</h4><ol>${D.reprodutibilidade.referencias.map(t => `<li>${t}</li>`).join('')}</ol></div>` : ''}`;
   return { html, titulo: `CUCA — ${D.meta.serie} — ${D.meta.data_relatorio}`, flags: FLAGS };
 }
 

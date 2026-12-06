@@ -27,7 +27,7 @@ import { scanDicomSeries, directSeriesToNifti, correcaoDistorcao, origemDicom } 
 import { montarSeg } from './lib/dicom-seg.js'
 import { montarSr } from './lib/dicom-sr.js'
 import { protocoloDe } from './lib/protocolo.js'
-import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura } from './lib/qcrules.js'
+import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura, alvosDaFigura } from './lib/qcrules.js'
 import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc, definirAssimetriaDkt, referenciaAssimetriaDkt, claimDoPar, fraseMultiplicidadeIa } from './lib/assimetria.js'
 import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, hashDaCalibracao, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
@@ -2470,12 +2470,14 @@ function renderAlertas () {
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
 // com a segmentação sobreposta; restaura o tipo de corte e a mira no fim
-async function capturarCortes (alvos) {
+async function capturarCortes (alvos, { semMira = false } = {}) {
   const nv = state.nv
   if (!nv || !state.conformed || !state.seg || !alvos.length) return []
   const out = []
   const mira = nv.scene && nv.scene.crosshairPos ? Array.from(nv.scene.crosshairPos) : null
+  const larguraDaMira = nv.opts ? nv.opts.crosshairWidth : null
   try {
+    if (semMira && nv.opts) nv.opts.crosshairWidth = 0 // figura do relatório: sem a cruz sobre a anatomia
     if (nv.volumes.length < 2) await viewDeliverable('seg', 'segmentação')
     for (const a of alvos) {
       try {
@@ -2493,6 +2495,7 @@ async function capturarCortes (alvos) {
     }
   } finally {
     try {
+      if (semMira && nv.opts && larguraDaMira != null) nv.opts.crosshairWidth = larguraDaMira
       applySliceType()
       if (mira) nv.scene.crosshairPos = mira
       nv.drawScene()
@@ -2884,7 +2887,10 @@ async function dadosDoRelatorioCuca (meta) {
   const inspecao = cortes.length
     ? { estrutura: String(cortes[0].legenda || '').replace(/ — .*$/, '').toLowerCase(), imagens: cortes.slice(0, 3).map(c => ({ plano: c.plano || String(c.legenda || '').replace(/^.* — /, ''), src: c.url })) }
     : null
-  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims }, imagens: { inspecao } })
+  // figura da segmentação: três cortes em níveis anatômicos fixos, sem a mira
+  const fig = await capturarCortes(alvosDaFigura(state.stats), { semMira: true })
+  const segmentacao = fig.length ? { imagens: fig.map(c => ({ plano: c.plano, legenda: c.legenda, src: c.url })) } : null
+  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null }, imagens: { inspecao, segmentacao } })
 }
 
 // Abre a página do relatório num quadro oculto, entrega os dados e chama a impressão do navegador.
