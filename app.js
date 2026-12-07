@@ -17,7 +17,7 @@ import { buildCucaReportData } from './lib/cuca-dados.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas, fraseCentisParcelas } from './lib/normative.js'
+import { loadNorms, compareToNorms, compararCerebelo, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas, fraseCentisParcelas } from './lib/normative.js'
 import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
@@ -1518,10 +1518,12 @@ async function runCerebStep () {
     state.cereb = { seg, ...state.cerebRetorno, voxelNativoMm: vox, avisoResolucao }
     state.cerebRetorno = null
     viewCache.delete('cereb')
+    await carregarNormasDoCerebelo()
+    const nzc = normativoDoCerebelo()
     const t = tabelaDoCerebelo(state.cereb.volumes)
     const cm3 = (v) => (v / 1000).toFixed(1).replace('.', ',')
     const st = state.cereb.stats
-    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. Sem referência normativa para estas medidas.`, 'ok')
+    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. ${nzc ? `P e z pelas ${nzc.proveniencia.norma}, sem intervalo e sem marcação.` : 'Sem referência normativa para estas medidas (informe idade e sexo e use as normas do mesmo método).'}`, 'ok')
     tlNote('cereb', `${state.cereb.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${st.rotuladosVox.toLocaleString('pt-BR')} voxels rotulados, ${st.rotuladosNaMascara.toLocaleString('pt-BR')} dentro do cerebelo da segmentação`)
     tlNote('cereb', 'treinado em MPRAGE 3T Siemens de portadores de SCA3 e controles; generalização para outros aparelhos e doenças não garantida', 'warn')
     if (avisoResolucao) { log('Atenção — CerebNet: ' + avisoResolucao, 'err'); tlNote('cereb', avisoResolucao, 'warn') }
@@ -2600,6 +2602,25 @@ function carregarNormasDasParcelas () {
   }
   return normasParcelasP
 }
+// normas do cerebelo (models/normative/normas_cerebelo*.json): a mesma amostra das normas CUCA em
+// uso; carregadas na primeira vez em que o passo do cerebelo é rodado
+let normasCerebeloP = null
+function carregarNormasDoCerebelo () {
+  if (!normasCerebeloP) {
+    const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
+    normasCerebeloP = Promise.all([ler('normas_cerebelo.json'), ler('normas_cerebelo_ampliadas.json')])
+      .then(([cc0, ampliada]) => { state.normasCerebelo = { cc0, ampliada }; return state.normasCerebelo })
+  }
+  return normasCerebeloP
+}
+// z dos lóbulos do cerebelo, quando as normas do mesmo método estão em uso e há idade e sexo
+function normativoDoCerebelo () {
+  const nc = state.normasCerebelo
+  if (!state.cereb || !nc || !state.normasPropriasAtivas) return null
+  const age = parseFloat($('age').value); const sex = $('sex').value
+  if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
+  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null)
+}
 const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
 // referência de assimetria dos lobos e das parcelas da amostra em uso, quando o exame tem a
 // parcelação com que ela foi medida (o método de volume é conferido em definirAssimetriaDkt)
@@ -2882,7 +2903,7 @@ function metaNow () {
     controle: !!($('coorte-controle') && $('coorte-controle').checked),
     alertasQC: state.alertasQC || [],
     hoc: state.hoc || null,
-    cerebelo: state.cereb ? { modelo: state.cereb.modelo, origem: state.cereb.origem, metodo: state.cereb.volumes.metodo, estruturas: state.cereb.volumes.estruturas, agregados: state.cereb.volumes.agregados, contagens: state.cereb.stats, recorte: { canto: state.cereb.canto, lado: 128 }, voxel_nativo_mm: state.cereb.voxelNativoMm || null, aviso_resolucao: state.cereb.avisoResolucao || null } : null,
+    cerebelo: state.cereb ? { modelo: state.cereb.modelo, origem: state.cereb.origem, metodo: state.cereb.volumes.metodo, estruturas: state.cereb.volumes.estruturas, agregados: state.cereb.volumes.agregados, contagens: state.cereb.stats, recorte: { canto: state.cereb.canto, lado: 128 }, voxel_nativo_mm: state.cereb.voxelNativoMm || null, aviso_resolucao: state.cereb.avisoResolucao || null, normativo: zVisivel('cerebnet') ? normativoDoCerebelo() : null } : null,
     assimetria: state.assimetria || null,
     refAssimetria: referenciaAssimetriaMeta(),
     aquisicao: aquisicaoMeta(),
