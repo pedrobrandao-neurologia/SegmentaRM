@@ -140,3 +140,8 @@ table.data tr { break-inside:avoid; }
 .refs { margin-top:2.4mm; }
 .refs ol { margin:0; padding-left:5mm; columns:2; column-gap:6mm; font-size:6.4pt; line-height:1.4; color:var(--text); }
 .refs li { break-inside:avoid; margin-bottom:.8mm; overflow-wrap:anywhere; }
+
+/* 2.7.0: tabela do cerebelo (CerebNet) */
+table.cereb tr.grp td { font-weight:600; font-size:6.6pt; color:var(--theme); text-transform:uppercase; letter-spacing:.04em; padding-top:1.6mm; border-bottom:1px solid var(--hair); }
+table.cereb tr.tot td { font-weight:600; }
+table.cereb { width:auto; min-width:70%; }

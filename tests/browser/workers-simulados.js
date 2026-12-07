@@ -1,4 +1,4 @@
-// Substitui os workers de inferência (SynthSeg, FastSurfer, brainchop) por respostas
+// Substitui os workers de inferência (SynthSeg, FastSurfer, CerebNet, brainchop) por respostas
 // sintéticas instantâneas: testa encadeamento e estado sem custo de rede. Os demais são reais.
 (() => {
   const RealWorker = window.Worker
@@ -38,6 +38,18 @@
           const mask = msg.mask
           for (let i = 0; i < n; i++) if (mask[i]) { const y = ((i / 256) | 0) % 256; out[i] = 1 + ((y >> 3) % 34) }
           emit({ cmd: 'img', img: out })
+        } else if (/cerebnet/.test(this.url)) {
+          // CerebNet simulado: 27 rótulos em faixas dentro da máscara do cerebelo; volume = contagem
+          const mask = msg.mask; let k = 0
+          for (let i = 0; i < n; i++) if (mask[i]) { out[i] = 1 + (((i / 256) | 0) % 27); k++ }
+          fetch('./models/cerebnet/manifest.json').then(r => r.json()).then(man => {
+            const cont = new Array(28).fill(0)
+            for (let i = 0; i < n; i++) cont[out[i]]++
+            const estruturas = man.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: cont[r.id], mm3: cont[r.id] }))
+            const soma = (pre) => estruturas.filter(e => e.nome.startsWith(pre) && !e.nome.endsWith('Medullare')).reduce((a, e) => a + e.mm3, 0)
+            const agregados = [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: soma('Left') }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: soma('Right') }, { fsId: 632, nome: 'Cbm_Vermis', mm3: soma('Vermis') }]
+            emit({ cmd: 'img', img: out, cereb: { volumes: { metodo: 'simulado', estruturas, agregados }, stats: { rotuladosVox: k, rotuladosNaMascara: k, mascaraVox: k }, canto: [0, 0, 0], caixa: [0, 0, 0, 1, 1, 1], modelo: man.modelo, origem: man.origem, rotulos: man.rotulos } })
+          })
         } else { // brainchop
           const isScalar = msg.modelEntry && msg.modelEntry.isScalar
           for (let i = 0; i < n; i++) { const v = img[i]; out[i] = isScalar ? Math.min(255, v * 2) : (v > 110 ? 2 : v > 60 ? 1 : 0) }
@@ -48,7 +60,7 @@
   }
   window.Worker = function (url, opts) {
     const u = String(url)
-    if (/synthseg\.worker|brainchop-webworker|fastsurfer\.worker/.test(u)) return new FakeWorker(u)
+    if (/synthseg\.worker|brainchop-webworker|fastsurfer\.worker|cerebnet\.worker/.test(u)) return new FakeWorker(u)
     return new RealWorker(url, opts)
   }
 })()

@@ -32,6 +32,13 @@
 //              resumo dos pesos da rede, os extremos da escala de intensidade e se a conformação
 //              do NiiVue foi igual à do porte (lib/conform.js). Cerca de 2 min a mais por exame.
 //              Com --dkt, só conta como feito o registro que já tem `parcelas`.
+//   --cerebnet: mede também a subsegmentação lobular do cerebelo pelo CerebNet, como o app com o
+//              passo do cerebelo (tools/cerebnet_node.mjs): SynthSeg na grade conformada do
+//              NiiVue, recorte pelo cerebelo do SynthSeg, três vistas, volume com correção de
+//              volume parcial. Grava `cerebelo`: volume (mm³) e voxels de cada uma das 27
+//              estruturas e dos três agregados, o canto do recorte, as contagens e o resumo dos
+//              pesos. Cerca de 1 min a mais por exame. Não combina com --dkt nem com --previos.
+//              Com --cerebnet, só conta como feito o registro que já tem `cerebelo`.
 // Teste de robustez: uma entrada do manifesto com `degradacao: { tipo, nivel }` (tools/degradar.mjs)
 // tem a imagem degradada depois do download e antes de qualquer medida; o campo vai para o registro.
 // Campos extras do manifesto (sessao, run, condicao, nota_qualidade…) são copiados para o registro.
@@ -53,7 +60,8 @@ const JSONL = opt('--jsonl')
 const QC = (() => { const i = args.indexOf('--qc'); if (i < 0) return false; args.splice(i, 1); return true })()
 const AMBOS = (() => { const i = args.indexOf('--ambos'); if (i < 0) return false; args.splice(i, 1); return true })()
 const DKT = (() => { const i = args.indexOf('--dkt'); if (i < 0) return false; args.splice(i, 1); return true })()
-const feito = (o) => !!(o && o.soft && (!AMBOS || o.softExato) && (!DKT || o.parcelas))
+const CEREB = (() => { const i = args.indexOf('--cerebnet'); if (i < 0) return false; args.splice(i, 1); return true })()
+const feito = (o) => !!(o && o.soft && (!AMBOS || o.softExato) && (!DKT || o.parcelas) && (!CEREB || o.cerebelo))
 const [MAN, RES] = args
 if (!MAN || !RES) { console.error('uso: node tools/normas_lote.mjs manifesto.json <saída> [--previos dir] [--t1 dir]'); process.exit(2) }
 fs.mkdirSync(RES, { recursive: true })
@@ -101,7 +109,7 @@ async function medirVIC (arq) {
     const r = estimaVIC({ img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine, tpl })
     const saida = { vic: r.vic_mm3, vicAviso: r.aviso || null }
     // a parcelação DKT roda na imagem conformada do app: a do NiiVue, que já está aqui
-    if (DKT) saida.conformado = { img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine }
+    if (DKT || CEREB) saida.conformado = { img: c.img, dims: c.hdr.dims.slice(1, 4), affine: c.hdr.affine }
     if (QC) {
       // qualidade da entrada, como o app a avalia: na imagem bruta, com o voxel do cabeçalho
       const q = assessQuality({ dims: v.hdr.dims.slice(1, 4), pixDims: v.hdr.pixDims.slice(1, 4) }, v.img, null)
@@ -114,6 +122,9 @@ async function medirVIC (arq) {
 const rede = await carregarSynthSeg()
 const dkt = DKT ? await import('./fastsurfer_node.mjs') : null
 const fsurf = DKT ? dkt.carregarFastSurfer() : null
+const cb = CEREB ? await import('./cerebnet_node.mjs') : null
+const cnet = CEREB ? cb.carregarCerebNet() : null
+if (CEREB && (DKT || PREVIOS)) { console.error('--cerebnet não combina com --dkt nem com --previos'); process.exit(2) }
 if (DKT && PREVIOS) { console.error('--dkt não combina com --previos: a parcelação precisa da segmentação do próprio exame'); process.exit(2) }
 // feito = linha válida no registro durável (qualquer fatia) ou <id>.json íntegro; um JSON truncado
 // por queda no meio da escrita NÃO conta (antes a retomada o pulava e a tabela quebrava depois)
@@ -172,6 +183,23 @@ for (let i = 0; i < todo.length; i++) {
         dkt: { versao: VERSION, pesosFastSurfer: fsurf.sha256.slice(0, 12), vistas: p.rede.vistas, voxels: p.rede.voxelsParcelados, cortexNoArgmaxDaRede: p.rede.cortexNoArgmaxDaRede, volumeSuave: p.volumeSuave, conformacaoPorteIgual: p.conformacao.porteIgual, conformacaoVoxelsDiferentes: p.conformacao.voxelsDiferentes, escala: p.conformacao.escala, segundos: p.segundos },
         ...(QC ? { seg: p.synthsegSeg, conf: p.synthsegConf, dims: p.dims } : {}),
         vicJaMedido: vicDkt
+      }
+    } else if (CEREB) {
+      // VIC primeiro: a conformação do NiiVue que ele faz é a imagem do CerebNet e a grade do SynthSeg
+      const vicC = await medirVIC(arq)
+      const c = await cb.cerebelo(rede, cnet, arq, { conformado: vicC.conformado })
+      delete vicC.conformado
+      const m3 = (v) => +v.toFixed(3)
+      r = {
+        ...c.synthseg,
+        cerebelo: {
+          v: Object.fromEntries(c.volumes.estruturas.map(x => [x.nome, m3(x.mm3)])),
+          n: Object.fromEntries(c.volumes.estruturas.map(x => [x.nome, x.voxels])),
+          ag: Object.fromEntries(c.volumes.agregados.map(x => [x.nome, m3(x.mm3)])),
+          canto: c.cerebnet.canto, mascaraVox: c.cerebnet.mascaraVox, rotuladosVox: c.cerebnet.rotuladosVox, rotuladosNaMascara: c.cerebnet.rotuladosNaMascara, componentes: c.cerebnet.componentes,
+          versao: VERSION, pesos: c.cerebnet.pesos, modelo: c.cerebnet.modelo, s: c.segundos.cerebnet + c.segundos.volumes
+        },
+        vicJaMedido: vicC
       }
     } else r = await segmentar(rede, arq, { tile: 128, mapas: QC, volume: AMBOS ? 'ambos' : 'top3', imagem: AMBOS })
     let qc = null

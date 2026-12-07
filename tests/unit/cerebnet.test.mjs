@@ -1,0 +1,149 @@
+// CerebNet no app: localização e recorte como no oficial, rótulos e mapa sagital do manifesto,
+// tabela e textos, relatório sem P, z nem marcação, exportações e, com o TensorFlow nativo
+// instalado, a rede convertida contra os logits do PyTorch oficial.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { createRequire } from 'node:module'
+import { caixaDoMaiorComponente, cantoDoRecorte, CEREB_PESOS, CEREB_VISTAS } from '../../lib/cerebnet-core.js'
+import { mascaraDoCerebelo, volumesDoCerebelo, tabelaDoCerebelo, nomeDoRotuloCereb, CEREB_LOBULOS, CEREB_VERMIS } from '../../lib/cerebnet-volumes.js'
+import { buildViewWeights, fsForward } from '../../lib/fastsurfer-core.js'
+import { buildCucaReportData, REFERENCIAS } from '../../lib/cuca-dados.js'
+import { statsToCSV, statsToJSON, AVISO_CEREBNET } from '../../lib/stats.js'
+import vm from 'node:vm'
+
+const ler = (p) => fs.readFileSync(new URL('../../' + p, import.meta.url))
+const MAN = JSON.parse(ler('models/cerebnet/manifest.json'))
+
+test('manifesto: 28 rótulos do oficial, mapa sagital, origem e licença dos pesos', () => {
+  assert.equal(MAN.rotulos.length, 28)
+  assert.deepEqual(MAN.rotulos.map(r => r.id), [...Array(28).keys()])
+  assert.equal(MAN.rotulos[0].nome, 'Unknown')
+  assert.deepEqual([MAN.rotulos[1].nome, MAN.rotulos[1].fsId, MAN.rotulos[6].nome, MAN.rotulos[6].fsId, MAN.rotulos[26].fsId, MAN.rotulos[27].fsId], ['Left_I_IV', 601, 'Vermis_VI', 606, 7, 46])
+  assert.equal(new Set(MAN.rotulos.map(r => r.fsId)).size, 28, 'códigos FreeSurfer distintos')
+  // 17 classes sagitais; os pares esquerdo e direito dividem a mesma classe, o vérmis não
+  assert.equal(new Set(MAN.sag2full).size, 17)
+  const porNome = Object.fromEntries(MAN.rotulos.map(r => [r.nome, r.sagital]))
+  for (const p of [...CEREB_LOBULOS, 'Corpus_Medullare']) assert.equal(porNome['Left_' + p], porNome['Right_' + p], p)
+  for (const p of CEREB_VERMIS) assert.equal(MAN.sag2full.filter(k => k === porNome['Vermis_' + p]).length, 1, 'vérmis ' + p)
+  assert.deepEqual([MAN.views.axial.classes, MAN.views.coronal.classes, MAN.views.sagittal.classes], [28, 28, 17])
+  assert.deepEqual(MAN.pesosDasVistas, CEREB_PESOS)
+  assert.deepEqual(Object.keys(MAN.views).sort(), [...CEREB_VISTAS].sort())
+  assert.match(MAN.origem.pesos, /Zenodo.*10390742.*CC-BY-4\.0/)
+  assert.deepEqual(Object.values(MAN.origem.arquivos).map(a => a.md5), ['b62511c32e7ce059a68bb4e2728d5546', '840f87fa05cffdbf8b9d7e385acc76be', 'eb836ed90893dc32950e83c8b060a360'])
+  for (const v of CEREB_VISTAS) {
+    const t = MAN.views[v].tensors; const fim = t[t.length - 1]
+    assert.equal(ler('models/cerebnet/' + MAN.views[v].bin).length, 4 * (fim.offset + fim.length), 'tamanho do .bin de ' + v)
+  }
+})
+
+test('localização: maior componente 26-conexo e canto do recorte como no oficial', () => {
+  const dims = [40, 30, 20]; const m = new Uint8Array(40 * 30 * 20)
+  const p = (a, b, c) => a + 40 * (b + 30 * c)
+  for (let a = 10; a < 20; a++) for (let b = 5; b < 12; b++) for (let c = 3; c < 9; c++) m[p(a, b, c)] = 1 // 420 voxels
+  m[p(20, 12, 9)] = 1 // encosta só pelo vértice: mesmo componente com conectividade 26
+  for (let a = 30; a < 33; a++) m[p(a, 20, 15)] = 1 // componente pequeno, separado
+  const r = caixaDoMaiorComponente(m, dims)
+  assert.deepEqual([r.voxels, r.componentes, r.bbox], [421, 2, [10, 5, 3, 21, 13, 10]])
+  assert.equal(caixaDoMaiorComponente(new Uint8Array(8), [2, 2, 2]), null)
+  // canto = round((mín + máx)/2 − 64), com o arredondamento do Python (metade para o par), limitado ao volume
+  assert.deepEqual(cantoDoRecorte([81, 121, 58, 180, 180, 118], [256, 256, 256]), [66, 86, 24], 'o exame da validação')
+  assert.deepEqual(cantoDoRecorte([100, 100, 100, 101, 103, 105], [256, 256, 256]), [36, 38, 38], '36,5 → 36 e 37,5 → 38')
+  assert.deepEqual(cantoDoRecorte([0, 0, 200, 10, 300, 256], [256, 256, 256]), [0, 86, 128], 'não sai do volume')
+  assert.throws(() => cantoDoRecorte([0, 0, 0, 4, 4, 4], [100, 256, 256]), /menos que o recorte/)
+})
+
+test('máscara do cerebelo, nomes e tabela', () => {
+  const nomes = { 0: 'Unknown', 5: 'Left-Cerebellum-White-Matter', 6: 'Left-Cerebellum-Cortex', 7: 'Left-Thalamus', 22: 'Right-Cerebellum-White-Matter', 23: 'Right-Cerebellum-Cortex*' }
+  assert.deepEqual(Array.from(mascaraDoCerebelo(Uint8Array.from([0, 5, 6, 7, 22, 23]), nomes)), [0, 1, 1, 0, 1, 1])
+  assert.equal(mascaraDoCerebelo(Uint8Array.from([1, 2]), { 1: 'Gray Matter', 2: 'White Matter' }).reduce((a, b) => a + b, 0), 0, 'rede sem cerebelo rotulado: máscara vazia')
+  assert.deepEqual(nomeDoRotuloCereb('Left_I_IV'), { lado: 'E', parte: 'I_IV', pt: 'Lóbulos I–IV — esquerdo' })
+  assert.equal(nomeDoRotuloCereb('Vermis_VIII').pt, 'Vérmis VIII')
+  assert.equal(nomeDoRotuloCereb('Right_Corpus_Medullare').pt, 'Corpo medular — direito')
+  const vol = { estruturas: MAN.rotulos.slice(1).map(r => ({ nome: r.nome, fsId: r.fsId, mm3: 100 * r.id })), agregados: [{ fsId: 8, mm3: 11 }, { fsId: 47, mm3: 12 }, { fsId: 632, mm3: 13 }] }
+  const t = tabelaDoCerebelo(vol)
+  assert.equal(t.lobulos.length, 10); assert.equal(t.vermis.length, 5)
+  assert.deepEqual([t.lobulos[0].nome, t.lobulos[0].E_mm3, t.lobulos[0].D_mm3, t.lobulos[0].total_mm3], ['Lóbulos I–IV', 100, 200, 300])
+  assert.ok(Math.abs(t.lobulos[0].IA - 200 * (100 - 200) / 300) < 1e-12, 'IA = 200·(E − D)/(E + D)')
+  assert.deepEqual([t.medular.E_mm3, t.medular.D_mm3], [2600, 2700])
+  assert.deepEqual(t.agregados, { cortexE_mm3: 11, cortexD_mm3: 12, vermis_mm3: 13 })
+})
+
+test('volumes: correção de volume parcial e os três agregados do oficial', () => {
+  // dois lóbulos esquerdos, um direito e um do vérmis, em blocos; o resto é fundo
+  const dims = [24, 16, 12]; const seg = new Uint8Array(24 * 16 * 12); const img = new Uint8Array(seg.length).fill(20)
+  const bloco = (x0, x1, id, I) => { for (let z = 3; z < 9; z++) for (let y = 4; y < 12; y++) for (let x = x0; x < x1; x++) { seg[x + 24 * (y + 16 * z)] = id; img[x + 24 * (y + 16 * z)] = I } }
+  bloco(2, 6, 1, 100); bloco(6, 10, 3, 140); bloco(12, 16, 6, 90); bloco(18, 22, 2, 110)
+  const v = volumesDoCerebelo({ seg, img, dims, manifest: MAN })
+  const por = Object.fromEntries(v.estruturas.map(e => [e.nome, e]))
+  assert.deepEqual([por.Left_I_IV.voxels, por.Left_V.voxels, por.Vermis_VI.voxels, por.Right_I_IV.voxels, por.Left_VI.voxels], [192, 192, 192, 192, 0])
+  for (const n of ['Left_I_IV', 'Left_V', 'Vermis_VI', 'Right_I_IV']) assert.ok(por[n].mm3 > 0 && Math.abs(por[n].mm3 - 192) < 192 * 0.5, n + ': volume parcial perto da contagem')
+  const ag = Object.fromEntries(v.agregados.map(a => [a.fsId, a]))
+  assert.ok(Math.abs(ag[8].mm3 - (por.Left_I_IV.mm3 + por.Left_V.mm3)) < 1e-6, 'córtex esquerdo = soma dos lóbulos esquerdos')
+  assert.ok(Math.abs(ag[47].mm3 - por.Right_I_IV.mm3) < 1e-6 && Math.abs(ag[632].mm3 - por.Vermis_VI.mm3) < 1e-6)
+  assert.equal(v.estruturas.length, 27)
+})
+
+test('relatório e exportações: seção do cerebelo sem P, z nem marcação; sem o passo, nada aparece', () => {
+  const stats = { rows: [{ name: '3rd-Ventricle', volMm3: 995, group: 'x' }], composites: [{ id: 'BrainSegVol', volMm3: 1023300 }], lobes: [], pairs: [] }
+  const meta = { version: '9.9.9', tool: 'CUCA', date: '2026-12-07', subject: 'exame', age: 52, sex: 'F', modo: 'pesquisa', model: 'SynthSeg 1.0', icv: { vic_mm3: 1400000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] }, norms: null, claims: { versao: '1', total: 0, validadas: 0 }, reprodutibilidade: { componentes: [] } }
+  const estruturas = MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 1000, mm3: 1000.5 + r.id }))
+  const cerebelo = { modelo: 'CerebNet v1.0.0', metodo: 'm', estruturas, agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: 50000 }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: 51000 }, { fsId: 632, nome: 'Cbm_Vermis', mm3: 9000 }] }
+  const D = buildCucaReportData({ stats, meta: { ...meta, cerebelo } })
+  assert.equal(D.cerebelo.referencia_normativa, null)
+  assert.equal(D.cerebelo.lobulos.length, 10)
+  const todas = [...D.cerebelo.lobulos, ...D.cerebelo.vermis, D.cerebelo.medular, ...D.cerebelo.agregados]
+  assert.ok(todas.every(l => !('P' in l) && !('z' in l) && typeof l.total_mm3 === 'number'), 'sem P e sem z')
+  assert.equal(D.cerebelo.lobulos[0].pct_vic, +(100 * (1001.5 + 1002.5) / 1400000).toFixed(2))
+  assert.match(D.notas.cerebelo, /Sem referência normativa/)
+  assert.match(D.notas.cerebelo, /SCA3/); assert.match(D.notas.cerebelo, /generalização para outros aparelhos e doenças não garantida/); assert.match(D.notas.cerebelo, /só aceita 1 mm/)
+  assert.ok(D.metodos.some(m => m.titulo === 'Cerebelo (CerebNet)'))
+  assert.ok(REFERENCIAS.some(t => /^Faber J, Kügler D, Bahrami E, et al\. CerebNet: .*<i>Neuroimage<\/i>\. 2022;264:119703\. doi:10\.1016\/j\.neuroimage\.2022\.119703$/.test(t)))
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
+  const r = ctx.cucaMontar(JSON.parse(JSON.stringify(D)))
+  assert.match(r.html, /Cerebelo: subsegmentação lobular \(CerebNet\)/)
+  assert.match(r.html, /sem referência normativa/)
+  assert.ok(!/Lóbulos I–IV[^<]*<\/span>/.test((r.html.match(/Medidas marcadas\*[\s\S]*?<\/aside>/) || [''])[0]), 'o cerebelo não entra no quadro de medidas marcadas')
+  // voxel nativo mais grosso que 1 mm: o aviso do passo vai para a nota do relatório
+  assert.ok(!/Resolução:/.test(D.notas.cerebelo))
+  assert.match(buildCucaReportData({ stats, meta: { ...meta, cerebelo: { ...cerebelo, aviso_resolucao: 'Voxel nativo de 1,00 × 3,00 × 1,00 mm' } } }).notas.cerebelo, /<b>Resolução:<\/b> Voxel nativo de 1,00 × 3,00 × 1,00 mm/)
+  const semPasso = buildCucaReportData({ stats, meta })
+  assert.ok(!('cerebelo' in semPasso) && !semPasso.metodos.some(m => /CerebNet/.test(m.titulo)))
+  assert.ok(!/subsegmentação lobular/.test(ctx.cucaMontar(JSON.parse(JSON.stringify(semPasso))).html))
+  // CSV e JSON
+  const csv = statsToCSV(stats, { ...meta, cerebelo })
+  assert.equal((csv.match(/;cerebelo_cerebnet;|,cerebelo_cerebnet,/g) || []).length, 28, '27 estruturas e a linha da nota metodológica')
+  assert.ok(csv.includes('Cbm_Left_CrusI') && csv.includes('cerebelo_cerebnet_agregado'))
+  assert.ok(!statsToCSV(stats, meta).includes('cerebelo_cerebnet'))
+  const j = JSON.parse(statsToJSON(stats, { ...meta, cerebelo }))
+  assert.equal(j.cerebelo_cerebnet.referencia_normativa, null); assert.equal(j.cerebelo_cerebnet.aviso_metodologico, AVISO_CEREBNET)
+  assert.equal(JSON.parse(statsToJSON(stats, meta)).cerebelo_cerebnet, null)
+})
+
+// A rede convertida contra o PyTorch oficial (tests/fixtures/cerebnet/rede.json, gerada por
+// tools/cerebnet_fixture_rede.py). Precisa do @tensorflow/tfjs-node; sem ele, o teste é pulado
+// (o fluxo de exames de referência do CI o instala e roda este arquivo).
+let tf = null
+try { tf = createRequire(import.meta.url)('@tensorflow/tfjs-node') } catch { /* não instalado */ }
+test('rede: logits dos pesos convertidos iguais aos do PyTorch oficial, nas três vistas', { skip: tf ? false : 'sem @tensorflow/tfjs-node' }, () => {
+  const fx = JSON.parse(ler('tests/fixtures/cerebnet/rede.json'))
+  const f32 = (b64) => { const b = Buffer.from(b64, 'base64'); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)) }
+  const x = tf.tensor4d(f32(fx.entradaNHWC), fx.forma)
+  for (const v of CEREB_VISTAS) {
+    const bin = ler('models/cerebnet/' + MAN.views[v].bin)
+    const W = buildViewWeights(tf, MAN.views[v], bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength), 'float32')
+    const y = fsForward(tf, W, x); const yd = y.dataSync(); y.dispose(); W.dispose()
+    const esp = f32(fx.vistas[v].logitsNHWC)
+    assert.equal(yd.length, esp.length, v)
+    let pior = 0; let argDif = 0; const C = fx.vistas[v].classes
+    for (let i = 0; i < yd.length; i++) pior = Math.max(pior, Math.abs(yd[i] - esp[i]))
+    for (let p = 0; p < yd.length / C; p++) {
+      let a = 0; let b = 0
+      for (let c = 1; c < C; c++) { if (yd[p * C + c] > yd[p * C + a]) a = c; if (esp[p * C + c] > esp[p * C + b]) b = c }
+      if (a !== b) argDif++
+    }
+    assert.ok(pior < 2e-3, `${v}: maior diferença de logit ${pior}`)
+    assert.equal(argDif, 0, `${v}: argmax diferente em ${argDif} pixels`)
+  }
+  x.dispose()
+})

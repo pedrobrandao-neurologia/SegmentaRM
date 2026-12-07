@@ -1,0 +1,27 @@
+CerebNet — subsegmentação lobular do cerebelo
+=============================================
+
+Artigo
+  Faber J, Kügler D, Bahrami E, et al. CerebNet: a fast and reliable deep-learning pipeline for
+  detailed cerebellum sub-segmentation. Neuroimage. 2022;264:119703.
+  doi:10.1016/j.neuroimage.2022.119703
+
+Código (inferência portada para JavaScript em lib/cerebnet-core.js e lib/pv-calc.js)
+  Deep-MI/FastSurfer, pastas CerebNet/ e FastSurferCNN/, commit c4ca082 (lido em 07/12/2026).
+  Licença: Apache License 2.0 (arquivo LICENSE do repositório do FastSurfer).
+  O texto integral da Apache 2.0 não está neste repositório.
+
+Pesos (convertidos em models/cerebnet/ por tools/convert_cerebnet_tfjs.py)
+  "CerebNet Checkpoints", versão 1.0.0, Zenodo, registro 10390742, doi:10.5281/zenodo.10390742.
+  Autores declarados no registro: Kügler D, Faber J, Bahrami-Rad E, Reuter M (DZNE).
+  Licença declarada pelo Zenodo (campo metadata.license, lido em 07/12/2026): cc-by-4.0.
+  md5 (iguais aos de CerebNet/config/checkpoint_paths.yaml e aos do Zenodo):
+    CerebNet_axial_v1.0.0.pkl     b62511c32e7ce059a68bb4e2728d5546
+    CerebNet_coronal_v1.0.0.pkl   840f87fa05cffdbf8b9d7e385acc76be
+    CerebNet_sagittal_v1.0.0.pkl  eb836ed90893dc32950e83c8b060a360
+  Mudanças feitas na conversão: só o estado da rede foi aproveitado (o checkpoint traz também a
+  configuração e a época); as BatchNorm depois das convoluções foram dobradas nos pesos; a ordem
+  dos eixos passou de OIHW para HWIO; valores em float32.
+
+Não verificado: texto de licença dentro dos próprios arquivos .pkl; termos adicionais do b2share
+(o espelho não foi usado).

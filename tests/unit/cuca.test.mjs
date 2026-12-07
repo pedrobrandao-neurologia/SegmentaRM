@@ -224,8 +224,8 @@ test('estrutura editorial: sem quebra de página forçada, colunas vazias fora, 
   // AMA: autores com iniciais, periódico em itálico, ano;volume(fascículo):páginas, doi
   assert.equal(D.reprodutibilidade.referencias, REFERENCIAS)
   const artigos = REFERENCIAS.filter(t => /<i>/.test(t))
-  assert.equal(artigos.length, 14)
+  assert.equal(artigos.length, 15)
   for (const t of artigos) assert.match(t, /^[A-Z][^.]+( [A-Z]+)(, et al)?\. .+\. <i>[^<]+<\/i>\. \d{4};\d+(\(\d+\))?:[\de-]+[\dA-Za-z-]*\.( doi:10\.\S+)?$/, t)
-  assert.equal(artigos.filter(t => /doi:10\./.test(t)).length, 13)
-  assert.ok(/<h4>Referências<\/h4><ol>/.test(r.html) && (r.html.match(/<li>[^<]*<i>|<li>[A-Za-z]/g) || []).length >= 16)
+  assert.equal(artigos.filter(t => /doi:10\./.test(t)).length, 14)
+  assert.ok(/<h4>Referências<\/h4><ol>/.test(r.html) && (r.html.match(/<li>[^<]*<i>|<li>[A-Za-z]/g) || []).length >= 17)
 })
