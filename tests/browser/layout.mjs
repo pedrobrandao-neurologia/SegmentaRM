@@ -271,6 +271,21 @@ export async function testeLayout () {
     const zip = await dl('zip')
     const zm = /\.mz3|talairach\.xfm|norm_sintetico/.exec(zip.toString('latin1'))
     R.ok(!zm, 'ZIP sem malhas, talairach.xfm nem norm sintético' + (zm ? ` (achou "${zip.toString('latin1').slice(Math.max(0, zm.index - 60), zm.index + 40).replace(/[^\x20-\x7e]/g, '.')}")` : ''))
+    // CerebNet (worker simulado). A segmentação simulada não tem cerebelo: ele é pintado no estado
+    // (córtex cerebelar E e D num bloco), só para o passo ter o que localizar
+    R.ok(await p.evaluate(() => !!document.getElementById('run-cereb') && !window.__segrm.cereb), 'cerebelo: passo na tela, sem resultado antes de rodar')
+    await p.evaluate(() => {
+      const s = window.__segrm; const id = (n) => +Object.entries(s.labelsMap).find(([, v]) => v === n)[0]
+      const E = id('Left-Cerebellum-Cortex'); const Dd = id('Right-Cerebellum-Cortex')
+      for (let z = 100; z < 140; z++) for (let y = 60; y < 100; y++) for (let x = 90; x < 170; x++) s.seg[x + 256 * (y + 256 * z)] = x < 128 ? Dd : E
+    })
+    await p.click('#run-cereb'); await p.waitForFunction(() => window.__segrm.cereb && !window.__segrm.running, null, { timeout: 120000 })
+    const cb = await p.evaluate(() => ({ n: window.__segrm.cereb.volumes.estruturas.length, vox: window.__segrm.cereb.stats.rotuladosVox, max: window.__segrm.cereb.seg.reduce((m, v) => v > m ? v : m, 0), log: document.getElementById('log') ? document.getElementById('log').innerText : document.body.innerText }))
+    R.ok(cb.n === 27 && cb.vox === 40 * 40 * 80 && cb.max === 27, `cerebelo: 27 estruturas em ${cb.vox} voxels da máscara`)
+    R.ok(/Sem referência normativa para estas medidas/.test(cb.log), 'cerebelo: o registro diz que não há referência normativa')
+    const jc = JSON.parse((await dl('json')).toString())
+    R.ok(jc.cerebelo_cerebnet && jc.cerebelo_cerebnet.estruturas.length === 27 && jc.cerebelo_cerebnet.referencia_normativa === null && /SCA3/.test(jc.cerebelo_cerebnet.aviso_metodologico), 'cerebelo: JSON com as 27 estruturas, o aviso e sem norma')
+    R.ok(/_cerebelo_cerebnet\.nii\.gz/.test((await dl('zip')).toString('latin1')), 'cerebelo: ZIP com a segmentação dos lóbulos')
     // relatório CUCA: o botão PDF monta a página do relatório num quadro e abre a impressão do navegador
     R.ok(/_relatorio\.html/.test(zip.toString('latin1')) && !/_relatorio\.pdf/.test(zip.toString('latin1')), 'ZIP com o relatório CUCA em página autocontida')
     await p.evaluate(() => { window.__cucaSemImprimir = true })
@@ -291,6 +306,7 @@ export async function testeLayout () {
     R.ok(D.segmentacao && D.segmentacao.imagens.length === 3 && D.segmentacao.imagens.every(i => /^data:image\/jpeg/.test(i.src)) && /Figura 1\s*Segmentação/.test(txt), `relatório CUCA: figura da segmentação com três cortes (${D.segmentacao ? D.segmentacao.imagens.map(i => i.plano).join(', ') : 'ausente'})`)
     R.ok(D.curvas && D.curvas.graficos.length > 0 && /Curvas de centil por idade/.test(txt), `relatório CUCA: curvas de centil (${D.curvas ? D.curvas.graficos.length : 0} gráficos)`)
     R.ok(/Referências/.test(txt) && /Med Image Anal\. 2023;86:102789/.test(txt), 'relatório CUCA: referências completas ao final')
+    R.ok(D.cerebelo && D.cerebelo.lobulos.length === 10 && D.cerebelo.lobulos.every(l => !('z' in l) && !('P' in l)) && /Cerebelo: subsegmentação lobular \(CerebNet\)/.test(txt) && /Sem referência normativa/.test(txt) && /SCA3/.test(txt), 'relatório CUCA: seção do cerebelo sem P nem z, com as limitações')
     R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
     if (process.env.SALVAR_PDF) { // inspeção visual: a mesma página, impressa pelo Chromium
       const p2 = await b.newPage(); await p2.goto(url + '/relatorio/cuca.html'); await p2.evaluate((d) => window.cucaRender(d), D)

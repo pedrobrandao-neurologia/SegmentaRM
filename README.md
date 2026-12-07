@@ -743,6 +743,10 @@ distingue do erro de medida.
   (`docs/validacao/dicom_seg_sr.md`)
 - **SPSS `.sav`** — escritor próprio (nomes longos, rótulos em português UTF-8), incluindo
   `eTIV` e `thick_*`; abre no SPSS, `haven::read_sav()` e `pyreadstat`
+- **Cerebelo por lóbulos (desde a 2.7.0)** — passo opcional "04b": CerebNet v1.0.0 (Faber et al.,
+  NeuroImage 2022; código do FastSurfer, Apache 2.0; pesos CC-BY-4.0) portado para o navegador,
+  27 estruturas com volume corrigido para volume parcial, sem referência normativa. Método,
+  diferenças em relação ao oficial e validação: `docs/validacao/cerebnet.md`.
 - **Relatório (desde a 2.5.0)** — o botão PDF monta o relatório CUCA (`relatorio/`, dados por
   `buildCucaReportData` em `lib/cuca-dados.js`, modelo em `docs/relatorio/`) e chama a impressão
   do navegador ("Salvar como PDF", A4). O .zip e o pacote BIDS levam `_relatorio.html`

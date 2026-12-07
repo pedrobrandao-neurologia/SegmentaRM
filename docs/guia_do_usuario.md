@@ -12,6 +12,14 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.7.0
+
+- **Cerebelo por lóbulos.** Depois da segmentação SynthSeg, o botão "Subsegmentar o cerebelo
+  (CerebNet)" divide o cerebelo em 27 estruturas e mostra o volume de cada uma. Na primeira vez o
+  app baixa a rede (21 MB). Os volumes saem **sem referência normativa**: não há percentil nem z.
+  A rede foi treinada em exames 3T Siemens de portadores de SCA3 e controles; em outros aparelhos e
+  doenças, confira os lóbulos na imagem ("ver lóbulos do cerebelo") antes de usar os números.
+
 ## O que mudou na versão 2.6.0
 
 - **O relatório ganhou figuras.** Na primeira página, três cortes da segmentação (axial nos

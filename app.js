@@ -8,6 +8,7 @@ import { Dcm2niix } from './vendor/dcm2niix/index.jpeg.js'
 import { inferenceModelsList, brainChopOpts } from './brainchop/brainchop-parameters.js'
 import { assessQuality } from './lib/quality.js'
 import { computeStats, aplicarVolumesSuaves, statsToCSV, statsToJSON, statsToWideRow, AVISO_ESPESSURA } from './lib/stats.js'
+import { mascaraDoCerebelo, tabelaDoCerebelo } from './lib/cerebnet-volumes.js'
 import { GROUP_PT, ptNameOf } from './lib/labels.js'
 import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
@@ -98,6 +99,7 @@ const state = {
   segDominio: null,    // { bet, synthsr, recorte, suavizacao, espelhamento } — entrada do SynthSeg × a das referências do DLBS
   qc: null,            // { grupos, estruturas, resumo } — QC por grupo tecidual
   bet: null,           // { mask, brain, f, voxels, normalized, cleanupLog } no espaço conformado
+  cereb: null,         // CerebNet: { seg (rótulos 0..27), volumes, stats, modelo, origem, rotulos } ou null
   surf: null,          // { meshes:[{name,kind,hemi,mz3}], stats:[...] } do passo de superfícies
   wl: null,            // janela de exibição atual { min, max } do volume base
   wlRange: 255,        // amplitude de referência (p99−p1) para escalar o arrasto
@@ -168,6 +170,7 @@ function syncButtons () {
   if (has('run-clinical')) $('run-clinical').disabled = busy || state.clinicalChain || !state.rawVol
   $('run-dkt').disabled = busy || !(state.seg && DKT_SOURCES[state.segKind])
   $('run-surf').disabled = busy || !(state.seg && /-dkt$/.test(state.segKind || ''))
+  if (has('run-cereb')) $('run-cereb').disabled = busy || !(state.seg && temCerebelo())
   $('show-surf').disabled = !state.surf
   if (has('cancel')) $('cancel').hidden = !busy
   for (const id of ['pick-file', 'pick-folder', 'load-example']) if (has(id)) $(id).disabled = busy
@@ -476,7 +479,7 @@ async function viewDeliverable (kind, label = '') {
     if (kind === 'raw') base = state.rawVol
     else if (kind === 'native') base = state.native && state.native.vol
     else if (kind === 'synthsr') base = state.synthsr && state.synthsr.vol
-    else if (kind === 'conf' || kind === 'seg' || kind === 'mask') base = state.conformed
+    else if (kind === 'conf' || kind === 'seg' || kind === 'mask' || kind === 'cereb') base = state.conformed
     else if (kind === 'brain') base = state.bet && await intermediateVol('brain', state.bet.brain, 'uint8', 'cérebro extraído')
     else if (kind === 'norm') base = state.surf && state.surf.norm && await intermediateVol('norm', state.surf.norm, 'float32', 'norm sintético recon-clinical')
     else if (kind === 'confmap') base = state.segConf && await intermediateVol('confmap', state.segConf, 'uint8', 'confianca da rede (posterior maxima)')
@@ -486,6 +489,19 @@ async function viewDeliverable (kind, label = '') {
     state.wl = null
     autoWindow()
     if (kind === 'seg' && state.seg) await refreshOverlay()
+    if (kind === 'cereb' && state.cereb) {
+      // lóbulos do cerebelo com as cores da tabela do CerebNet (CerebNet_ColorLUT.tsv)
+      const overlay = await state.conformed.clone()
+      overlay.zeroImage()
+      overlay.hdr.scl_slope = 1
+      overlay.hdr.scl_inter = 0
+      overlay.img = new Uint8Array(state.cereb.seg)
+      const rot = state.cereb.rotulos
+      overlay.setColormapLabel({ R: rot.map(r => (r.cor || [0, 0, 0])[0]), G: rot.map(r => (r.cor || [0, 0, 0])[1]), B: rot.map(r => (r.cor || [0, 0, 0])[2]), A: rot.map((r, i) => i ? 255 : 0), labels: rot.map(r => r.nome) })
+      overlay.hdr.intent_code = 1002
+      overlay.opacity = (+$('opacity').value) / 100
+      await nv.addVolume(overlay)
+    }
     if (kind === 'mask' && state.bet) {
       const overlay = await state.conformed.clone()
       overlay.zeroImage()
@@ -912,6 +928,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   state.assimetria = null
   state.qc = null
   state.surf = null
+  state.cereb = null
   state.thick = null
   state.modelUsed = ''
   viewCache.clear()
@@ -1132,7 +1149,7 @@ async function runSynthsrStep (vol, isGPU, lowMem, flip) {
 
 // ---------- execução de redes (workers) ----------
 // etapa da proveniência a que cada worker de rede pertence
-const etapaDoWorker = (url) => /fastsurfer/.test(url) ? 'parcelacao' : /synthseg/.test(url) ? 'segmentacao' : 'rede'
+const etapaDoWorker = (url) => /cerebnet/.test(url) ? 'cerebelo' : /fastsurfer/.test(url) ? 'parcelacao' : /synthseg/.test(url) ? 'segmentacao' : 'rede'
 function runWorker (url, message, pFrom, pTo) {
   return new Promise((resolve, reject) => {
     const w = new Worker(url, { type: 'module' })
@@ -1176,6 +1193,7 @@ function runWorker (url, message, pFrom, pTo) {
         // pode apagar a confiança da segmentação que ele está refinando; a limpeza
         // por execução fica no início de runSegmentation.
         if (d.conf) state.segConf = new Uint8Array(d.conf)
+        if (d.cereb) state.cerebRetorno = d.cereb // volumes e contagens do CerebNet (workers/cerebnet.worker.js)
         if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels'; state.segVolSoftMetodo = d.volumeSuave || 'top3' }
         if (d.bloco) state.segBloco = { usado: d.bloco, pedido: d.blocoPedido || d.bloco }
         // nitidez da imagem que a rede viu: só o worker do SynthSeg a mede; o passo DKT não a apaga
@@ -1450,6 +1468,72 @@ function cortexMaskOf (seg, fuse) {
     if (s === fuse.leftCtx || s === fuse.rightCtx || s === fuse.bothCtx) mask[v] = 1
   }
   return mask
+}
+
+// a segmentação atual tem córtex e substância branca do cerebelo rotulados (SynthSeg ou aseg)?
+function temCerebelo () {
+  return !!state.labelsMap && Object.values(state.labelsMap).some(n => /^(Left|Right)-Cerebellum-(White-Matter|Cortex)\*?$/.test(String(n)))
+}
+
+// Passo adicional: subsegmentação lobular do cerebelo pelo CerebNet. Não altera a segmentação
+// principal (state.seg): o resultado fica em state.cereb, com volumes próprios.
+async function runCerebStep () {
+  if (state.running) return
+  if (!state.seg || !state.conformed || !temCerebelo()) {
+    log('O CerebNet precisa de uma segmentação pronta com o cerebelo rotulado (SynthSeg) — rode a segmentação primeiro.', 'err')
+    return
+  }
+  // o CerebNet só aceita 1 mm: o volume de análise do app é sempre o conformado (256³, 1 mm)
+  const pix = pixDimsOf(state.conformed); const dims = dimsOf(state.conformed)
+  if (pix.some(p => Math.abs(p - 1) > 0.01) || dims.some(d => d !== 256)) {
+    log(`CerebNet recusado: o volume de análise tem ${dims.join('×')} voxels de ${pix.map(p => p.toFixed(2)).join('×')} mm; a rede só aceita o conformado de 256³ a 1 mm.`, 'err')
+    return
+  }
+  const mask = mascaraDoCerebelo(state.seg, state.labelsMap)
+  let n = 0
+  for (let p = 0; p < mask.length; p++) n += mask[p]
+  if (!n) { log('CerebNet: a segmentação atual não tem voxels de cerebelo.', 'err'); return }
+  setBusy(true)
+  tlStage('cereb', '04b · Cerebelo (CerebNet)')
+  try {
+    const isGPU = $('backend').value !== 'cpu'
+    state.cerebRetorno = null
+    log('CerebNet (Faber et al., NeuroImage 2022; código Deep-MI/FastSurfer, Apache 2.0; pesos CC-BY-4.0): três vistas num recorte de 128³ centrado no cerebelo…')
+    const seg = await runWorker('./workers/cerebnet.worker.js', {
+      baseUrl: location.href,
+      img: state.conformed.img,
+      dims,
+      affine: affineOf(state.conformed).flat(),
+      mask,
+      isGPU,
+      batch: $('mem').value === 'low' ? 2 : 4
+    }, 0.05, 0.95)
+    if (!state.cerebRetorno) throw new Error('o worker não devolveu os volumes')
+    // o conformado tem sempre 1 mm, mas a rede foi treinada em 1 mm isotrópico de verdade: com voxel
+    // nativo mais grosso que isso em algum eixo ela vê uma imagem interpolada, e o passo o diz
+    const vox = state.quality && Array.isArray(state.quality.voxel) ? state.quality.voxel.map(Number) : null
+    const avisoResolucao = vox && Math.max(...vox) > 1.01
+      ? `Voxel nativo de ${vox.map(v => v.toFixed(2).replace('.', ',')).join(' × ')} mm, mais grosso que 1 mm em algum eixo: o CerebNet foi treinado em 1 mm isotrópico e aqui recebeu a imagem reamostrada para 1 mm. Num teste do projeto com cortes de 3 mm, o volume total do cerebelo mudou −3,1% e o de uma estrutura pequena até −32% (docs/validacao/cerebnet.md).`
+      : null
+    state.cereb = { seg, ...state.cerebRetorno, voxelNativoMm: vox, avisoResolucao }
+    state.cerebRetorno = null
+    viewCache.delete('cereb')
+    const t = tabelaDoCerebelo(state.cereb.volumes)
+    const cm3 = (v) => (v / 1000).toFixed(1).replace('.', ',')
+    const st = state.cereb.stats
+    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. Sem referência normativa para estas medidas.`, 'ok')
+    tlNote('cereb', `${state.cereb.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${st.rotuladosVox.toLocaleString('pt-BR')} voxels rotulados, ${st.rotuladosNaMascara.toLocaleString('pt-BR')} dentro do cerebelo da segmentação`)
+    tlNote('cereb', 'treinado em MPRAGE 3T Siemens de portadores de SCA3 e controles; generalização para outros aparelhos e doenças não garantida', 'warn')
+    if (avisoResolucao) { log('Atenção — CerebNet: ' + avisoResolucao, 'err'); tlNote('cereb', avisoResolucao, 'warn') }
+    tlDone('cereb', [{ label: 'ver lóbulos do cerebelo', view: 'cereb' }, { label: 'voltar à segmentação', view: 'seg' }], 'ok')
+    progress(1)
+  } catch (e) {
+    log('Erro no CerebNet — a segmentação principal permanece intacta: ' + e.message, 'err')
+    stepError('04b · Cerebelo (CerebNet)', e)
+    progress(0)
+  } finally {
+    setBusy(false)
+  }
 }
 
 async function runDktStep () {
@@ -2027,6 +2111,7 @@ async function runSegmentation () {
     state.seg = seg
     state.segKind = kind
     state.surf = null
+    state.cereb = null // a subsegmentação do cerebelo era da segmentação anterior
     await applySegmentationResult(labelsPath, colormapPath)
     tlNote('seg', `${state.modelUsed} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}`)
     if (state.stats) tlNote('seg', brainVolTxt(state.stats))
@@ -2708,6 +2793,7 @@ function reprodutibilidadeMeta () {
   const modelo = state.modelUsed || ''
   if (/SynthSeg/i.test(modelo)) add('synthseg1')
   if (/FastSurfer/i.test(modelo)) add('fastsurfer')
+  if (state.cereb) add('cerebnet')
   if (state.synthsr) add('synthsr')
   if (state.norms && state.norms.available) {
     const pv = state.norms.proveniencia || {}
@@ -2796,6 +2882,7 @@ function metaNow () {
     controle: !!($('coorte-controle') && $('coorte-controle').checked),
     alertasQC: state.alertasQC || [],
     hoc: state.hoc || null,
+    cerebelo: state.cereb ? { modelo: state.cereb.modelo, origem: state.cereb.origem, metodo: state.cereb.volumes.metodo, estruturas: state.cereb.volumes.estruturas, agregados: state.cereb.volumes.agregados, contagens: state.cereb.stats, recorte: { canto: state.cereb.canto, lado: 128 }, voxel_nativo_mm: state.cereb.voxelNativoMm || null, aviso_resolucao: state.cereb.avisoResolucao || null } : null,
     assimetria: state.assimetria || null,
     refAssimetria: referenciaAssimetriaMeta(),
     aquisicao: aquisicaoMeta(),
@@ -2967,6 +3054,15 @@ async function makeExports () {
       const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'uint8', description: 'segmentarm ' + meta.model.slice(0, 40) }, state.seg)
       return await gzipBuffer(buf)
     },
+    // lóbulos do cerebelo nos códigos FreeSurfer (601–632; corpo medular 7 e 46), como o cerebellum.CerebNet.nii.gz do FastSurfer
+    niiCereb: async () => {
+      if (!state.cereb) return null
+      const fsId = state.cereb.rotulos.map(r => r.fsId)
+      const out = new Int16Array(state.cereb.seg.length)
+      for (let p = 0; p < out.length; p++) if (state.cereb.seg[p]) out[p] = fsId[state.cereb.seg[p]]
+      const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'int16', description: 'segmentarm cerebelo CerebNet' }, out)
+      return await gzipBuffer(buf)
+    },
     niiConf: async () => {
       if (!state.conformed) return null
       const img0 = state.conformed.img
@@ -3107,7 +3203,8 @@ async function handleExport (kind) {
           { name: `${sub}_relatorio.html`, data: await ex.relatorioHtml() },
           { name: `${sub}_relatorio_dados.json`, data: JSON.stringify(await ex.cuca(), null, 1) },
           { name: `${sub}_segmentacao.nii.gz`, data: new Uint8Array(await ex.niiSeg()) },
-          { name: `${sub}_conformado.nii.gz`, data: new Uint8Array(await ex.niiConf()) }
+          { name: `${sub}_conformado.nii.gz`, data: new Uint8Array(await ex.niiConf()) },
+          ...(state.cereb ? [{ name: `${sub}_cerebelo_cerebnet.nii.gz`, data: new Uint8Array(await ex.niiCereb()) }] : [])
         ]
         if (SURF_EXPORT && state.surf) {
           for (const m of state.surf.meshes) files.push({ name: `${sub}_${m.name}.mz3`, data: new Uint8Array(m.mz3) })
@@ -3452,6 +3549,7 @@ function wireInputs () {
   }
   $('run-clinical').onclick = runReconClinical
   $('run-dkt').onclick = runDktStep
+  if ($('run-cereb')) $('run-cereb').onclick = runCerebStep
   $('run-surf').onclick = runSurfStep
   $('show-surf').onchange = () => showSurfaces($('show-surf').checked)
   if ($('surf-show-kind')) $('surf-show-kind').onchange = () => { if ($('show-surf').checked) showSurfaces(true) }

@@ -1,0 +1,42 @@
+{
+ "exame": "exemplo",
+ "modelo": "CerebNet v1.0.0",
+ "canto": [
+  64,
+  104,
+  15
+ ],
+ "rotuladosVox": 132693,
+ "volumes": {
+  "Cbm_Left_I_IV": 2736.064,
+  "Cbm_Right_I_IV": 3048.536,
+  "Cbm_Left_V": 3023.292,
+  "Cbm_Right_V": 2750.343,
+  "Cbm_Left_VI": 6636.09,
+  "Cbm_Vermis_VI": 1933.86,
+  "Cbm_Right_VI": 6348.638,
+  "Cbm_Left_CrusI": 13065.912,
+  "Cbm_Right_CrusI": 13489.151,
+  "Cbm_Left_CrusII": 7248.005,
+  "Cbm_Right_CrusII": 8767.972,
+  "Cbm_Left_VIIb": 4605.275,
+  "Cbm_Right_VIIb": 4052.65,
+  "Cbm_Vermis_VII": 798.885,
+  "Cbm_Left_VIIIa": 4198.968,
+  "Cbm_Right_VIIIa": 4448.215,
+  "Cbm_Left_VIIIb": 4048.026,
+  "Cbm_Right_VIIIb": 3768.715,
+  "Cbm_Vermis_VIII": 1864.359,
+  "Cbm_Left_IX": 3502.957,
+  "Cbm_Vermis_IX": 899.391,
+  "Cbm_Right_IX": 3541.845,
+  "Cbm_Left_X": 497.087,
+  "Cbm_Vermis_X": 464.003,
+  "Cbm_Right_X": 525.437,
+  "Left-Cerebellum-White-Matter": 12152.109,
+  "Right-Cerebellum-White-Matter": 12438.416,
+  "Left-Cerebellum-Cortex (agregado)": 49561.677,
+  "Right-Cerebellum-Cortex (agregado)": 50741.504,
+  "Cbm_Vermis (agregado)": 5960.497
+ }
+}

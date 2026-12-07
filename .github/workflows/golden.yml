@@ -15,6 +15,12 @@ on:
       - 'tools/synthseg_node.mjs'
       - 'lib/iqm.js'
       - 'lib/nitidez.js'
+      - 'lib/cerebnet-core.js'
+      - 'lib/cerebnet-volumes.js'
+      - 'lib/pv-calc.js'
+      - 'lib/fastsurfer-core.js'
+      - 'models/cerebnet/**'
+      - 'tools/cerebnet_node.mjs'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   pull_request:
@@ -27,6 +33,12 @@ on:
       - 'tools/synthseg_node.mjs'
       - 'lib/iqm.js'
       - 'lib/nitidez.js'
+      - 'lib/cerebnet-core.js'
+      - 'lib/cerebnet-volumes.js'
+      - 'lib/pv-calc.js'
+      - 'lib/fastsurfer-core.js'
+      - 'models/cerebnet/**'
+      - 'tools/cerebnet_node.mjs'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   workflow_dispatch:
@@ -58,3 +70,7 @@ jobs:
       - run: node tests/golden/run.mjs --motor node
       # parcelação DKT e espessura no motor em Node (o dos lotes de parcelas), no exame de exemplo
       - run: node tests/golden/run.mjs --motor node --dkt --so exemplo
+      # CerebNet: a rede convertida contra os logits do PyTorch oficial (precisa do TensorFlow nativo)
+      # e o exame de exemplo inteiro no motor em Node
+      - run: node --test tests/unit/cerebnet.test.mjs
+      - run: node tests/golden/cerebnet.mjs

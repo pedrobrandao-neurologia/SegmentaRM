@@ -4,6 +4,35 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.7.0] — 2026-12-07
+
+**Passo novo: subsegmentação lobular do cerebelo pelo CerebNet.** Nenhuma medida que já existia
+muda: normas, regras de QC, cálculos e limiares são os mesmos.
+
+### Novo — cerebelo (CerebNet)
+- Passo "04b · Cerebelo" (botão "Subsegmentar o cerebelo"), sobre um resultado SynthSeg pronto:
+  27 estruturas (lóbulos I–IV, V, VI, Crus I, Crus II, VIIb, VIIIa, VIIIb, IX e X de cada
+  hemisfério; vérmis VI a X; corpo medular esquerdo e direito) e três agregados (córtex cerebelar
+  esquerdo, direito e vérmis). A segmentação principal não é alterada.
+- Rede e pesos: CerebNet v1.0.0 (Faber et al., NeuroImage 2022;264:119703). Código de inferência
+  portado do FastSurfer (pasta `CerebNet/`, commit c4ca082, Apache 2.0) para o TensorFlow.js; pesos
+  do Zenodo (registro 10390742, CC-BY-4.0), convertidos por `tools/convert_cerebnet_tfjs.py`
+  (`models/cerebnet/`, 21 MB, baixados só quando o passo é usado).
+- Localização pela máscara do cerebelo do SynthSeg; volume com correção de volume parcial
+  (`lib/pv-calc.js`, porte do `pv_calc` do FastSurfer, igual ao original na fixture e num exame
+  real) sobre a imagem conformada.
+- **Sem referência normativa:** os volumes aparecem em mm³, % do VIC e índice de assimetria, sem
+  P, sem z e fora de "Medidas marcadas". Entram na tela, no relatório (seção "Cerebelo:
+  subsegmentação lobular"), no CSV, no JSON e no .zip (`_cerebelo_cerebnet.nii.gz`, nos códigos
+  FreeSurfer).
+- Limitações descritas pelos autores, repetidas na tela e no relatório: treino em MPRAGE 3T Siemens
+  a 1 mm de portadores de SCA3 e controles; generalização para outros aparelhos e doenças não
+  garantida; só 1 mm (o app sempre usa o conformado de 256³ a 1 mm e recusa outro formato).
+- Validação do porte contra o código oficial em exames públicos: `docs/validacao/cerebnet.md`.
+- Registro de claims 1.10.0: medida `lobulos-cerebelares`, experimental.
+- `tools/normas_lote.mjs --cerebnet`: mede o cerebelo no lote das normas (as normas ainda não
+  existem nesta versão).
+
 ## [2.6.0] — 2026-12-06
 
 Só o relatório muda. Nenhuma norma, regra de QC, cálculo ou limiar muda; os hashes das normas e

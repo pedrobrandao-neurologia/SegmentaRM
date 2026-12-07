@@ -108,6 +108,18 @@ function cucaMontar (D) {
       `<th class="fc">${SCALE}</th><th>% VIC</th>${lat ? '<th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  /* ---------- cerebelo (CerebNet): sem P, sem z e sem marcação ---------- */
+  function tCereb() {
+    const C = D.cerebelo;
+    const tr = (x, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+    const grupo = t => `<tr class="grp"><td class="l" colspan="6">${esc(t)}</td></tr>`;
+    return `<table class="data cereb"><thead><tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>Direito (mm³)</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr></thead><tbody>` +
+      grupo('Lóbulos dos hemisférios') + C.lobulos.map(x => tr(x)).join('') +
+      grupo('Vérmis') + C.vermis.map(x => tr(x)).join('') +
+      grupo('Substância branca') + tr(C.medular) +
+      grupo('Agregados') + C.agregados.map(x => tr(x, 'tot')).join('') + '</tbody></table>';
+  }
+
   /* ---------- curvas de centil: um gráfico pequeno por medida, em SVG ---------- */
   function grafico(g, C) {
     const W = 200, H = 118, x0 = 26, x1 = 178, y0 = 8, y1 = 100;
@@ -247,6 +259,9 @@ function cucaMontar (D) {
   ${kick(++nSec, 'Córtex: lobos e parcelas DKT', 'Volume por região, por hemisfério')}
   ${cap('Tabela 5', 'Volume por lobo e por parcela DKT, comparação normativa e assimetria')}${T.parc}<p class="note">${N.parcelas}</p>${N.marcadas ? `<p class="note">* ${N.marcadas}</p>` : ''}
   </section>
+
+  ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', 'Volume por lóbulo, sem referência normativa')}
+  ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · sem referência normativa')}${tCereb()}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
 
   ${D.painel ? `${kick(++nSec, D.painel.titulo, D.painel.subtitulo)}<p>${D.painel.intro}</p>
     <div class="cols2"><div><h4>O que a literatura mede</h4><ul>${D.painel.literatura.map(t => `<li>${t}</li>`).join('')}</ul>

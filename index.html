@@ -143,6 +143,17 @@
       permanece intacta. Em GPU (WebGL) leva alguns minutos; em CPU o FastSurfer leva horas.</p>
     </section>
 
+    <section class="step" id="step-cereb">
+      <h2><b>04b</b> Cerebelo <span class="badge-exp" title="Medidas experimentais, sem referência normativa e sem validade clínica avaliada.">experimental</span></h2>
+      <button class="btn" id="run-cereb" disabled>Subsegmentar o cerebelo (CerebNet)</button>
+      <p class="note">Passo adicional sobre um resultado <b>SynthSeg</b> pronto: divide o cerebelo em
+      27 estruturas (lóbulos I–IV a X de cada hemisfério, vérmis VI a X e corpo medular) com o
+      <b>CerebNet</b> (Faber et al., NeuroImage 2022; código do FastSurfer, Apache 2.0; pesos
+      CC-BY-4.0). Não altera a segmentação principal. A rede foi treinada em MPRAGE 3T Siemens de
+      portadores de SCA3 e controles: a generalização para outros aparelhos e doenças não é
+      garantida. Os volumes saem <b>sem referência normativa</b>.</p>
+    </section>
+
     <section class="step" id="step-surf">
       <h2><b>05</b> Superfícies <span class="badge-exp" title="A malha 3D está em revisão e fica só na tela; a espessura volumétrica por região é exportada com aviso metodológico.">em revisão</span></h2>
       <p class="note warn-note"><b>Experimental.</b> A malha 3D ainda não é confiável; a malha e os dados dela <b>não entram nas exportações</b>. A <b>espessura volumétrica por região DKT</b> entra, sempre com o aviso de método (Laplace, sem comparação sujeito a sujeito com o FreeSurfer).</p>

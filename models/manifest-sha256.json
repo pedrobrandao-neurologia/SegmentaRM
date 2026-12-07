@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-06",
+ "gerado": "2026-12-07",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -66,6 +66,28 @@
     {
      "arquivo": "models/fastsurfer/sagittal.bin",
      "sha256": "3d867765b2a7242296363e41252f1aabc45da3749b90d7d4a4be224784dddb4a"
+    }
+   ]
+  },
+  "cerebnet": {
+   "descricao": "CerebNet v1.0.0 (3 vistas; lóbulos do cerebelo)",
+   "sha256": "5d4e9866b574781a33a7fd9452c230e1c3eae0ec2190c5c91ef7d52cb97ef6d4",
+   "arquivos": [
+    {
+     "arquivo": "models/cerebnet/axial.bin",
+     "sha256": "b3a8d0484c41fc4dbef48e9109a1434c07af363ef4363da0cc2ab0c1fff6e054"
+    },
+    {
+     "arquivo": "models/cerebnet/coronal.bin",
+     "sha256": "5a55d2ca1c4cfc13e047cb4ea7fb02a5c8b0a9f1fd65a1b10d5925dd220f46f0"
+    },
+    {
+     "arquivo": "models/cerebnet/manifest.json",
+     "sha256": "1dc3e3d9f4a1d39fc5cbc21cfa73b72e3e37f86c2d347f6b473a83c12d30a33b"
+    },
+    {
+     "arquivo": "models/cerebnet/sagittal.bin",
+     "sha256": "d0aed415530cfba10e966dcefaecb3337bbfee0eb1ffb7f27beb947513a59656"
     }
    ]
   },
@@ -289,11 +311,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "7b4398522a4cfb007a9cadfc70c81f8af87ccd76c8bbc6e09f3b04d7620e8cf0",
+   "sha256": "137d6ca1fc24038ed3b67bceae0c625aca0ee74f17738aa0e5ceebe49167c429",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "080625a27e2bd7fca336c8817313e7ead70ae0e60daff9778cb5740caa1ed5dd"
+     "sha256": "ace02696af7c590734ceae9e65acc8299cf5a2b46a7bc041c46f2432d76f86a0"
     }
    ]
   },

@@ -98,15 +98,16 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-072 | `unit/referencias` › `assimetria dos lobos e das parcelas: z só pela referência medida com o passo DKT; pares fora dos alertas`; `unit/auditoria_normas` › `com DKT, o par de assimetria do córtex é o córtex TOTAL do hemisfério, não o resíduo` (pares dos lobos); `unit/paineis` › `assimetria do córtex e dos lobos no painel de demência frontotemporal`; `unit/claims` › `critério da norma segue a calibração medida dos centis` e `critério de desempenho técnico segue o erro medido` (medida `assimetria-cortical`); `layout` › `assimetria: z dos lobos e das parcelas pela referência do passo DKT`; `assimetria: os pares dos lobos não entram no alerta de assimetria`; `assimetria: nota sob o gráfico com a contagem dos pares de lobos e parcelas`; `PDF: contagem dos pares de lobos e parcelas na nota da assimetria, sem ponto duplicado` | a ausência de cor nesses pares está no código do app e do PDF e não tem asserção própria (conferida visualmente no PDF em 02/12/2026); a suíte de navegador usa inferência simulada |
 | RS-073 | `unit/cuca` › os dez primeiros testes do arquivo (lista de medidas marcadas, bordas da regra, nota do asterisco, seções opcionais, contrato do percentil, construtor, arquivos locais, fração dos controles, comparador); `layout` › `relatório CUCA` (nome, seções, rodapé, fontes) e `ZIP com o relatório CUCA em página autocontida` | a impressão foi conferida só no Chromium; a suíte de navegador usa inferência simulada |
 | RS-074 | `unit/cuca` › `curvas de centil: saem dos parâmetros da norma, só para medidas com z visível`; `figura da segmentação: níveis dos três cortes pelos centroides`; `estrutura editorial: sem quebra de página forçada, colunas vazias fora, referências em AMA`; `layout` › `relatório CUCA: figura da segmentação com três cortes`, `curvas de centil`, `referências completas ao final` | a suíte de navegador usa inferência simulada e só exercita o caminho alternativo dos cortes; os níveis anatômicos em exame real não têm teste |
+| RS-075 | `unit/cerebnet` › os seis testes do arquivo (manifesto e licença, localização e recorte, máscara e tabela, volumes e agregados, relatório e exportações, rede contra o PyTorch oficial); `unit/pv_calc` › os sete testes (porte do volume parcial contra o `pv_calc` oficial); `layout` › `cerebelo: …` (quatro verificações) e `relatório CUCA: seção do cerebelo sem P nem z, com as limitações`; `golden/cerebnet` (exame de exemplo, motor Node) | o teste da rede contra o PyTorch precisa do TensorFlow nativo e só roda no fluxo de exames de referência; a suíte de navegador simula o worker; o exame inteiro no WebGL não tem teste automático |
 
 ## Resumo
 
 | Categoria | Quantidade | Requisitos |
 |---|---|---|
-| Com ao menos um teste automático nomeado | 66 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 074 (cobertura parcial em várias; ver coluna Observação) |
+| Com ao menos um teste automático nomeado | 67 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 075 (cobertura parcial em várias; ver coluna Observação) |
 | Só script (golden), sem asserção nomeada | 2 | RS-017, RS-055 |
 | Sem teste | 6 | RS-006, 007, 037, 044, 048, 050 |
-| **Total** | **74** | |
+| **Total** | **75** | |
 
 Dos 6 sem teste, 2 dependem de trabalho ainda planejado ou de CI (RS-048, 050). Os outros 4 são requisitos implementados ou em parte sem verificação automática: RS-006 e RS-007 (leitura de DICOM), RS-037 (nível de entrada) e RS-044 (aviso de uso). Mudanças desde a 1.2.0: RS-026 passou a ter teste (só do arquivo de validação e do texto; `estimaVIC` segue sem teste); RS-056 a 059 são novos.
 
