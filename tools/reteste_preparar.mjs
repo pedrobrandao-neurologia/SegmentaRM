@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { FENOTIPOS, PARES, indiceAssimetria, ocupacaoHipocampal } from './fenotipos.mjs'
 import { medidasDasParcelas } from './parcelas_preparar.mjs'
+import { medidasDoCerebelo } from './cerebelo_preparar.mjs'
 
 const args = process.argv.slice(2)
 const iv = args.indexOf('--volume')
@@ -23,6 +24,10 @@ const CAMPO = VOLUME === 'exato' ? 'softExato' : 'soft'
 //   volume por parcela e por lobo, espessura por parcela e por hemisfério, e o índice de
 //   assimetria de cada parcela e de cada lobo. Exame sem `parcelas` fica fora e é contado.
 const ip = args.indexOf('--parcelas'); const PARCELAS = ip >= 0; if (PARCELAS) args.splice(ip, 1)
+// --cerebelo: as medidas do CerebNet (lotes com --cerebnet, juntados por tools/cerebelo_juntar.mjs):
+//   volume das 27 estruturas e dos três agregados e o índice de assimetria de cada par E/D.
+//   Exame sem `cerebelo` fica fora e é contado.
+const ic = args.indexOf('--cerebelo'); const CEREBELO = ic >= 0; if (CEREBELO) args.splice(ic, 1)
 const [RES, SAIDA] = args
 if (!RES || !SAIDA) { console.error('uso: node tools/reteste_preparar.mjs <pasta com resultados_*.jsonl> <tabela.csv>'); process.exit(2) }
 
@@ -32,7 +37,7 @@ let semVolume = 0
 for (const f of fs.readdirSync(RES).filter(f => /^resultados_.*\.jsonl$/.test(f)).sort()) {
   for (const l of fs.readFileSync(path.join(RES, f), 'utf8').split('\n')) {
     if (!l.trim()) continue
-    try { const o = JSON.parse(l); if (o && o.id && (o.soft || o.softExato)) { if (!o[CAMPO]) semVolume++; else if (!registros.has(o.id)) registros.set(o.id, o) } } catch { ilegiveis++ }
+    try { const o = JSON.parse(l); if (CEREBELO) { if (o && o.id && o.cerebelo && !registros.has(o.id)) registros.set(o.id, o) } else if (o && o.id && (o.soft || o.softExato)) { if (!o[CAMPO]) semVolume++; else if (!registros.has(o.id)) registros.set(o.id, o) } } catch { ilegiveis++ }
   }
 }
 const META = ['id', 'base', 'sujeito', 'sessao', 'run', 'acq', 'rec', 'sitio', 'fabricante', 'modelo', 'campo', 'idade', 'sexo', 'condicao', 'nota_qualidade', 'onda', 'intervalo_anos', 'intervalo_nominal_anos', 'exame']
@@ -55,14 +60,28 @@ if (PARCELAS) {
   }
   FEN = [...cols].sort(); IA = [...ias].sort()
 }
+if (CEREBELO) {
+  const cols = new Set(); const ias = new Set()
+  for (const [id, o] of [...registros]) {
+    const m = medidasDoCerebelo(o)
+    for (const k of Object.keys(m)) {
+      const e = k.match(/^cbm-Left_(.+)$/)
+      if (e && m['cbm-Right_' + e[1]] != null) { const nome = 'IA_cbm_' + e[1]; m[nome] = indiceAssimetria(m[k], m['cbm-Right_' + e[1]]); ias.add(nome) }
+    }
+    if (m['cbm-cortex-lh'] != null && m['cbm-cortex-rh'] != null) { m.IA_cbm_cortex = indiceAssimetria(m['cbm-cortex-lh'], m['cbm-cortex-rh']); ias.add('IA_cbm_cortex') }
+    porParcela.set(id, m)
+    for (const k of Object.keys(m)) if (/^cbm-/.test(k)) cols.add(k)
+  }
+  FEN = [...cols].sort(); IA = [...ias].sort()
+}
 const QCG = ['qc_min', 'qc_medio', 'qc_grupos_alerta', 'q_nivel', 'q_pontos', 'q_cjv', 'q_cnr', 'q_voxel_max', 'q_anisotropia', 'iqm_efc', 'iqm_snr_sb', 'iqm_snr_cortex', 'iqm_cnr', 'iqm_cjv']
-const COL = PARCELAS ? [...META, ...FEN, ...IA, 'cortexSemParcela', 'porteIgual', 'extremosDiferem', ...QCG, 'segundos'] : [...META, ...FEN, 'vic', 'vicAviso', 'HOC_E', 'HOC_D', ...IA, ...QCG, 'segundos']
+const COL = CEREBELO ? [...META, ...FEN, ...IA, 'vic', 'cerebRotuladosNaMascara', 'cerebComponentes', ...QCG, 'segundos'] : PARCELAS ? [...META, ...FEN, ...IA, 'cortexSemParcela', 'porteIgual', 'extremosDiferem', ...QCG, 'segundos'] : [...META, ...FEN, 'vic', 'vicAviso', 'HOC_E', 'HOC_D', ...IA, ...QCG, 'segundos']
 const esc = (v) => { if (v == null || (typeof v === 'number' && !isFinite(v))) return ''; const s = String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s }
 const linhas = [COL.join(',')]
 for (const o of [...registros.values()].sort((a, b) => a.id < b.id ? -1 : 1)) {
   const v = o[CAMPO]
   const r = Object.fromEntries(META.map(k => [k, o[k]]))
-  if (PARCELAS) Object.assign(r, porParcela.get(o.id))
+  if (PARCELAS || CEREBELO) Object.assign(r, porParcela.get(o.id))
   else {
     for (const k of FEN) r[k] = FENOTIPOS[k](v)
     r.vic = o.vic; r.vicAviso = o.vicAviso ? 1 : 0
@@ -80,5 +99,6 @@ for (const o of [...registros.values()].sort((a, b) => a.id < b.id ? -1 : 1)) {
   linhas.push(COL.map(k => esc(r[k])).join(','))
 }
 fs.writeFileSync(SAIDA, linhas.join('\n') + '\n')
+if (CEREBELO) console.log(`cerebelo: ${FEN.length} medidas e ${IA.length} índices de assimetria`)
 if (PARCELAS) console.log(`parcelas: ${FEN.length} medidas e ${IA.length} índices de assimetria${semParcelas ? `; ${semParcelas} exame(s) sem parcelas, fora` : ''}`)
 console.log(`volume ${VOLUME}: ${registros.size} exames → ${SAIDA}${semVolume ? ` (${semVolume} sem ${CAMPO}, fora)` : ''}${ilegiveis ? ` (${ilegiveis} linha(s) ilegível(is) ignorada(s))` : ''}`)

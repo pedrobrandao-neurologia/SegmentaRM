@@ -746,8 +746,8 @@ distingue do erro de medida.
 - **Cerebelo por lóbulos (desde a 2.7.0)** — passo opcional "04b": CerebNet v1.0.0 (Faber et al.,
   NeuroImage 2022; código do FastSurfer, Apache 2.0; pesos CC-BY-4.0) portado para o navegador,
   27 estruturas com volume corrigido para volume parcial. Desde a 2.8.0, P e z pelas normas do
-  cerebelo (os controles das normas CUCA medidos com o mesmo método), sem intervalo e fora de
-  "Medidas marcadas". Método, diferenças em relação ao oficial e validação:
+  cerebelo (os controles das normas CUCA medidos com o mesmo método), sem intervalo; desde a 2.9.0,
+  marcados no relatório pelas regras de "Medidas marcadas". Método, diferenças em relação ao oficial e validação:
   `docs/validacao/cerebnet.md`; normas: `docs/validacao/normas_cerebelo_ampliadas.md`.
 - **Relatório (desde a 2.5.0)** — o botão PDF monta o relatório CUCA (`relatorio/`, dados por
   `buildCucaReportData` em `lib/cuca-dados.js`, modelo em `docs/relatorio/`) e chama a impressão

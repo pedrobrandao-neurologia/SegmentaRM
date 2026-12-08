@@ -4,6 +4,28 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.9.0] — 2026-12-08
+
+**As medidas do cerebelo entram em "Medidas marcadas" do relatório** (decisão de Pedro, DEC-24,
+opção d). Os limiares são os mesmos; passam a valer também para as 30 medidas do cerebelo. Nenhum
+volume, z ou percentil muda.
+
+### Mudado — relatório
+- Tabela do cerebelo com as marcações das outras tabelas (limítrofe: P < 10 ou z < −1,5; alterado:
+  P < 1 ou z < −2,0) e o selo |z| ≥ 3; as medidas marcadas entram no quadro "Medidas marcadas".
+- Nota da seção com a fração dos controles marcados só pelo cerebelo: 62% com ao menos uma medida
+  marcada e 28% com ao menos uma alterada (amostra ampliada); 70% e 38% (só CC0).
+- Nota do asterisco, quando o exame tem o passo do cerebelo: fração contando também os 72 volumes
+  de parcela e de lobo (102 medidas): 89% e 56% (ampliada); 91% e 63% (só CC0).
+- Na tela nada muda: o cerebelo não gera bandeira nem alerta de QC.
+
+### Interno
+- Arquivos de normas do cerebelo com o campo `marcadosNosControles.comParcelasELobos`
+  (`tools/cerebelo_normas_resumo.mjs --parcelas`); os coeficientes são os da 2.8.0. Hashes novos
+  no manifesto. Registro de claims 1.12.0.
+- Teste-reteste do cerebelo: lote lançado nos 1.142 exames repetidos de bases abertas
+  (`dados/reteste/manifesto.json`); sem resultado nesta versão. O z do cerebelo segue sem intervalo.
+
 ## [2.8.0] — 2026-12-08
 
 **Normas do cerebelo: P e z nos lóbulos do CerebNet.** Nenhuma outra norma, regra de QC, cálculo

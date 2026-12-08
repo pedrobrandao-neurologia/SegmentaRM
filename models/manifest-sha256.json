@@ -211,21 +211,21 @@
   },
   "normas_cerebelo": {
    "descricao": "Normas CUCA do cerebelo: volume das 27 estruturas do CerebNet e de três agregados, pelo porte do app, bases abertas CC0",
-   "sha256": "51e246114968e7402170d7db968f86fe57fc2aa713f7e1cdd3f8c87523a58b91",
+   "sha256": "030a2f9815b5a97301d671097472e4dfe3826e39bca3a424c7e611193248a4fe",
    "arquivos": [
     {
      "arquivo": "models/normative/normas_cerebelo.json",
-     "sha256": "7a9e1e88e0221de192b9aa6eabca1e352ca0386ed55f8a4cde9aae107a2f3194"
+     "sha256": "536746fe9a83e38c69d76792123270643eaa77de6a765c34753a813a1c4cbe52"
     }
    ]
   },
   "normas_cerebelo_ampliadas": {
    "descricao": "Normas CUCA do cerebelo, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
-   "sha256": "0718ab80ea9364c12255307bd96658bf41d525dfb3695cea7e82a10355d507de",
+   "sha256": "dc191b405521c4f639f86ebea87595549ff0bfa927a9435d14d8c32f85b1346d",
    "arquivos": [
     {
      "arquivo": "models/normative/normas_cerebelo_ampliadas.json",
-     "sha256": "ad78d3a131b2b9076e1093d394a6391667c142f679dd516f1a2bbe11704103da"
+     "sha256": "89accd0c8a6cc35b6738d930cc65df7b4e0e576eae8a71315cd490bb2232960f"
     }
    ]
   },
@@ -331,11 +331,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "de7e19f53806e02cfbe01a65f826a6e2551a1ef8e0883a94d830a30b97c171fd",
+   "sha256": "15fceae4083fd4518b3339d9d7800c71b82808793d98a3f7f23b180021356a00",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "1ffae0b8592aa7ddc29d76aac2e83275e12affab6601782e9f9bd18c864aafc7"
+     "sha256": "ea1f1d301ed270ab82bbf8df2e79a4a64f7012abb04aa9c4d9d4e3b3f0a70e39"
     }
    ]
   },

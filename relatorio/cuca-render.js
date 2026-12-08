@@ -108,19 +108,21 @@ function cucaMontar (D) {
       `<th class="fc">${SCALE}</th><th>% VIC</th>${lat ? '<th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  /* ---------- cerebelo (CerebNet): sem P, sem z e sem marcação ---------- */
+  /* ---------- cerebelo (CerebNet): P e z quando há norma, com as marcações do relatório ---------- */
   function tCereb() {
     const C = D.cerebelo;
     const comZ = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => x.E || x.T);
     const grupo = t => `<tr class="grp"><td class="l" colspan="${comZ ? 10 : 6}">${esc(t)}</td></tr>`;
-    // P e z sem marcação: estas medidas ficam fora das regras de "Medidas marcadas"
-    const pzc = m => `<td>${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') : ''}</td>`;
+    // P e z com as mesmas regras de "Medidas marcadas" das outras tabelas (desde a 2.9.0)
+    const pzc = (m, lv, sep) => `<td class="${sep ? 'sep' : ''}${fc(lv)}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>`;
+    const nomeCb = n => /cerebel|Vérmis/i.test(n) ? n : n + ' do cerebelo';
     const tr = (x, cls) => {
       const c = cls ? ` class="${cls}"` : '';
       if (!comZ) return `<tr${c}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
-      const e = x.E || (x.T && x.E_mm3 == null ? null : null), d = x.D || null;
-      return `<tr${c}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td>${pzc(e)}<td class="sep">${mm3(x.D_mm3)}</td>${pzc(d)}` +
-        `<td class="sep">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+      const e = x.E || null, d = x.D || null, le = level(e), ld = level(d), lt = level(x.T), mx = Math.max(le, ld, lt);
+      note(le, nomeCb(x.nome) + ' E', e); note(ld, nomeCb(x.nome) + ' D', d); note(lt, nomeCb(x.nome), x.T);
+      return `<tr${c}><td class="l fn${fc(mx)}">${esc(x.nome)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
+        `<td class="sep${fc(lt)}">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}${aty(x.T.z)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
     };
     const cab = comZ
       ? '<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>P</th><th>z</th><th class="sep">Direito (mm³)</th><th>P</th><th>z</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>'
@@ -232,7 +234,7 @@ function cucaMontar (D) {
   }
 
   /* ---------- montagem (as tabelas são geradas antes do resumo, que depende delas) ---------- */
-  const T = { globais: tGlobais(), sub: tSub(), hipo: tHipo(), parc: tParc() };
+  const T = { globais: tGlobais(), sub: tSub(), hipo: tHipo(), parc: tParc(), cereb: D.cerebelo ? tCereb() : '' };
   const N = D.notas;
   const insp = D.qc.inspecao;
   const fig = D.segmentacao;
@@ -272,8 +274,8 @@ function cucaMontar (D) {
   ${cap('Tabela 5', 'Volume por lobo e por parcela DKT, comparação normativa e assimetria')}${T.parc}<p class="note">${N.parcelas}</p>${N.marcadas ? `<p class="note">* ${N.marcadas}</p>` : ''}
   </section>
 
-  ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', D.cerebelo.referencia_normativa ? 'Volume por lóbulo, com P e z, sem marcação' : 'Volume por lóbulo, sem referência normativa')}
-  ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · ' + (D.cerebelo.referencia_normativa || 'sem referência normativa'))}${tCereb()}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
+  ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', D.cerebelo.referencia_normativa ? 'Volume por lóbulo, com P e z' : 'Volume por lóbulo, sem referência normativa')}
+  ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · ' + (D.cerebelo.referencia_normativa || 'sem referência normativa'))}${T.cereb}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
 
   ${D.painel ? `${kick(++nSec, D.painel.titulo, D.painel.subtitulo)}<p>${D.painel.intro}</p>
     <div class="cols2"><div><h4>O que a literatura mede</h4><ul>${D.painel.literatura.map(t => `<li>${t}</li>`).join('')}</ul>
