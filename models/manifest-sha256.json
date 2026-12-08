@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07",
+ "gerado": "2026-12-08",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -209,6 +209,26 @@
     }
    ]
   },
+  "normas_cerebelo": {
+   "descricao": "Normas CUCA do cerebelo: volume das 27 estruturas do CerebNet e de três agregados, pelo porte do app, bases abertas CC0",
+   "sha256": "51e246114968e7402170d7db968f86fe57fc2aa713f7e1cdd3f8c87523a58b91",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_cerebelo.json",
+     "sha256": "7a9e1e88e0221de192b9aa6eabca1e352ca0386ed55f8a4cde9aae107a2f3194"
+    }
+   ]
+  },
+  "normas_cerebelo_ampliadas": {
+   "descricao": "Normas CUCA do cerebelo, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
+   "sha256": "0718ab80ea9364c12255307bd96658bf41d525dfb3695cea7e82a10355d507de",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_cerebelo_ampliadas.json",
+     "sha256": "ad78d3a131b2b9076e1093d394a6391667c142f679dd516f1a2bbe11704103da"
+    }
+   ]
+  },
   "referencia_assimetria_parcelas": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
    "sha256": "46618ac0059e8794559429dd9cfd5066763de2aa78db687dd25b177464086111",
@@ -311,11 +331,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "137d6ca1fc24038ed3b67bceae0c625aca0ee74f17738aa0e5ceebe49167c429",
+   "sha256": "de7e19f53806e02cfbe01a65f826a6e2551a1ef8e0883a94d830a30b97c171fd",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "ace02696af7c590734ceae9e65acc8299cf5a2b46a7bc041c46f2432d76f86a0"
+     "sha256": "1ffae0b8592aa7ddc29d76aac2e83275e12affab6601782e9f9bd18c864aafc7"
     }
    ]
   },

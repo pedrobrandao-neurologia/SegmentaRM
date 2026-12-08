@@ -72,7 +72,7 @@ w('"DP entre sítios, em z" é o desvio-padrão do efeito de sítio dividido pel
 w()
 w(`Em ${altas.length} das ${R.length} medidas, a variância do z entre sítios (τ²) é de 0,5 ou mais, com σ² perto de 1: ${altas.map(x => '`' + x.k + '` (' + n(x.tau2) + ')').join(', ') || 'nenhuma'}. Nestas, o aparelho e o protocolo deslocam o z numa escala comparável à da variação entre pessoas do mesmo sítio. O app não tem calibração de sítio para o cerebelo.`)
 w()
-w(`Centis externos (\`${cv.validacao || 'normas_cerebelo_centis.md'}\`): ${cv.calibradas} das ${cv.medidas} medidas têm P5 e P95 calibrados em sítio não visto pela regra fixada antes dos resultados. Fora da regra: ${cv.naoCalibradas.map(k => '`' + k + '`').join(', ')}. No relatório do exame, estas levam † ao lado do z.`)
+w(`Centis externos (\`${cv.validacao || 'normas_cerebelo_centis.md'}\`): ${cv.calibradas} das ${cv.medidas} medidas têm P5 e P95 calibrados em sítio não visto pela regra do registro de claims (os intervalos de 95% das frações abaixo de P5 e acima de P95 contêm 5% e nenhum é mais largo que o dobro da mediana das larguras; a segunda condição não está na tabela daquele arquivo). Fora da regra: ${cv.naoCalibradas.map(k => '`' + k + '`').join(', ')}. No relatório do exame, estas levam † ao lado do z.`)
 w()
 w('## 2. Por medida')
 w()

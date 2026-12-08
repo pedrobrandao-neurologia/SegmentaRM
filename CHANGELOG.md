@@ -4,6 +4,43 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.8.0] — 2026-12-08
+
+**Normas do cerebelo: P e z nos lóbulos do CerebNet.** Nenhuma outra norma, regra de QC, cálculo
+ou limiar muda. A rede e os pesos do CerebNet são os da 2.7.0.
+
+### Novo — normas do cerebelo
+- As 27 estruturas do cerebelo e os três agregados ganham percentil e z, com idade e sexo
+  informados. Normas ajustadas nos 1.026 controles das normas CUCA (bases públicas abertas, 35
+  sítios), medidos de novo com o CerebNet do app; o mesmo modelo das outras normas (GAMLSS, sítio
+  como efeito aleatório). Duas amostras: só CC0 (641 exames, 14 sítios) e ampliada (1.026, 35
+  sítios); o app usa a que estiver em uso nas outras medidas.
+- **O z não tem intervalo** (o erro de medida do cerebelo não foi medido) e **as medidas não entram
+  em "Medidas marcadas"**. Nos controles, avaliados sem o próprio sítio, 28% (ampliada) e 38% (só
+  CC0) teriam ao menos uma das 30 medidas no nível alterado.
+- † ao lado do z, no relatório e no CSV, nas medidas cujos centis P5 e P95 não ficaram calibrados
+  em sítio não visto: 16 das 30 na amostra ampliada, 3 das 30 na só CC0.
+- P e z seguem o modo de exibição e a inspeção, como as demais medidas.
+
+### Validação
+- Sítio deixado de fora, por medida: `docs/validacao/normas_cerebelo.md` (só CC0),
+  `normas_cerebelo_ampliadas.md`, `normas_cerebelo_cc0_centis.md`, `normas_cerebelo_centis.md`;
+  resumo e o que não foi verificado em `docs/validacao/versao_2_8.md`.
+- Na amostra ampliada, em 10 medidas (VIIb, VIIIa, VIIIb e X de cada lado e o córtex cerebelar de
+  cada lado) a variância do z entre sítios é de 0,5 ou mais. Não há calibração de sítio para o
+  cerebelo.
+
+### Corrigido
+- Relatório: a situação da claim era lida do objeto inteiro e não do campo `status`; no modo
+  clínico, uma medida validada não mostraria o z. Sem efeito até aqui (nenhuma medida validada).
+
+### Interno
+- `tools/cerebelo_juntar.mjs`, `cerebelo_preparar.mjs`, `cerebelo_normas.sh`,
+  `cerebelo_normas_resumo.mjs`, `cerebelo_normas_relatorio.mjs`; lote em
+  `dados/cerebnet/resultados_cerebelo.jsonl` (só números).
+- Registro de claims 1.11.0; manifesto de hashes com `normas_cerebelo` e
+  `normas_cerebelo_ampliadas`; RS-076; RK-041 atualizado.
+
 ## [2.7.0] — 2026-12-07
 
 **Passo novo: subsegmentação lobular do cerebelo pelo CerebNet.** Nenhuma medida que já existia
