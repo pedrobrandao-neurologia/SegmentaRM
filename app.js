@@ -3004,7 +3004,7 @@ async function dadosDoRelatorioCuca (meta) {
   // figura da segmentação: três cortes em níveis anatômicos fixos, sem a mira
   const fig = await capturarCortes(alvosDaFigura(state.stats), { semMira: true })
   const segmentacao = fig.length ? { imagens: fig.map(c => ({ plano: c.plano, legenda: c.legenda, src: c.url })) } : null
-  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null }, imagens: { inspecao, segmentacao } })
+  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, normasParcelas: normasDasParcelasAtivas().normasParcelas || null, normasCerebelo: state.normasPropriasAtivas && state.normasCerebelo ? state.normasCerebelo[amostraDasNormas()] || null : null }, imagens: { inspecao, segmentacao } })
 }
 
 // Abre a página do relatório num quadro oculto, entrega os dados e chama a impressão do navegador.

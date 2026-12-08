@@ -117,12 +117,14 @@ function cucaMontar (D) {
     // P e z com as mesmas regras de "Medidas marcadas" das outras tabelas (desde a 2.9.0)
     const pzc = (m, lv, sep) => `<td class="${sep ? 'sep' : ''}${fc(lv)}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>` + (comIc ? `<td class="ic${fc(lv)}">${m ? ic(m.ic) : ''}</td>` : '');
     const nomeCb = n => /cerebel|Vérmis/i.test(n) ? n : n + ' do cerebelo';
+    // nome do CerebNet e, entre parênteses, o nome anatômico clássico
+    const rot = x => esc(x.nome) + (x.classico ? ` <span class="cls">(${esc(x.classico)})</span>` : '');
     const tr = (x, cls) => {
       const c = cls ? ` class="${cls}"` : '';
-      if (!comZ) return `<tr${c}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+      if (!comZ) return `<tr${c}><td class="l">${rot(x)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
       const e = x.E || null, d = x.D || null, le = level(e), ld = level(d), lt = level(x.T), mx = Math.max(le, ld, lt);
       note(le, nomeCb(x.nome) + ' E', e); note(ld, nomeCb(x.nome) + ' D', d); note(lt, nomeCb(x.nome), x.T);
-      return `<tr${c}><td class="l fn${fc(mx)}">${esc(x.nome)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
+      return `<tr${c}><td class="l fn${fc(mx)}">${rot(x)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
         `<td class="sep${fc(lt)}">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}${x.T.ic ? ' (IC 90% ' + ic(x.T.ic) + ')' : ''}${aty(x.T.z)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
     };
     const cab = comZ
@@ -140,7 +142,7 @@ function cucaMontar (D) {
     const W = 200, H = 118, x0 = 26, x1 = 178, y0 = 8, y1 = 100;
     const e = g.exame || {}, extra = [e.cm3].concat(e.ic_cm3 || []).filter(v => v != null);
     let lo = Math.min.apply(null, g.p5.concat(extra)), hi = Math.max.apply(null, g.p95.concat(extra));
-    const folga = (hi - lo) * 0.08 || 1; lo = Math.max(0, lo - folga); hi += folga;
+    const folga = (hi - lo) * 0.08 || hi * 0.1 || 1; lo = Math.max(0, lo - folga); hi += folga;
     const a0 = C.idades[0], a1 = C.idades[C.idades.length - 1];
     const X = a => x0 + (x1 - x0) * (Math.max(a0, Math.min(a1, a)) - a0) / (a1 - a0);
     const Y = v => y1 - (y1 - y0) * (v - lo) / (hi - lo);
@@ -148,7 +150,7 @@ function cucaMontar (D) {
     const pts = k => C.idades.map((a, i) => n2(X(a)) + ',' + n2(Y(g[k][i])));
     const faixa = (sup, inf) => pts(sup).concat(pts(inf).reverse()).join(' ');
     const lv = level(e), cor = e.instavel ? '#9a9a9a' : lv === 2 ? '#8b1a1a' : lv === 1 ? '#b58a00' : '#1f1f1f';
-    const dec = hi < 20 ? 1 : 0, ult = C.idades.length - 1;
+    const dec = hi < 2 ? 2 : hi < 20 ? 1 : 0, ult = C.idades.length - 1;
     // rótulos diretos das curvas, afastados quando as curvas se encostam
     const rot = [['P95', Y(g.p95[ult]) + 2], ['P50', Y(g.p50[ult]) + 2], ['P5', Y(g.p5[ult]) + 2]];
     if (rot[1][1] - rot[0][1] < 7) rot[0][1] = rot[1][1] - 7;
@@ -240,6 +242,8 @@ function cucaMontar (D) {
   const insp = D.qc.inspecao;
   const fig = D.segmentacao;
   let nSec = 0, nFig = 0;
+  const temCurvas = !!(D.curvas && D.curvas.graficos && D.curvas.graficos.length);
+  const gruposCurvas = (D.curvas && D.curvas.grupos) || [];
   const html = `
   ${header()}
   ${cards()}
@@ -265,7 +269,7 @@ function cucaMontar (D) {
     <div><p class="note" style="margin-top:6mm">${N.hipocampo}</p></div>
   </div>` : ''}
 
-  ${D.curvas && D.curvas.graficos && D.curvas.graficos.length ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
+  ${temCurvas ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
   <figure>${cap('Figura ' + (++nFig), 'Curvas de centil por idade', 'posição deste exame')}<div class="grafs">${D.curvas.graficos.map(g => grafico(g, D.curvas)).join('')}</div><figcaption class="note">${N.curvas}</figcaption></figure></section>`
     : D.curvas && D.curvas.src ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
   <figure>${cap('Figura ' + (++nFig), 'Curvas de centil', D.curvas.subtitulo)}<img class="curvas" style="width:62%;margin:0 auto" src="${D.curvas.src}" alt="Curvas de centil"><figcaption style="text-align:center">${N.curvas}</figcaption></figure></section>` : ''}
@@ -277,6 +281,9 @@ function cucaMontar (D) {
 
   ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', D.cerebelo.referencia_normativa ? 'Volume por lóbulo, com P e z' : 'Volume por lóbulo, sem referência normativa')}
   ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · ' + (D.cerebelo.referencia_normativa || 'sem referência normativa'))}${T.cereb}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
+
+  ${gruposCurvas.length ? `<section>${kick(++nSec, 'Curvas de centil: córtex e cerebelo', D.curvas.subtitulo)}` +
+    gruposCurvas.map((gr, i) => `<figure>${cap('Figura ' + (++nFig), 'Curvas de centil: ' + gr.titulo, 'posição deste exame')}<div class="grafs">${gr.graficos.map(g => grafico(g, gr)).join('')}</div>${i === gruposCurvas.length - 1 && N.curvasGrupos ? `<figcaption class="note">${N.curvasGrupos} ${N.curvas}</figcaption>` : ''}</figure>`).join('') + '</section>' : ''}
 
   ${D.painel ? `${kick(++nSec, D.painel.titulo, D.painel.subtitulo)}<p>${D.painel.intro}</p>
     <div class="cols2"><div><h4>O que a literatura mede</h4><ul>${D.painel.literatura.map(t => `<li>${t}</li>`).join('')}</ul>

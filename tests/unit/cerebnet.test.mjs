@@ -186,7 +186,7 @@ test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório
   assert.ok(/<span class="tag f2">Crus I do cerebelo E \(P &lt; 0,1; z [−-]\d/.test(quadro) && !/Crus I do cerebelo D/.test(quadro) && !/Vérmis/.test(quadro), 'só o lóbulo com z < −3 entra no quadro, como alterado')
   const tab = (r.html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
   assert.equal((tab.match(/†/g) || []).length, 2, 'duas medidas com †')
-  assert.ok(/<th>P<\/th><th>z<\/th>/.test(tab) && /<td class="l fn f2">Crus I<\/td><td class="f2">/.test(tab) && (tab.match(/class="l fn f[12]"/g) || []).length === 1, 'tabela com P e z; só a linha marcada leva a classe de marcação')
+  assert.ok(/<th>P<\/th><th>z<\/th>/.test(tab) && /<td class="l fn f2">Crus I <span class="cls">\(lóbulo semilunar superior\)<\/span><\/td><td class="f2">/.test(tab) && (tab.match(/class="l fn f[12]"/g) || []).length === 1, 'tabela com P e z; só a linha marcada leva a classe de marcação')
   // modo clínico (claim experimental): sem P e sem z
   const Dc = buildCucaReportData({ stats, meta: { ...meta, modo: 'clinico', cerebelo: { ...cb, normativo: nz } } })
   assert.ok(Dc.cerebelo.referencia_normativa === null && !Dc.cerebelo.lobulos.some(l => l.E) && /Sem referência normativa/.test(Dc.notas.cerebelo) && !/medidas do cerebelo/.test(Dc.notas.marcadas))
@@ -241,4 +241,88 @@ test('normas do cerebelo com erro de medida: IC 90% do z, sem mudar o z', async 
   const csv = statsToCSV(stats, meta)
   const cab = csv.replace(/^﻿/, '').split('\r\n')[0].split(/[;,]/); const li = csv.split('\r\n').find(l => /Left_CrusI/.test(l)).split(/[;,]/)
   assert.ok(li[cab.indexOf('ic90_z_inf')] !== '' && li[cab.indexOf('ic90_z_sup')] !== '')
+})
+
+// ---------- 2.11.0: curvas de centil dos lobos, do cerebelo e das medidas marcadas ----------
+test('curvas de centil: lobos e agregados do cerebelo sempre; parcelas e lóbulos só quando marcados', async () => {
+  const { compararCerebelo, avaliarProprio, volumeProprioNoZ } = await import('../../lib/normative.js')
+  const npP = JSON.parse(ler('models/normative/normas_parcelas_ampliadas.json'))
+  const npC = JSON.parse(ler('models/normative/normas_cerebelo_ampliadas.json'))
+  const erro = JSON.parse(ler('models/normative/erro_medida_cerebelo.json'))
+  const idade = 60; const sexo = 'M'
+  const vP = (k, z) => volumeProprioNoZ(npP, k, sexo, idade, z)
+  // dois lobos (z 0) e quatro parcelas: duas na mediana, uma limítrofe (z −1,7) e uma alterada (z −2,6)
+  const itemP = (chave, z, extra) => { const v = vP(chave, z); const e = avaliarProprio(npP, chave, sexo, idade, v); return { chave, value: v, z: e.z, percentile: e.percentile, median: e.median, familia: 'segmentarm-parcelas', ic90: [e.z - 0.5, e.z + 0.5], ...extra } }
+  const lobes = [itemP('lobo-lh-temporal', 0), itemP('lobo-rh-temporal', 0)]
+  const parcels = [itemP('ctx-lh-entorhinal', 0), itemP('ctx-rh-entorhinal', -1.7), itemP('ctx-lh-parahippocampal', -2.6), itemP('ctx-rh-parahippocampal', 0)]
+  const stats = {
+    rows: parcels.map(p => ({ name: p.chave, volMm3: p.value })),
+    composites: [{ id: 'BrainSegVol', volMm3: 1100000 }],
+    lobes: [{ id: 'Lobe_temporal_L', lobe: 'temporal', hemi: 'E', volMm3: lobes[0].value }, { id: 'Lobe_temporal_R', lobe: 'temporal', hemi: 'D', volMm3: lobes[1].value }],
+    pairs: []
+  }
+  // cerebelo: tudo na mediana, menos o Crus I esquerdo (z −2,5)
+  const vC = (k, z) => volumeProprioNoZ(npC, k, sexo, idade, z)
+  const cb = {
+    modelo: 'CerebNet v1.0.0', metodo: 'm',
+    estruturas: MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 1, mm3: vC('cbm-' + r.nome, r.nome === 'Left_CrusI' ? -2.5 : 0) })),
+    agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: vC('cbm-cortex-lh', 0) }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: vC('cbm-cortex-rh', 0) }, { fsId: 632, nome: 'Cbm_Vermis', mm3: vC('cbm-vermis', 0) }]
+  }
+  const nz = compararCerebelo(cb, { age: idade, sex: sexo }, npC, erro)
+  const meta = {
+    version: '9.9.9', tool: 'CUCA', date: '2026-12-09', subject: 'exame', age: idade, sex: sexo, modo: 'pesquisa', model: 'SynthSeg 1.0 + DKT', icv: { vic_mm3: 1500000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] },
+    norms: { available: true, proveniencia: {}, globals: [], subcorticais: [], parcels, lobes, multiplicidade: { m: 1 } },
+    claims: { versao: '1', total: 0, validadas: 0 }, reprodutibilidade: { componentes: [] },
+    normasParcelas: npP, normasCerebelo: npC, cerebelo: { ...cb, normativo: nz }
+  }
+  const D = buildCucaReportData({ stats, meta })
+  const G = Object.fromEntries(D.curvas.grupos.map(g => [g.id, g]))
+  assert.deepEqual(Object.keys(G), ['lobos', 'parcelas-marcadas', 'cerebelo', 'cerebelo-marcadas'])
+  assert.deepEqual(G.lobos.graficos.map(g => g.titulo), ['Lobo temporal E', 'Lobo temporal D'])
+  assert.deepEqual(G['parcelas-marcadas'].graficos.map(g => g.id).sort(), ['ctx-lh-parahippocampal', 'ctx-rh-entorhinal'], 'só as parcelas marcadas; as da mediana ficam fora')
+  assert.deepEqual(G.cerebelo.graficos.map(g => g.id), ['cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis'])
+  assert.deepEqual(G['cerebelo-marcadas'].graficos.map(g => [g.id, g.titulo]), [['cbm-Left_CrusI', 'Crus I do cerebelo E']])
+  // a curva sai dos mesmos parâmetros que dão o z
+  const gl = G.lobos.graficos[0]; const i = G.lobos.idades.indexOf(60)
+  assert.equal(gl.p50[i], +(vP('lobo-lh-temporal', 0) / 1000).toFixed(3))
+  const gc = G['cerebelo-marcadas'].graficos[0]; const ic = G.cerebelo.idades.indexOf(60)
+  assert.equal(gc.p5[ic], +(vC('cbm-Left_CrusI', -1.6449) / 1000).toFixed(3))
+  assert.ok(gc.exame.z < -2.4 && gc.exame.cm3 < gc.p5[ic] && gc.exame.ic_cm3[0] < gc.exame.cm3 && gc.exame.cm3 < gc.exame.ic_cm3[1])
+  for (const g of D.curvas.grupos.flatMap(x => x.graficos)) assert.ok(g.p5.every((v, k) => v < g.p25[k] && g.p25[k] < g.p50[k] && g.p50[k] < g.p75[k] && g.p75[k] < g.p95[k]), g.id + ': centis em ordem')
+  assert.match(D.notas.curvasGrupos, /só quando marcados neste exame/)
+  // desenho: uma figura por grupo, um gráfico por curva, sem NaN
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
+  const html = ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html
+  assert.equal((html.match(/<figure class="graf">/g) || []).length, 2 + 2 + 3 + 1)
+  for (const t of ['Curvas de centil: lobos corticais', 'Curvas de centil: parcelas corticais marcadas neste exame', 'Curvas de centil: cerebelo, agregados', 'Curvas de centil: medidas do cerebelo marcadas neste exame']) assert.ok(html.includes(t), t)
+  assert.ok(!/NaN|undefined/.test(html.match(/Curvas de centil: lobos[\s\S]*?<\/section>/)[0]))
+  // modo clínico (claims experimentais): sem z, sem curva
+  assert.ok(!('curvas' in buildCucaReportData({ stats, meta: { ...meta, modo: 'clinico' } })))
+  // sem as normas das parcelas e do cerebelo passadas ao construtor, sem os grupos
+  assert.ok(!('curvas' in buildCucaReportData({ stats, meta: { ...meta, normasParcelas: null, normasCerebelo: null } })))
+})
+
+test('nomes clássicos do cerebelo: entre parênteses na tabela do relatório', async () => {
+  const { CEREB_NOME_CLASSICO, CEREB_LOBULOS, CEREB_VERMIS } = await import('../../lib/cerebnet-volumes.js')
+  // toda linha da tabela tem nome clássico: 10 lóbulos, 5 do vérmis e o corpo medular
+  for (const p of CEREB_LOBULOS) assert.ok(CEREB_NOME_CLASSICO[p], p)
+  for (const p of CEREB_VERMIS) assert.ok(CEREB_NOME_CLASSICO['Vermis_' + p], 'Vermis_' + p)
+  assert.equal(Object.keys(CEREB_NOME_CLASSICO).length, 16)
+  const estruturas = MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 10, mm3: 1000 }))
+  const cb = { modelo: 'CerebNet v1.0.0', metodo: 'm', estruturas, agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: 10000 }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: 10000 }, { fsId: 632, nome: 'Cbm_Vermis', mm3: 5000 }] }
+  const t = tabelaDoCerebelo(cb)
+  assert.deepEqual(t.lobulos.map(l => l.classico).slice(-2), ['tonsila cerebelar', 'flóculo'])
+  assert.deepEqual(t.vermis.map(l => l.classico), ['declive', 'fólio e tuber', 'pirâmide', 'úvula', 'nódulo'])
+  const stats = { rows: [], composites: [{ id: 'BrainSegVol', volMm3: 1023300 }], lobes: [], pairs: [] }
+  const meta = { version: '9.9.9', tool: 'CUCA', date: '2026-12-09', subject: 'exame', modo: 'pesquisa', model: 'SynthSeg 1.0', icv: { vic_mm3: 1400000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] }, norms: null, claims: { versao: '1', total: 0, validadas: 0 }, reprodutibilidade: { componentes: [] }, cerebelo: cb }
+  const D = buildCucaReportData({ stats, meta })
+  assert.equal(D.cerebelo.lobulos[3].classico, 'lóbulo semilunar superior')
+  assert.ok(!('classico' in D.cerebelo.agregados[0]), 'agregados sem nome clássico')
+  assert.match(D.notas.cerebelo, /Crus I e Crus II formam o lóbulo ansiforme/); assert.match(D.notas.cerebelo, /fissura primária \(entre V e VI\)/); assert.match(D.notas.cerebelo, /variam entre atlas/)
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
+  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  assert.equal((tab.match(/<span class="cls">/g) || []).length, 16)
+  assert.ok(/Lóbulo IX <span class="cls">\(tonsila cerebelar\)<\/span>/.test(tab) && /Vérmis X <span class="cls">\(nódulo\)<\/span>/.test(tab) && /Corpo medular <span class="cls">\(árvore da vida, arbor vitae\)<\/span>/.test(tab))
+  // CSV e quadro de medidas marcadas seguem com os nomes do CerebNet
+  assert.ok(!/tonsila|flóculo/.test(statsToCSV(stats, meta)))
 })

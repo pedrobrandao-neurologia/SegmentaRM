@@ -4,6 +4,24 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.11.0] — 2026-12-09
+
+**Relatório: curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes clássicos no
+cerebelo.** Só a apresentação muda: nenhuma norma, z, percentil, intervalo ou regra de marcação.
+
+### Novo — relatório
+- Seção "Curvas de centil: córtex e cerebelo", depois das tabelas: curvas por idade (P5 a P95, sexo
+  informado) dos lobos corticais e dos três agregados do cerebelo, e de toda parcela cortical ou
+  medida do cerebelo que sair marcada no exame. As curvas vêm dos mesmos modelos (GAMLSS com idade,
+  sexo e sítio) que já davam o z dessas medidas; o ponto é o exame e a barra, o IC 90%.
+- Tabela do cerebelo com o nome anatômico clássico entre parênteses depois do nome do CerebNet
+  (por exemplo, "Crus I (lóbulo semilunar superior)", "Lóbulo IX (tonsila cerebelar)"), e nota com
+  os lobos do cerebelo e as fissuras. Correspondência fornecida por Pedro; não conferida em fonte
+  primária.
+
+### Registro
+- `docs/validacao/versao_2_11.md`.
+
 ## [2.10.0] — 2026-12-08
 
 **Teste-reteste do cerebelo medido: o z dos lóbulos ganha o intervalo de 90%.** O z, o percentil,
