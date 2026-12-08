@@ -229,6 +229,16 @@
     }
    ]
   },
+  "erro_medida_cerebelo": {
+   "descricao": "Erro de medida teste-reteste das medidas do cerebelo (CerebNet): 27 estruturas e três agregados (intervalo de 90% do z)",
+   "sha256": "80e7ea799a09a66da6bfc225979e31f8091f771141e6adb71741be681ae3357b",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/erro_medida_cerebelo.json",
+     "sha256": "7890d29d5ee541ec2292edff9c258aff533befeb2879818ac1d6008a52c4780e"
+    }
+   ]
+  },
   "referencia_assimetria_parcelas": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
    "sha256": "46618ac0059e8794559429dd9cfd5066763de2aa78db687dd25b177464086111",
@@ -331,11 +341,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "15fceae4083fd4518b3339d9d7800c71b82808793d98a3f7f23b180021356a00",
+   "sha256": "a63128ad3e0fa9e43fccc009c0f9b36f1ad5ed53385848a83f08f7dc35f27490",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "ea1f1d301ed270ab82bbf8df2e79a4a64f7012abb04aa9c4d9d4e3b3f0a70e39"
+     "sha256": "a607091f08bc9e17114d3b9abe9becec84e5ae0465d85a1953984ff0e4897dac"
     }
    ]
   },

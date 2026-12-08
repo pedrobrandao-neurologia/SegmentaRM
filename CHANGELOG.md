@@ -4,6 +4,31 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.10.0] — 2026-12-08
+
+**Teste-reteste do cerebelo medido: o z dos lóbulos ganha o intervalo de 90%.** O z, o percentil,
+os volumes, as normas e as regras de marcação não mudam.
+
+### Novo — erro de medida do cerebelo
+- Teste-reteste das 30 medidas do cerebelo nos 1.140 exames repetidos de 8 bases abertas (221
+  pessoas; 676 exames sem movimento deliberado), os mesmos do teste-reteste dos volumes.
+  wCV no mesmo scanner em outro dia: mediana de 3,28% nos lóbulos (2,10 a 5,43), 3,39% no vérmis,
+  1,69% no corpo medular e 1,48% nos agregados. Entre scanners: 4,25% nos lóbulos (2,30 a 7,50).
+  Relatório: `docs/validacao/desempenho_tecnico_cerebelo.md`.
+- `models/normative/erro_medida_cerebelo.json`: o app compõe o IC 90% do z do cerebelo pela mesma
+  conta das outras normas (erro de medida no mesmo scanner, variância entre sítios e erro-padrão
+  da curva). Coluna "IC 90%" na tabela do cerebelo do relatório; `ic90_z_inf` e `ic90_z_sup` no CSV.
+- Num caso de referência (mulher de 60 anos, volumes na mediana), a meia-largura do intervalo é de
+  0,88 z na mediana das medidas com a amostra ampliada (0,40 a 2,91) e de 0,53 z com a só CC0 (0,27
+  a 1,25). Na ampliada, a maior parte vem da variância entre sítios.
+
+### Interno
+- `tools/cerebelo_juntar.mjs --parcial`, `tools/reteste_preparar.mjs --cerebelo`,
+  `tools/erro_medida_gerar.mjs --cerebelo`, `tools/cerebelo_reteste_relatorio.mjs`,
+  `tools/cerebelo_ic_exemplo.mjs`; lote em `dados/cerebnet/reteste/` (só números).
+- Registro de claims 1.13.0: `lobulos-cerebelares` cumpre o critério de desempenho técnico;
+  continua experimental. Manifesto de hashes com `erro_medida_cerebelo`. RS-077.
+
 ## [2.9.0] — 2026-12-08
 
 **As medidas do cerebelo entram em "Medidas marcadas" do relatório** (decisão de Pedro, DEC-24,

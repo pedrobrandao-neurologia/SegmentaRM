@@ -54,6 +54,7 @@ const lerSeHouver = (p) => fs.existsSync(path.join(RAIZ, p)) ? ler(p) : null
 const npp = lerSeHouver('models/normative/normas_parcelas_ampliadas.json')
 const erroP = lerSeHouver('models/normative/erro_medida_parcelas.json')
 const npc = lerSeHouver('models/normative/normas_cerebelo_ampliadas.json')
+const erroC = lerSeHouver('models/normative/erro_medida_cerebelo.json')
 const DIR = path.join(RAIZ, 'docs/claims')
 // calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
 const centis = new Map()
@@ -181,11 +182,14 @@ function desempenho (m) {
   }
   // medidas do passo DKT: o erro de medida delas está em outro arquivo e em outro relatório
   const dkt = m.norma === 'segmentarm-parcelas'
-  const fonteErro = dkt ? erroP : erro
-  const medido = dkt ? !!(erroP && erroP.fontes && erroP.fontes.medido) : MEDIDO
-  const docErro = dkt ? 'docs/validacao/desempenho_tecnico_parcelas.md' : 'docs/validacao/desempenho_tecnico.md'
+  const cb = m.norma === 'segmentarm-cerebelo'
+  const fonteErro = cb ? erroC : dkt ? erroP : erro
+  const medido = cb ? !!(erroC && erroC.fontes && erroC.fontes.medido) : dkt ? !!(erroP && erroP.fontes && erroP.fontes.medido) : MEDIDO
+  const docErro = cb ? 'docs/validacao/desempenho_tecnico_cerebelo.md' : dkt ? 'docs/validacao/desempenho_tecnico_parcelas.md' : 'docs/validacao/desempenho_tecnico.md'
   const linhas = []
-  for (const k of m.chaves) {
+  // os agregados do cerebelo não têm chave própria no registro: entram junto das 27 estruturas
+  const chavesDoErro = cb ? [...m.chaves.filter(k => /^cerebnet-/.test(k)).map(k => 'cbm-' + k.slice(9)), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis'] : m.chaves
+  for (const k of chavesDoErro) {
     const e = fonteErro && fonteErro.estruturas[k]
     if (!e) continue
     if (medido) {
@@ -200,7 +204,7 @@ function desempenho (m) {
   if (!linhas.length) return ['**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.']
   if (medido) {
     return [
-      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`${docErro}\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) ${dkt ? 'da medida, usado no intervalo de 90% do z' : 'do volume, usado no intervalo de 90% do z e na MDC95'} (\`models/normative/${dkt ? 'erro_medida_parcelas' : 'erro_medida'}.json\`, versão ${fonteErro.versao}):`,
+      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`${docErro}\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) ${dkt || cb ? 'da medida, usado no intervalo de 90% do z' : 'do volume, usado no intervalo de 90% do z e na MDC95'} (\`models/normative/${dkt ? 'erro_medida_parcelas' : 'erro_medida'}.json\`, versão ${fonteErro.versao}):`,
       '',
       '| Chave | Mesmo scanner, outro dia | Entre scanners |',
       '|---|---|---|',

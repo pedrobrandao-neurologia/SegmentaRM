@@ -1,5 +1,5 @@
 {
- "versao": "1.12.0",
+ "versao": "1.13.0",
  "atualizado": "2026-12-08",
  "descricao": "Registro das medidas exibidas pelo CUCA e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
@@ -652,12 +652,12 @@
    "norma": "segmentarm-cerebelo",
    "criterios": {
     "claim": true,
-    "desempenhoTecnico": false,
+    "desempenhoTecnico": true,
     "normaMesmoMetodo": "parcial",
     "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Norma pelo mesmo método: normas CUCA do cerebelo v1.0, nos controles das normas CUCA medidos com o porte do app. Em sítio não visto, 14 das 30 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_cerebelo_centis.md); as demais levam † no relatório. O z não tem intervalo, porque o erro de medida do cerebelo (teste-reteste) não foi medido, e não há calibração de sítio. Desde a 2.9.0, por decisão de Pedro (DEC-24), estas medidas entram em \"Medidas marcadas\" do relatório pelas mesmas regras das demais; não geram alerta de QC nem bandeira na tela. Nos 1002 controles avaliados sem o próprio sítio, 62% têm ao menos uma medida do cerebelo marcada e 28% ao menos uma no nível alterado; contando também parcelas e lobos, 89% e 56% (docs/validacao/normas_cerebelo_ampliadas.md, seção 3). O porte da inferência foi comparado com o código oficial do FastSurfer em exames públicos (docs/validacao/cerebnet.md). A rede foi treinada em MPRAGE 3T Siemens a 1 mm de portadores de SCA3 e controles (Faber et al., NeuroImage 2022), e os autores não garantem a generalização para outros aparelhos e doenças."
+   "notaNorma": "Norma pelo mesmo método: normas CUCA do cerebelo v1.0, nos controles das normas CUCA medidos com o porte do app. Em sítio não visto, 14 das 30 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_cerebelo_centis.md); as demais levam † no relatório. Desde a 2.10.0 o z tem IC 90%, com o erro de medida do cerebelo medido no teste-reteste (docs/validacao/desempenho_tecnico_cerebelo.md) somado à variância entre sítios; não há calibração de sítio. Desde a 2.9.0, por decisão de Pedro (DEC-24), estas medidas entram em \"Medidas marcadas\" do relatório pelas mesmas regras das demais; não geram alerta de QC nem bandeira na tela. Nos 1002 controles avaliados sem o próprio sítio, 62% têm ao menos uma medida do cerebelo marcada e 28% ao menos uma no nível alterado; contando também parcelas e lobos, 89% e 56% (docs/validacao/normas_cerebelo_ampliadas.md, seção 3). O porte da inferência foi comparado com o código oficial do FastSurfer em exames públicos (docs/validacao/cerebnet.md). A rede foi treinada em MPRAGE 3T Siemens a 1 mm de portadores de SCA3 e controles (Faber et al., NeuroImage 2022), e os autores não garantem a generalização para outros aparelhos e doenças."
   },
   {
    "id": "variacao-longitudinal",
