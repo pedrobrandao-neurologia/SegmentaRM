@@ -147,3 +147,62 @@ test('rede: logits dos pesos convertidos iguais aos do PyTorch oficial, nas trê
   }
   x.dispose()
 })
+
+// ---------- normas do cerebelo: z e percentil sem intervalo e sem marcação ----------
+test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório e no CSV, sem marcação', async () => {
+  const { compararCerebelo, avaliarProprio } = await import('../../lib/normative.js')
+  // normas de ensaio: as curvas de um lobo das normas das parcelas, sob as chaves do cerebelo
+  const base = JSON.parse(ler('models/normative/normas_parcelas.json'))
+  const f = base.fenotipos['lobo-lh-temporal']
+  const chaves = [...MAN.rotulos.slice(1).map(r => 'cbm-' + r.nome), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis']
+  const np = { ...base, fenotipos: Object.fromEntries(chaves.map(k => [k, f])), marcadosNosControles: { medidas: 30, n: 1000, comAlgumaAlterada: 0.25 }, centisSitioNaoVisto: { medidas: 30, calibradas: 28, naoCalibradas: ['cbm-Left_CrusI', 'cbm-vermis'] } }
+  const mediana = avaliarProprio(np, 'cbm-vermis', 'F', 52, 50000).median
+  const estruturas = MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 1, mm3: r.nome === 'Left_CrusI' ? mediana * 0.5 : mediana }))
+  const cb = { modelo: 'CerebNet v1.0.0', metodo: 'm', estruturas, agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: mediana }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: mediana }, { fsId: 632, nome: 'Cbm_Vermis', mm3: mediana }] }
+  const nz = compararCerebelo(cb, { age: 52, sex: 'F' }, np)
+  assert.equal(Object.keys(nz.itens).length, 30)
+  assert.ok(Math.abs(nz.itens['cbm-Right_V'].z) < 1e-9 && Math.abs(nz.itens['cbm-Right_V'].percentile - 50) < 1e-6, 'na mediana, z = 0 e P = 50')
+  assert.equal(nz.itens['cbm-Left_CrusI'].z, avaliarProprio(np, 'cbm-Left_CrusI', 'F', 52, mediana * 0.5).z)
+  assert.ok(nz.itens['cbm-Left_CrusI'].z < -3 && !('ic90' in nz.itens['cbm-Left_CrusI']), 'z muito baixo e sem intervalo')
+  assert.ok(nz.itens['cbm-cortex-lh'] && nz.itens['cbm-vermis'], 'agregados pelas chaves da norma')
+  assert.match(nz.proveniencia.norma, /^Normas CUCA do cerebelo \(n = \d+, \d+ sítios\)$/)
+  assert.equal(compararCerebelo(cb, { age: 52, sex: 'F' }, null), null)
+  assert.equal(compararCerebelo(cb, { age: 52, sex: 'X' }, np), null)
+  // relatório
+  const stats = { rows: [], composites: [{ id: 'BrainSegVol', volMm3: 1023300 }], lobes: [], pairs: [] }
+  const meta = { version: '9.9.9', tool: 'CUCA', date: '2026-12-08', subject: 'exame', age: 52, sex: 'F', modo: 'pesquisa', model: 'SynthSeg 1.0', icv: { vic_mm3: 1400000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] }, norms: null, claims: { versao: '1', total: 0, validadas: 0 }, reprodutibilidade: { componentes: [] } }
+  const D = buildCucaReportData({ stats, meta: { ...meta, cerebelo: { ...cb, normativo: nz } } })
+  const crus = D.cerebelo.lobulos.find(l => l.nome === 'Crus I')
+  assert.ok(crus.E.z < -3 && crus.E.P_lt === true && Math.abs(crus.D.z) < 0.005 && crus.D.P === 50)
+  assert.equal(D.cerebelo.vermis[0].T.P, 50)
+  // † só nas medidas cujos centis não ficaram calibrados em sítio não visto
+  assert.ok(crus.E.nc === true && !('nc' in crus.D) && D.cerebelo.agregados[1].T.nc === true && !('nc' in D.cerebelo.vermis[0].T))
+  assert.match(D.cerebelo.referencia_normativa, /Normas CUCA do cerebelo/)
+  assert.match(D.notas.cerebelo, /não entram em "Medidas marcadas"/); assert.match(D.notas.cerebelo, /25% tiveram ao menos uma com z &lt; −2,0/); assert.match(D.notas.cerebelo, /28 das 30 medidas têm os centis P5 e P95 calibrados; as demais levam †/)
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
+  const r = ctx.cucaMontar(JSON.parse(JSON.stringify(D)))
+  const quadro = (r.html.match(/Medidas marcadas\*[\s\S]*?<\/aside>/) || [''])[0]
+  assert.ok(!/Crus I/.test(quadro), 'lóbulo com z < −3 não entra no quadro de medidas marcadas')
+  const tab = (r.html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  assert.equal((tab.match(/†/g) || []).length, 2, 'duas medidas com †')
+  assert.ok(/<th>P<\/th><th>z<\/th>/.test(tab) && !/class="[^"]*\bf[12]\b/.test(tab), 'tabela com P e z, sem as classes de marcação')
+  // modo clínico (claim experimental): sem P e sem z
+  const Dc = buildCucaReportData({ stats, meta: { ...meta, modo: 'clinico', cerebelo: { ...cb, normativo: nz } } })
+  assert.ok(Dc.cerebelo.referencia_normativa === null && !Dc.cerebelo.lobulos.some(l => l.E) && /Sem referência normativa/.test(Dc.notas.cerebelo))
+  // CSV e JSON
+  const csv = statsToCSV(stats, { ...meta, cerebelo: { ...cb, normativo: nz } })
+  assert.ok(/CUCA \(cerebelo\)/.test(csv))
+  assert.equal(csv.split('\n').filter(l => /† centis P5 e P95 não calibrados em sítio não visto/.test(l)).length, 2)
+  assert.equal(JSON.parse(statsToJSON(stats, { ...meta, cerebelo: { ...cb, normativo: nz } })).cerebelo_cerebnet.referencia_normativa.id, 'cuca-cerebelo')
+})
+
+test('modo clínico: medida com claim validada mostra o z (a situação é lida pelo campo status)', () => {
+  const reg = JSON.parse(ler('models/claims.json'))
+  const cortex = reg.medidas.find(m => m.chaves.includes('CortexVol'))
+  for (const k of Object.keys(cortex.criterios)) cortex.criterios[k] = true
+  const stats = { rows: [], composites: [{ id: 'BrainSegVol', volMm3: 1023300 }, { id: 'CortexVol', volMm3: 437900 }], lobes: [], pairs: [] }
+  const g = { chave: 'CortexVol', pt: 'Córtex', value: 437900, z: -1.2, percentile: 11.5, median: 480000, ic90: [-1.7, -0.7] }
+  const meta = { version: '9.9.9', date: '2026-12-08', subject: 'exame', age: 52, sex: 'F', modo: 'clinico', model: 'SynthSeg 1.0', icv: { vic_mm3: 1400000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] }, norms: { available: true, proveniencia: {}, globals: [g], subcorticais: [], parcels: [], lobes: [], multiplicidade: { m: 1 } }, claims: { versao: '1', total: 1, validadas: 1 }, reprodutibilidade: { componentes: [] } }
+  assert.equal(buildCucaReportData({ stats, meta: { ...meta, claimsRegistro: reg } }).globais.find(x => x.id === 'gmv').z, -1.2)
+  assert.equal(buildCucaReportData({ stats, meta: { ...meta, claimsRegistro: JSON.parse(ler('models/claims.json')) } }).globais.find(x => x.id === 'gmv').z, undefined)
+})

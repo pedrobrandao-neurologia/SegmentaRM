@@ -45,6 +45,17 @@ test('toda medida com norma própria tem claim', () => {
       assert.equal(idx.get(k).norma, 'segmentarm-parcelas', `${k}: o claim não declara a norma das parcelas`)
     }
   }
+  // normas do cerebelo: cada estrutura (cbm-<nome>) tem a chave cerebnet-<nome> num claim que declara essa norma
+  for (const arq of ['models/normative/normas_cerebelo.json', 'models/normative/normas_cerebelo_ampliadas.json'].filter(existe)) {
+    const fen = Object.keys(JSON.parse(ler(arq)).fenotipos)
+    assert.equal(fen.length, 30, arq)
+    for (const k of fen.filter(k => !/^cbm-(cortex-[lr]h|vermis)$/.test(k))) {
+      const c = idx.get('cerebnet-' + k.slice(4))
+      assert.ok(c, `${k} (${arq}) sem claim`)
+      assert.equal(c.norma, 'segmentarm-cerebelo', `${k}: o claim não declara a norma do cerebelo`)
+    }
+  }
+  for (const m of reg.medidas.filter(m => m.norma === 'segmentarm-cerebelo')) assert.ok(existe('models/normative/normas_cerebelo_ampliadas.json'), m.id)
   // e o contrário: um claim só declara a norma das parcelas se o arquivo existe e tem todas as chaves de medida dele
   const comNormaDasParcelas = reg.medidas.filter(m => m.norma === 'segmentarm-parcelas')
   if (comNormaDasParcelas.length) {
@@ -129,7 +140,15 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
     assert.equal(emb.centisSitioNaoVisto.familias.lobos.calibradas + emb.centisSitioNaoVisto.familias.parcelas.calibradas, cal.filter(Boolean).length)
     assert.match(ac.notaNorma, new RegExp(`${emb.centisSitioNaoVisto.familias.lobos.calibradas} dos 5 lobos e ${emb.centisSitioNaoVisto.familias.parcelas.calibradas} das 31 parcelas`))
   }
-  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas', 'referencia_assimetria_parcelas'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
+  // normas do cerebelo: a mesma regra, pelo resumo gravado no arquivo de normas (tools/cerebelo_normas_resumo.mjs)
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-cerebelo')) {
+    const cv = JSON.parse(ler('models/normative/normas_cerebelo_ampliadas.json')).centisSitioNaoVisto
+    assert.equal(cv.medidas, 30, '27 estruturas e 3 agregados')
+    assert.equal(cv.calibradas + cv.naoCalibradas.length, cv.medidas)
+    assert.equal(m.criterios.normaMesmoMetodo, cv.calibradas === cv.medidas ? true : 'parcial', `${m.id}: o registro diverge da calibração medida`)
+    assert.match(m.notaNorma, new RegExp(`${cv.calibradas} das ${cv.medidas} medidas`))
+  }
+  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas', 'referencia_assimetria_parcelas', 'segmentarm-cerebelo'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })
 
 test('critério de desempenho técnico segue o erro medido (arquivo do app e teste-reteste)', async () => {

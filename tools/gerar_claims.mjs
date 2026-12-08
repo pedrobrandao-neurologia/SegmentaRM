@@ -53,6 +53,7 @@ const NOME_LOBO = { frontal: 'Lobo frontal', insula: 'Ínsula', occipital: 'Lobo
 const lerSeHouver = (p) => fs.existsSync(path.join(RAIZ, p)) ? ler(p) : null
 const npp = lerSeHouver('models/normative/normas_parcelas_ampliadas.json')
 const erroP = lerSeHouver('models/normative/erro_medida_parcelas.json')
+const npc = lerSeHouver('models/normative/normas_cerebelo_ampliadas.json')
 const DIR = path.join(RAIZ, 'docs/claims')
 // calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
 const centis = new Map()
@@ -99,6 +100,17 @@ function populacao (m) {
       dec ? `Controles por década: ${dec}.` : null,
       'A norma vale só para a parcelação com que foi medida (FastSurferCNN em 3 vistas na fita cortical do SynthSeg). Não há calibração de sítio para estas medidas.',
       'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina (por exemplo, 2D com cortes espessos); o comportamento nesses casos não foi medido.'
+    ].filter(Boolean)
+  }
+  if (m.norma === 'segmentarm-cerebelo' && npc) {
+    const cv = npc.centisSitioNaoVisto; const mc = npc.marcadosNosControles
+    return [
+      `Normas CUCA do cerebelo v${npc.versao}: ${npc.n} adultos saudáveis de ${npc.nSitios} sítios, ${npc.faixa[0]} a ${npc.faixa[1]} anos, de bases públicas (os controles das normas CUCA), medidos com o porte do CerebNet do app; licença dos dados: ${npc.licenca}.`,
+      textoCamposDosSitios(camposDosSitios(npc)) + ' Nenhum sítio brasileiro.',
+      cv ? `Em sítio não visto (${cv.controles} controles de ${cv.sitios} sítios, \`${cv.validacao}\`): ${cv.calibradas} das ${cv.medidas} medidas com os centis P5 e P95 calibrados pela regra. Fora da regra: ${cv.naoCalibradas.map(k => '`' + k + '`').join(', ')}.` : null,
+      mc ? `As ${mc.medidas} medidas são correlacionadas e não são marcadas no relatório. Nos ${mc.n} controles com z em todas elas, cada um avaliado sem o próprio sítio, ${v(100 * mc.comAlgumaMarca, 1)}% teriam ao menos uma abaixo dos limites do relatório (P < 10 ou z < −1,5) e ${v(100 * mc.comAlgumaAlterada, 1)}% ao menos uma no nível alterado (P < 1 ou z < −2,0).` : null,
+      'A norma vale só para o método com que foi medida (CerebNet v1.0.0 portado, localização pelo cerebelo do SynthSeg, correção de volume parcial sobre a imagem conformada). Não há calibração de sítio para estas medidas.',
+      'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina; o comportamento nesses casos não foi medido.'
     ].filter(Boolean)
   }
   if (m.norma === 'referencia_mesmo_metodo') {

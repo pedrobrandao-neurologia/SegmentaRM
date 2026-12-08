@@ -145,3 +145,4 @@ table.data tr { break-inside:avoid; }
 table.cereb tr.grp td { font-weight:600; font-size:6.6pt; color:var(--theme); text-transform:uppercase; letter-spacing:.04em; padding-top:1.6mm; border-bottom:1px solid var(--hair); }
 table.cereb tr.tot td { font-weight:600; }
 table.cereb { width:auto; min-width:70%; }
+table.cereb .tz { color:var(--mute); font-size:6.4pt; margin-left:1.2mm; }

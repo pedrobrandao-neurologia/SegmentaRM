@@ -1,6 +1,6 @@
 {
- "versao": "1.10.0",
- "atualizado": "2026-12-07",
+ "versao": "1.11.0",
+ "atualizado": "2026-12-08",
  "descricao": "Registro das medidas exibidas pelo CUCA e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.",
  "criterios": {
   "claim": "Claim documentada em docs/claims/.",
@@ -649,15 +649,15 @@
    "contextosCandidatos": [
     "ataxias e degenerações cerebelares (sem módulo previsto no roteiro)"
    ],
-   "norma": null,
+   "norma": "segmentarm-cerebelo",
    "criterios": {
     "claim": true,
     "desempenhoTecnico": false,
-    "normaMesmoMetodo": false,
-    "gateQC": false,
+    "normaMesmoMetodo": "parcial",
+    "gateQC": "parcial",
     "rastreavel": true
    },
-   "notaNorma": "Sem norma: os volumes aparecem sem P e sem z e não geram marcação nem alerta. O porte da inferência foi comparado com o código oficial do FastSurfer em exames públicos (docs/validacao/cerebnet.md); a repetibilidade com o método do app não foi medida. A rede foi treinada em MPRAGE 3T Siemens a 1 mm de portadores de SCA3 e controles (Faber et al., NeuroImage 2022), e os autores não garantem a generalização para outros aparelhos e doenças."
+   "notaNorma": "Norma pelo mesmo método: normas CUCA do cerebelo v1.0, nos controles das normas CUCA medidos com o porte do app. Em sítio não visto, 14 das 30 medidas têm os centis P5 e P95 calibrados pela regra (docs/validacao/normas_cerebelo_centis.md); as demais levam † no relatório. O z não tem intervalo, porque o erro de medida do cerebelo (teste-reteste) não foi medido, e não há calibração de sítio. Estas medidas não entram em \"Medidas marcadas\" e não geram alerta: nos 1002 controles avaliados sem o próprio sítio, 62% teriam ao menos uma medida abaixo dos limites do relatório e 28% ao menos uma no nível alterado (docs/validacao/normas_cerebelo.md). O porte da inferência foi comparado com o código oficial do FastSurfer em exames públicos (docs/validacao/cerebnet.md). A rede foi treinada em MPRAGE 3T Siemens a 1 mm de portadores de SCA3 e controles (Faber et al., NeuroImage 2022), e os autores não garantem a generalização para outros aparelhos e doenças."
   },
   {
    "id": "variacao-longitudinal",

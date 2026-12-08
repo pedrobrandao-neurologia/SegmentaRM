@@ -282,9 +282,9 @@ export async function testeLayout () {
     await p.click('#run-cereb'); await p.waitForFunction(() => window.__segrm.cereb && !window.__segrm.running, null, { timeout: 120000 })
     const cb = await p.evaluate(() => ({ n: window.__segrm.cereb.volumes.estruturas.length, vox: window.__segrm.cereb.stats.rotuladosVox, max: window.__segrm.cereb.seg.reduce((m, v) => v > m ? v : m, 0), log: document.getElementById('log') ? document.getElementById('log').innerText : document.body.innerText }))
     R.ok(cb.n === 27 && cb.vox === 40 * 40 * 80 && cb.max === 27, `cerebelo: 27 estruturas em ${cb.vox} voxels da máscara`)
-    R.ok(/Sem referência normativa para estas medidas/.test(cb.log), 'cerebelo: o registro diz que não há referência normativa')
+    R.ok(/P e z pelas Normas CUCA do cerebelo \(n = \d+, \d+ sítios\), sem intervalo e sem marcação/.test(cb.log), 'cerebelo: o registro diz de que norma vêm P e z, sem intervalo e sem marcação')
     const jc = JSON.parse((await dl('json')).toString())
-    R.ok(jc.cerebelo_cerebnet && jc.cerebelo_cerebnet.estruturas.length === 27 && jc.cerebelo_cerebnet.referencia_normativa === null && /SCA3/.test(jc.cerebelo_cerebnet.aviso_metodologico), 'cerebelo: JSON com as 27 estruturas, o aviso e sem norma')
+    R.ok(jc.cerebelo_cerebnet && jc.cerebelo_cerebnet.estruturas.length === 27 && jc.cerebelo_cerebnet.referencia_normativa && jc.cerebelo_cerebnet.referencia_normativa.id === 'cuca-cerebelo' && jc.cerebelo_cerebnet.referencia_normativa.centis.medidas === 30 && /SCA3/.test(jc.cerebelo_cerebnet.aviso_metodologico), 'cerebelo: JSON com as 27 estruturas, o aviso e a proveniência da norma do cerebelo')
     R.ok(/_cerebelo_cerebnet\.nii\.gz/.test((await dl('zip')).toString('latin1')), 'cerebelo: ZIP com a segmentação dos lóbulos')
     // relatório CUCA: o botão PDF monta a página do relatório num quadro e abre a impressão do navegador
     R.ok(/_relatorio\.html/.test(zip.toString('latin1')) && !/_relatorio\.pdf/.test(zip.toString('latin1')), 'ZIP com o relatório CUCA em página autocontida')
@@ -306,7 +306,7 @@ export async function testeLayout () {
     R.ok(D.segmentacao && D.segmentacao.imagens.length === 3 && D.segmentacao.imagens.every(i => /^data:image\/jpeg/.test(i.src)) && /Figura 1\s*Segmentação/.test(txt), `relatório CUCA: figura da segmentação com três cortes (${D.segmentacao ? D.segmentacao.imagens.map(i => i.plano).join(', ') : 'ausente'})`)
     R.ok(D.curvas && D.curvas.graficos.length > 0 && /Curvas de centil por idade/.test(txt), `relatório CUCA: curvas de centil (${D.curvas ? D.curvas.graficos.length : 0} gráficos)`)
     R.ok(/Referências/.test(txt) && /Med Image Anal\. 2023;86:102789/.test(txt), 'relatório CUCA: referências completas ao final')
-    R.ok(D.cerebelo && D.cerebelo.lobulos.length === 10 && D.cerebelo.lobulos.every(l => !('z' in l) && !('P' in l)) && /Cerebelo: subsegmentação lobular \(CerebNet\)/.test(txt) && /Sem referência normativa/.test(txt) && /SCA3/.test(txt), 'relatório CUCA: seção do cerebelo sem P nem z, com as limitações')
+    R.ok(D.cerebelo && D.cerebelo.lobulos.length === 10 && D.cerebelo.lobulos.every(l => l.E && l.D && typeof l.E.z === 'number' && !('flag' in l.E) && !('flag' in l.D)) && /Normas CUCA do cerebelo/.test(D.cerebelo.referencia_normativa || '') && /Cerebelo: subsegmentação lobular \(CerebNet\)/.test(txt) && /não entram em "Medidas marcadas"/.test(txt) && /das 30 medidas têm os centis P5 e P95 calibrados/.test(txt) && /SCA3/.test(txt) && D.reprodutibilidade.hashes.some(h => /^normas_cerebelo/.test(h.nome)), 'relatório CUCA: seção do cerebelo com P e z pelas normas do cerebelo, sem marcação, com as limitações e o hash das normas')
     R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
     if (process.env.SALVAR_PDF) { // inspeção visual: a mesma página, impressa pelo Chromium
       const p2 = await b.newPage(); await p2.goto(url + '/relatorio/cuca.html'); await p2.evaluate((d) => window.cucaRender(d), D)
