@@ -89,13 +89,18 @@ for (const [titulo, itens] of GRUPOS) {
   }
 }
 w()
-w('## 3. Controles que seriam marcados')
+w('## 3. Controles marcados pelas regras do relatório')
 w()
-w(`As regras de "Medidas marcadas" do relatório (limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0) **não são aplicadas** ao cerebelo. Se fossem, nos ${mc.n} controles com z em todas as ${mc.medidas} medidas (${mc.incompletos} sem alguma), cada um avaliado sem o próprio sítio:`)
+w(`Desde a 2.9.0, as regras de "Medidas marcadas" do relatório (limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0) são aplicadas ao cerebelo, por decisão de Pedro (DEC-24). Nos ${mc.n} controles com z em todas as ${mc.medidas} medidas (${mc.incompletos} sem alguma), cada um avaliado sem o próprio sítio:`)
 w()
-w(`- ${n(100 * mc.comAlgumaMarca, 1)}% teriam ao menos uma medida limítrofe ou alterada;`)
-w(`- ${n(100 * mc.comAlgumaAlterada, 1)}% teriam ao menos uma medida alterada;`)
-w(`- número de medidas marcadas por controle: mediana ${mc.medianaDeMarcadas}, percentil 95 = ${mc.p95DeMarcadas}.`)
+w(`- ${n(100 * mc.comAlgumaMarca, 1)}% têm ao menos uma medida do cerebelo limítrofe ou alterada;`)
+w(`- ${n(100 * mc.comAlgumaAlterada, 1)}% têm ao menos uma medida do cerebelo alterada;`)
+w(`- número de medidas do cerebelo marcadas por controle: mediana ${mc.medianaDeMarcadas}, percentil 95 = ${mc.p95DeMarcadas}.`)
+if (mc.comParcelasELobos) {
+  const cj = mc.comParcelasELobos
+  w()
+  w(`Contando também os 72 volumes de parcela e de lobo (${cj.medidas} medidas; ${cj.n} controles com z em todas, ${cj.incompletos} sem alguma): ${n(100 * cj.comAlgumaMarca, 1)}% têm ao menos uma medida marcada e ${n(100 * cj.comAlgumaAlterada, 1)}% ao menos uma alterada; mediana de ${cj.medianaDeMarcadas} medidas marcadas por controle, percentil 95 = ${cj.p95DeMarcadas}. É o número citado na nota do asterisco do relatório quando o exame tem o passo do cerebelo.`)
+}
 w()
 w('As medidas são correlacionadas (lóbulos vizinhos e os agregados que os somam), de modo que estes números não são os de 30 testes independentes.')
 w()

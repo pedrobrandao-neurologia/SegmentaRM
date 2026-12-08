@@ -79,13 +79,15 @@ Centis externos (`docs/validacao/normas_cerebelo_cc0_centis.md`): 27 das 30 medi
 | Córtex cerebelar direito (soma dos lóbulos) (`cbm-cortex-rh`) | normal | 641 | 0 | 0,18 | 0,04 | 1,06 | 0,03 | 1,05 | 3,6 | 2,7 | calibrado |
 | Vérmis (soma) (`cbm-vermis`) | SHASH | 641 | 0 | 0,18 | 0,04 | 1,05 | 0,04 | 1,04 | 3,0 | 4,4 | calibrado |
 
-## 3. Controles que seriam marcados
+## 3. Controles marcados pelas regras do relatório
 
-As regras de "Medidas marcadas" do relatório (limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0) **não são aplicadas** ao cerebelo. Se fossem, nos 640 controles com z em todas as 30 medidas (1 sem alguma), cada um avaliado sem o próprio sítio:
+Desde a 2.9.0, as regras de "Medidas marcadas" do relatório (limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0) são aplicadas ao cerebelo, por decisão de Pedro (DEC-24). Nos 640 controles com z em todas as 30 medidas (1 sem alguma), cada um avaliado sem o próprio sítio:
 
-- 70,5% teriam ao menos uma medida limítrofe ou alterada;
-- 38,0% teriam ao menos uma medida alterada;
-- número de medidas marcadas por controle: mediana 2, percentil 95 = 12.
+- 70,5% têm ao menos uma medida do cerebelo limítrofe ou alterada;
+- 38,0% têm ao menos uma medida do cerebelo alterada;
+- número de medidas do cerebelo marcadas por controle: mediana 2, percentil 95 = 12.
+
+Contando também os 72 volumes de parcela e de lobo (102 medidas; 638 controles com z em todas, 3 sem alguma): 91,4% têm ao menos uma medida marcada e 63,3% ao menos uma alterada; mediana de 6 medidas marcadas por controle, percentil 95 = 38. É o número citado na nota do asterisco do relatório quando o exame tem o passo do cerebelo.
 
 As medidas são correlacionadas (lóbulos vizinhos e os agregados que os somam), de modo que estes números não são os de 30 testes independentes.
 

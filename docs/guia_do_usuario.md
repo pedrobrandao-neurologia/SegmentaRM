@@ -12,12 +12,21 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.9.0
+
+- **Os lóbulos do cerebelo entram em "Medidas marcadas".** O relatório passa a marcar as medidas do
+  cerebelo pelas mesmas regras das outras (limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou
+  z < −2,0). São 30 medidas a mais: nos controles das normas, avaliados sem o próprio sítio, 62%
+  tiveram ao menos uma medida do cerebelo marcada e 28% ao menos uma como alterada. Contando também
+  parcelas e lobos, 89% e 56%. Marcação num lóbulo isolado é frequente em pessoas saudáveis.
+- O z do cerebelo continua sem intervalo; o teste-reteste do cerebelo está sendo medido.
+
 ## O que mudou na versão 2.8.0
 
 - **Percentil e z nos lóbulos do cerebelo.** Com idade e sexo informados, cada lóbulo, o vérmis e
   o corpo medular ganham P e z, calculados nos mesmos controles das outras normas do app, medidos
   com o mesmo método. O z não tem intervalo.
-- **Os lóbulos não entram em "Medidas marcadas".** São 30 medidas correlacionadas: nos controles
+- **Na 2.8.0 os lóbulos não entravam em "Medidas marcadas"** (passaram a entrar na 2.9.0). São 30 medidas correlacionadas: nos controles
   das normas, avaliados sem o próprio sítio, 28% tiveram ao menos uma abaixo de z = −2,0 (38% na
   amostra só CC0). Um z baixo num lóbulo isolado é frequente em pessoas saudáveis.
 - **† ao lado do z** indica medida cujos centis externos não ficaram calibrados em sítios não

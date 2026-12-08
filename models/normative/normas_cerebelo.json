@@ -15834,14 +15834,24 @@
  },
  "marcadosNosControles": {
   "fonte": "controles das normas, cada um avaliado pela curva ajustada sem o sítio dele; só controles com z em todas as medidas",
-  "regra": "limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0 (as regras de \"Medidas marcadas\" do relatório, que NÃO são aplicadas ao cerebelo)",
+  "regra": "limítrofe: P < 10 ou z < −1,5; alterado: P < 1 ou z < −2,0 (as regras de \"Medidas marcadas\" do relatório; aplicadas ao cerebelo desde a 2.9.0)",
   "medidas": 30,
   "n": 640,
   "incompletos": 1,
   "comAlgumaMarca": 0.7047,
   "comAlgumaAlterada": 0.3797,
   "medianaDeMarcadas": 2,
-  "p95DeMarcadas": 12
+  "p95DeMarcadas": 12,
+  "comParcelasELobos": {
+   "fonte": "os mesmos controles, contando os volumes de parcela e de lobo (72) e as medidas do cerebelo (30); só controles com z em todas",
+   "medidas": 102,
+   "n": 638,
+   "incompletos": 3,
+   "comAlgumaMarca": 0.9138,
+   "comAlgumaAlterada": 0.6332,
+   "medianaDeMarcadas": 6,
+   "p95DeMarcadas": 38
+  }
  },
  "metodoVolume": "correção de volume parcial (porte do pv_calc do FastSurfer) sobre a imagem conformada do app; segmentação do CerebNet v1.0.0 com localização pelo cerebelo do SynthSeg 1.0"
 }

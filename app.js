@@ -1523,7 +1523,7 @@ async function runCerebStep () {
     const t = tabelaDoCerebelo(state.cereb.volumes)
     const cm3 = (v) => (v / 1000).toFixed(1).replace('.', ',')
     const st = state.cereb.stats
-    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. ${nzc ? `P e z pelas ${nzc.proveniencia.norma}, sem intervalo e sem marcação.` : 'Sem referência normativa para estas medidas (informe idade e sexo e use as normas do mesmo método).'}`, 'ok')
+    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. ${nzc ? `P e z pelas ${nzc.proveniencia.norma}, sem intervalo; marcados no relatório pelas regras de "Medidas marcadas".` : 'Sem referência normativa para estas medidas (informe idade e sexo e use as normas do mesmo método).'}`, 'ok')
     tlNote('cereb', `${state.cereb.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${st.rotuladosVox.toLocaleString('pt-BR')} voxels rotulados, ${st.rotuladosNaMascara.toLocaleString('pt-BR')} dentro do cerebelo da segmentação`)
     tlNote('cereb', 'treinado em MPRAGE 3T Siemens de portadores de SCA3 e controles; generalização para outros aparelhos e doenças não garantida', 'warn')
     if (avisoResolucao) { log('Atenção — CerebNet: ' + avisoResolucao, 'err'); tlNote('cereb', avisoResolucao, 'warn') }
