@@ -114,13 +114,13 @@ function cucaMontar (D) {
     const comZ = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => x.E || x.T);
     const grupo = t => `<tr class="grp"><td class="l" colspan="${comZ ? 10 : 6}">${esc(t)}</td></tr>`;
     // P e z sem marcação: estas medidas ficam fora das regras de "Medidas marcadas"
-    const pzc = m => `<td>${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}">${m ? sgn(m.z, 2) : ''}</td>`;
+    const pzc = m => `<td>${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') : ''}</td>`;
     const tr = (x, cls) => {
       const c = cls ? ` class="${cls}"` : '';
       if (!comZ) return `<tr${c}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
       const e = x.E || (x.T && x.E_mm3 == null ? null : null), d = x.D || null;
       return `<tr${c}><td class="l">${esc(x.nome)}</td><td>${mm3(x.E_mm3)}</td>${pzc(e)}<td class="sep">${mm3(x.D_mm3)}</td>${pzc(d)}` +
-        `<td class="sep">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+        `<td class="sep">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
     };
     const cab = comZ
       ? '<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>P</th><th>z</th><th class="sep">Direito (mm³)</th><th>P</th><th>z</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>'

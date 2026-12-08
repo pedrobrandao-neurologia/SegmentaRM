@@ -12,6 +12,18 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.8.0
+
+- **Percentil e z nos lóbulos do cerebelo.** Com idade e sexo informados, cada lóbulo, o vérmis e
+  o corpo medular ganham P e z, calculados nos mesmos controles das outras normas do app, medidos
+  com o mesmo método. O z não tem intervalo.
+- **Os lóbulos não entram em "Medidas marcadas".** São 30 medidas correlacionadas: nos controles
+  das normas, avaliados sem o próprio sítio, 28% tiveram ao menos uma abaixo de z = −2,0. Um z
+  baixo num lóbulo isolado é esperado em pessoas saudáveis.
+- **† ao lado do z** indica medida cujos centis externos não ficaram calibrados em sítios não
+  vistos (16 das 30 na amostra ampliada). Nos lóbulos VIIb, VIIIa, VIIIb e X e no córtex cerebelar
+  de cada lado, o aparelho desloca o z numa escala comparável à da variação entre pessoas.
+
 ## O que mudou na versão 2.7.0
 
 - **Cerebelo por lóbulos.** Depois da segmentação SynthSeg, o botão "Subsegmentar o cerebelo

@@ -155,7 +155,7 @@ test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório
   const base = JSON.parse(ler('models/normative/normas_parcelas.json'))
   const f = base.fenotipos['lobo-lh-temporal']
   const chaves = [...MAN.rotulos.slice(1).map(r => 'cbm-' + r.nome), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis']
-  const np = { ...base, fenotipos: Object.fromEntries(chaves.map(k => [k, f])), marcadosNosControles: { medidas: 30, n: 1000, comAlgumaAlterada: 0.25 }, centisSitioNaoVisto: { medidas: 30, calibradas: 28 } }
+  const np = { ...base, fenotipos: Object.fromEntries(chaves.map(k => [k, f])), marcadosNosControles: { medidas: 30, n: 1000, comAlgumaAlterada: 0.25 }, centisSitioNaoVisto: { medidas: 30, calibradas: 28, naoCalibradas: ['cbm-Left_CrusI', 'cbm-vermis'] } }
   const mediana = avaliarProprio(np, 'cbm-vermis', 'F', 52, 50000).median
   const estruturas = MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 1, mm3: r.nome === 'Left_CrusI' ? mediana * 0.5 : mediana }))
   const cb = { modelo: 'CerebNet v1.0.0', metodo: 'm', estruturas, agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: mediana }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: mediana }, { fsId: 632, nome: 'Cbm_Vermis', mm3: mediana }] }
@@ -175,13 +175,16 @@ test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório
   const crus = D.cerebelo.lobulos.find(l => l.nome === 'Crus I')
   assert.ok(crus.E.z < -3 && crus.E.P_lt === true && Math.abs(crus.D.z) < 0.005 && crus.D.P === 50)
   assert.equal(D.cerebelo.vermis[0].T.P, 50)
+  // † só nas medidas cujos centis não ficaram calibrados em sítio não visto
+  assert.ok(crus.E.nc === true && !('nc' in crus.D) && D.cerebelo.agregados[1].T.nc === true && !('nc' in D.cerebelo.vermis[0].T))
   assert.match(D.cerebelo.referencia_normativa, /Normas CUCA do cerebelo/)
-  assert.match(D.notas.cerebelo, /não entram em "Medidas marcadas"/); assert.match(D.notas.cerebelo, /25% tiveram ao menos uma com z &lt; −2,0/); assert.match(D.notas.cerebelo, /28 das 30 medidas têm os centis P5 e P95 calibrados/)
+  assert.match(D.notas.cerebelo, /não entram em "Medidas marcadas"/); assert.match(D.notas.cerebelo, /25% tiveram ao menos uma com z &lt; −2,0/); assert.match(D.notas.cerebelo, /28 das 30 medidas têm os centis P5 e P95 calibrados; as demais levam †/)
   const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
   const r = ctx.cucaMontar(JSON.parse(JSON.stringify(D)))
   const quadro = (r.html.match(/Medidas marcadas\*[\s\S]*?<\/aside>/) || [''])[0]
   assert.ok(!/Crus I/.test(quadro), 'lóbulo com z < −3 não entra no quadro de medidas marcadas')
   const tab = (r.html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  assert.equal((tab.match(/†/g) || []).length, 2, 'duas medidas com †')
   assert.ok(/<th>P<\/th><th>z<\/th>/.test(tab) && !/class="[^"]*\bf[12]\b/.test(tab), 'tabela com P e z, sem as classes de marcação')
   // modo clínico (claim experimental): sem P e sem z
   const Dc = buildCucaReportData({ stats, meta: { ...meta, modo: 'clinico', cerebelo: { ...cb, normativo: nz } } })
@@ -189,6 +192,7 @@ test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório
   // CSV e JSON
   const csv = statsToCSV(stats, { ...meta, cerebelo: { ...cb, normativo: nz } })
   assert.ok(/CUCA \(cerebelo\)/.test(csv))
+  assert.equal(csv.split('\n').filter(l => /† centis P5 e P95 não calibrados em sítio não visto/.test(l)).length, 2)
   assert.equal(JSON.parse(statsToJSON(stats, { ...meta, cerebelo: { ...cb, normativo: nz } })).cerebelo_cerebnet.referencia_normativa.id, 'cuca-cerebelo')
 })
 

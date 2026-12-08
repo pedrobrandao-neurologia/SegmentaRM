@@ -184,8 +184,8 @@ oficial). O aviso não bloqueia o passo.
 - **Acurácia.** Nenhuma comparação com rótulos manuais foi feita pelo projeto. O Dice de 0,87 do
   artigo é dos autores, no conjunto de teste deles (MPRAGE 3T Siemens).
 - **Repetibilidade** com o método do app (teste-reteste): não medida.
-- **Normas:** não existem nesta versão. O lote nos controles das normas do app usa
-  `tools/normas_lote.mjs --cerebnet`.
+- **Normas:** não existiam na 2.7.0. Desde a 2.8.0: `normas_cerebelo.md` (amostra só CC0) e
+  `normas_cerebelo_ampliadas.md`, com a validação em sítio não visto.
 - **Licença dentro dos arquivos de pesos:** só a declarada no Zenodo foi lida.
 
 ## 8. Como refazer

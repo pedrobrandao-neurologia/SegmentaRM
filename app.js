@@ -2815,6 +2815,8 @@ function reprodutibilidadeMeta () {
   if (/SynthSeg/i.test(modelo)) add('synthseg1')
   if (/FastSurfer/i.test(modelo)) add('fastsurfer')
   if (state.cereb) add('cerebnet')
+  // normas do cerebelo, quando o z dos lóbulos é mostrado
+  if (state.cereb && zVisivel('cerebnet') && normativoDoCerebelo()) add(amostraDasNormas() === 'ampliada' ? 'normas_cerebelo_ampliadas' : 'normas_cerebelo')
   if (state.synthsr) add('synthsr')
   if (state.norms && state.norms.available) {
     const pv = state.norms.proveniencia || {}
