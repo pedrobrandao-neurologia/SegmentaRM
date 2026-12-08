@@ -23,7 +23,8 @@ import { lerRegistros } from './parcelas_preparar.mjs'
 const args = process.argv.slice(2)
 const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
 const MAN = opt('--manifesto'); const REF = opt('--referencia')
-// --parcial: grava mesmo com exames do manifesto sem registro (os que faltam são listados e ficam fora)
+// --parcial: grava mesmo com exames do manifesto sem registro (os que faltam são listados e ficam
+// fora) e com exames em que alguma estrutura ficou sem voxel (listados; entram como estão)
 const ip = args.indexOf('--parcial'); const PARCIAL = ip >= 0; if (PARCIAL) args.splice(ip, 1)
 const [SAIDA, ...ENTRADAS] = args
 if (!SAIDA || !MAN || !ENTRADAS.length) { console.error('uso: node tools/cerebelo_juntar.mjs <saída> --manifesto m.json [--referencia pasta] <pasta|arquivo> ...'); process.exit(2) }
@@ -46,10 +47,10 @@ for (const r of registros) {
   por.set(r.id, r)
 }
 const faltam = man.filter(e => !por.has(e.id)).map(e => e.id)
-let incompletos = 0; const versoes = new Set(); const pesos = new Set()
+let incompletos = 0; const idsIncompletos = []; const versoes = new Set(); const pesos = new Set()
 for (const r of por.values()) {
   const v = Object.values(r.cerebelo.v); const ag = Object.values(r.cerebelo.ag || {})
-  if (v.length !== 27 || ag.length !== 3 || [...v, ...ag].some(x => !(x > 0))) incompletos++
+  if (v.length !== 27 || ag.length !== 3 || [...v, ...ag].some(x => !(x > 0))) { incompletos++; idsIncompletos.push(r.id) }
   versoes.add(r.cerebelo.versao); pesos.add(r.cerebelo.pesos)
 }
 let vicDif = 0; let semRef = 0; const difCb = []
@@ -69,7 +70,8 @@ const q = (p) => difCb.length ? difCb[Math.min(difCb.length - 1, Math.floor(p * 
 console.log(`${por.size} exames com cerebelo de ${man.length} no manifesto; faltam ${faltam.length}${faltam.length ? ' (' + faltam.slice(0, 10).join(', ') + ')' : ''}; repetidos ${repetidos} (diferentes: ${repetidosDiferentes}); incompletos ${incompletos}`)
 console.log(`versão do app no lote: ${[...versoes].join(', ')}; pesos do CerebNet: ${[...pesos].join(', ')}`)
 if (REF) console.log(`contra a referência: VIC diferente em ${vicDif}; sem referência ${semRef}; cerebelo do SynthSeg (grade conformada × grade nativa): mediana ${q(0.5).toFixed(3)}%, P2,5 ${q(0.025).toFixed(3)}%, P97,5 ${q(0.975).toFixed(3)}%, extremos ${difCb[0].toFixed(2)}% e ${difCb[difCb.length - 1].toFixed(2)}%`)
-if ((faltam.length && !PARCIAL) || repetidosDiferentes || incompletos || vicDif) { console.log('PAROU: a conferência não passou; nada foi gravado.'); process.exit(1) }
+if (idsIncompletos.length) console.log(`incompletos (alguma estrutura sem voxel): ${idsIncompletos.join(', ')}`)
+if ((faltam.length && !PARCIAL) || repetidosDiferentes || (incompletos && !PARCIAL) || vicDif) { console.log('PAROU: a conferência não passou; nada foi gravado.'); process.exit(1) }
 fs.mkdirSync(SAIDA, { recursive: true })
 const linhas = man.filter(e => por.has(e.id)).map(e => {
   const r = por.get(e.id)

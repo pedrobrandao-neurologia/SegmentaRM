@@ -44,6 +44,7 @@ const META = ['id', 'base', 'sujeito', 'sessao', 'run', 'acq', 'rec', 'sitio', '
 let FEN = Object.keys(FENOTIPOS)
 let IA = PARES.map(p => 'IA_' + p.replace(/-/g, '_'))
 let semParcelas = 0
+let semEstrutura = 0
 const porParcela = new Map() // id → medidas da parcelação
 if (PARCELAS) {
   const cols = new Set(); const ias = new Set()
@@ -64,9 +65,12 @@ if (CEREBELO) {
   const cols = new Set(); const ias = new Set()
   for (const [id, o] of [...registros]) {
     const m = medidasDoCerebelo(o)
+    // estrutura sem voxel (volume 0): fica sem valor na tabela, e os agregados e pares que dependem dela também
+    const zeradas = Object.keys(m).filter(k => /^cbm-/.test(k) && !(m[k] > 0))
+    if (zeradas.length) { semEstrutura++; for (const k of zeradas) m[k] = null; if (zeradas.some(k => /^cbm-Left_/.test(k) && !/Corpus/.test(k))) m['cbm-cortex-lh'] = null; if (zeradas.some(k => /^cbm-Right_/.test(k) && !/Corpus/.test(k))) m['cbm-cortex-rh'] = null; if (zeradas.some(k => /^cbm-Vermis_/.test(k))) m['cbm-vermis'] = null }
     for (const k of Object.keys(m)) {
       const e = k.match(/^cbm-Left_(.+)$/)
-      if (e && m['cbm-Right_' + e[1]] != null) { const nome = 'IA_cbm_' + e[1]; m[nome] = indiceAssimetria(m[k], m['cbm-Right_' + e[1]]); ias.add(nome) }
+      if (e && m[k] != null && m['cbm-Right_' + e[1]] != null) { const nome = 'IA_cbm_' + e[1]; m[nome] = indiceAssimetria(m[k], m['cbm-Right_' + e[1]]); ias.add(nome) }
     }
     if (m['cbm-cortex-lh'] != null && m['cbm-cortex-rh'] != null) { m.IA_cbm_cortex = indiceAssimetria(m['cbm-cortex-lh'], m['cbm-cortex-rh']); ias.add('IA_cbm_cortex') }
     porParcela.set(id, m)
@@ -99,6 +103,6 @@ for (const o of [...registros.values()].sort((a, b) => a.id < b.id ? -1 : 1)) {
   linhas.push(COL.map(k => esc(r[k])).join(','))
 }
 fs.writeFileSync(SAIDA, linhas.join('\n') + '\n')
-if (CEREBELO) console.log(`cerebelo: ${FEN.length} medidas e ${IA.length} índices de assimetria`)
+if (CEREBELO) console.log(`cerebelo: ${FEN.length} medidas e ${IA.length} índices de assimetria${semEstrutura ? `; ${semEstrutura} exame(s) com alguma estrutura sem voxel (essas medidas ficam vazias)` : ''}`)
 if (PARCELAS) console.log(`parcelas: ${FEN.length} medidas e ${IA.length} índices de assimetria${semParcelas ? `; ${semParcelas} exame(s) sem parcelas, fora` : ''}`)
 console.log(`volume ${VOLUME}: ${registros.size} exames → ${SAIDA}${semVolume ? ` (${semVolume} sem ${CAMPO}, fora)` : ''}${ilegiveis ? ` (${ilegiveis} linha(s) ilegível(is) ignorada(s))` : ''}`)
