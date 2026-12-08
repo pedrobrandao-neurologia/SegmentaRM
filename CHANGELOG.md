@@ -25,6 +25,8 @@ cerebelo.** Só a apresentação muda: nenhuma norma, z, percentil, intervalo ou
   Agora cada lóbulo tem a cor da tabela do CerebNet. O defeito existia desde a 2.7.0 e não aparecia
   nos testes de navegador, que usavam um worker simulado que repassava as cores.
 
+- Textos que ainda diziam "sem referência normativa" para o cerebelo (painel do passo na tela e aviso do CSV e do JSON), desatualizados desde a 2.8.0.
+
 ### Registro
 - `docs/validacao/versao_2_11.md`.
 
