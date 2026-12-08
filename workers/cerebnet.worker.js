@@ -54,7 +54,7 @@ self.onmessage = async (ev) => {
     self.postMessage({
       cmd: 'img',
       img: out,
-      cereb: { volumes, stats: r.stats, canto: r.canto, caixa: r.caixa, modelo: manifest.modelo, origem: manifest.origem, rotulos: manifest.rotulos.map(x => ({ id: x.id, nome: x.nome, fsId: x.fsId, fsNome: x.fsNome })) }
+      cereb: { volumes, stats: r.stats, canto: r.canto, caixa: r.caixa, modelo: manifest.modelo, origem: manifest.origem, rotulos: manifest.rotulos.map(x => ({ id: x.id, nome: x.nome, fsId: x.fsId, fsNome: x.fsNome, cor: x.cor })) }
     }, [out.buffer])
   } catch (e) {
     ui('', -1, 'CerebNet: ' + (e && e.message ? e.message : String(e)))

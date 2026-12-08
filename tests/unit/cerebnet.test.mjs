@@ -326,3 +326,19 @@ test('nomes clássicos do cerebelo: entre parênteses na tabela do relatório', 
   // CSV e quadro de medidas marcadas seguem com os nomes do CerebNet
   assert.ok(!/tonsila|flóculo/.test(statsToCSV(stats, meta)))
 })
+
+test('cores dos lóbulos no visualizador: as da tabela do CerebNet, nunca preto, e o worker as entrega', async () => {
+  const { mapaDeCoresDoCerebelo } = await import('../../lib/cerebnet-volumes.js')
+  const m = mapaDeCoresDoCerebelo(MAN.rotulos)
+  assert.equal(m.R.length, 28); assert.equal(m.A[0], 0); assert.ok(m.A.slice(1).every(a => a === 255))
+  for (let i = 1; i < 28; i++) assert.deepEqual([m.R[i], m.G[i], m.B[i]], MAN.rotulos[i].cor, MAN.rotulos[i].nome)
+  assert.deepEqual(m.labels, MAN.rotulos.map(r => r.nome))
+  // rótulos sem cor (o defeito da 2.7.0 a 2.10.0: o worker não repassava o campo): cores distintas, nenhuma preta
+  const sem = mapaDeCoresDoCerebelo(MAN.rotulos.map(r => ({ id: r.id, nome: r.nome })))
+  const cores = new Set()
+  for (let i = 1; i < 28; i++) { assert.ok(sem.R[i] + sem.G[i] + sem.B[i] > 150, 'rótulo ' + i + ' escuro demais'); cores.add([sem.R[i], sem.G[i], sem.B[i]].join(',')) }
+  assert.equal(cores.size, 27, 'cores de reserva todas distintas')
+  // o worker real e o simulado repassam a cor de cada rótulo ao app
+  for (const arq of ['workers/cerebnet.worker.js', 'tests/browser/workers-simulados.js']) assert.match(ler(arq).toString(), /rotulos: [a-z.]*rotulos\.map\(x => \(\{[^}]*\bcor: x\.cor\b/, arq)
+  assert.match(ler('app.js').toString(), /setColormapLabel\(mapaDeCoresDoCerebelo\(state\.cereb\.rotulos\)\)/)
+})

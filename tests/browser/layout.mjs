@@ -282,6 +282,13 @@ export async function testeLayout () {
     await p.click('#run-cereb'); await p.waitForFunction(() => window.__segrm.cereb && !window.__segrm.running, null, { timeout: 120000 })
     const cb = await p.evaluate(() => ({ n: window.__segrm.cereb.volumes.estruturas.length, vox: window.__segrm.cereb.stats.rotuladosVox, max: window.__segrm.cereb.seg.reduce((m, v) => v > m ? v : m, 0), log: document.getElementById('log') ? document.getElementById('log').innerText : document.body.innerText }))
     R.ok(cb.n === 27 && cb.vox === 40 * 40 * 80 && cb.max === 27, `cerebelo: 27 estruturas em ${cb.vox} voxels da máscara`)
+    // visão dos lóbulos: cada rótulo com a cor da tabela do CerebNet (nenhum preto), fundo transparente
+    { const botao = (t) => p.evaluate((txt) => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === txt); if (b) b.click(); return !!b }, t)
+      const achou = await botao('ver lóbulos do cerebelo')
+      await p.waitForFunction(() => { const v = window.__segrm.nv.volumes; return v.length === 2 && v[1].colormapLabel && v[1].colormapLabel.lut }, null, { timeout: 60000 })
+      const lut = await p.evaluate(() => { const l = window.__segrm.nv.volumes[1].colormapLabel.lut; const c = new Set(); let pretos = 0; for (let i = 1; i < 28; i++) { const r = l[4 * i]; const g = l[4 * i + 1]; const b = l[4 * i + 2]; if (r + g + b === 0) pretos++; c.add(r + ',' + g + ',' + b) } return { distintas: c.size, pretos, alfaFundo: l[3], alfa1: l[7] } })
+      R.ok(achou && lut.pretos === 0 && lut.distintas >= 26 && lut.alfaFundo === 0 && lut.alfa1 === 255, `cerebelo: lóbulos coloridos no visualizador (${lut.distintas} cores, ${lut.pretos} pretas)`)
+      await botao('voltar à segmentação'); await p.waitForTimeout(1500) }
     R.ok(/P e z pelas Normas CUCA do cerebelo \(n = \d+, \d+ sítios\), com IC 90% do z; marcados no relatório/.test(cb.log), 'cerebelo: o registro diz de que norma vêm P e z, com IC 90%, e que o relatório os marca')
     const jc = JSON.parse((await dl('json')).toString())
     R.ok(jc.cerebelo_cerebnet && jc.cerebelo_cerebnet.estruturas.length === 27 && jc.cerebelo_cerebnet.referencia_normativa && jc.cerebelo_cerebnet.referencia_normativa.id === 'cuca-cerebelo' && jc.cerebelo_cerebnet.referencia_normativa.centis.medidas === 30 && /SCA3/.test(jc.cerebelo_cerebnet.aviso_metodologico), 'cerebelo: JSON com as 27 estruturas, o aviso e a proveniência da norma do cerebelo')

@@ -48,7 +48,7 @@
             const estruturas = man.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: cont[r.id], mm3: cont[r.id] }))
             const soma = (pre) => estruturas.filter(e => e.nome.startsWith(pre) && !e.nome.endsWith('Medullare')).reduce((a, e) => a + e.mm3, 0)
             const agregados = [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: soma('Left') }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: soma('Right') }, { fsId: 632, nome: 'Cbm_Vermis', mm3: soma('Vermis') }]
-            emit({ cmd: 'img', img: out, cereb: { volumes: { metodo: 'simulado', estruturas, agregados }, stats: { rotuladosVox: k, rotuladosNaMascara: k, mascaraVox: k }, canto: [0, 0, 0], caixa: [0, 0, 0, 1, 1, 1], modelo: man.modelo, origem: man.origem, rotulos: man.rotulos } })
+            emit({ cmd: 'img', img: out, cereb: { volumes: { metodo: 'simulado', estruturas, agregados }, stats: { rotuladosVox: k, rotuladosNaMascara: k, mascaraVox: k }, canto: [0, 0, 0], caixa: [0, 0, 0, 1, 1, 1], modelo: man.modelo, origem: man.origem, rotulos: man.rotulos.map(x => ({ id: x.id, nome: x.nome, fsId: x.fsId, fsNome: x.fsNome, cor: x.cor })) } })
           })
         } else { // brainchop
           const isScalar = msg.modelEntry && msg.modelEntry.isScalar

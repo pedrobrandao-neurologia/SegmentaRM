@@ -19,6 +19,12 @@ cerebelo.** Só a apresentação muda: nenhuma norma, z, percentil, intervalo ou
   os lobos do cerebelo e as fissuras. Correspondência fornecida por Pedro; não conferida em fonte
   primária.
 
+### Corrigido
+- Visualizador, "ver lóbulos do cerebelo": os lóbulos apareciam todos escuros (cinza), sem cor. O
+  worker do cerebelo não repassava a cor de cada rótulo, e o visualizador desenhava todos em preto.
+  Agora cada lóbulo tem a cor da tabela do CerebNet. O defeito existia desde a 2.7.0 e não aparecia
+  nos testes de navegador, que usavam um worker simulado que repassava as cores.
+
 ### Registro
 - `docs/validacao/versao_2_11.md`.
 

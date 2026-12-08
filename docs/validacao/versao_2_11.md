@@ -1,9 +1,9 @@
-# Versão 2.11.0: curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes clássicos no cerebelo
+# Versão 2.11.0: curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes clássicos e cores no cerebelo
 
-09/12/2026 · dois pedidos de Pedro de 08/12/2026. Escrito à mão a partir do código, dos testes e
+09/12/2026 · três pedidos de Pedro de 08/12/2026. Escrito à mão a partir do código, dos testes e
 das saídas citadas.
 
-Só a apresentação do relatório muda. Nenhuma norma, z, percentil, intervalo, regra de marcação ou
+Mudam a apresentação do relatório e as cores dos lóbulos no visualizador. Nenhuma norma, z, percentil, intervalo, regra de marcação ou
 limiar muda; nenhum modelo novo foi ajustado.
 
 ## 1. Curvas de centil
@@ -64,9 +64,30 @@ de "lóbulo quadrangular" e a divisão do lóbulo biventre em VIIIa e VIIIb vari
 Os nomes entram só na tabela e na nota do relatório. Tela, CSV, JSON e o quadro "Medidas marcadas"
 seguem com os nomes do CerebNet.
 
-## 3. Não verificado
+## 3. Cores dos lóbulos no visualizador (correção)
+
+Relato de Pedro: depois do passo do cerebelo, os lóbulos apareciam só em cinza na interface.
+
+Causa: `workers/cerebnet.worker.js` devolvia os rótulos ao app sem o campo `cor`
+(`{ id, nome, fsId, fsNome }`), e a visão "ver lóbulos do cerebelo" usava preto para rótulo sem cor.
+Com a opacidade da sobreposição, o cerebelo ficava apenas escurecido. O defeito vem da 2.7.0. Os
+testes de navegador não o pegavam porque o worker simulado repassava o manifesto inteiro, com as cores.
+
+Correção:
+
+- o worker repassa `cor` (a tabela de cores do CerebNet, `CerebNet_ColorLUT.tsv`, no manifesto);
+- `mapaDeCoresDoCerebelo` (`lib/cerebnet-volumes.js`) monta o mapa de cores e nunca devolve preto:
+  rótulo sem cor recebe uma cor distinta gerada pelo índice;
+- o worker simulado passou a repassar exatamente os mesmos campos do real; teste de unidade confere
+  os dois; o teste de navegador abre a visão dos lóbulos e confere que há 27 cores, nenhuma preta.
+
+Os corpos medulares esquerdo e direito têm a mesma cor na tabela do CerebNet (cinza claro): é da
+tabela original, não um defeito.
+
+## 4. Não verificado
 
 - As curvas e os nomes num exame real, no navegador: os testes usam dados de ensaio (unidade) e
   inferência simulada (navegador). No PDF de teste, as figuras e a tabela foram conferidas à vista.
 - A correspondência dos nomes clássicos em fonte primária.
 - Impressão no Safari e no Firefox.
+- As cores dos lóbulos com o worker real, numa inferência de verdade no navegador: a correção foi conferida no código do worker e, na tela, com o worker simulado.

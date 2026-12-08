@@ -18,6 +18,8 @@ clínica avaliada: todas aparecem como **experimentais**.
   mostra a curva por idade de cada lobo cortical e dos três agregados do cerebelo, e também de toda
   parcela ou lóbulo do cerebelo que sair marcado no exame. As outras parcelas e lóbulos continuam
   só nas tabelas.
+- **Lóbulos do cerebelo coloridos na tela.** Em "ver lóbulos do cerebelo", cada lóbulo passa a
+  ter a sua cor (antes apareciam todos escuros, por um defeito).
 - **Nomes clássicos no cerebelo.** Na tabela do cerebelo, cada linha traz entre parênteses o nome
   anatômico clássico (por exemplo, "Lóbulo IX (tonsila cerebelar)"), e a nota explica os lobos e as
   fissuras.
