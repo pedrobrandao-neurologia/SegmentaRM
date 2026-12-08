@@ -1,0 +1,1091 @@
+{
+ "versao": "1.0",
+ "gerado": "2026-12-08",
+ "descricao": "Erro de medida das medidas do cerebelo do CUCA (volume das 27 estruturas do CerebNet e dos três agregados), medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico_cerebelo.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = entre scanners diferentes. Volume com correção de volume parcial sobre a imagem conformada.",
+ "fontes": {
+  "medido": "Teste-reteste do CUCA com o passo do cerebelo em bases abertas (1140 exames de 221 pessoas na análise); tools/normas_lote.mjs --cerebnet → tools/cerebelo_juntar.mjs → tools/reteste_preparar.mjs --cerebelo → tools/reteste_analise.R → tools/erro_medida_gerar.mjs --cerebelo"
+ },
+ "semMedida": [],
+ "estruturas": {
+  "cbm-cortex-lh": {
+   "intraPct": 1.48,
+   "intraIc95": [
+    1.01,
+    2.03
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.09,
+   "entreIc95": [
+    1.74,
+    2.42
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-cortex-rh": {
+   "intraPct": 1.31,
+   "intraIc95": [
+    0.757,
+    1.89
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 1.74,
+   "entreIc95": [
+    1.47,
+    1.99
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_Corpus_Medullare": {
+   "intraPct": 1.91,
+   "intraIc95": [
+    1.37,
+    2.48
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.1,
+   "entreIc95": [
+    2.74,
+    3.41
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_CrusI": {
+   "intraPct": 3.48,
+   "intraIc95": [
+    2.25,
+    4.63
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.71,
+   "entreIc95": [
+    2.99,
+    4.45
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_CrusII": {
+   "intraPct": 4.16,
+   "intraIc95": [
+    3.19,
+    4.95
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 7.5,
+   "entreIc95": [
+    6.57,
+    8.44
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_I_IV": {
+   "intraPct": 2.84,
+   "intraIc95": [
+    2.05,
+    3.59
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.87,
+   "entreIc95": [
+    2.39,
+    3.33
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_IX": {
+   "intraPct": 2.15,
+   "intraIc95": [
+    1.66,
+    2.61
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.6,
+   "entreIc95": [
+    2.28,
+    2.91
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_V": {
+   "intraPct": 3.06,
+   "intraIc95": [
+    2.41,
+    3.58
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.49,
+   "entreIc95": [
+    3.07,
+    3.88
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_VI": {
+   "intraPct": 2.1,
+   "intraIc95": [
+    1.44,
+    2.68
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.52,
+   "entreIc95": [
+    2.19,
+    2.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_VIIb": {
+   "intraPct": 5.43,
+   "intraIc95": [
+    4.33,
+    6.42
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 6.04,
+   "entreIc95": [
+    5.08,
+    7.04
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_VIIIa": {
+   "intraPct": 2.92,
+   "intraIc95": [
+    2.27,
+    3.68
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.99,
+   "entreIc95": [
+    4.27,
+    5.73
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_VIIIb": {
+   "intraPct": 4.26,
+   "intraIc95": [
+    2.27,
+    5.96
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.66,
+   "entreIc95": [
+    4.59,
+    6.77
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Left_X": {
+   "intraPct": 4.57,
+   "intraIc95": [
+    3.76,
+    5.32
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 7.5,
+   "entreIc95": [
+    6.54,
+    8.49
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_Corpus_Medullare": {
+   "intraPct": 1.47,
+   "intraIc95": [
+    1.21,
+    1.72
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.87,
+   "entreIc95": [
+    2.49,
+    3.24
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_CrusI": {
+   "intraPct": 2.3,
+   "intraIc95": [
+    1.71,
+    2.87
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.3,
+   "entreIc95": [
+    2.74,
+    3.81
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_CrusII": {
+   "intraPct": 3.94,
+   "intraIc95": [
+    3.47,
+    4.39
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.96,
+   "entreIc95": [
+    5.19,
+    6.65
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_I_IV": {
+   "intraPct": 2.44,
+   "intraIc95": [
+    1.95,
+    2.85
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.83,
+   "entreIc95": [
+    2.45,
+    3.2
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_IX": {
+   "intraPct": 2.36,
+   "intraIc95": [
+    1.91,
+    2.71
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.69,
+   "entreIc95": [
+    2.35,
+    3.01
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_V": {
+   "intraPct": 3.09,
+   "intraIc95": [
+    2.06,
+    4.03
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.17,
+   "entreIc95": [
+    2.72,
+    3.59
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_VI": {
+   "intraPct": 2.16,
+   "intraIc95": [
+    1.31,
+    3.04
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.3,
+   "entreIc95": [
+    2.02,
+    2.56
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_VIIb": {
+   "intraPct": 4.33,
+   "intraIc95": [
+    3.27,
+    5.21
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.68,
+   "entreIc95": [
+    4.92,
+    6.46
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_VIIIa": {
+   "intraPct": 4.37,
+   "intraIc95": [
+    3.81,
+    4.9
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.82,
+   "entreIc95": [
+    4.79,
+    6.79
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_VIIIb": {
+   "intraPct": 4.43,
+   "intraIc95": [
+    2.34,
+    6.17
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.79,
+   "entreIc95": [
+    3.95,
+    5.63
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Right_X": {
+   "intraPct": 4.01,
+   "intraIc95": [
+    3.41,
+    4.63
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 6.3,
+   "entreIc95": [
+    5.65,
+    6.89
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-vermis": {
+   "intraPct": 1.84,
+   "intraIc95": [
+    1.1,
+    2.37
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.38,
+   "entreIc95": [
+    2.06,
+    2.7
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Vermis_IX": {
+   "intraPct": 3.92,
+   "intraIc95": [
+    3.33,
+    4.51
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.07,
+   "entreIc95": [
+    3.5,
+    4.6
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Vermis_VI": {
+   "intraPct": 2.75,
+   "intraIc95": [
+    2.25,
+    3.22
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.03,
+   "entreIc95": [
+    3.59,
+    4.44
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Vermis_VII": {
+   "intraPct": 3.39,
+   "intraIc95": [
+    3.01,
+    3.77
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 5.03,
+   "entreIc95": [
+    4.26,
+    5.81
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Vermis_VIII": {
+   "intraPct": 2.45,
+   "intraIc95": [
+    1.78,
+    3
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 2.58,
+   "entreIc95": [
+    2.27,
+    2.85
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "cbm-Vermis_X": {
+   "intraPct": 5.48,
+   "intraIc95": [
+    3.74,
+    7.53
+   ],
+   "intraN": {
+    "pessoas": 35,
+    "exames": 223,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "entrePct": 4.85,
+   "entreIc95": [
+    4.38,
+    5.33
+   ],
+   "entreN": {
+    "pessoas": 38,
+    "exames": 197,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds004712",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  }
+ }
+}

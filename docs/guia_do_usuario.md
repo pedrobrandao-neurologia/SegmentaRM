@@ -12,6 +12,14 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.10.0
+
+- **Intervalo de 90% no z do cerebelo.** O teste-reteste do cerebelo foi medido (exames repetidos
+  de voluntários saudáveis, as mesmas bases das outras medidas). A tabela do cerebelo no relatório
+  ganha a coluna "IC 90%". Em vários lóbulos o intervalo é largo, sobretudo pelo efeito do aparelho:
+  com a amostra ampliada, vai de ±0,4 a ±2,9 z conforme o lóbulo (pessoa de 60 anos na mediana).
+- As marcações continuam decididas pelo z e pelo percentil, como nas outras tabelas.
+
 ## O que mudou na versão 2.9.0
 
 - **Os lóbulos do cerebelo entram em "Medidas marcadas".** O relatório passa a marcar as medidas do
@@ -19,7 +27,7 @@ clínica avaliada: todas aparecem como **experimentais**.
   z < −2,0). São 30 medidas a mais: nos controles das normas, avaliados sem o próprio sítio, 62%
   tiveram ao menos uma medida do cerebelo marcada e 28% ao menos uma como alterada. Contando também
   parcelas e lobos, 89% e 56%. Marcação num lóbulo isolado é frequente em pessoas saudáveis.
-- O z do cerebelo continua sem intervalo; o teste-reteste do cerebelo está sendo medido.
+- Na 2.9.0 o z do cerebelo ainda não tinha intervalo (passou a ter na 2.10.0).
 
 ## O que mudou na versão 2.8.0
 

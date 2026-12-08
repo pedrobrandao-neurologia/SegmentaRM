@@ -1523,7 +1523,7 @@ async function runCerebStep () {
     const t = tabelaDoCerebelo(state.cereb.volumes)
     const cm3 = (v) => (v / 1000).toFixed(1).replace('.', ',')
     const st = state.cereb.stats
-    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. ${nzc ? `P e z pelas ${nzc.proveniencia.norma}, sem intervalo; marcados no relatório pelas regras de "Medidas marcadas".` : 'Sem referência normativa para estas medidas (informe idade e sexo e use as normas do mesmo método).'}`, 'ok')
+    log(`Cerebelo: córtex esquerdo ${cm3(t.agregados.cortexE_mm3)} cm³, direito ${cm3(t.agregados.cortexD_mm3)} cm³, vérmis ${cm3(t.agregados.vermis_mm3)} cm³, corpo medular ${cm3(t.medular.total_mm3)} cm³. ${nzc ? `P e z pelas ${nzc.proveniencia.norma}, ${Object.values(nzc.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}; marcados no relatório pelas regras de "Medidas marcadas".` : 'Sem referência normativa para estas medidas (informe idade e sexo e use as normas do mesmo método).'}`, 'ok')
     tlNote('cereb', `${state.cereb.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${st.rotuladosVox.toLocaleString('pt-BR')} voxels rotulados, ${st.rotuladosNaMascara.toLocaleString('pt-BR')} dentro do cerebelo da segmentação`)
     tlNote('cereb', 'treinado em MPRAGE 3T Siemens de portadores de SCA3 e controles; generalização para outros aparelhos e doenças não garantida', 'warn')
     if (avisoResolucao) { log('Atenção — CerebNet: ' + avisoResolucao, 'err'); tlNote('cereb', avisoResolucao, 'warn') }
@@ -2608,8 +2608,8 @@ let normasCerebeloP = null
 function carregarNormasDoCerebelo () {
   if (!normasCerebeloP) {
     const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
-    normasCerebeloP = Promise.all([ler('normas_cerebelo.json'), ler('normas_cerebelo_ampliadas.json')])
-      .then(([cc0, ampliada]) => { state.normasCerebelo = { cc0, ampliada }; return state.normasCerebelo })
+    normasCerebeloP = Promise.all([ler('normas_cerebelo.json'), ler('normas_cerebelo_ampliadas.json'), ler('erro_medida_cerebelo.json')])
+      .then(([cc0, ampliada, erro]) => { state.normasCerebelo = { cc0, ampliada, erro }; return state.normasCerebelo })
   }
   return normasCerebeloP
 }
@@ -2619,7 +2619,7 @@ function normativoDoCerebelo () {
   if (!state.cereb || !nc || !state.normasPropriasAtivas) return null
   const age = parseFloat($('age').value); const sex = $('sex').value
   if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
-  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null)
+  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null, nc.erro || null)
 }
 const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
 // referência de assimetria dos lobos e das parcelas da amostra em uso, quando o exame tem a
@@ -2816,7 +2816,11 @@ function reprodutibilidadeMeta () {
   if (/FastSurfer/i.test(modelo)) add('fastsurfer')
   if (state.cereb) add('cerebnet')
   // normas do cerebelo, quando o z dos lóbulos é mostrado
-  if (state.cereb && zVisivel('cerebnet') && normativoDoCerebelo()) add(amostraDasNormas() === 'ampliada' ? 'normas_cerebelo_ampliadas' : 'normas_cerebelo')
+  if (state.cereb && zVisivel('cerebnet')) {
+    const nzc = normativoDoCerebelo()
+    if (nzc) add(amostraDasNormas() === 'ampliada' ? 'normas_cerebelo_ampliadas' : 'normas_cerebelo')
+    if (nzc && Object.values(nzc.itens).some(it => it.ic90)) add('erro_medida_cerebelo')
+  }
   if (state.synthsr) add('synthsr')
   if (state.norms && state.norms.available) {
     const pv = state.norms.proveniencia || {}

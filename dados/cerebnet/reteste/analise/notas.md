@@ -1,0 +1,5 @@
+# Notas do lote que entram na seção "Limites" do relatório (uma por linha).
+Dos 1.142 exames do manifesto, 2 ficaram sem registro: `ds000206_sub-THPBALL_ses-THPBALLCCF1_run-01` e `ds000206_sub-THPBALL_ses-THPBALLIOWA1_run-01`. São os mesmos dois que ficaram fora do teste-reteste das parcelas; neles o SynthSeg não segmentou córtex nem cerebelo (volume 0 em `dados/reteste_v2`), e sem a máscara do cerebelo o CerebNet não tem o que localizar. Não verificado: o que essas duas imagens contêm.
+Em 4 exames com movimento deliberado a rede deixou uma estrutura sem nenhum voxel: vérmis X em `ds004173_sub-009673_acq-headmotion2` e `ds004173_sub-195765_acq-headmotion2` (MR-ART); lóbulo X esquerdo em `ds004332_sub-03_acq-mpragepmcon_run-03_rec-wore` e vérmis VII em `ds004332_sub-15_acq-mpragepmcon_run-03_rec-wore`. Nesses exames a estrutura e o agregado que a soma ficam sem medida. Os quatro são da condição "movimento" e não entram nas tabelas de repetibilidade.
+O lote não rodou os índices de QC (`--qc`): este relatório não traz a seção de QC do teste-reteste dos volumes.
+VIC de cada exame idêntico ao do teste-reteste dos volumes (`dados/reteste_v2`), nos 1.140.

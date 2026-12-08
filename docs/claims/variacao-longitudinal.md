@@ -1,6 +1,6 @@
 # Variação de volume entre dois exames da mesma pessoa
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.12.0, 2026-12-08). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.13.0, 2026-12-08). Não edite à mão.
 
 **Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 

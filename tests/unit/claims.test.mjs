@@ -177,6 +177,15 @@ test('critério de desempenho técnico segue o erro medido (arquivo do app e tes
   assert.equal(reg.medidas.find(x => x.id === 'variacao-longitudinal').criterios.desempenhoTecnico, medido ? 'parcial' : false)
   // parcelas, lobos e espessura: com a norma das parcelas, vale o erro medido no teste-reteste do
   // passo DKT (models/normative/erro_medida_parcelas.json) para todas as chaves de medida; sem ela, não cumprido
+  // lóbulos do cerebelo: com a norma do cerebelo, vale o erro medido no teste-reteste do cerebelo
+  // (models/normative/erro_medida_cerebelo.json) para as 27 estruturas (chave cerebnet-<nome> → cbm-<nome>)
+  const erroC = existe('models/normative/erro_medida_cerebelo.json') ? JSON.parse(ler('models/normative/erro_medida_cerebelo.json')) : null
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-cerebelo')) {
+    const medidas = m.chaves.filter(k => /^cerebnet-/.test(k)).map(k => 'cbm-' + k.slice(9))
+    assert.equal(medidas.length, 27, m.id)
+    const tem = (k) => { const e = erroC && erroC.estruturas[k]; return !!(e && e.fonte === 'medido' && e.intraPct != null && e.entrePct != null) }
+    assert.equal(m.criterios.desempenhoTecnico, !!(erroC && erroC.fontes && erroC.fontes.medido) && medidas.every(tem), `${m.id}: o registro diverge do erro medido`)
+  }
   const erroP = existe('models/normative/erro_medida_parcelas.json') ? JSON.parse(ler('models/normative/erro_medida_parcelas.json')) : null
   const temErroP = (k) => { const e = erroP && erroP.estruturas[k]; return !!(e && e.intraPct != null && e.entrePct != null) }
   for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-parcelas')) {
