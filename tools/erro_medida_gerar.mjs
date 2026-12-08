@@ -15,6 +15,10 @@
 // com RETESTE_FENOTIPOS='^(ctx|lobo|esp)\.' sobre a tabela de tools/reteste_preparar.mjs --parcelas.
 // As chaves são todas as medidas ctx-, lobo- e esp- que a análise traz.
 //
+// --cerebelo gera o arquivo das medidas do CerebNet (models/normative/erro_medida_cerebelo.json), a
+// partir da análise feita com RETESTE_FENOTIPOS='^cbm\\.' sobre a tabela de tools/reteste_preparar.mjs
+// --cerebelo; não usa --volume (o volume do cerebelo tem um método só).
+//
 // --volume diz com que volume suave a tabela da análise foi feita (tools/reteste_preparar.mjs
 // --volume); vai para o campo volumeSuave do arquivo. Sem --saida, só imprime a tabela.
 // Não há regra de arredondamento além de 3 algarismos significativos; nenhum valor é descartado.
@@ -45,7 +49,7 @@ const s3 = (x) => (x == null || !isFinite(x) ? null : +x.toPrecision(3))
  * @param opts       { volume: 'top3'|'exato', resumo: conteúdo de resumo.json, gerado: 'aaaa-mm-dd' }
  * @returns conteúdo do arquivo de erro de medida
  */
-export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, gerado = new Date().toISOString().slice(0, 10), parcelas = false } = {}) {
+export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, gerado = new Date().toISOString().slice(0, 10), parcelas = false, cerebelo = false } = {}) {
   // a análise em R troca "-" por "." no nome das colunas: Left.Inf.Lat.Vent → Left-Inf-Lat-Vent
   const chaveDe = (m) => String(m).replace(/\./g, '-')
   const por = {}
@@ -59,9 +63,11 @@ export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, 
   const estruturas = {}; const semMedida = []
   // medidas do passo DKT: as que a análise traz, na ordem volume por parcela, lobo, espessura
   const ordemP = (k) => (/^ctx-/.test(k) ? 0 : /^lobo-/.test(k) ? 1 : 2)
-  const chaves = parcelas
-    ? Object.keys(por).filter(k => /^(ctx|lobo|esp)-/.test(k)).sort((x, y) => ordemP(x) - ordemP(y) || x.localeCompare(y))
-    : CHAVES
+  const chaves = cerebelo
+    ? Object.keys(por).filter(k => /^cbm-/.test(k)).sort((x, y) => x.localeCompare(y))
+    : parcelas
+      ? Object.keys(por).filter(k => /^(ctx|lobo|esp)-/.test(k)).sort((x, y) => ordemP(x) - ordemP(y) || x.localeCompare(y))
+      : CHAVES
   for (const k of chaves) {
     const intra = lado(por[k] && por[k][CONDICAO_INTRA]); const entre = lado(por[k] && por[k][CONDICAO_ENTRE])
     if (!intra && !entre) { semMedida.push(k); continue }
@@ -73,6 +79,16 @@ export function gerarErroDeMedida (combinado, { volume = 'top3', resumo = null, 
     }
   }
   const semEntre = Object.keys(estruturas).filter(k => estruturas[k].intraPct != null && estruturas[k].entrePct == null)
+  if (cerebelo) {
+    return {
+      versao: '1.0',
+      gerado,
+      descricao: 'Erro de medida das medidas do cerebelo do CUCA (volume das 27 estruturas do CerebNet e dos três agregados), medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico_cerebelo.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = entre scanners diferentes. Volume com correção de volume parcial sobre a imagem conformada.',
+      fontes: { medido: `Teste-reteste do CUCA com o passo do cerebelo em bases abertas${resumo ? ` (${resumo.exames} exames de ${resumo.pessoas} pessoas na análise)` : ''}; tools/normas_lote.mjs --cerebnet → tools/cerebelo_juntar.mjs → tools/reteste_preparar.mjs --cerebelo → tools/reteste_analise.R → tools/erro_medida_gerar.mjs --cerebelo` },
+      semMedida,
+      estruturas
+    }
+  }
   if (parcelas) {
     return {
       versao: '1.0',
@@ -103,11 +119,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const opc = (k) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : null }
   const volume = opc('--volume'); const saida = opc('--saida')
   const parcelas = args.includes('--parcelas'); if (parcelas) args.splice(args.indexOf('--parcelas'), 1)
+  const cerebelo = args.includes('--cerebelo'); if (cerebelo) args.splice(args.indexOf('--cerebelo'), 1)
   const [pasta] = args
-  if (!pasta || !['top3', 'exato'].includes(volume)) { console.error('uso: node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json] [--parcelas]'); process.exit(2) }
+  if (!pasta || (!cerebelo && !['top3', 'exato'].includes(volume))) { console.error('uso: node tools/erro_medida_gerar.mjs <pasta da análise> --volume top3|exato [--saida arquivo.json] [--parcelas]'); process.exit(2) }
   const comb = lerCsv(fs.readFileSync(path.join(pasta, 'combinado.csv'), 'utf8'))
   const resumo = fs.existsSync(path.join(pasta, 'resumo.json')) ? JSON.parse(fs.readFileSync(path.join(pasta, 'resumo.json'), 'utf8')) : null
-  const j = gerarErroDeMedida(comb, { volume, resumo, parcelas })
+  const j = gerarErroDeMedida(comb, { volume, resumo, parcelas, cerebelo })
   if (saida) fs.writeFileSync(saida, JSON.stringify(j, null, 1) + '\n')
   const f = (x) => (x == null ? '—' : String(x).replace('.', ','))
   console.log(`volume ${volume}: ${Object.keys(j.estruturas).length} estruturas com erro medido${j.semMedida.length ? `; sem medida: ${j.semMedida.join(', ')}` : ''}${saida ? ' → ' + saida : ''}`)
