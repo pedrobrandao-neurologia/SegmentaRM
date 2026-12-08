@@ -112,9 +112,10 @@ function cucaMontar (D) {
   function tCereb() {
     const C = D.cerebelo;
     const comZ = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => x.E || x.T);
-    const grupo = t => `<tr class="grp"><td class="l" colspan="${comZ ? 10 : 6}">${esc(t)}</td></tr>`;
+    const comIc = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => (x.E && x.E.ic) || (x.D && x.D.ic) || (x.T && x.T.ic));
+    const grupo = t => `<tr class="grp"><td class="l" colspan="${comZ ? (comIc ? 12 : 10) : 6}">${esc(t)}</td></tr>`;
     // P e z com as mesmas regras de "Medidas marcadas" das outras tabelas (desde a 2.9.0)
-    const pzc = (m, lv, sep) => `<td class="${sep ? 'sep' : ''}${fc(lv)}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>`;
+    const pzc = (m, lv, sep) => `<td class="${sep ? 'sep' : ''}${fc(lv)}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>` + (comIc ? `<td class="ic${fc(lv)}">${m ? ic(m.ic) : ''}</td>` : '');
     const nomeCb = n => /cerebel|Vérmis/i.test(n) ? n : n + ' do cerebelo';
     const tr = (x, cls) => {
       const c = cls ? ` class="${cls}"` : '';
@@ -122,10 +123,10 @@ function cucaMontar (D) {
       const e = x.E || null, d = x.D || null, le = level(e), ld = level(d), lt = level(x.T), mx = Math.max(le, ld, lt);
       note(le, nomeCb(x.nome) + ' E', e); note(ld, nomeCb(x.nome) + ' D', d); note(lt, nomeCb(x.nome), x.T);
       return `<tr${c}><td class="l fn${fc(mx)}">${esc(x.nome)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
-        `<td class="sep${fc(lt)}">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}${aty(x.T.z)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+        `<td class="sep${fc(lt)}">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}${x.T.ic ? ' (IC 90% ' + ic(x.T.ic) + ')' : ''}${aty(x.T.z)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
     };
     const cab = comZ
-      ? '<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>P</th><th>z</th><th class="sep">Direito (mm³)</th><th>P</th><th>z</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>'
+      ? `<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>P</th><th>z</th>${comIc ? '<th>IC 90%</th>' : ''}<th class="sep">Direito (mm³)</th><th>P</th><th>z</th>${comIc ? '<th>IC 90%</th>' : ''}<th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>`
       : '<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>Direito (mm³)</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>';
     return `<table class="data cereb"><thead>${cab}</thead><tbody>` +
       grupo('Lóbulos dos hemisférios') + C.lobulos.map(x => tr(x)).join('') +

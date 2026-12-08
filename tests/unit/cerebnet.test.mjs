@@ -207,3 +207,38 @@ test('modo clínico: medida com claim validada mostra o z (a situação é lida 
   assert.equal(buildCucaReportData({ stats, meta: { ...meta, claimsRegistro: reg } }).globais.find(x => x.id === 'gmv').z, -1.2)
   assert.equal(buildCucaReportData({ stats, meta: { ...meta, claimsRegistro: JSON.parse(ler('models/claims.json')) } }).globais.find(x => x.id === 'gmv').z, undefined)
 })
+
+test('normas do cerebelo com erro de medida: IC 90% do z, sem mudar o z', async () => {
+  const { compararCerebelo } = await import('../../lib/normative.js')
+  const base = JSON.parse(ler('models/normative/normas_parcelas.json'))
+  const f = base.fenotipos['lobo-lh-temporal']
+  const chaves = [...MAN.rotulos.slice(1).map(r => 'cbm-' + r.nome), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis']
+  const np = { ...base, fenotipos: Object.fromEntries(chaves.map(k => [k, f])) }
+  const v0 = Math.exp(f.F.mu[np.idades.indexOf(52)])
+  const estruturas = MAN.rotulos.slice(1).map(r => ({ id: r.id, nome: r.nome, fsId: r.fsId, fsNome: r.fsNome, voxels: 1, mm3: r.nome === 'Left_CrusI' ? v0 * 0.8 : v0 }))
+  const cb = { modelo: 'CerebNet v1.0.0', metodo: 'm', estruturas, agregados: [{ fsId: 8, nome: 'Left-Cerebellum-Cortex', mm3: v0 }, { fsId: 47, nome: 'Right-Cerebellum-Cortex', mm3: v0 }, { fsId: 632, nome: 'Cbm_Vermis', mm3: v0 }] }
+  // erro de medida de ensaio: todas as medidas menos o vérmis agregado
+  const erro = { versao: '1.0', gerado: '2026-12-09', estruturas: Object.fromEntries(chaves.filter(k => k !== 'cbm-vermis').map(k => [k, { intraPct: 3, entrePct: 4, fonte: 'medido', aproximado: false }])) }
+  const sem = compararCerebelo(cb, { age: 52, sex: 'F' }, np)
+  const com = compararCerebelo(cb, { age: 52, sex: 'F' }, np, erro)
+  assert.ok(!Object.values(sem.itens).some(it => it.ic90) && /^sem intervalo/.test(sem.proveniencia.intervalo))
+  for (const k of chaves) assert.equal(com.itens[k].z, sem.itens[k].z, k + ': o z não muda com o erro de medida')
+  const it = com.itens['cbm-Left_CrusI']
+  assert.ok(Array.isArray(it.ic90) && it.ic90[0] < it.z && it.z < it.ic90[1] && it.incerteza.medida > 0 && it.incerteza.entreScanners === false, 'IC 90% em torno do z, com o erro do mesmo scanner')
+  assert.ok(!com.itens['cbm-vermis'].ic90, 'medida sem erro medido fica sem intervalo')
+  assert.match(com.proveniencia.intervalo, /^IC 90% do z: erro de medida do cerebelo/)
+  assert.equal(com.proveniencia.erroMedida.validacao, 'docs/validacao/desempenho_tecnico_cerebelo.md')
+  // relatório e CSV
+  const stats = { rows: [], composites: [{ id: 'BrainSegVol', volMm3: 1023300 }], lobes: [], pairs: [] }
+  const meta = { version: '9.9.9', tool: 'CUCA', date: '2026-12-09', subject: 'exame', age: 52, sex: 'F', modo: 'pesquisa', model: 'SynthSeg 1.0', icv: { vic_mm3: 1400000 }, aquisicao: {}, qc: { resumo: {}, grupos: [] }, norms: null, claims: { versao: '1', total: 0, validadas: 0 }, reprodutibilidade: { componentes: [] }, cerebelo: { ...cb, normativo: com } }
+  const D = buildCucaReportData({ stats, meta })
+  const crus = D.cerebelo.lobulos.find(l => l.nome === 'Crus I')
+  assert.ok(Array.isArray(crus.E.ic) && crus.E.ic.length === 2 && Array.isArray(crus.D.ic))
+  assert.match(D.notas.cerebelo, /IC 90% do z: erro de medida do cerebelo no teste-reteste/)
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
+  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  assert.equal((tab.match(/<th>IC 90%<\/th>/g) || []).length, 2)
+  const csv = statsToCSV(stats, meta)
+  const cab = csv.replace(/^﻿/, '').split('\r\n')[0].split(/[;,]/); const li = csv.split('\r\n').find(l => /Left_CrusI/.test(l)).split(/[;,]/)
+  assert.ok(li[cab.indexOf('ic90_z_inf')] !== '' && li[cab.indexOf('ic90_z_sup')] !== '')
+})
