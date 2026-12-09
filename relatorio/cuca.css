@@ -158,3 +158,10 @@ table.cereb th.l, table.cereb td.l { white-space:normal; min-width:62mm; }
 .mapafig .mapa3d img { width:100%; display:block; }
 .mapafig .mapa3d figcaption { padding-top:.4mm; text-align:center; font-size:6.4pt; color:var(--mute); }
 .mapafig .mapa3d-leg { font-size:6.6pt; color:var(--mute); margin:.8mm 0 0; }
+
+/* medula cervical: corte sagital com a máscara, tabela das janelas e perfil da área por distância */
+.medula { display:grid; grid-template-columns:34mm 1fr; gap:4mm; align-items:start; }
+.medula .medsag { margin:0; }
+.medula .medsag img { width:100%; display:block; background:#000; }
+.medula .medsag figcaption { font-size:6.4pt; color:var(--mute); padding-top:.6mm; }
+.medula .medperfil svg { display:block; width:100%; height:auto; margin-top:1.5mm; }

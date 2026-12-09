@@ -44,7 +44,7 @@ self.onmessage = async (ev) => {
     P.dispose()
     const medula = {
       estado: r.estado, pmj: r.pmj && r.pmj.detectada ? { voxel: r.pmj.voxel, mundo: r.pmj.mundo, valor: r.pmj.valor } : null,
-      caixas: r.caixas || null, voxels: r.voxels || 0, componentes: r.componentes || 0, tocadas: r.tocadas || [],
+      pmjInicial: r.pmjInicial || null, pmjInstavel: r.pmjInstavel || null, caixas: r.caixas || null, voxels: r.voxels || 0, componentes: r.componentes || 0, tocadas: r.tocadas || [],
       cortes: r.medida ? r.medida.cortes : [], mm: r.medida ? r.medida.mm : null, janelas: r.janelas || [], alcance: r.alcance || null,
       modelo: manifest.origem.modelo, origem: manifest.origem, origemPMJ: modeloPMJ.origem, dims, affine
     }

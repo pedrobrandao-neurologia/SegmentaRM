@@ -34,6 +34,8 @@ import { avaliarRegras, ocupacaoHipocampal, alvosDeCaptura, alvosDaFigura } from
 import { carregarAssimetria, anotarAssimetria, referenciaAssimetria, zHoc, definirAssimetriaDkt, referenciaAssimetriaDkt, claimDoPar, fraseMultiplicidadeIa } from './lib/assimetria.js'
 import { calcularCalibracao, salvarCalibracao, calibracaoPara, calibracaoDesatualizada, lerCalibracoes, importarCalibracoes, hashDaCalibracao, metodoDe, N_MIN_DESLOCAMENTO, N_MIN_ESCALA } from './lib/calibracao.js'
 import { computeSegQC, qcToCSV } from './lib/segqc.js'
+import { eixosDoExame } from './lib/medula-core.js'
+import { perfilDaMedulaSVG } from './lib/medula-figura.js'
 
 // Superfícies corticais (passo 05) em revisão: a malha gerada não está confiável, então
 // NADA do passo 05 entra nas exportações (CSV/JSON/SAV/PDF/ZIP/coorte, MZ3, norm,
@@ -102,6 +104,7 @@ const state = {
   qc: null,            // { grupos, estruturas, resumo } — QC por grupo tecidual
   bet: null,           // { mask, brain, f, voxels, normalized, cleanupLog } no espaço conformado
   cereb: null,         // CerebNet: { seg (rótulos 0..27), volumes, stats, modelo, origem, rotulos } ou null
+  medula: null,        // medula cervical: { mask (grade do exame), estado, pmj, cortes, janelas, alcance, modelo, origem } ou null
   surf: null,          // { meshes:[{name,kind,hemi,mz3}], stats:[...] } do passo de superfícies
   wl: null,            // janela de exibição atual { min, max } do volume base
   wlRange: 255,        // amplitude de referência (p99−p1) para escalar o arrasto
@@ -173,6 +176,7 @@ function syncButtons () {
   $('run-dkt').disabled = busy || !(state.seg && DKT_SOURCES[state.segKind])
   $('run-surf').disabled = busy || !(state.seg && /-dkt$/.test(state.segKind || ''))
   if (has('run-cereb')) $('run-cereb').disabled = busy || !(state.seg && temCerebelo())
+  if (has('run-medula')) $('run-medula').disabled = busy || !state.rawVol
   $('show-surf').disabled = !state.surf
   if (has('cancel')) $('cancel').hidden = !busy
   for (const id of ['pick-file', 'pick-folder', 'load-example']) if (has(id)) $(id).disabled = busy
@@ -930,6 +934,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   state.qc = null
   state.surf = null
   state.cereb = null
+  state.medula = null
   state.thick = null
   state.modelUsed = ''
   viewCache.clear()
@@ -939,6 +944,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   $('qc-panel').hidden = true
   $('norm-panel').hidden = true
   $('mapa-panel').hidden = true; fecharMapa3d()
+  if ($('medula-panel')) $('medula-panel').hidden = true
   $('results').hidden = true
   $('step-export').hidden = true
   delete $('step-run').dataset.done
@@ -1151,7 +1157,7 @@ async function runSynthsrStep (vol, isGPU, lowMem, flip) {
 
 // ---------- execução de redes (workers) ----------
 // etapa da proveniência a que cada worker de rede pertence
-const etapaDoWorker = (url) => /cerebnet/.test(url) ? 'cerebelo' : /fastsurfer/.test(url) ? 'parcelacao' : /synthseg/.test(url) ? 'segmentacao' : 'rede'
+const etapaDoWorker = (url) => /medula/.test(url) ? 'medula' : /cerebnet/.test(url) ? 'cerebelo' : /fastsurfer/.test(url) ? 'parcelacao' : /synthseg/.test(url) ? 'segmentacao' : 'rede'
 function runWorker (url, message, pFrom, pTo) {
   return new Promise((resolve, reject) => {
     const w = new Worker(url, { type: 'module' })
@@ -1196,6 +1202,7 @@ function runWorker (url, message, pFrom, pTo) {
         // por execução fica no início de runSegmentation.
         if (d.conf) state.segConf = new Uint8Array(d.conf)
         if (d.cereb) state.cerebRetorno = d.cereb // volumes e contagens do CerebNet (workers/cerebnet.worker.js)
+        if (d.medula) state.medulaRetorno = d.medula // medida da medula cervical (workers/medula.worker.js)
         if (d.volumes) { state.segVolSoft = new Float64Array(d.volumes); state.segVolSoftUnit = d.volumesUnit || 'voxels'; state.segVolSoftMetodo = d.volumeSuave || 'top3' }
         if (d.bloco) state.segBloco = { usado: d.bloco, pedido: d.blocoPedido || d.bloco }
         // nitidez da imagem que a rede viu: só o worker do SynthSeg a mede; o passo DKT não a apaga
@@ -1538,6 +1545,101 @@ async function runCerebStep () {
   } finally {
     setBusy(false)
   }
+}
+
+// Passo adicional: medula cervical alta (porte do Spinal Cord Toolbox). Usa o T1 na grade ORIGINAL do
+// exame; não depende da segmentação principal nem a altera.
+async function runMedulaStep () {
+  if (state.running) return
+  const v = state.rawVol
+  if (!v) { log('A medula cervical é medida no exame carregado — carregue um T1 primeiro.', 'err'); return }
+  setBusy(true)
+  tlStage('medula', '04c · Medula cervical')
+  try {
+    const isGPU = $('backend').value !== 'cpu'
+    const d = dimsOf(v); const n = d[0] * d[1] * d[2]
+    const slope = v.hdr.scl_slope || 1; const inter = v.hdr.scl_inter || 0
+    const data = new Float32Array(n)
+    for (let i = 0; i < n; i++) data[i] = v.img[i] * slope + inter
+    state.medulaRetorno = null
+    log('Medula cervical (porte do Spinal Cord Toolbox 7.4, LGPL-3.0; modelo contraste-agnóstico v4.0, MIT): junção pontomedular, segmentação em dois passos e área por corte…')
+    const mask = await runWorker('./workers/medula.worker.js', { baseUrl: location.href, data, dims: d, affine: affineOf(v), isGPU }, 0.05, 0.95)
+    if (!state.medulaRetorno) throw new Error('o worker não devolveu a medida')
+    state.medula = { ...state.medulaRetorno, mask: mask.length ? mask : null }
+    state.medulaRetorno = null
+    const m = state.medula; const br = (x, k = 1) => x.toFixed(k).replace('.', ',')
+    if (m.estado === 'ok') {
+      const jan = m.janelas.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm: ${j.area == null ? 'fora do campo' : br(j.area) + ' mm²'}`).join('; ')
+      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. Sem referência normativa.`, 'ok')
+      tlNote('medula', `${m.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${m.voxels.toLocaleString('pt-BR')} voxels; alcance ${br(m.alcance.de, 0)}–${br(m.alcance.ate, 0)} mm`)
+      if (m.tocadas && m.tocadas.length) tlNote('medula', 'a máscara encosta numa face da caixa de recorte: a medula pode estar cortada pela caixa', 'warn')
+      if (m.pmjInstavel) tlNote('medula', 'junção pontomedular: ' + m.pmjInstavel + '. Confira a cruz no corte sagital antes de usar as distâncias', 'warn')
+      tlNote('medula', 'medida experimental, sem norma: a área muda cerca de 1,5% com deslocamentos de 1 voxel na caixa de recorte (docs/validacao/medula.md)', 'warn')
+      tlDone('medula', [], 'ok')
+    } else {
+      const txt = m.estado === 'sem-pmj' ? 'a junção pontomedular não foi encontrada; a medula não foi medida' : 'nenhuma medula encontrada abaixo da junção pontomedular'
+      log('Medula: ' + txt + '.', 'err'); tlNote('medula', txt, 'warn'); tlDone('medula', [], 'warn')
+    }
+    renderMedula()
+    progress(1)
+  } catch (e) {
+    log('Erro na medula cervical — a segmentação principal permanece intacta: ' + e.message, 'err')
+    stepError('04c · Medula cervical', e)
+    progress(0)
+  } finally {
+    setBusy(false)
+  }
+}
+
+// corte sagital do exame pelo plano da junção pontomedular, com a máscara da medula e a junção marcadas
+function sagitalDaMedula (m) {
+  const v = state.rawVol
+  if (!v || !m || !m.pmj || !m.mask) return null
+  const dims = dimsOf(v); const [nx, ny] = dims; const { eixo, inverte, mm } = eixosDoExame(affineOf(v))
+  const de = [eixo.indexOf(0), eixo.indexOf(1), eixo.indexOf(2)]; const n = de.map(a => dims[a]); const passo = [1, nx, nx * ny]
+  const ind = (rl, pa, is) => { const c = [rl, pa, is]; let p = 0; for (let t = 0; t < 3; t++) { const a = de[t]; p += (inverte[a] ? n[t] - 1 - c[t] : c[t]) * passo[a] } return p }
+  const pmj = de.map((a, t) => inverte[a] ? n[t] - 1 - m.pmj.voxel[a] : m.pmj.voxel[a]) // [rl, pa, is]
+  const [, ppa, pis] = de.map(a => mm[a])
+  const pa0 = Math.max(0, Math.round(pmj[1] - 70 / ppa)); const pa1 = Math.min(n[1] - 1, Math.round(pmj[1] + 50 / ppa))
+  const is0 = 0; const is1 = Math.min(n[2] - 1, Math.round(pmj[2] + 35 / pis))
+  const W = pa1 - pa0 + 1; const H = is1 - is0 + 1
+  const vals = new Float32Array(W * H); const ord = []
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = v.img[ind(pmj[0], pa0 + x, is1 - y)]; vals[y * W + x] = q; if ((x + y) % 3 === 0) ord.push(q) }
+  ord.sort((a, b) => a - b); const lo = ord[Math.floor(ord.length * 0.01)]; const hi = ord[Math.floor(ord.length * 0.995)] || 1
+  const c = document.createElement('canvas'); c.width = W; c.height = H
+  const g = c.getContext('2d'); const im = g.createImageData(W, H)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let t = Math.max(0, Math.min(255, Math.round(255 * (vals[y * W + x] - lo) / (hi - lo || 1)))); let r = t; let gg = t; let b = t
+    // máscara: o corte da junção e os dois vizinhos, para a medula aparecer mesmo um pouco fora do plano
+    let dentro = false
+    for (let dr = -1; dr <= 1 && !dentro; dr++) { const rl = pmj[0] + dr; if (rl >= 0 && rl < n[0] && m.mask[ind(rl, pa0 + x, is1 - y)]) dentro = true }
+    if (dentro) { r = Math.round(0.45 * t + 0.55 * 255); gg = Math.round(0.45 * t + 0.55 * 150); b = Math.round(0.45 * t) }
+    const o = 4 * (y * W + x); im.data[o] = r; im.data[o + 1] = gg; im.data[o + 2] = b; im.data[o + 3] = 255
+  }
+  g.putImageData(im, 0, 0)
+  // junção pontomedular: cruz
+  const cx = pmj[1] - pa0 + 0.5; const cy = is1 - pmj[2] + 0.5
+  g.strokeStyle = '#00d0ff'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - 6, cy); g.lineTo(cx + 6, cy); g.moveTo(cx, cy - 6); g.lineTo(cx, cy + 6); g.stroke()
+  return { src: c.toDataURL('image/png'), w: W, h: H, razao: (H * pis) / (W * ppa) }
+}
+
+function renderMedula () {
+  const painel = $('medula-panel'); if (!painel) return
+  const m = state.medula
+  if (!m) { painel.hidden = true; return }
+  painel.hidden = false
+  const br = (x, k = 1) => x.toFixed(k).replace('.', ',')
+  if (m.estado !== 'ok') {
+    $('medula-resumo').textContent = m.estado === 'sem-pmj' ? 'A junção pontomedular não foi encontrada neste exame; a medula não foi medida.' : 'Nenhuma medula foi encontrada abaixo da junção pontomedular. O campo de visão pode terminar acima dela.'
+    $('medula-tabela').innerHTML = ''; $('medula-perfil').innerHTML = ''; $('medula-sagital').innerHTML = ''
+    return
+  }
+  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). Sem referência normativa.`
+  $('medula-tabela').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Distância à junção pontomedular</th><th>Área média (mm²)</th><th>Cortes</th></tr></thead><tbody>' +
+    m.janelas.map(j => `<tr><td>${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm</td><td>${j.area == null ? 'fora do campo de visão' : br(j.area)}</td><td>${j.cortes || '—'}</td></tr>`).join('') + '</tbody></table></div>'
+  $('medula-perfil').innerHTML = perfilDaMedulaSVG(m)
+  if (!m.sagital) m.sagital = sagitalDaMedula(m)
+  $('medula-sagital').innerHTML = m.sagital ? `<img src="${m.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula em laranja e a junção marcada por uma cruz" style="aspect-ratio:${m.sagital.w} / ${(m.sagital.w * m.sagital.razao).toFixed(1)}">` : ''
 }
 
 async function runDktStep () {
@@ -2819,6 +2921,7 @@ function reprodutibilidadeMeta () {
   if (/SynthSeg/i.test(modelo)) add('synthseg1')
   if (/FastSurfer/i.test(modelo)) add('fastsurfer')
   if (state.cereb) add('cerebnet')
+  if (state.medula) add('medula')
   // normas do cerebelo, quando o z dos lóbulos é mostrado
   if (state.cereb && zVisivel('cerebnet')) {
     const nzc = normativoDoCerebelo()
@@ -2913,6 +3016,7 @@ function metaNow () {
     controle: !!($('coorte-controle') && $('coorte-controle').checked),
     alertasQC: state.alertasQC || [],
     hoc: state.hoc || null,
+    medula: state.medula ? { estado: state.medula.estado, modelo: state.medula.modelo, origem: state.medula.origem, origem_pmj: state.medula.origemPMJ, pmj: state.medula.pmj, pmj_instavel: state.medula.pmjInstavel || null, alcance_mm: state.medula.alcance, janelas: state.medula.janelas, cortes: state.medula.cortes, voxels: state.medula.voxels, componentes: state.medula.componentes, faces_tocadas: state.medula.tocadas, voxel_mm: state.medula.mm } : null,
     cerebelo: state.cereb ? { modelo: state.cereb.modelo, origem: state.cereb.origem, metodo: state.cereb.volumes.metodo, estruturas: state.cereb.volumes.estruturas, agregados: state.cereb.volumes.agregados, contagens: state.cereb.stats, recorte: { canto: state.cereb.canto, lado: 128 }, voxel_nativo_mm: state.cereb.voxelNativoMm || null, aviso_resolucao: state.cereb.avisoResolucao || null, normativo: zVisivel('cerebnet') ? normativoDoCerebelo() : null } : null,
     assimetria: state.assimetria || null,
     refAssimetria: referenciaAssimetriaMeta(),
@@ -3091,7 +3195,8 @@ async function dadosDoRelatorioCuca (meta) {
   // figura da segmentação: três cortes em níveis anatômicos fixos, sem a mira
   const fig = await capturarCortes(alvosDaFigura(state.stats), { semMira: true })
   const segmentacao = fig.length ? { imagens: fig.map(c => ({ plano: c.plano, legenda: c.legenda, src: c.url })) } : null
-  const dados = buildCucaReportData({ stats: state.stats, meta: metaDoRelatorioCuca(meta), imagens: { inspecao, segmentacao } })
+  const medulaSag = state.medula && state.medula.estado === 'ok' ? (state.medula.sagital || (state.medula.sagital = sagitalDaMedula(state.medula))) : null
+  const dados = buildCucaReportData({ stats: state.stats, meta: metaDoRelatorioCuca(meta), imagens: { inspecao, segmentacao, medula: medulaSag } })
   await figuraDoMapa(dados)
   return dados
 }
@@ -3177,6 +3282,12 @@ async function makeExports () {
       const out = new Int16Array(state.cereb.seg.length)
       for (let p = 0; p < out.length; p++) if (state.cereb.seg[p]) out[p] = fsId[state.cereb.seg[p]]
       const buf = writeNifti({ dims: dimsOf(state.conformed), pixDims: pixDimsOf(state.conformed), affine: affineOf(state.conformed), datatype: 'int16', description: 'segmentarm cerebelo CerebNet' }, out)
+      return await gzipBuffer(buf)
+    },
+    // máscara da medula cervical, na grade original do exame
+    niiMedula: async () => {
+      if (!state.medula || !state.medula.mask || !state.rawVol) return null
+      const buf = writeNifti({ dims: dimsOf(state.rawVol), pixDims: pixDimsOf(state.rawVol), affine: affineOf(state.rawVol), datatype: 'uint8', description: 'segmentarm medula cervical' }, state.medula.mask)
       return await gzipBuffer(buf)
     },
     niiConf: async () => {
@@ -3320,7 +3431,8 @@ async function handleExport (kind) {
           { name: `${sub}_relatorio_dados.json`, data: JSON.stringify(await ex.cuca(), null, 1) },
           { name: `${sub}_segmentacao.nii.gz`, data: new Uint8Array(await ex.niiSeg()) },
           { name: `${sub}_conformado.nii.gz`, data: new Uint8Array(await ex.niiConf()) },
-          ...(state.cereb ? [{ name: `${sub}_cerebelo_cerebnet.nii.gz`, data: new Uint8Array(await ex.niiCereb()) }] : [])
+          ...(state.cereb ? [{ name: `${sub}_cerebelo_cerebnet.nii.gz`, data: new Uint8Array(await ex.niiCereb()) }] : []),
+          ...(state.medula && state.medula.mask ? [{ name: `${sub}_medula_cervical.nii.gz`, data: new Uint8Array(await ex.niiMedula()) }] : [])
         ]
         if (SURF_EXPORT && state.surf) {
           for (const m of state.surf.meshes) files.push({ name: `${sub}_${m.name}.mz3`, data: new Uint8Array(m.mz3) })
@@ -3669,6 +3781,7 @@ function wireInputs () {
   $('run-clinical').onclick = runReconClinical
   $('run-dkt').onclick = runDktStep
   if ($('run-cereb')) $('run-cereb').onclick = runCerebStep
+  if ($('run-medula')) $('run-medula').onclick = runMedulaStep
   $('run-surf').onclick = runSurfStep
   $('show-surf').onchange = () => showSurfaces($('show-surf').checked)
   if ($('surf-show-kind')) $('surf-show-kind').onchange = () => { if ($('show-surf').checked) showSurfaces(true) }

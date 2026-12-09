@@ -15,6 +15,7 @@ const SHELL = [
   './workers/preprocess.worker.js', './workers/synthseg.worker.js',
   './workers/mask.worker.js', './workers/fastsurfer.worker.js', './workers/cerebnet.worker.js',
   './lib/cerebnet-core.js', './lib/cerebnet-volumes.js', './lib/pv-calc.js',
+  './workers/medula.worker.js', './lib/medula.js', './lib/medula-rede.js', './lib/medula-core.js', './lib/medula-pmj.js', './lib/medula-medida.js', './lib/medula-figura.js',
   './workers/synthsr.worker.js', './workers/reconsurf.worker.js', './workers/thickness.worker.js', './workers/icv.worker.js',
   './lib/surfaces.js', './lib/synthsr-core.js', './lib/sdf-surface.js', './lib/segqc.js', './lib/thickness.js',
   './lib/synthseg-core.js', './lib/tfjs-upsampling3d.js', './lib/fastsurfer-core.js',
