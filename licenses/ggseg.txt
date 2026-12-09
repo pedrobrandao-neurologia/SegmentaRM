@@ -14,7 +14,10 @@ O que foi usado, de onde e com que licença (lido em 09/12/2026)
     Usado: polígonos 2D e índices de vértice do atlas DKT (dkt()).
   ggseg.formats 0.0.4.9050 github.com/ggsegverse/ggseg.formats commit dacb1febd112c439f7047ee9258bbb5fb1d172b0
     Licença: MIT. Copyright (c) 2026 ggseg.formats authors.
-    Usado: atlas aseg (polígonos 2D e malhas 3D) e a superfície inflada do fsaverage5.
+    Usado: atlas aseg (rótulos e malhas 3D) e a superfície inflada do fsaverage5.
+  ggseg.formats 0.0.4.9010 github.com/ggsegverse/ggseg.formats commit 84d49a0bf23c67ecf2d25b237d2a59838ad887cb
+    Licença: MIT (a mesma). Usado desde a 2.17.0: os polígonos 2D das sete vistas do atlas aseg
+    (arquivo R/sysdata.rda dessa versão), com os lados corrigidos na exportação (ver assets/atlas/README.md).
     O pacote declara a origem da superfície: FreeSurfer 8.2.0, fsaverage5, lh.inflated e rh.inflated.
   ggseg3d 2.1.2.9023       github.com/ggsegverse/ggseg3d       commit 98bdcfa014fdf1e9d3d1972b128deb57c5ab3e69
     Licença: MIT. Copyright (c) 2026 Athanasia Mowinckel & Didac Vidal Pineiro.

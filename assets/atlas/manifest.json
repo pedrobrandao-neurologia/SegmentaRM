@@ -70,69 +70,77 @@
     },
     "aseg": {
       "nome": "FreeSurfer aseg",
-      "fonte": "ggseg.formats::aseg()",
+      "fonte": "ggseg.formats::aseg() (rótulos e malhas 3D, versão atual); vistas 2D da versão 0.0.4.9010",
       "licenca": "MIT",
       "regioes": 29,
-      "vistas_2d": ["axial_2", "coronal_2", "sagittal_left"],
-      "contexto_2d": "cortex",
-      "poligonos_2d": 78,
-      "cortes_2d": {
-        "axial_sup": {
-          "titulo": "axial superior · corpo ventricular",
-          "plano": "axial",
-          "eixo": "z",
-          "nivel_mm": 17.5,
-          "alvos": ["Left-Caudate", "Right-Caudate"],
-          "criterio": "acima do núcleo lentiforme e do tálamo, onde o caudado (corpo) tem a maior seção",
-          "regioes": 5
-        },
-        "axial_med": {
-          "titulo": "axial médio · nucleocapsular (Flechsig)",
-          "plano": "axial",
-          "eixo": "z",
-          "nivel_mm": -2.5,
-          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Left-Thalamus", "Right-Caudate", "Right-Putamen", "Right-Pallidum", "Right-Thalamus"],
-          "criterio": "caudado, putâmen, pálido e tálamo no mesmo plano",
-          "regioes": 17
-        },
-        "axial_inf": {
-          "titulo": "axial inferior · subtalâmico",
-          "plano": "axial",
-          "eixo": "z",
-          "nivel_mm": -12.5,
-          "alvos": ["Left-Accumbens-area", "Left-Amygdala", "Left-VentralDC", "Right-Accumbens-area", "Right-Amygdala", "Right-VentralDC"],
-          "criterio": "accumbens, amígdala e diencéfalo ventral no mesmo plano",
-          "regioes": 14
-        },
-        "coronal_ant": {
-          "titulo": "coronal anterior · pré-comissural",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": 7.5,
-          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Accumbens-area", "Right-Caudate", "Right-Putamen", "Right-Accumbens-area"],
-          "criterio": "cabeça do caudado, putâmen anterior e accumbens no mesmo plano",
-          "regioes": 9
-        },
-        "coronal_med": {
-          "titulo": "coronal médio · comissural",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": -2.5,
-          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Left-Amygdala", "Right-Caudate", "Right-Putamen", "Right-Pallidum", "Right-Amygdala"],
-          "criterio": "caudado, putâmen, pálido e amígdala no mesmo plano",
-          "regioes": 17
-        },
-        "coronal_post": {
-          "titulo": "coronal posterior · talâmico",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": -15.5,
-          "alvos": ["Left-Thalamus", "Left-Putamen", "Left-VentralDC", "Right-Thalamus", "Right-Putamen", "Right-VentralDC", "Brain-Stem"],
-          "criterio": "tálamo, putâmen posterior, diencéfalo ventral e tronco (pedúnculos) no mesmo plano",
-          "regioes": 15
+      "vistas_2d": ["axial_3", "axial_4", "axial_5", "axial_6", "coronal_1", "coronal_2", "sagittal"],
+      "contexto_2d": ["cortex", "cortex_"],
+      "poligonos_2d": 157,
+      "vistas_2d_fonte": {
+        "pacote": "ggseg.formats",
+        "versao": "0.0.4.9010",
+        "commit": "84d49a0bf23c67ecf2d25b237d2a59838ad887cb",
+        "arquivo": "R/sysdata.rda",
+        "sha256": "348e154233b750fe894bfc3169fa8c794053ae96b52d75efeb4d00890438261a",
+        "motivo": "sete vistas (quatro axiais, duas coronais, uma sagital); as versões seguintes do pacote distribuem três"
+      },
+      "vistas_2d_correcoes": {
+        "regra": "auditoria contra as malhas 3D: pares de estruturas com esquerda e direita trocadas na vista têm os rótulos trocados de volta; polígono de estrutura medida a mais de 23 mm da posição da malha, ou do lado contrário sem par, é desenhado sem cor",
+        "por_vista": {
+          "axial_3": {
+            "pares_com_lado_trocado": ["Caudate", "Pallidum", "Thalamus"],
+            "sem_cor": [
+              {
+                "rotulo": "Right-Caudate",
+                "motivo": "a 31 mm da posição da malha"
+              },
+              {
+                "rotulo": "Left-Caudate",
+                "motivo": "a 32 mm da posição da malha"
+              }
+            ],
+            "residuo_mediano_mm": 5.2
+          },
+          "axial_4": {
+            "pares_com_lado_trocado": [],
+            "sem_cor": [],
+            "residuo_mediano_mm": 2
+          },
+          "axial_5": {
+            "pares_com_lado_trocado": ["Amygdala", "vessel"],
+            "sem_cor": [
+              {
+                "rotulo": "Right-Amygdala",
+                "motivo": "a 26 mm da posição da malha"
+              },
+              {
+                "rotulo": "Left-Amygdala",
+                "motivo": "a 27 mm da posição da malha"
+              },
+              {
+                "rotulo": "Right-Accumbens-area",
+                "motivo": "lado contrário, sem par para trocar"
+              }
+            ],
+            "residuo_mediano_mm": 6.4
+          },
+          "axial_6": {
+            "pares_com_lado_trocado": ["Accumbens-area", "Pallidum"],
+            "sem_cor": [],
+            "residuo_mediano_mm": 1.6
+          },
+          "coronal_1": {
+            "pares_com_lado_trocado": [],
+            "sem_cor": [],
+            "residuo_mediano_mm": 3.2
+          },
+          "coronal_2": {
+            "pares_com_lado_trocado": [],
+            "sem_cor": [],
+            "residuo_mediano_mm": 3.5
+          }
         }
       },
-      "cortes_2d_origem": "seção plana das malhas 3D do atlas (não vêm prontos no pacote), em níveis aproximados aos cortes clássicos de Flechsig (axiais) e de Charcot (coronais); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo do corte; coordenadas em mm",
       "convencao_2d": "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       "malhas_3d": {
         "fonte": "ggseg.formats::atlas_meshes(aseg())",
@@ -350,7 +358,7 @@
   },
   "arquivos": {
     "dkt_2d.json": 43848,
-    "aseg_2d.json": 163849,
+    "aseg_2d.json": 311900,
     "dkt_3d.bin": 757816,
     "aseg_3d.bin": 1869672
   }

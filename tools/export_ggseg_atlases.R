@@ -10,7 +10,7 @@
 #
 # O que sai:
 #   dkt_2d.json   polígonos do córtex por vista e hemisfério, já como caminhos de SVG
-#   aseg_2d.json  polígonos dos cortes do aseg, por vista
+#   aseg_2d.json  polígonos das sete vistas do aseg (da versão 0.0.4.9010 do ggseg.formats), por vista
 #   dkt_3d.bin    por hemisfério: vértices (Float32), faces (Uint32, base 0) e rótulo por vértice (Uint8)
 #   aseg_3d.bin   uma malha por região: vértices (Float32) e faces (Uint32, base 0)
 #   manifest.json atlas, superfície, versão e commit de cada pacote, data, licenças e o índice dos binários
@@ -47,9 +47,18 @@ caminho <- function(geom, x0, y1) {
   paste(partes, collapse = "")
 }
 
-quadro <- function(s) {
+quadro <- function(s, ancoras = FALSE) {
   bb <- sf::st_bbox(s$geometry)
-  lista <- lapply(seq_len(nrow(s)), function(i) list(id = s$label[i], d = caminho(s$geometry[[i]], bb[["xmin"]], bb[["ymax"]])))
+  lista <- lapply(seq_len(nrow(s)), function(i) {
+    it <- list(id = s$label[i], d = caminho(s$geometry[[i]], bb[["xmin"]], bb[["ymax"]]))
+    if (!is.null(s$duvidoso) && isTRUE(s$duvidoso[i])) it$duvidoso <- TRUE
+    if (ancoras) { # onde escrever a sigla: um ponto dentro da maior parte da região, e a área total
+      partes <- suppressWarnings(sf::st_cast(sf::st_sfc(s$geometry[[i]]), "POLYGON")); ar <- as.numeric(sf::st_area(partes))
+      pt <- sf::st_coordinates(suppressWarnings(sf::st_point_on_surface(partes[which.max(ar)])))
+      it$area <- round(sum(ar), 1); it$c <- round(c(pt[1, 1] - bb[["xmin"]], bb[["ymax"]] - pt[1, 2]), 1)
+    }
+    it
+  })
   list(w = round(bb[["xmax"]] - bb[["xmin"]], 1), h = round(bb[["ymax"]] - bb[["ymin"]], 1), paths = lista)
 }
 
@@ -72,102 +81,78 @@ writeLines(toJSON(list(
 
 aseg <- ggseg.formats::aseg()
 nucleo_aseg <- as.data.frame(ggseg.formats::atlas_core(aseg))
-sf_aseg <- ggseg.formats::atlas_sf(aseg)
-vistas_aseg <- list()
-for (v in unique(sf_aseg$view)) vistas_aseg[[v]] <- quadro(sf_aseg[sf_aseg$view == v, ])
-contexto_aseg <- setdiff(unique(sf_aseg$label), nucleo_aseg$label)
-
-# ---------- cortes do aseg em níveis escolhidos: seção plana das malhas 3D do próprio atlas ----------
-# O atlas distribuído traz só três vistas 2D (projeções em fatia espessa: axial_2, coronal_2 e
-# sagittal_left); os outros níveis que o pacote gera são descartados na montagem dele. Para mostrar
-# as estruturas em cortes próprios (níveis em `planos`, abaixo), cada malha do atlas é cortada
-# por um plano (coordenadas da malha: x = direita, y = anterior, z = superior, em mm).
 malhas <- ggseg.formats::atlas_meshes(aseg)
-fatiar <- function(m, eixo, nivel) { # → lista de laços fechados (matriz n×3)
-  V <- as.matrix(m$vertices[, c("x", "y", "z")]); Fc <- as.matrix(m$faces[, c("i", "j", "k")])
-  d <- V[, eixo] - nivel; d[d == 0] <- 1e-7 # vértice exatamente no plano: empurra para um lado
-  s <- matrix(d[Fc] > 0, ncol = 3); cruza <- which(rowSums(s) %in% c(1, 2))
-  if (!length(cruza)) return(list())
-  chave <- function(a, b) paste(pmin(a, b), pmax(a, b)) # ponto de corte = aresta da malha
-  ponto <- function(a, b) { t <- d[a] / (d[a] - d[b]); V[a, , drop = FALSE] + t * (V[b, , drop = FALSE] - V[a, , drop = FALSE]) }
-  seg <- matrix("", length(cruza), 2); pts <- list()
-  for (q in seq_along(cruza)) {
-    f <- Fc[cruza[q], ]; sf <- s[cruza[q], ]; k <- 0
-    for (e in list(c(1, 2), c(2, 3), c(3, 1))) if (sf[e[1]] != sf[e[2]]) { k <- k + 1; ch <- chave(f[e[1]], f[e[2]]); seg[q, k] <- ch; if (is.null(pts[[ch]])) pts[[ch]] <- ponto(f[e[1]], f[e[2]]) }
+
+# Vistas 2D do aseg: as SETE vistas (quatro axiais, duas coronais e uma sagital, com o contorno do
+# córtex) que o ggseg.formats distribuía até a versão 0.0.4.9010. A partir da 0.0.4.9015 o pacote
+# reconstruiu o atlas e ficou com três vistas. Pedro pediu o aspecto das sete (09/12/2026), então os
+# polígonos 2D saem do arquivo de dados daquela versão; as malhas 3D e os rótulos são os da atual.
+#   git -C <clone do ggseg.formats> show 84d49a0bf23c67ecf2d25b237d2a59838ad887cb:R/sysdata.rda > sysdata_84d49a0.rda
+#   CUCA_ASEG_2D_SYSDATA=sysdata_84d49a0.rda Rscript tools/export_ggseg_atlases.R
+ASEG_2D <- list(versao = "0.0.4.9010", commit = "84d49a0bf23c67ecf2d25b237d2a59838ad887cb", arquivo = "R/sysdata.rda",
+  sha256 = "348e154233b750fe894bfc3169fa8c794053ae96b52d75efeb4d00890438261a")
+arq_2d <- Sys.getenv("CUCA_ASEG_2D_SYSDATA", "")
+if (!nzchar(arq_2d) || !file.exists(arq_2d)) stop("defina CUCA_ASEG_2D_SYSDATA com o R/sysdata.rda do ggseg.formats no commit ", ASEG_2D$commit, " (ver o comentário neste script)")
+sha_2d <- tolower(system2("sha256sum", shQuote(arq_2d), stdout = TRUE)); sha_2d <- sub(" .*$", "", sha_2d)
+if (!identical(sha_2d, ASEG_2D$sha256)) stop("CUCA_ASEG_2D_SYSDATA não é o arquivo esperado (SHA-256 ", sha_2d, ")")
+amb <- new.env(); load(arq_2d, envir = amb)
+aseg_7 <- amb$.aseg_atlas
+nucleo_7 <- as.data.frame(ggseg.formats::atlas_core(aseg_7))
+stopifnot(setequal(nucleo_7$label, nucleo_aseg$label)) # os mesmos 29 rótulos nas duas versões
+sf_aseg <- ggseg.formats::atlas_sf(aseg_7)
+sf_aseg$label <- as.character(sf_aseg$label)
+ordem_vistas <- c("axial_3", "axial_4", "axial_5", "axial_6", "coronal_1", "coronal_2", "sagittal")
+stopifnot(setequal(unique(sf_aseg$view), ordem_vistas))
+
+# Auditoria das vistas antigas contra as malhas 3D do atlas atual. Nessa versão do pacote, alguns pares
+# de estruturas vêm com esquerda e direita trocadas em três vistas axiais, e alguns polígonos ficam
+# longe da estrutura que o rótulo diz. Para um mapa lateralizado isso não pode passar:
+#  (1) lado: num corte axial ou coronal, a estrutura esquerda fica do lado esquerdo da linha média
+#      (o lado em que estão putâmen, hipocampo e cerebelo esquerdos em todas as vistas). Par com os
+#      dois polígonos do lado contrário tem os rótulos trocados de volta;
+#  (2) posição: ajusta-se, por vista, a relação linear entre o centro de cada polígono e o centro da
+#      malha do mesmo rótulo; polígono de estrutura medida a mais de 23 mm do esperado, ou com o lado
+#      contrário sem par para trocar, fica marcado como duvidoso e é desenhado sem cor.
+centro_malha <- t(vapply(malhas$mesh, function(m) colMeans(as.matrix(m$vertices[, c("x", "y", "z")])), numeric(3))); rownames(centro_malha) <- malhas$label
+do_outro_lado <- function(l) ifelse(grepl("^Left-", l), sub("^Left-", "Right-", l), sub("^Right-", "Left-", l))
+medidas_cuca <- c(as.vector(outer(c("Left-", "Right-"), c("Thalamus", "Caudate", "Putamen", "Pallidum", "Hippocampus", "Amygdala", "Accumbens-area", "VentralDC", "Cerebellum-Cortex"), paste0)), "Brain-Stem")
+sf_aseg$duvidoso <- FALSE
+correcoes <- list(); LIMITE_MM <- 23 # nas estruturas medidas, os resíduos ficam até 20 mm ou a partir de 26 mm; 23 separa os dois grupos
+for (v in ordem_vistas[1:6]) {
+  idx <- which(sf_aseg$view == v); nucleo <- idx[!grepl("^cortex", sf_aseg$label[idx])]
+  bbc <- sf::st_bbox(sf_aseg$geometry[idx[grepl("^cortex", sf_aseg$label[idx])]]); meio <- (bbc[["xmin"]] + bbc[["xmax"]]) / 2
+  cen <- suppressWarnings(sf::st_coordinates(sf::st_centroid(sf_aseg$geometry[nucleo])))
+  lat <- grepl("^(Left|Right)-", sf_aseg$label[nucleo])
+  contrario <- lat & ((cen[, 1] < meio) != grepl("^Left-", sf_aseg$label[nucleo]))
+  trocados <- character(0); sem_par <- character(0)
+  for (k in which(contrario)) {
+    par <- which(sf_aseg$label[nucleo] == do_outro_lado(sf_aseg$label[nucleo][k]))
+    if (length(par) == 1 && contrario[par]) { if (grepl("^Left-", sf_aseg$label[nucleo][k])) trocados <- c(trocados, sub("^Left-", "", sf_aseg$label[nucleo][k])) } else sem_par <- c(sem_par, sf_aseg$label[nucleo][k])
   }
-  viz <- split(c(seg[, 2], seg[, 1]), c(seg[, 1], seg[, 2])) # cada ponto liga a dois vizinhos (malha fechada)
-  usado <- new.env(); lacos <- list()
-  for (ini in names(viz)) {
-    if (!is.null(usado[[ini]])) next
-    cam <- ini; usado[[ini]] <- TRUE; atual <- ini; ant <- ""
-    repeat {
-      prox <- setdiff(viz[[atual]], ant); prox <- prox[vapply(prox, function(z) is.null(usado[[z]]), TRUE)]
-      if (!length(prox)) break
-      ant <- atual; atual <- prox[1]; usado[[atual]] <- TRUE; cam <- c(cam, atual)
-    }
-    if (length(cam) >= 3) lacos[[length(lacos) + 1]] <- do.call(rbind, pts[cam])
+  for (b in trocados) { iE <- nucleo[sf_aseg$label[nucleo] == paste0("Left-", b)]; iD <- nucleo[sf_aseg$label[nucleo] == paste0("Right-", b)]; sf_aseg$label[iE] <- paste0("Right-", b); sf_aseg$label[iD] <- paste0("Left-", b) }
+  sf_aseg$duvidoso[nucleo[sf_aseg$label[nucleo] %in% sem_par]] <- TRUE
+  # posição: centro do polígono × centro da malha (x e, conforme a vista, y ou z), com ajuste robusto
+  eixo2 <- if (grepl("^axial", v)) 2 else 3
+  X <- centro_malha[sf_aseg$label[nucleo], 1]; Y <- centro_malha[sf_aseg$label[nucleo], eixo2]
+  ok <- !sf_aseg$duvidoso[nucleo]
+  for (it in 1:4) {
+    fu <- stats::lm(cen[ok, 1] ~ X[ok]); fv <- stats::lm(cen[ok, 2] ~ Y[ok])
+    r <- sqrt(((cen[, 1] - (stats::coef(fu)[1] + stats::coef(fu)[2] * X)) / stats::coef(fu)[2])^2 + ((cen[, 2] - (stats::coef(fv)[1] + stats::coef(fv)[2] * Y)) / stats::coef(fv)[2])^2)
+    ok <- !sf_aseg$duvidoso[nucleo] & r < max(8, 2.5 * stats::median(r))
   }
-  lacos
-}
-area2d <- function(p) abs(sum(p[, 1] * c(p[-1, 2], p[1, 2]) - c(p[-1, 1], p[1, 1]) * p[, 2])) / 2
-centro2d <- function(p) { x <- p[, 1]; y <- p[, 2]; x1 <- c(x[-1], x[1]); y1 <- c(y[-1], y[1]); cr <- x * y1 - x1 * y; a <- sum(cr) / 2; c(sum((x + x1) * cr) / (6 * a), sum((y + y1) * cr) / (6 * a)) }
-area_no_plano <- function(id, eixo, nivel) { m <- malhas$mesh[[which(malhas$label == id)]]; uv <- setdiff(1:3, eixo); sum(vapply(fatiar(m, eixo, nivel), function(l) area2d(l[, uv]), 1)) }
-melhor_nivel <- function(alvos, eixo, ausentes = NULL) { # nível (passo de 1 mm) que maximiza a menor área de seção entre os alvos
-  ext <- do.call(rbind, lapply(alvos, function(id) range(malhas$mesh[[which(malhas$label == id)]]$vertices[[eixo]])))
-  niveis <- seq(ceiling(min(ext[, 1])), floor(max(ext[, 2])), by = 1) + 0.5
-  menor <- vapply(niveis, function(nv) {
-    # `ausentes`: estruturas que o plano NÃO pode atravessar (por exemplo, acima do núcleo lentiforme e do tálamo)
-    if (length(ausentes) && any(vapply(ausentes, function(id) area_no_plano(id, eixo, nv), 1) >= 1)) return(-1)
-    min(vapply(alvos, function(id) area_no_plano(id, eixo, nv), 1))
-  }, 1)
-  stopifnot(max(menor) > 0)
-  niveis[which.max(menor)]
-}
-dois <- function(b) c(paste0("Left-", b), paste0("Right-", b))
-# Planos pedidos por Pedro em 09/12/2026: aproximadamente os cortes clássicos de Flechsig (axiais) e de
-# Charcot (coronais). O atlas não traz as referências desses cortes (comissuras, corpos mamilares,
-# ventrículos, cápsula interna), então cada nível é definido pelas estruturas do atlas que o corte
-# clássico mostra: o plano em que a menor seção entre elas é a maior.
-planos <- list(
-  axial_sup = list(eixo = 3, alvos = dois("Caudate"), ausentes = dois(c("Putamen", "Pallidum", "Thalamus")), titulo = "axial superior · corpo ventricular",
-    criterio = "acima do núcleo lentiforme e do tálamo, onde o caudado (corpo) tem a maior seção"),
-  axial_med = list(eixo = 3, alvos = dois(c("Caudate", "Putamen", "Pallidum", "Thalamus")), titulo = "axial médio · nucleocapsular (Flechsig)",
-    criterio = "caudado, putâmen, pálido e tálamo no mesmo plano"),
-  axial_inf = list(eixo = 3, alvos = dois(c("Accumbens-area", "Amygdala", "VentralDC")), titulo = "axial inferior · subtalâmico",
-    criterio = "accumbens, amígdala e diencéfalo ventral no mesmo plano"),
-  coronal_ant = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Accumbens-area")), titulo = "coronal anterior · pré-comissural",
-    criterio = "cabeça do caudado, putâmen anterior e accumbens no mesmo plano"),
-  coronal_med = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Pallidum", "Amygdala")), titulo = "coronal médio · comissural",
-    criterio = "caudado, putâmen, pálido e amígdala no mesmo plano"),
-  coronal_post = list(eixo = 2, alvos = c(dois(c("Thalamus", "Putamen", "VentralDC")), "Brain-Stem"), titulo = "coronal posterior · talâmico",
-    criterio = "tálamo, putâmen posterior, diencéfalo ventral e tronco (pedúnculos) no mesmo plano")
-)
-todos_v <- do.call(rbind, lapply(malhas$mesh, function(m) as.matrix(m$vertices[, c("x", "y", "z")])))
-lim <- apply(todos_v, 2, range); meia_largura <- ceiling(max(abs(lim[, 1]))) + 2
-cortes_aseg <- list()
-for (nome in names(planos)) {
-  pl <- planos[[nome]]; nivel <- melhor_nivel(pl$alvos, pl$eixo, pl$ausentes); uv <- setdiff(1:3, pl$eixo) # coronal: (x, z); axial: (x, y)
-  itens <- list(); vmin <- Inf; vmax <- -Inf
-  for (i in seq_len(nrow(malhas))) {
-    lacos <- fatiar(malhas$mesh[[i]], pl$eixo, nivel)
-    lacos <- lacos[vapply(lacos, function(l) area2d(l[, uv]) >= 1, TRUE)] # descarta lascas menores que 1 mm²
-    if (!length(lacos)) next
-    maior <- lacos[[which.max(vapply(lacos, function(l) area2d(l[, uv]), 1))]]
-    itens[[length(itens) + 1]] <- list(id = malhas$label[i], lacos = lapply(lacos, function(l) l[, uv]), area = sum(vapply(lacos, function(l) area2d(l[, uv]), 1)), centro = centro2d(maior[, uv]))
-    for (l in lacos) { vmin <- min(vmin, l[, uv[2]]); vmax <- max(vmax, l[, uv[2]]) }
-  }
-  vmin <- floor(vmin) - 2; vmax <- ceiling(vmax) + 2
-  # quadro em mm, com a linha média no centro; y do SVG para baixo. Esquerda do cérebro à esquerda, como nas vistas do pacote
-  paths <- lapply(itens, function(it) list(
-    id = it$id,
-    d = paste(vapply(it$lacos, function(l) paste0("M", paste(paste(round(l[, 1] + meia_largura, 1), round(vmax - l[, 2], 1), sep = ","), collapse = "L"), "Z"), ""), collapse = ""),
-    area = round(it$area, 1), c = round(c(it$centro[1] + meia_largura, vmax - it$centro[2]), 1)
-  ))
-  cortes_aseg[[nome]] <- list(titulo = pl$titulo, plano = if (pl$eixo == 2) "coronal" else "axial", eixo = c("x", "y", "z")[pl$eixo], nivel_mm = nivel, alvos = I(pl$alvos), criterio = pl$criterio, w = 2 * meia_largura, h = vmax - vmin, paths = paths)
+  longe <- sf_aseg$label[nucleo] %in% medidas_cuca & r > LIMITE_MM
+  sf_aseg$duvidoso[nucleo[longe]] <- TRUE
+  duv <- nucleo[sf_aseg$duvidoso[nucleo] & sf_aseg$label[nucleo] %in% medidas_cuca]
+  correcoes[[v]] <- list(pares_com_lado_trocado = I(sort(trocados)),
+    sem_cor = lapply(duv, function(i) list(rotulo = sf_aseg$label[i], motivo = if (sf_aseg$label[i] %in% sem_par) "lado contrário, sem par para trocar" else sprintf("a %.0f mm da posição da malha", r[match(i, nucleo)]))),
+    residuo_mediano_mm = round(stats::median(r[ok]), 1))
 }
 
+vistas_aseg <- list()
+for (v in ordem_vistas) vistas_aseg[[v]] <- quadro(sf_aseg[sf_aseg$view == v, ], ancoras = TRUE)
+contexto_aseg <- setdiff(unique(sf_aseg$label), nucleo_aseg$label)
 writeLines(toJSON(list(
-  atlas = "aseg", regioes = nucleo_aseg$label, contexto = contexto_aseg, vistas = vistas_aseg, cortes = cortes_aseg
+  atlas = "aseg", regioes = nucleo_aseg$label, contexto = I(contexto_aseg), vistas = vistas_aseg
 ), auto_unbox = TRUE, digits = NA), file.path(saida, "aseg_2d.json"), useBytes = TRUE)
 
 # ---------- 3D ----------
@@ -262,11 +247,14 @@ manifesto <- list(
       )
     ),
     aseg = list(
-      nome = "FreeSurfer aseg", fonte = "ggseg.formats::aseg()", licenca = "MIT",
+      nome = "FreeSurfer aseg", fonte = "ggseg.formats::aseg() (rótulos e malhas 3D, versão atual); vistas 2D da versão 0.0.4.9010", licenca = "MIT",
       regioes = nrow(nucleo_aseg), vistas_2d = names(vistas_aseg), contexto_2d = contexto_aseg,
       poligonos_2d = nrow(sf_aseg),
-      cortes_2d = lapply(cortes_aseg, function(ct) list(titulo = ct$titulo, plano = ct$plano, eixo = ct$eixo, nivel_mm = ct$nivel_mm, alvos = I(ct$alvos), criterio = ct$criterio, regioes = length(ct$paths))),
-      cortes_2d_origem = "seção plana das malhas 3D do atlas (não vêm prontos no pacote), em níveis aproximados aos cortes clássicos de Flechsig (axiais) e de Charcot (coronais); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo do corte; coordenadas em mm",
+      vistas_2d_fonte = list(pacote = "ggseg.formats", versao = ASEG_2D$versao, commit = ASEG_2D$commit, arquivo = ASEG_2D$arquivo, sha256 = ASEG_2D$sha256,
+        motivo = "sete vistas (quatro axiais, duas coronais, uma sagital); as versões seguintes do pacote distribuem três"),
+      vistas_2d_correcoes = list(
+        regra = "auditoria contra as malhas 3D: pares de estruturas com esquerda e direita trocadas na vista têm os rótulos trocados de volta; polígono de estrutura medida a mais de 23 mm da posição da malha, ou do lado contrário sem par, é desenhado sem cor",
+        por_vista = correcoes),
       convencao_2d = "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       malhas_3d = list(
         fonte = "ggseg.formats::atlas_meshes(aseg())", espaco = "não declarado pelo pacote (esquerda = x negativo)",

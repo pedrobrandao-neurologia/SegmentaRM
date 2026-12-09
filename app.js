@@ -3009,12 +3009,11 @@ function carregarAtlas2d () {
   }
   return atlas2dCarregando
 }
-const rodapeDoMapa = (m, aseg) => {
+const rodapeDoMapa = (m) => {
   const p = m.pacotes; const ref = REFERENCIAS.findIndex(x => /ggseg and ggseg3d/.test(x)) + 1
-  // níveis dos cortes, lidos do atlas: "axiais em z = …; coronais em y = …"
-  const ct = Object.values((aseg && aseg.cortes) || {}); const mm = (v) => String(v).replace('.', ',').replace('-', '−')
-  const lista = (plano) => { const v = ct.filter(c => c.plano === plano).map(c => mm(c.nivel_mm)); return v.length > 1 ? v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1] : v.join('') }
-  const niveis = ct.length ? ` Cortes do aseg: seções das malhas 3D do atlas, em mm (axiais em z = ${lista('axial')}; coronais em y = ${lista('coronal')}), perto dos planos clássicos de Flechsig e de Charcot; o nível de cada um é o plano em que as estruturas que o corte clássico mostra têm a maior seção. O atlas não traz cápsula interna, claustro, ínsula nem ventrículos, e não separa núcleo subtalâmico e substância negra.` : ''
+  // as sete vistas 2D do aseg vêm de uma versão anterior do pacote (o manifesto diz qual)
+  const v2d = m.atlas && m.atlas.aseg && m.atlas.aseg.vistas_2d_fonte
+  const niveis = v2d ? ` Vistas do aseg: as sete (quatro axiais, duas coronais, uma sagital) que o ggseg.formats distribuía na versão ${v2d.versao}; são projeções em fatia espessa, em que estruturas vizinhas podem se sobrepor. Na sagital entram as estruturas da linha média e as do lado esquerdo.` : ''
   return `Atlas DKT (ggsegDKT ${p.ggsegDKT.versao}, CC0) e aseg (ggseg.formats ${p['ggseg.formats'].versao}, MIT). Mowinckel e Vidal-Piñeiro, 2020${ref ? ` (ref. ${ref})` : ''}.${niveis} ` +
     `Cor: paleta de z do CUCA, contínua, cinza entre −1 e +1 e saturada em ±${String(Z_MAX)} (inspirada no vik de Crameri; não usa os valores oficiais). Os contornos seguem a regra de "Medidas marcadas". ` +
     'Convenção radiológica: a direita do cérebro fica à esquerda da figura. A figura resume as tabelas; não acrescenta medida.'
@@ -3027,8 +3026,14 @@ async function figuraDoMapa (dados) {
     const atlas = await carregarAtlas2d()
     mapa.svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
     mapa.notas = notasDoMapa(mapa).map(n => n.texto)
-    mapa.rodape = rodapeDoMapa(atlas.manifesto, atlas.aseg)
-  } catch (e) { mapa.erro = e.message }
+    mapa.rodape = rodapeDoMapa(atlas.manifesto)
+  } catch (e) { mapa.erro = e.message; return }
+  // vistas 3D do subcortical: só quando há estrutura do aseg com z; sem WebGL, o relatório sai só com o desenho plano
+  if (!Object.values(mapa.valores).some(v => v.atlas === 'aseg' && v.z != null)) return
+  try {
+    const m3 = await import('./lib/brainDiagram3d.js')
+    mapa.vistas3d = await m3.vistasEstaticasDoSubcortical(mapa)
+  } catch (e) { log('Vistas 3D do subcortical fora do relatório: ' + e.message) }
 }
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const DICA_3D = 'Arraste para girar; passe o cursor para ler a região. Nas vistas de frente e de baixo, a direita do cérebro fica à esquerda da tela.'
@@ -3050,7 +3055,7 @@ async function renderMapa () {
     state.mapaCompacto = mapaEstreito()
     alvo.innerHTML = desenharDiagrama2d(atlas, mapa, { flags: FLAGS, compacto: state.mapaCompacto })
     notas.innerHTML = notasDoMapa(mapa).map(n => `<li>${escHtml(n.texto)}</li>`).join('')
-    $('mapa-rodape').textContent = rodapeDoMapa(atlas.manifesto, atlas.aseg)
+    $('mapa-rodape').textContent = rodapeDoMapa(atlas.manifesto)
     if (state.mapa3d) state.mapa3d.atualizar(mapa)
   } catch (e) { alvo.textContent = 'Mapa topográfico não desenhado: ' + e.message }
 }
