@@ -3028,6 +3028,7 @@ async function figuraDoMapa (dados) {
     mapa.rodape = rodapeDoMapa(atlas.manifesto, atlas.aseg)
   } catch (e) { mapa.erro = e.message }
 }
+const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const DICA_3D = 'Arraste para girar; passe o cursor para ler a região. Nas vistas de frente e de baixo, a direita do cérebro fica à esquerda da tela.'
 let mapaVez = 0
 // painel estreito (largura padrão do inspetor): figura em duas colunas, para o texto continuar legível
