@@ -361,7 +361,7 @@ export async function testeLayout () {
       await pl.close()
       R.ok(/Do exame ao percentil/.test(estreita.h1) && estreita.imgs === 3 && estreita.quebradas === 0 && estreita.fontes >= 3 && el.length === 0 && fora.length === 0, `página inicial: ${estreita.imgs} imagens, ${estreita.fontes} fontes locais, sem erro e sem pedido para fora ${el.concat(fora).slice(0, 2).join(' | ')}`)
       R.ok(estreita.sw <= estreita.cw, `página inicial cabe em 390 px de largura (${estreita.sw})`)
-      R.ok(/^ ?\d\d anos P5 \d,\d\d P25 \d,\d\d P50 \d,\d\d P75 \d,\d\d P95 \d,\d\d cm³/.test(leitura) && miraVisivel, `página inicial: o gráfico de centis responde ao cursor (${leitura.trim()})`)
+      R.ok(/^\s*\d\d anos\s*P5 \d,\d\d\s*P25 \d,\d\d\s*P50 \d,\d\d\s*P75 \d,\d\d\s*P95 \d,\d\d cm³/.test(leitura) && miraVisivel, `página inicial: o gráfico de centis responde ao cursor (${leitura.trim()})`)
       R.ok(noApp.caminho === '/index2.html' && noApp.marca === './index.html', 'página inicial: "Abrir o app" leva a index2.html, e a marca do app volta à página inicial')
     }
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
