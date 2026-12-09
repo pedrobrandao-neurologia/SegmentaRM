@@ -15,6 +15,7 @@ const COMPONENTES = {
   synthseg1: { descricao: 'SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)', pasta: 'models/synthseg1', filtro: f => /^(model\.json|group1-shard\d+of\d+\.bin|labels(_dkt)?\.json)$/.test(f) },
   fastsurfer: { descricao: 'FastSurferCNN v1 (3 vistas; parcelação DKT)', pasta: 'models/fastsurfer', filtro: f => /\.(bin|json)$/.test(f) },
   cerebnet: { descricao: 'CerebNet v1.0.0 (3 vistas; lóbulos do cerebelo)', pasta: 'models/cerebnet', filtro: f => /\.(bin|json)$/.test(f) },
+  medula: { descricao: 'Medula cervical: modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox (nnU-Net, float16) e detector da junção pontomedular (HOG + SVM)', pasta: 'models/medula', filtro: f => /\.(bin|json)$/.test(f) },
   synthsr: { descricao: 'SynthSR v1.0', pasta: 'models/synthsr', filtro: f => /\.(bin|json)$/.test(f) },
   normas_brainchart: { descricao: 'BrainChart — quantis tabelados (Bethlehem et al., Nature 2022)', arquivos: ['models/normative/brainchart.json'] },
   normas_centilebrain: { descricao: 'CentileBrain — quantis subcorticais (Ge et al., 2024)', arquivos: ['models/normative/subcortical.json'] },

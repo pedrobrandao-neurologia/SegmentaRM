@@ -156,6 +156,16 @@
       cerebelo, sem calibração de sítio.</p>
     </section>
 
+    <section class="step" id="step-medula">
+      <h2><b>04c</b> Medula cervical <span class="badge-exp" title="Medida experimental: sem norma, sem teste-reteste próprio e sem validade clínica avaliada.">experimental</span></h2>
+      <button class="btn" id="run-medula" disabled>Medir a medula cervical</button>
+      <p class="note">Passo independente da segmentação: procura a junção pontomedular, segmenta a medula
+      cervical que aparece na parte de baixo do exame de crânio e mede a área de seção transversa por
+      distância à junção. É um porte do <b>Spinal Cord Toolbox</b> (LGPL-3.0) com o modelo
+      contraste-agnóstico (Bédard et al., Med Image Anal 2025; MIT). Usa o exame na grade original.
+      Baixa cerca de 60 MB na primeira vez. Ainda sem referência normativa: o relatório traz só as áreas.</p>
+    </section>
+
     <section class="step" id="step-surf">
       <h2><b>05</b> Superfícies <span class="badge-exp" title="A malha 3D está em revisão e fica só na tela; a espessura volumétrica por região é exportada com aviso metodológico.">em revisão</span></h2>
       <p class="note warn-note"><b>Experimental.</b> A malha 3D ainda não é confiável; a malha e os dados dela <b>não entram nas exportações</b>. A <b>espessura volumétrica por região DKT</b> entra, sempre com o aviso de método (Laplace, sem comparação sujeito a sujeito com o FreeSurfer).</p>
@@ -371,6 +381,21 @@
         <div class="mapa-3d" id="mapa-3d" hidden></div>
         <p class="note" id="mapa-3d-dica"></p>
         <p class="note" id="mapa-rodape"></p>
+      </section>
+
+      <section class="panel" id="medula-panel" hidden>
+        <h3>Medula cervical <span class="tag-exp" title="Experimental: área de seção transversa da medula por distância à junção pontomedular, sem norma.">exp.</span></h3>
+        <p class="note" id="medula-resumo"></p>
+        <div class="medula-grade">
+          <div class="medula-sagital" id="medula-sagital"></div>
+          <div>
+            <div id="medula-tabela"></div>
+            <div class="medula-perfil-caixa" id="medula-perfil"></div>
+          </div>
+        </div>
+        <p class="note">Laranja: máscara da medula. Cruz: junção pontomedular. As faixas do gráfico são as janelas em que a
+        área média é relatada; 64 mm é a distância média da junção ao disco C2–C3 medida por Bédard e Cohen-Adad (2022).
+        Uso em pesquisa.</p>
       </section>
 
       <section class="panel" id="contexto-panel" hidden>

@@ -4,6 +4,41 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.18.0] — 2026-12-09
+
+**Medula cervical alta no T1 de crânio (experimental, sem norma).** Pedido de Pedro: segmentar a
+medula cervical a partir do Spinal Cord Toolbox e produzir normas nas mesmas bases. Esta versão traz
+o motor, a medida e a validação contra o programa original; as normas vêm depois do lote nos 1.026
+exames. Nenhuma norma, z, percentil, limiar ou conta de volume existente muda.
+
+### Novo
+- **Passo 04c, "Medir a medula cervical"**: porte para o navegador de três programas do Spinal Cord
+  Toolbox 7.4 (LGPL-3.0): `sct_detect_pmj` (junção pontomedular), `sct_deepseg spinalcord` com o
+  modelo contraste-agnóstico v4.0 (MIT) e `sct_process_segmentation` (área de seção transversa por
+  corte, com correção de ângulo, e distância à junção ao longo da linha central). Usa o exame na
+  grade original; não depende da segmentação do encéfalo.
+- **Painel e relatório**: corte sagital com a máscara e a junção, área média em três janelas de
+  distância (30–50, 54–74 e 74–94 mm, a confirmar: DEC-28) e perfil da área por distância. Sem P
+  nem z. "Fora do campo de visão" quando a janela não cabe no exame.
+- **Exportações**: `medula_cervical` no JSON (com o perfil por corte), máscara em NIfTI no ZIP,
+  hash do modelo na proveniência.
+- **Ferramentas**: `tools/convert_medula_tfjs.py`, `tools/medula_node.mjs`, `tools/medula_lote.mjs`
+  (lote das normas: grava o perfil por corte e apaga a imagem), `tools/medula_fixture_rede.py` e
+  `tools/medula_fixture_numerica.py`.
+
+### Diferenças em relação ao programa original (medidas em `docs/validacao/medula.md`)
+- A caixa de recorte da medula é achada em dois passos a partir da junção pontomedular. O detector
+  do SCT (YOLO, biblioteca AGPL) não foi portado.
+- A correção de ângulo usa a linha central "linear" do SCT (opção oficial), não o spline padrão.
+- Pesos em float16.
+- O binário fechado do detector da junção foi substituído por um porte do HOG do OpenCV, conferido
+  contra o binário.
+
+### Não verificado
+- Inferência no navegador com placa de vídeo (no Chromium sem GPU deste ambiente, não terminou em
+  35 minutos); teste-reteste; efeito da distorção geométrica na borda do campo; contraste diferente
+  de T1; licença do modelo do detector da junção (DEC-27).
+
 ## [2.17.0] — 2026-12-09
 
 **Mapa topográfico: o subcortical nas sete vistas clássicas do atlas aseg.** Pedido de Pedro, a

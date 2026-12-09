@@ -12,6 +12,26 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.18.0
+
+- **Medula cervical (experimental).** O botão "Medir a medula cervical" (passo 04c) procura a junção
+  pontomedular, segmenta a medula que aparece na parte de baixo do exame de crânio e mede a área de
+  seção transversa de cada corte. Não depende da segmentação do encéfalo nem a altera. Na primeira
+  vez o app baixa cerca de 60 MB.
+- **O que aparece.** Um corte sagital com a máscara em laranja e a junção marcada por uma cruz; a
+  área média em três janelas de distância à junção (30–50, 54–74 e 74–94 mm); e o gráfico da área
+  por distância. Confira no corte sagital se a máscara está sobre a medula e a cruz na transição
+  entre a ponte e o bulbo antes de usar os números.
+- **"Fora do campo de visão".** A janela só é relatada quando está inteira dentro do exame. Muitos
+  exames de crânio terminam antes de 74 mm; o exame de exemplo termina a 35 mm.
+- **Sem norma.** Ainda não há referência por idade e sexo: o relatório traz só as áreas, sem
+  percentil e sem z. Não compare com valores da literatura medidos por outro método.
+- **Limites conhecidos.** A área muda cerca de 1,5% quando a caixa de recorte se desloca 1 a 3
+  voxels; não há teste-reteste; a distorção da imagem na borda de baixo do campo não foi medida;
+  o passo não foi testado em navegador com placa de vídeo (`docs/validacao/medula.md`).
+- **Exportações.** A medida vai no JSON (`medula_cervical`) e a máscara no ZIP, em NIfTI na grade
+  original do exame. CSV, TSV, .sav, BIDS e DICOM ainda não levam a medula.
+
 ## O que mudou na versão 2.17.0
 
 - **Subcortical em sete vistas.** No mapa topográfico, as estruturas subcorticais passam a

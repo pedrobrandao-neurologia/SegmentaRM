@@ -293,6 +293,21 @@ export async function testeLayout () {
     const jc = JSON.parse((await dl('json')).toString())
     R.ok(jc.cerebelo_cerebnet && jc.cerebelo_cerebnet.estruturas.length === 27 && jc.cerebelo_cerebnet.referencia_normativa && jc.cerebelo_cerebnet.referencia_normativa.id === 'cuca-cerebelo' && jc.cerebelo_cerebnet.referencia_normativa.centis.medidas === 30 && /SCA3/.test(jc.cerebelo_cerebnet.aviso_metodologico), 'cerebelo: JSON com as 27 estruturas, o aviso e a proveniência da norma do cerebelo')
     R.ok(/_cerebelo_cerebnet\.nii\.gz/.test((await dl('zip')).toString('latin1')), 'cerebelo: ZIP com a segmentação dos lóbulos')
+    // medula cervical (worker simulado): passo independente da segmentação, medido na grade original do exame
+    R.ok(await p.evaluate(() => !document.getElementById('run-medula').disabled && !window.__segrm.medula && document.getElementById('medula-panel').hidden), 'medula: passo na tela, liberado com o exame carregado, sem resultado antes de rodar')
+    await p.click('#run-medula'); await p.waitForFunction(() => window.__segrm.medula && !window.__segrm.running, null, { timeout: 120000 })
+    const mdl = await p.evaluate(() => {
+      const m = window.__segrm.medula; const raw = window.__segrm.rawVol
+      return { estado: m.estado, mask: m.mask ? m.mask.length : 0, nativo: raw.img.length, cortes: m.cortes.length, janelas: m.janelas.map(j => j.area), painel: !document.getElementById('medula-panel').hidden,
+        linhas: document.querySelectorAll('#medula-tabela tbody tr').length, tabela: document.getElementById('medula-tabela').textContent, pontos: document.querySelectorAll('#medula-perfil svg circle').length,
+        img: (document.querySelector('#medula-sagital img') || {}).naturalWidth || 0, resumo: document.getElementById('medula-resumo').textContent, exec: window.__segrm.execucao && window.__segrm.execucao.medula,
+        segIntacta: !!window.__segrm.seg && !!window.__segrm.cereb }
+    })
+    R.ok(mdl.estado === 'ok' && mdl.mask === mdl.nativo && mdl.cortes === 60 && mdl.segIntacta && mdl.exec && mdl.exec.backend === 'cpu', `medula: máscara na grade original do exame (${mdl.mask} voxels), ${mdl.cortes} cortes; segmentação e cerebelo intactos`)
+    R.ok(mdl.painel && mdl.linhas === 3 && mdl.pontos === 60 && mdl.img > 20 && /30–50 mm/.test(mdl.tabela) && /54–74 mm/.test(mdl.tabela) && /fora do campo de visão/.test(mdl.tabela) && /Sem referência normativa/.test(mdl.resumo), `medula: painel com corte sagital, três janelas (uma fora do campo) e perfil de ${mdl.pontos} pontos`)
+    const jm = JSON.parse((await dl('json')).toString())
+    R.ok(jm.medula_cervical && jm.medula_cervical.estado === 'ok' && jm.medula_cervical.referencia_normativa === null && jm.medula_cervical.janelas.length === 3 && jm.medula_cervical.cortes.length === 60 && /Sem referência normativa/.test(jm.medula_cervical.aviso_metodologico) && !('mask' in jm.medula_cervical), 'medula: JSON com as janelas, o perfil por corte e o aviso; sem a máscara')
+    R.ok(/_medula_cervical\.nii\.gz/.test((await dl('zip')).toString('latin1')), 'medula: ZIP com a máscara em NIfTI')
     // relatório CUCA: o botão PDF monta a página do relatório num quadro e abre a impressão do navegador
     R.ok(/_relatorio\.html/.test(zip.toString('latin1')) && !/_relatorio\.pdf/.test(zip.toString('latin1')), 'ZIP com o relatório CUCA em página autocontida')
     await p.evaluate(() => { window.__cucaSemImprimir = true })
@@ -317,6 +332,11 @@ export async function testeLayout () {
     R.ok(/Referências/.test(txt) && /Med Image Anal\. 2023;86:102789/.test(txt), 'relatório CUCA: referências completas ao final')
     R.ok(D.cerebelo && D.cerebelo.lobulos.length === 10 && D.cerebelo.lobulos.every(l => l.E && l.D && typeof l.E.z === 'number' && !('flag' in l.E) && !('flag' in l.D)) && /Normas CUCA do cerebelo/.test(D.cerebelo.referencia_normativa || '') && /Cerebelo: subsegmentação lobular \(CerebNet\)/.test(txt) && /entram em "Medidas marcadas" pelas mesmas regras/.test(txt) && /Contando também as 30 medidas do cerebelo \(102 medidas/.test(txt) && /das 30 medidas têm os centis P5 e P95 calibrados/.test(txt) && /SCA3/.test(txt) && D.reprodutibilidade.hashes.some(h => /^normas_cerebelo/.test(h.nome)) && D.reprodutibilidade.hashes.some(h => h.nome === 'erro_medida_cerebelo') && D.cerebelo.lobulos.every(l => Array.isArray(l.E.ic) && Array.isArray(l.D.ic)) && /IC 90% do z: erro de medida do cerebelo no teste-reteste/.test(txt), 'relatório CUCA: seção do cerebelo com P, z e IC 90% pelas normas do cerebelo, marcações com a nota dos controles, limitações e os hashes das normas e do erro de medida')
     R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
+    { // medula no relatório: seção própria, sem P nem z
+      const sm = await p.evaluate(() => { const doc = document.getElementById('cuca-quadro').contentDocument; const s = doc.querySelector('.medula'); const sec = s && s.closest('section'); return s ? { linhas: s.querySelectorAll('table.data tbody tr').length, pontos: s.querySelectorAll('.medperfil svg circle').length, img: !!s.querySelector('.medsag img'), texto: sec.textContent.replace(/\s+/g, ' ') } : null })
+      R.ok(D.medula && D.medula.estado === 'ok' && D.medula.janelas.length === 3 && sm && sm.linhas === 3 && sm.pontos === 60 && sm.img && /Medula cervical/.test(sm.texto) && /Sem referência normativa/.test(sm.texto) && /Tabela 7/.test(sm.texto), 'relatório CUCA: seção da medula com tabela, corte sagital e perfil, sem P nem z')
+      R.ok(D.reprodutibilidade.hashes.some(h => h.nome === 'medula') && D.metodos.some(m => /Medula cervical/.test(m.titulo)) && /Spinal Cord Toolbox/.test(txt), 'relatório CUCA: hash do modelo da medula, método descrito e programa de origem citado')
+    }
     { // mapa topográfico (diagramas do ggseg): painel do app, figura do relatório e 3D sob demanda
       const M = D.mapa || {}
       const fig = await p.evaluate(async () => {

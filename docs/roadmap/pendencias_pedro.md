@@ -1,6 +1,6 @@
 # Pendências que dependem de Pedro
 
-Atualizado em 02/12/2026. Este arquivo é mantido a cada PR do plano (`01_plano.md`).
+Atualizado em 09/12/2026. Este arquivo é mantido a cada PR do plano (`01_plano.md`).
 
 **Decisão de 29/11/2026:** diagnóstico, plano e recomendações aprovados; execução automática;
 nenhuma atividade que dependa de execução de Pedro ou de terceiros será feita. As consequências
@@ -10,6 +10,10 @@ de cada cancelamento estão na seção 6 do plano.
 
 | # | Pendência | Para quê | Observação |
 |---|---|---|---|
+| DEC-26 | Licença dos arquivos portados do Spinal Cord Toolbox (`lib/medula-core.js`, `lib/medula-pmj.js`, `lib/medula-medida.js`). O SCT é LGPL-3.0; os três arquivos são obras derivadas e estão marcados como LGPL-3.0, com os textos em `licenses/`. | Medula cervical (2.18.0); se soma à DEC-10. | A LGPL-3.0 exige manter o aviso, a licença e o código-fonte disponíveis; o repositório é público. Se o projeto vier a ter uso comercial fechado, estes arquivos continuam abertos. Confirma manter assim? |
+| DEC-27 | Licença do detector da junção pontomedular (`models/medula/pmj_t1.json`, convertido do `pmj_models/t1_model.yml` que o SCT baixa). Não encontrei arquivo de licença próprio desse modelo. | Medula cervical (2.18.0). | Tratado como parte do SCT (LGPL-3.0). Alternativas: (a) manter assim; (b) perguntar aos autores (NeuroPoly); (c) tirar o arquivo do repositório e baixá-lo do SCT na hora, o que quebra o uso offline. |
+| DEC-28 | Janelas em que a área da medula é relatada e normada. O app mede a área de cada corte por distância à junção pontomedular. Proposta em uso: três janelas de 20 mm, centradas a 40, 64 e 84 mm (30–50, 54–74 e 74–94 mm). Só o 64 mm vem da literatura (distância média até o disco C2–C3; Bédard e Cohen-Adad, 2022); as outras duas e a extensão de 20 mm são escolhas minhas. | Medula cervical: relatório e normas. | Na amostra de 67 exames das bases das normas (`docs/validacao/medula.md`), a medula chega a 74 mm em 55% e a 94 mm em 19%. O lote grava o perfil inteiro por corte: mudar as janelas depois não exige medir de novo. Confirma as três, ou prefere outras (por exemplo, uma só, de 49 a 79 mm)? |
+| DEC-29 | Correspondência entre distância à junção e nível vertebral. O pedido fala em "até C4". O app não rotula vértebras (o SCT faz isso com outra rede, que não foi portada); relata distâncias. | Medula cervical: texto do relatório. | Só afirmo que 64 mm é, em média, o disco C2–C3 (Bédard e Cohen-Adad, 2022). Não escrevo "C1–C2" nem "C3–C4" nas outras janelas sem fonte. Se quiser nomes de nível no relatório, indique a referência. |
 | DEC-10 | Licença do repositório (não há arquivo LICENSE) e intenção de uso comercial. | `docs/licencas.md`, análise regulatória (D4). | Só você pode escolher. |
 | DEC-11 | Caminho regulatório (se e quando buscar regularização na Anvisa). | D4. | O plano entrega só a análise de lacunas. |
 | 7 | Liberar no ambiente `www.nitrc.org` e `fcon_1000.projects.nitrc.org`. | Fabricante e campo de 21 sítios da norma; base SALD; bases com rótulo manual subcortical (IBSR, CANDI) para a acurácia (A12). | Sem isso, o campo desses sítios segue "não informado" e a acurácia contra referência manual não é medida. |

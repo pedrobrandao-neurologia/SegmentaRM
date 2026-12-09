@@ -283,6 +283,18 @@ function cucaMontar (D) {
   ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', D.cerebelo.referencia_normativa ? 'Volume por lóbulo, com P e z' : 'Volume por lóbulo, sem referência normativa')}
   ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · ' + (D.cerebelo.referencia_normativa || 'sem referência normativa'))}${T.cereb}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
 
+  ${D.medula ? `<section>${kick(++nSec, 'Medula cervical', 'Área de seção transversa por distância à junção pontomedular · sem referência normativa')}` +
+    (D.medula.estado === 'ok'
+      ? `<div class="medula nb">${D.medula.sagital ? `<figure class="medsag"><img src="${D.medula.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula"><figcaption>Corte sagital pela junção pontomedular (cruz); máscara da medula em laranja.</figcaption></figure>` : ''}<div>` +
+        cap('Tabela 7', 'Área de seção transversa da medula por janela de distância', D.medula.modelo) +
+        `<table class="data"><thead><tr><th class="l">Distância à junção pontomedular</th><th>Área média (mm²)</th><th>Cortes</th></tr></thead><tbody>` +
+        D.medula.janelas.map(j => `<tr><td class="l">${j.de_mm}–${j.ate_mm} mm</td><td>${j.area_mm2 == null ? 'fora do campo de visão' : fmt(j.area_mm2, 1)}</td><td>${j.cortes || '—'}</td></tr>`).join('') + `</tbody></table>` +
+        `<p class="note">Medula visível de ${D.medula.alcance_mm.de} a ${D.medula.alcance_mm.ate} mm abaixo da junção pontomedular (${D.medula.cortes} cortes).</p>` +
+        `<div class="medperfil">${D.medula.perfil_svg}</div></div></div>`
+      : `<p>${esc(D.medula.motivo)}</p>`) +
+    (D.medula.avisos.length ? `<p class="note"><b>Atenção:</b> ${D.medula.avisos.map(esc).join(' ')}</p>` : '') +
+    `<p class="note">${N.medula || ''}</p></section>` : ''}
+
   ${gruposCurvas.length ? `<section>${kick(++nSec, 'Curvas de centil: córtex e cerebelo', D.curvas.subtitulo)}` +
     gruposCurvas.map((gr, i) => `<figure>${cap('Figura ' + (++nFig), 'Curvas de centil: ' + gr.titulo, 'posição deste exame')}<div class="grafs">${gr.graficos.map(g => grafico(g, gr)).join('')}</div>${i === gruposCurvas.length - 1 && N.curvasGrupos ? `<figcaption class="note">${N.curvasGrupos} ${N.curvas}</figcaption>` : ''}</figure>`).join('') + '</section>' : ''}
 

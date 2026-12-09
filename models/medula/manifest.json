@@ -1,0 +1,1098 @@
+{
+ "format": "segmentarm-nnunet-plainconv3d-v1",
+ "dtype": "float16",
+ "elementos": 30251970,
+ "partes": [
+  {
+   "arquivo": "pesos-0.bin",
+   "bytes": 25165824,
+   "sha256": "1e86a657288f95df30a565190b33b23d4a878a58b716487aa2d713cfb2fe2aa1"
+  },
+  {
+   "arquivo": "pesos-1.bin",
+   "bytes": 25165824,
+   "sha256": "6ec20ded8e098351681d2fd8c6c651b33cf1856597956d7e9d202592c6267c58"
+  },
+  {
+   "arquivo": "pesos-2.bin",
+   "bytes": 10172292,
+   "sha256": "792c9c366614509f4712a7059bbcfb094836f0b8aa842119725e81648dab4402"
+  }
+ ],
+ "origem": {
+  "modelo": "contrast-agnostic spinal cord segmentation, v4.0 (model_contrast_agnostic_20260628)",
+  "artigo": "Bédard S, Karthik EN, Tsagkas C, et al. Towards contrast-agnostic soft segmentation of the spinal cord. Med Image Anal. 2025;101:103473. doi:10.1016/j.media.2025.103473",
+  "codigo": "https://github.com/sct-pipeline/contrast-agnostic-softseg-spinalcord (MIT)",
+  "pesos": "https://github.com/sct-pipeline/contrast-agnostic-softseg-spinalcord/releases/download/v4.0/model_contrast_agnostic_20260628.zip",
+  "sct": "Spinal Cord Toolbox 7.4 (commit 2fd7a72), spinalcordtoolbox/deepseg/models.py: model_seg_sc_contrast_agnostic_nnunet",
+  "sha256_zip": "0b7e5cbea6ceb63d6e8cae4583af8fd91371d8235816d104e20837685b92bc52",
+  "sha256_checkpoint": "de46f09d42d623fb0ea6079aba680391e0136c03be4dd687f8c586320376d25d",
+  "checkpoint": "fold_0/checkpoint_best.pth",
+  "erroMaxFloat16": 0.00045120716094970703
+ },
+ "arquitetura": {
+  "estagios": 6,
+  "filtros": [
+   32,
+   64,
+   128,
+   256,
+   320,
+   320
+  ],
+  "passos": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    1,
+    1
+   ]
+  ],
+  "nucleos": [
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ]
+  ],
+  "convsPorEstagio": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "convsPorEstagioDec": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "normEps": 1e-05,
+  "leakyAlfa": 0.01,
+  "classes": 2
+ },
+ "plano": {
+  "espacamento": [
+   1.0,
+   0.699999988079071,
+   0.8958333134651184
+  ],
+  "bloco": [
+   192,
+   112,
+   56
+  ],
+  "eixos": [
+   "I→S",
+   "P→A",
+   "R→L"
+  ],
+  "orientacao": "RPI",
+  "normalizacao": "z-score do recorte inteiro (ZScoreNormalization, sem máscara)",
+  "reamostragem": {
+   "dados": {
+    "is_seg": false,
+    "order": 3,
+    "order_z": 0,
+    "force_separate_z": null
+   },
+   "probabilidades": {
+    "is_seg": false,
+    "order": 1,
+    "order_z": 0,
+    "force_separate_z": null
+   }
+  },
+  "passoDaJanela": 0.5,
+  "gaussiana": {
+   "sigma": 0.125,
+   "fator": 10
+  },
+  "espelhamento": false
+ },
+ "recorte": {
+  "sc_crop_version": "0.10.0",
+  "pad_superior": 40.0,
+  "pad_inferior": 100.0,
+  "pad_left": 15.0,
+  "pad_right": 15.0,
+  "pad_anterior": 15.0,
+  "pad_posterior": 22.0
+ },
+ "rotulos": [
+  {
+   "id": 0,
+   "nome": "fundo"
+  },
+  {
+   "id": 1,
+   "nome": "medula espinhal"
+  }
+ ],
+ "tensors": [
+  {
+   "name": "enc0/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    1,
+    32
+   ],
+   "offset": 0,
+   "length": 864
+  },
+  {
+   "name": "enc0/c0/b",
+   "shape": [
+    32
+   ],
+   "offset": 864,
+   "length": 32
+  },
+  {
+   "name": "enc0/c0/g",
+   "shape": [
+    32
+   ],
+   "offset": 896,
+   "length": 32
+  },
+  {
+   "name": "enc0/c0/d",
+   "shape": [
+    32
+   ],
+   "offset": 928,
+   "length": 32
+  },
+  {
+   "name": "enc0/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    32,
+    32
+   ],
+   "offset": 960,
+   "length": 27648
+  },
+  {
+   "name": "enc0/c1/b",
+   "shape": [
+    32
+   ],
+   "offset": 28608,
+   "length": 32
+  },
+  {
+   "name": "enc0/c1/g",
+   "shape": [
+    32
+   ],
+   "offset": 28640,
+   "length": 32
+  },
+  {
+   "name": "enc0/c1/d",
+   "shape": [
+    32
+   ],
+   "offset": 28672,
+   "length": 32
+  },
+  {
+   "name": "enc1/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    32,
+    64
+   ],
+   "offset": 28704,
+   "length": 55296
+  },
+  {
+   "name": "enc1/c0/b",
+   "shape": [
+    64
+   ],
+   "offset": 84000,
+   "length": 64
+  },
+  {
+   "name": "enc1/c0/g",
+   "shape": [
+    64
+   ],
+   "offset": 84064,
+   "length": 64
+  },
+  {
+   "name": "enc1/c0/d",
+   "shape": [
+    64
+   ],
+   "offset": 84128,
+   "length": 64
+  },
+  {
+   "name": "enc1/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    64,
+    64
+   ],
+   "offset": 84192,
+   "length": 110592
+  },
+  {
+   "name": "enc1/c1/b",
+   "shape": [
+    64
+   ],
+   "offset": 194784,
+   "length": 64
+  },
+  {
+   "name": "enc1/c1/g",
+   "shape": [
+    64
+   ],
+   "offset": 194848,
+   "length": 64
+  },
+  {
+   "name": "enc1/c1/d",
+   "shape": [
+    64
+   ],
+   "offset": 194912,
+   "length": 64
+  },
+  {
+   "name": "enc2/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    64,
+    128
+   ],
+   "offset": 194976,
+   "length": 221184
+  },
+  {
+   "name": "enc2/c0/b",
+   "shape": [
+    128
+   ],
+   "offset": 416160,
+   "length": 128
+  },
+  {
+   "name": "enc2/c0/g",
+   "shape": [
+    128
+   ],
+   "offset": 416288,
+   "length": 128
+  },
+  {
+   "name": "enc2/c0/d",
+   "shape": [
+    128
+   ],
+   "offset": 416416,
+   "length": 128
+  },
+  {
+   "name": "enc2/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    128,
+    128
+   ],
+   "offset": 416544,
+   "length": 442368
+  },
+  {
+   "name": "enc2/c1/b",
+   "shape": [
+    128
+   ],
+   "offset": 858912,
+   "length": 128
+  },
+  {
+   "name": "enc2/c1/g",
+   "shape": [
+    128
+   ],
+   "offset": 859040,
+   "length": 128
+  },
+  {
+   "name": "enc2/c1/d",
+   "shape": [
+    128
+   ],
+   "offset": 859168,
+   "length": 128
+  },
+  {
+   "name": "enc3/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    128,
+    256
+   ],
+   "offset": 859296,
+   "length": 884736
+  },
+  {
+   "name": "enc3/c0/b",
+   "shape": [
+    256
+   ],
+   "offset": 1744032,
+   "length": 256
+  },
+  {
+   "name": "enc3/c0/g",
+   "shape": [
+    256
+   ],
+   "offset": 1744288,
+   "length": 256
+  },
+  {
+   "name": "enc3/c0/d",
+   "shape": [
+    256
+   ],
+   "offset": 1744544,
+   "length": 256
+  },
+  {
+   "name": "enc3/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    256,
+    256
+   ],
+   "offset": 1744800,
+   "length": 1769472
+  },
+  {
+   "name": "enc3/c1/b",
+   "shape": [
+    256
+   ],
+   "offset": 3514272,
+   "length": 256
+  },
+  {
+   "name": "enc3/c1/g",
+   "shape": [
+    256
+   ],
+   "offset": 3514528,
+   "length": 256
+  },
+  {
+   "name": "enc3/c1/d",
+   "shape": [
+    256
+   ],
+   "offset": 3514784,
+   "length": 256
+  },
+  {
+   "name": "enc4/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    256,
+    320
+   ],
+   "offset": 3515040,
+   "length": 2211840
+  },
+  {
+   "name": "enc4/c0/b",
+   "shape": [
+    320
+   ],
+   "offset": 5726880,
+   "length": 320
+  },
+  {
+   "name": "enc4/c0/g",
+   "shape": [
+    320
+   ],
+   "offset": 5727200,
+   "length": 320
+  },
+  {
+   "name": "enc4/c0/d",
+   "shape": [
+    320
+   ],
+   "offset": 5727520,
+   "length": 320
+  },
+  {
+   "name": "enc4/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    320,
+    320
+   ],
+   "offset": 5727840,
+   "length": 2764800
+  },
+  {
+   "name": "enc4/c1/b",
+   "shape": [
+    320
+   ],
+   "offset": 8492640,
+   "length": 320
+  },
+  {
+   "name": "enc4/c1/g",
+   "shape": [
+    320
+   ],
+   "offset": 8492960,
+   "length": 320
+  },
+  {
+   "name": "enc4/c1/d",
+   "shape": [
+    320
+   ],
+   "offset": 8493280,
+   "length": 320
+  },
+  {
+   "name": "enc5/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    320,
+    320
+   ],
+   "offset": 8493600,
+   "length": 2764800
+  },
+  {
+   "name": "enc5/c0/b",
+   "shape": [
+    320
+   ],
+   "offset": 11258400,
+   "length": 320
+  },
+  {
+   "name": "enc5/c0/g",
+   "shape": [
+    320
+   ],
+   "offset": 11258720,
+   "length": 320
+  },
+  {
+   "name": "enc5/c0/d",
+   "shape": [
+    320
+   ],
+   "offset": 11259040,
+   "length": 320
+  },
+  {
+   "name": "enc5/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    320,
+    320
+   ],
+   "offset": 11259360,
+   "length": 2764800
+  },
+  {
+   "name": "enc5/c1/b",
+   "shape": [
+    320
+   ],
+   "offset": 14024160,
+   "length": 320
+  },
+  {
+   "name": "enc5/c1/g",
+   "shape": [
+    320
+   ],
+   "offset": 14024480,
+   "length": 320
+  },
+  {
+   "name": "enc5/c1/d",
+   "shape": [
+    320
+   ],
+   "offset": 14024800,
+   "length": 320
+  },
+  {
+   "name": "dec0/t/w",
+   "shape": [
+    2,
+    1,
+    1,
+    320,
+    320
+   ],
+   "offset": 14025120,
+   "length": 204800
+  },
+  {
+   "name": "dec0/t/b",
+   "shape": [
+    320
+   ],
+   "offset": 14229920,
+   "length": 320
+  },
+  {
+   "name": "dec0/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    640,
+    320
+   ],
+   "offset": 14230240,
+   "length": 5529600
+  },
+  {
+   "name": "dec0/c0/b",
+   "shape": [
+    320
+   ],
+   "offset": 19759840,
+   "length": 320
+  },
+  {
+   "name": "dec0/c0/g",
+   "shape": [
+    320
+   ],
+   "offset": 19760160,
+   "length": 320
+  },
+  {
+   "name": "dec0/c0/d",
+   "shape": [
+    320
+   ],
+   "offset": 19760480,
+   "length": 320
+  },
+  {
+   "name": "dec0/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    320,
+    320
+   ],
+   "offset": 19760800,
+   "length": 2764800
+  },
+  {
+   "name": "dec0/c1/b",
+   "shape": [
+    320
+   ],
+   "offset": 22525600,
+   "length": 320
+  },
+  {
+   "name": "dec0/c1/g",
+   "shape": [
+    320
+   ],
+   "offset": 22525920,
+   "length": 320
+  },
+  {
+   "name": "dec0/c1/d",
+   "shape": [
+    320
+   ],
+   "offset": 22526240,
+   "length": 320
+  },
+  {
+   "name": "dec1/t/w",
+   "shape": [
+    2,
+    2,
+    1,
+    320,
+    256
+   ],
+   "offset": 22526560,
+   "length": 327680
+  },
+  {
+   "name": "dec1/t/b",
+   "shape": [
+    256
+   ],
+   "offset": 22854240,
+   "length": 256
+  },
+  {
+   "name": "dec1/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    512,
+    256
+   ],
+   "offset": 22854496,
+   "length": 3538944
+  },
+  {
+   "name": "dec1/c0/b",
+   "shape": [
+    256
+   ],
+   "offset": 26393440,
+   "length": 256
+  },
+  {
+   "name": "dec1/c0/g",
+   "shape": [
+    256
+   ],
+   "offset": 26393696,
+   "length": 256
+  },
+  {
+   "name": "dec1/c0/d",
+   "shape": [
+    256
+   ],
+   "offset": 26393952,
+   "length": 256
+  },
+  {
+   "name": "dec1/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    256,
+    256
+   ],
+   "offset": 26394208,
+   "length": 1769472
+  },
+  {
+   "name": "dec1/c1/b",
+   "shape": [
+    256
+   ],
+   "offset": 28163680,
+   "length": 256
+  },
+  {
+   "name": "dec1/c1/g",
+   "shape": [
+    256
+   ],
+   "offset": 28163936,
+   "length": 256
+  },
+  {
+   "name": "dec1/c1/d",
+   "shape": [
+    256
+   ],
+   "offset": 28164192,
+   "length": 256
+  },
+  {
+   "name": "dec2/t/w",
+   "shape": [
+    2,
+    2,
+    2,
+    256,
+    128
+   ],
+   "offset": 28164448,
+   "length": 262144
+  },
+  {
+   "name": "dec2/t/b",
+   "shape": [
+    128
+   ],
+   "offset": 28426592,
+   "length": 128
+  },
+  {
+   "name": "dec2/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    256,
+    128
+   ],
+   "offset": 28426720,
+   "length": 884736
+  },
+  {
+   "name": "dec2/c0/b",
+   "shape": [
+    128
+   ],
+   "offset": 29311456,
+   "length": 128
+  },
+  {
+   "name": "dec2/c0/g",
+   "shape": [
+    128
+   ],
+   "offset": 29311584,
+   "length": 128
+  },
+  {
+   "name": "dec2/c0/d",
+   "shape": [
+    128
+   ],
+   "offset": 29311712,
+   "length": 128
+  },
+  {
+   "name": "dec2/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    128,
+    128
+   ],
+   "offset": 29311840,
+   "length": 442368
+  },
+  {
+   "name": "dec2/c1/b",
+   "shape": [
+    128
+   ],
+   "offset": 29754208,
+   "length": 128
+  },
+  {
+   "name": "dec2/c1/g",
+   "shape": [
+    128
+   ],
+   "offset": 29754336,
+   "length": 128
+  },
+  {
+   "name": "dec2/c1/d",
+   "shape": [
+    128
+   ],
+   "offset": 29754464,
+   "length": 128
+  },
+  {
+   "name": "dec3/t/w",
+   "shape": [
+    2,
+    2,
+    2,
+    128,
+    64
+   ],
+   "offset": 29754592,
+   "length": 65536
+  },
+  {
+   "name": "dec3/t/b",
+   "shape": [
+    64
+   ],
+   "offset": 29820128,
+   "length": 64
+  },
+  {
+   "name": "dec3/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    128,
+    64
+   ],
+   "offset": 29820192,
+   "length": 221184
+  },
+  {
+   "name": "dec3/c0/b",
+   "shape": [
+    64
+   ],
+   "offset": 30041376,
+   "length": 64
+  },
+  {
+   "name": "dec3/c0/g",
+   "shape": [
+    64
+   ],
+   "offset": 30041440,
+   "length": 64
+  },
+  {
+   "name": "dec3/c0/d",
+   "shape": [
+    64
+   ],
+   "offset": 30041504,
+   "length": 64
+  },
+  {
+   "name": "dec3/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    64,
+    64
+   ],
+   "offset": 30041568,
+   "length": 110592
+  },
+  {
+   "name": "dec3/c1/b",
+   "shape": [
+    64
+   ],
+   "offset": 30152160,
+   "length": 64
+  },
+  {
+   "name": "dec3/c1/g",
+   "shape": [
+    64
+   ],
+   "offset": 30152224,
+   "length": 64
+  },
+  {
+   "name": "dec3/c1/d",
+   "shape": [
+    64
+   ],
+   "offset": 30152288,
+   "length": 64
+  },
+  {
+   "name": "dec4/t/w",
+   "shape": [
+    2,
+    2,
+    2,
+    64,
+    32
+   ],
+   "offset": 30152352,
+   "length": 16384
+  },
+  {
+   "name": "dec4/t/b",
+   "shape": [
+    32
+   ],
+   "offset": 30168736,
+   "length": 32
+  },
+  {
+   "name": "dec4/c0/w",
+   "shape": [
+    3,
+    3,
+    3,
+    64,
+    32
+   ],
+   "offset": 30168768,
+   "length": 55296
+  },
+  {
+   "name": "dec4/c0/b",
+   "shape": [
+    32
+   ],
+   "offset": 30224064,
+   "length": 32
+  },
+  {
+   "name": "dec4/c0/g",
+   "shape": [
+    32
+   ],
+   "offset": 30224096,
+   "length": 32
+  },
+  {
+   "name": "dec4/c0/d",
+   "shape": [
+    32
+   ],
+   "offset": 30224128,
+   "length": 32
+  },
+  {
+   "name": "dec4/c1/w",
+   "shape": [
+    3,
+    3,
+    3,
+    32,
+    32
+   ],
+   "offset": 30224160,
+   "length": 27648
+  },
+  {
+   "name": "dec4/c1/b",
+   "shape": [
+    32
+   ],
+   "offset": 30251808,
+   "length": 32
+  },
+  {
+   "name": "dec4/c1/g",
+   "shape": [
+    32
+   ],
+   "offset": 30251840,
+   "length": 32
+  },
+  {
+   "name": "dec4/c1/d",
+   "shape": [
+    32
+   ],
+   "offset": 30251872,
+   "length": 32
+  },
+  {
+   "name": "seg/w",
+   "shape": [
+    1,
+    1,
+    1,
+    32,
+    2
+   ],
+   "offset": 30251904,
+   "length": 64
+  },
+  {
+   "name": "seg/b",
+   "shape": [
+    2
+   ],
+   "offset": 30251968,
+   "length": 2
+  }
+ ]
+}

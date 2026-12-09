@@ -91,6 +91,32 @@
     }
    ]
   },
+  "medula": {
+   "descricao": "Medula cervical: modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox (nnU-Net, float16) e detector da junção pontomedular (HOG + SVM)",
+   "sha256": "663af5dd6f7c1a68c07c09e8fbd967ebd0b67ad5543ace47f0737f45856d6f96",
+   "arquivos": [
+    {
+     "arquivo": "models/medula/manifest.json",
+     "sha256": "8f77eb8dacc528d67efa9c928053fb73a2b0cf1fc8c329744ae8cf442807a96e"
+    },
+    {
+     "arquivo": "models/medula/pesos-0.bin",
+     "sha256": "1e86a657288f95df30a565190b33b23d4a878a58b716487aa2d713cfb2fe2aa1"
+    },
+    {
+     "arquivo": "models/medula/pesos-1.bin",
+     "sha256": "6ec20ded8e098351681d2fd8c6c651b33cf1856597956d7e9d202592c6267c58"
+    },
+    {
+     "arquivo": "models/medula/pesos-2.bin",
+     "sha256": "792c9c366614509f4712a7059bbcfb094836f0b8aa842119725e81648dab4402"
+    },
+    {
+     "arquivo": "models/medula/pmj_t1.json",
+     "sha256": "2ff71be0f14397b59c87994ca0aab71d7c48fdb7bfbc080b18242fa896191fe7"
+    }
+   ]
+  },
   "synthsr": {
    "descricao": "SynthSR v1.0",
    "sha256": "b8e5a6896854be3501307a0181d90c368a56bdc3fc0206d9f13225518d4d64f7",

@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.17.0'
+const CACHE = 'segmentarm-2.18.0'
 const SHELL = [
   './',
   './index.html', './index2.html', './landing/landing.css', './landing/landing.js',
@@ -15,6 +15,7 @@ const SHELL = [
   './workers/preprocess.worker.js', './workers/synthseg.worker.js',
   './workers/mask.worker.js', './workers/fastsurfer.worker.js', './workers/cerebnet.worker.js',
   './lib/cerebnet-core.js', './lib/cerebnet-volumes.js', './lib/pv-calc.js',
+  './workers/medula.worker.js', './lib/medula.js', './lib/medula-rede.js', './lib/medula-core.js', './lib/medula-pmj.js', './lib/medula-medida.js', './lib/medula-figura.js',
   './workers/synthsr.worker.js', './workers/reconsurf.worker.js', './workers/thickness.worker.js', './workers/icv.worker.js',
   './lib/surfaces.js', './lib/synthsr-core.js', './lib/sdf-surface.js', './lib/segqc.js', './lib/thickness.js',
   './lib/synthseg-core.js', './lib/tfjs-upsampling3d.js', './lib/fastsurfer-core.js',

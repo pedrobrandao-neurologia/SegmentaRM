@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.17.0</span>
+  <span class="selo">Wiki · versão 2.18.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -87,7 +87,7 @@
     <img src="./img/tela_exame.png" alt="Tela do CUCA com o exame de exemplo carregado: etapas à esquerda, visualizador no centro e painel de resultados à direita" loading="lazy">
     <figcaption>Tela com o exame de exemplo carregado. À esquerda, as etapas numeradas; no centro, o visualizador; à direita, o painel de resultados, que vai sendo preenchido a cada etapa.</figcaption>
   </figure>
-  <div class="nota"><p><b>Opcional:</b> depois da segmentação, <b>04 Parcelação DKT</b> mede lobos e parcelas corticais e <b>04b Cerebelo</b> mede os lóbulos do cerebelo. Os dois entram no relatório.</p></div>
+  <div class="nota"><p><b>Opcional:</b> depois da segmentação, <b>04 Parcelação DKT</b> mede lobos e parcelas corticais e <b>04b Cerebelo</b> mede os lóbulos do cerebelo. Os dois entram no relatório. <b>04c Medula cervical</b> (experimental) mede a área da medula que aparece na parte de baixo do exame; não depende da segmentação.</p></div>
 </section>
 
 <section id="introducao">
@@ -177,6 +177,7 @@
     <tr><td><b>Segmentação</b></td><td>SynthSeg 1.0 em blocos de 128³. O volume de cada estrutura é a soma das probabilidades da rede (volume "suave"), como no programa oficial.</td><td>SynthSeg (refs. 1 e 2)</td></tr>
     <tr><td><b>VIC</b></td><td>Volume intracraniano estimado pela escala de um registro afim ao atlas MNI152.</td><td>Refs. 8 e 9</td></tr>
     <tr><td><b>Parcelação DKT</b> (opcional)</td><td>FastSurferCNN em três vistas, aplicada só à fita cortical: 31 parcelas e 5 lobos por hemisfério. O córtex do hemisfério é repartido entre as parcelas.</td><td>FastSurfer (ref. 4); atlas DKT (ref. 6)</td></tr>
+    <tr><td><b>Medula cervical</b> (opcional, experimental)</td><td>Junção pontomedular (descritor HOG e SVM), segmentação da medula por uma U-Net 3D no exame em grade original e área de seção transversa por corte, com correção de ângulo. Sem norma.</td><td>Spinal Cord Toolbox e modelo contraste-agnóstico (refs. 19 a 22)</td></tr>
     <tr><td><b>Cerebelo</b> (opcional)</td><td>CerebNet num recorte de 128³ centrado no cerebelo: 27 estruturas, com correção de volume parcial.</td><td>CerebNet (ref. 5)</td></tr>
     <tr><td><b>Superfícies e espessura</b> (experimental)</td><td>Espessura cortical volumétrica por região e malhas 3D para visualização. A malha não entra nas exportações.</td><td>Em revisão</td></tr>
     <tr><td><b>Controle de qualidade</b></td><td>Índice de confiança interno por grupo de tecido, alertas por regras e inspeção visual guiada em oito cortes.</td><td>Regras do app, não validadas</td></tr>
@@ -213,6 +214,7 @@
     <tr><td><b>03 Segmentação</b></td><td><b>Segmentar</b> · <b>Cancelar etapa</b> · <b>Pipeline completo</b></td><td>Roda a segmentação; interrompe a etapa em curso; ou roda segmentação e parcelação DKT em sequência.</td></tr>
     <tr><td><b>04 Parcelação DKT</b></td><td><b>Aplicar DKT ao resultado</b></td><td>Parcela o córtex. Fonte recomendada: FastSurfer em 3 vistas. Em GPU leva alguns minutos; em CPU, horas.</td></tr>
     <tr><td><b>04b Cerebelo</b></td><td><b>Subsegmentar o cerebelo</b></td><td>Divide o cerebelo em 27 estruturas. Não altera a segmentação principal. Experimental.</td></tr>
+    <tr><td><b>04c Medula cervical</b></td><td><b>Medir a medula cervical</b></td><td>Mede a área da medula por distância à junção pontomedular. Usa o exame original; baixa 60 MB na primeira vez. Experimental, sem norma.</td></tr>
     <tr><td><b>05 Superfícies</b></td><td><b>Reconstruir superfícies</b></td><td>Calcula a espessura cortical volumétrica e malhas 3D. Em revisão: a malha serve só para visualizar.</td></tr>
   </table></div>
 
@@ -410,6 +412,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.18.0</b></td><td>09/12/2026</td><td>Medula cervical (experimental): passo opcional que mede a área de seção transversa da medula por distância à junção pontomedular, portado do Spinal Cord Toolbox. Sem norma.</td></tr>
     <tr><td><b>2.17.0</b></td><td>09/12/2026</td><td>Mapa topográfico: o subcortical passa a ser desenhado nas sete vistas clássicas do atlas aseg (quatro axiais, duas coronais, uma sagital), com o contorno do córtex; o relatório ganha quatro vistas 3D das estruturas subcorticais.</td></tr>
     <tr><td><b>2.16.0</b></td><td>09/12/2026</td><td>Mapa topográfico: os seis cortes subcorticais passam para planos próximos aos clássicos de Flechsig (axiais) e de Charcot (coronais).</td></tr>
     <tr><td><b>2.15.0</b></td><td>09/12/2026</td><td>Mapa topográfico: paleta nova do z (cinza entre −1 e +1), seis cortes coronais e axiais das estruturas subcorticais e, no relatório, só o desenho plano.</td></tr>
@@ -600,11 +603,15 @@
     <li>neuroneural. brainchop. Programa de computador. Disponível em: github.com/neuroneural/brainchop</li>
     <li>NiiVue. Programa de computador. Versão 0.69.0. Disponível em: github.com/niivue/niivue</li>
     <li>Mowinckel AM, Vidal-Piñeiro D. Visualization of brain statistics with R packages ggseg and ggseg3d. <i>Adv Methods Pract Psychol Sci</i>. 2020;3(4):466-483. <a href="https://doi.org/10.1177/2515245920928009" target="_blank" rel="noopener">doi:10.1177/2515245920928009</a></li>
+    <li>De Leener B, Lévy S, Dupont SM, et al. SCT: Spinal Cord Toolbox, an open-source software for processing spinal cord MRI data. <i>Neuroimage</i>. 2017;145(Pt A):24-43. <a href="https://doi.org/10.1016/j.neuroimage.2016.10.009" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2016.10.009</a></li>
+    <li>Bédard S, Karthik EN, Tsagkas C, et al. Towards contrast-agnostic soft segmentation of the spinal cord. <i>Med Image Anal</i>. 2025;101:103473. <a href="https://doi.org/10.1016/j.media.2025.103473" target="_blank" rel="noopener">doi:10.1016/j.media.2025.103473</a></li>
+    <li>Gros C, De Leener B, Dupont SM, et al. Automatic spinal cord localization, robust to MRI contrasts using global curve optimization. <i>Med Image Anal</i>. 2018;44:215-227. <a href="https://doi.org/10.1016/j.media.2017.12.001" target="_blank" rel="noopener">doi:10.1016/j.media.2017.12.001</a></li>
+    <li>Bédard S, Cohen-Adad J. Automatic measure and normalization of spinal cord cross-sectional area using the pontomedullary junction. <i>Front Neuroimaging</i>. 2022;1:1031253. <a href="https://doi.org/10.3389/fnimg.2022.1031253" target="_blank" rel="noopener">doi:10.3389/fnimg.2022.1031253</a></li>
 <!-- REFERENCIAS:FIM -->
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.17.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.18.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

@@ -482,3 +482,9 @@ textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow:
 .mapa-3d { height: 320px; margin-top: 8px; background: #fff; border-radius: 8px; overflow: hidden; touch-action: none; }
 .mapa-3d[hidden] { display: none; }
 .mapa-3d canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* medula cervical: corte sagital com a máscara, tabela das janelas e perfil da área */
+.medula-grade { display:grid; grid-template-columns:minmax(120px, 200px) 1fr; gap:14px; align-items:start; }
+.medula-sagital img { width:100%; height:auto; display:block; border-radius:4px; background:#000; }
+.medula-perfil-caixa svg { display:block; width:100%; height:auto; margin-top:8px; }
+@media (max-width: 640px) { .medula-grade { grid-template-columns:1fr; } .medula-sagital { max-width:220px; } }
