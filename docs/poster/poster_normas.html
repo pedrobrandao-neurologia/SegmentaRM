@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CUCA — pôster das normas</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url('../../fonts/inter/Inter-400.ttf'); }
+@font-face { font-family: Inter; font-weight: 600; src: url('../../fonts/inter/Inter-600.ttf'); }
+@font-face { font-family: Inter; font-weight: 700; src: url('../../fonts/inter/Inter-700.ttf'); }
+@page { size: 841mm 1189mm; margin: 0; }
+:root { --tinta:#191919; --mudo:#5c5c5c; --linha:#d9d9d9; --fundo:#f6f5f2; --marca:#16324a; --azul:#257de0; --laranja:#f47230; --realce:#eef3f8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 841mm; height: 1189mm; font-family: Inter, sans-serif; color: var(--tinta); background: var(--fundo); font-size: 6.3mm; line-height: 1.3; overflow: hidden; }
+header { background: var(--marca); color: #fff; padding: 12mm 22mm 9.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 16mm; align-items: end; }
+header h1 { font-size: 22mm; line-height: 1.04; margin: 0 0 4mm; font-weight: 700; letter-spacing: -0.4mm; }
+header .sub { font-size: 8.8mm; line-height: 1.22; color: #d5e0ea; max-width: 560mm; }
+header .autor { font-size: 7.4mm; margin-top: 4.5mm; color: #fff; }
+header .autor span { color: #b9c8d6; }
+header .selo { text-align: right; font-size: 6.4mm; color: #b9c8d6; line-height: 1.35; }
+header .selo b { display: block; font-size: 27mm; line-height: 1; color: #fff; letter-spacing: 1mm; }
+.cifras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: #fff; border-bottom: 0.5mm solid var(--linha); padding: 0 22mm; }
+.cifras div { padding: 5mm 6mm 4.6mm 0; border-right: 0.4mm solid var(--linha); margin-right: 6mm; }
+.cifras div:last-child { border-right: 0; margin-right: 0; }
+.cifras b { display: block; font-size: 13.5mm; line-height: 1.05; color: var(--marca); font-weight: 700; }
+.cifras span { font-size: 5.6mm; color: var(--mudo); line-height: 1.25; display: block; margin-top: 1.4mm; }
+main { padding: 7mm 22mm 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12mm; row-gap: 6.5mm; }
+section { background: #fff; border-radius: 3mm; padding: 6.5mm 8.5mm 6mm; border: 0.35mm solid #e6e4df; }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+h2 { font-size: 10mm; line-height: 1.12; margin: 0 0 3.6mm; color: var(--marca); font-weight: 700; display: flex; gap: 3.4mm; align-items: baseline; }
+h2 i { font-style: normal; font-size: 7mm; background: var(--marca); color: #fff; border-radius: 1.4mm; padding: 0.8mm 2.6mm; position: relative; top: -0.7mm; }
+h3 { font-size: 6.9mm; margin: 3.4mm 0 1.4mm; font-weight: 700; }
+p { margin: 0 0 2.6mm; }
+ul { margin: 0 0 2.6mm; padding-left: 6.5mm; }
+li { margin-bottom: 1.2mm; }
+.pq { font-size: 5.6mm; color: var(--mudo); line-height: 1.3; }
+figure { margin: 0; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: 5.5mm; color: var(--mudo); line-height: 1.3; margin-top: 2.2mm; }
+figcaption b { color: var(--tinta); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 10mm; }
+.fluxo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2.2mm; margin: 1mm 0 5mm; }
+.fluxo div { background: var(--realce); border-radius: 2mm; padding: 3.2mm 3mm 3.4mm; font-size: 5.25mm; line-height: 1.24; position: relative; border-top: 1.5mm solid var(--marca); }
+.fluxo div b { display: block; font-size: 5.9mm; margin-bottom: 1.2mm; color: var(--marca); }
+.fluxo div:not(:last-child)::after { content: '›'; position: absolute; right: -2.1mm; top: 42%; font-size: 9mm; color: var(--marca); z-index: 2; line-height: 0; }
+.caixa { background: var(--realce); border-left: 1.5mm solid var(--marca); border-radius: 0 2mm 2mm 0; padding: 4.4mm 5.5mm; margin: 2mm 0 4mm; }
+.caixa .eq { font-family: 'Inter', sans-serif; font-size: 6.5mm; line-height: 1.5; }
+.caixa .eq em { font-style: italic; }
+table { border-collapse: collapse; width: 100%; font-size: 5.6mm; line-height: 1.24; margin: 1mm 0 3mm; }
+th { text-align: left; font-weight: 600; color: var(--mudo); border-bottom: 0.5mm solid var(--tinta); padding: 1.3mm 2mm 1.3mm 0; vertical-align: bottom; }
+td { border-bottom: 0.3mm solid var(--linha); padding: 1.35mm 2mm 1.35mm 0; vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.n + td, th.n + th { padding-left: 6mm; }
+td.n + td.n, th.n + th.n { padding-left: 4mm; }
+.ok { color: #0d6a1c; font-weight: 600; } .nao { color: #9a3b12; font-weight: 600; }
+.lim li { margin-bottom: 1.5mm; }
+.conc { background: var(--marca); color: #fff; border: 0; }
+.conc h2 { color: #fff; } .conc h2 i { background: #fff; color: var(--marca); }
+.conc li { margin-bottom: 2mm; }
+.refs { font-size: 4.75mm; line-height: 1.27; color: var(--mudo); }
+.refs ol { margin: 0; padding-left: 7mm; } .refs li { margin-bottom: 1mm; }
+footer { position: absolute; left: 22mm; right: 22mm; bottom: 7.5mm; font-size: 4.9mm; color: var(--mudo); display: flex; justify-content: space-between; gap: 10mm; border-top: 0.35mm solid var(--linha); padding-top: 3mm; }
+
+header h1 { font-size: 20mm; }
+main { row-gap: 4.4mm; padding-top: 5.5mm; }
+.cifras div { padding-top: 4mm; padding-bottom: 3.6mm; }
+.grade { padding: 5mm 7mm 3.5mm; }
+.grade h2 { margin-bottom: 1.6mm; }
+.grade .leg { font-size: 5.3mm; color: var(--mudo); margin: 0 0 2mm; }
+.grade figcaption { margin-top: 1mm; }
+.chave b.f { color: #f47230; } .chave b.m { color: #257de0; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Curvas normativas do volume cerebral na vida adulta: 128 medidas, dos 18 aos 89 anos</h1>
+    <div class="sub">Modelos GAMLSS por idade e sexo, ajustados em 1.026 adultos saudáveis de bases abertas, com os volumes medidos pelo mesmo método que mede o paciente.</div>
+    <div class="autor">Pedro Brandão <span>· Projeto CUCA (Cerebral Unsupervised Computational Anatomy) · normas da versão 2.11.0 · dezembro de 2026</span></div>
+  </div>
+  <div class="selo"><b>CUCA</b>uso em pesquisa e ensino<br>não é dispositivo médico</div>
+</header>
+
+<div class="cifras">
+  <div><b>1.026</b><span>controles saudáveis: 548 mulheres e 478 homens</span></div>
+  <div><b>18 a 89</b><span>anos de idade; curvas só dentro dessa faixa</span></div>
+  <div><b>35</b><span>sítios (scanner × protocolo) de 10 bases públicas abertas</span></div>
+  <div><b>128</b><span>curvas de volume neste pôster: 26 globais e subcorticais, 10 lobos, 62 parcelas e 30 do cerebelo</span></div>
+  <div><b>1</b><span>método: a norma e o exame do paciente são medidos pelo mesmo código</span></div>
+</div>
+
+<main>
+  <section>
+    <h2><i>1</i>De onde vêm os dados</h2>
+    <p>Adultos saudáveis de dez bases públicas: 1000 Functional Connectomes (385), Dallas Lifespan Brain Study (201), PAN / Healthy Minds for Life (200), NIMH Healthy Research Volunteer (60), Neurocognitive aging (60), AOMIC (50), MR-ART (40) e UCLA LA5c (30).</p>
+    <p>Cada T1 foi baixado, segmentado pelo código do app (SynthSeg 1.0, FastSurferCNN para as parcelas DKT, CerebNet para o cerebelo) e apagado. Ficam só os números.</p>
+    <figure>
+      <img src="figuras/amostra_idade.svg" alt="Histograma da idade dos controles por sexo" style="width:76%">
+      <figcaption><b>Figura 1.</b> Idade dos controles por sexo. Há menos controles entre 30 e 50 anos e acima de 80.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><i>2</i>O modelo</h2>
+    <p>Um GAMLSS por medida, no logaritmo do volume: idade suave, sexo e sítio como efeito aleatório. Distribuição normal ou sinh-arcsinh (SHASH), pelo BIC.</p>
+    <div class="caixa"><div class="eq">ln <em>V</em> ~ SHASH(<em>μ</em>, <em>σ</em>, <em>ν</em>, <em>τ</em>)<br><em>μ</em> = <em>s</em>(idade) + sexo + <em>b</em><sub>sítio</sub><br><em>σ</em> = <em>s</em>(idade) + sexo; &nbsp;<em>ν</em>, <em>τ</em> constantes<br><em>z</em> = sinh{<em>τ</em> · asinh[(ln <em>V</em> − <em>μ</em>)/<em>σ</em>] − <em>ν</em>}</div></div>
+    <ul>
+      <li>As curvas mostradas são as <b>populacionais</b> (efeito de sítio igual a zero).</li>
+      <li>O volume <b>não</b> é dividido pelo volume intracraniano.</li>
+      <li>Família escolhida: SHASH em 14 dos 26 volumes, 2 dos 10 lobos, 22 das 62 parcelas e 21 das 30 medidas do cerebelo; normal nas demais.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><i>3</i>Como ler cada painel</h2>
+    <figure>
+      <img src="normas/exemplo_anotado.svg" alt="Exemplo anotado: hipocampo esquerdo, curvas por sexo e um exame de exemplo">
+      <figcaption><b>Figura 2.</b> Hipocampo esquerdo. Linha grossa: mediana (P50); linhas finas: P5 e P95; faixa escura: P25 a P75. Pontos: os controles, sem remover o efeito de sítio. O exemplo é fictício e mostra a leitura: 3,30 cm³ aos 70 anos, numa mulher, dá z = −1,43 (percentil 8).</figcaption>
+    </figure>
+  </section>
+
+  <section class="s3 grade">
+    <h2><i>4</i>Volumes globais e subcorticais <span style="font-weight:400;font-size:6.4mm;color:#5c5c5c">· 26 medidas · cm³ por idade (anos)</span></h2>
+    <figure><img src="normas/grade_volumes.svg" alt="Curvas dos 26 volumes globais e subcorticais"></figure>
+  </section>
+
+  <section class="s3 grade">
+    <h2><i>5</i>Lobos corticais <span style="font-weight:400;font-size:6.4mm;color:#5c5c5c">· 10 medidas · soma das parcelas de cada lobo</span></h2>
+    <figure><img src="normas/grade_lobos.svg" alt="Curvas dos 10 lobos corticais"></figure>
+  </section>
+
+  <section class="s3 grade">
+    <h2><i>6</i>Parcelas corticais do atlas DKT <span style="font-weight:400;font-size:6.4mm;color:#5c5c5c">· 62 medidas · 31 parcelas por hemisfério</span></h2>
+    <figure><img src="normas/grade_parcelas.svg" alt="Curvas das 62 parcelas corticais"></figure>
+  </section>
+
+  <section class="s3 grade">
+    <h2><i>7</i>Cerebelo <span style="font-weight:400;font-size:6.4mm;color:#5c5c5c">· 30 medidas · lóbulos, vérmis, corpo medular e agregados (CerebNet)</span></h2>
+    <figure><img src="normas/grade_cerebelo.svg" alt="Curvas das 30 medidas do cerebelo"></figure>
+  </section>
+
+  <section class="s2 grade">
+    <h2><i>8</i>Diferença entre idades <span style="font-weight:400;font-size:6.4mm;color:#5c5c5c">· mediana de cada medida em relação aos 25 anos</span></h2>
+    <figure>
+      <img src="normas/trajetorias.svg" alt="Mediana de cada medida em percentual do valor aos 25 anos">
+      <figcaption><b>Figura 3.</b> Cada linha é uma medida (média dos dois sexos); as coloridas estão nomeadas à direita. São diferenças <b>transversais</b> entre pessoas de idades diferentes, não a mudança de uma pessoa ao longo do tempo.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><i>9</i>O que as curvas mostram e seus limites</h2>
+    <table>
+      <tr><th>Mediana aos 75 anos, contra os 25</th><th class="n">Diferença</th></tr>
+      <tr><td>Córtex cerebral · substância branca</td><td class="n">−10,1% · −8,8%</td></tr>
+      <tr><td>Lobo frontal E · lobo occipital E</td><td class="n">−12,0% · −7,2%</td></tr>
+      <tr><td>Cérebro total · hipocampo E</td><td class="n">−9,5% · −10,9%</td></tr>
+      <tr><td>Córtex cerebelar E · Crus I E</td><td class="n">−13,2% · −16,8%</td></tr>
+      <tr><td>Corno temporal E</td><td class="n">+39,4%</td></tr>
+      <tr><td>Ventrículos (total)</td><td class="n">+115,8%</td></tr>
+    </table>
+    <ul class="lim" style="font-size:5.6mm;line-height:1.26;margin-bottom:0">
+      <li><b>Sítio.</b> Centis P5 e P95 calibrados em sítio não visto: 17 de 26 volumes, 9 de 10 lobos, 40 de 62 parcelas e 14 de 30 medidas do cerebelo.</li>
+      <li><b>Amostra e desenho.</b> Voluntários saudáveis; campo informado em 14 sítios (3 T); nenhum sítio brasileiro; dados transversais, de 18 a 89 anos.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Modelos: Rigby e Stasinopoulos, J R Stat Soc Ser C 2005;54:507-554. Dados: OpenNeuro e 1000 Functional Connectomes (Biswal et al., PNAS 2010). Segmentação: SynthSeg (Billot et al., 2023), FastSurfer (Henschel et al., 2020), CerebNet (Faber et al., 2022).</span>
+  <span>CUCA 2.11.0 · uso em pesquisa e ensino · não é dispositivo médico</span>
+</footer>
+</body>
+</html>
