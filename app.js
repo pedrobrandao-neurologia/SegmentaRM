@@ -3011,8 +3011,10 @@ function carregarAtlas2d () {
 }
 const rodapeDoMapa = (m, aseg) => {
   const p = m.pacotes; const ref = REFERENCIAS.findIndex(x => /ggseg and ggseg3d/.test(x)) + 1
-  const ct = (aseg && aseg.cortes) || {}; const mm = (k) => ct[k] ? String(ct[k].nivel_mm).replace('.', ',').replace('-', '−') : null
-  const niveis = ct.coronal_nb ? ` Cortes do aseg: seção das malhas 3D do atlas, em mm (coronais em y = ${mm('coronal_nb')}, ${mm('coronal_ha')} e ${mm('coronal_tronco')}; axiais em z = ${mm('axial_nb')}, ${mm('axial_ha')} e ${mm('axial_tronco')}), no nível em que as estruturas-alvo têm a maior seção.` : ''
+  // níveis dos cortes, lidos do atlas: "axiais em z = …; coronais em y = …"
+  const ct = Object.values((aseg && aseg.cortes) || {}); const mm = (v) => String(v).replace('.', ',').replace('-', '−')
+  const lista = (plano) => { const v = ct.filter(c => c.plano === plano).map(c => mm(c.nivel_mm)); return v.length > 1 ? v.slice(0, -1).join(', ') + ' e ' + v[v.length - 1] : v.join('') }
+  const niveis = ct.length ? ` Cortes do aseg: seções das malhas 3D do atlas, em mm (axiais em z = ${lista('axial')}; coronais em y = ${lista('coronal')}), perto dos planos clássicos de Flechsig e de Charcot; o nível de cada um é o plano em que as estruturas que o corte clássico mostra têm a maior seção. O atlas não traz cápsula interna, claustro, ínsula nem ventrículos, e não separa núcleo subtalâmico e substância negra.` : ''
   return `Atlas DKT (ggsegDKT ${p.ggsegDKT.versao}, CC0) e aseg (ggseg.formats ${p['ggseg.formats'].versao}, MIT). Mowinckel e Vidal-Piñeiro, 2020${ref ? ` (ref. ${ref})` : ''}.${niveis} ` +
     `Cor: paleta de z do CUCA, contínua, cinza entre −1 e +1 e saturada em ±${String(Z_MAX)} (inspirada no vik de Crameri; não usa os valores oficiais). Os contornos seguem a regra de "Medidas marcadas". ` +
     'Convenção radiológica: a direita do cérebro fica à esquerda da figura. A figura resume as tabelas; não acrescenta medida.'

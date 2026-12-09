@@ -77,56 +77,62 @@
       "contexto_2d": "cortex",
       "poligonos_2d": 78,
       "cortes_2d": {
-        "coronal_nb": {
-          "titulo": "coronal · núcleos da base",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": 1.5,
-          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Right-Caudate", "Right-Putamen", "Right-Pallidum"],
-          "regioes": 11
+        "axial_sup": {
+          "titulo": "axial superior · corpo ventricular",
+          "plano": "axial",
+          "eixo": "z",
+          "nivel_mm": 17.5,
+          "alvos": ["Left-Caudate", "Right-Caudate"],
+          "criterio": "acima do núcleo lentiforme e do tálamo, onde o caudado (corpo) tem a maior seção",
+          "regioes": 5
         },
-        "coronal_ha": {
-          "titulo": "coronal · amígdala e hipocampo",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": -9.5,
-          "alvos": ["Left-Amygdala", "Left-Hippocampus", "Right-Amygdala", "Right-Hippocampus"],
-          "regioes": 15
-        },
-        "coronal_tronco": {
-          "titulo": "coronal · tronco",
-          "plano": "coronal",
-          "eixo": "y",
-          "nivel_mm": -27.5,
-          "alvos": ["Brain-Stem"],
-          "regioes": 8
-        },
-        "axial_nb": {
-          "titulo": "axial · núcleos da base",
+        "axial_med": {
+          "titulo": "axial médio · nucleocapsular (Flechsig)",
           "plano": "axial",
           "eixo": "z",
           "nivel_mm": -2.5,
-          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Right-Caudate", "Right-Putamen", "Right-Pallidum"],
+          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Left-Thalamus", "Right-Caudate", "Right-Putamen", "Right-Pallidum", "Right-Thalamus"],
+          "criterio": "caudado, putâmen, pálido e tálamo no mesmo plano",
           "regioes": 17
         },
-        "axial_ha": {
-          "titulo": "axial · amígdala e hipocampo",
+        "axial_inf": {
+          "titulo": "axial inferior · subtalâmico",
           "plano": "axial",
           "eixo": "z",
-          "nivel_mm": -18.5,
-          "alvos": ["Left-Amygdala", "Left-Hippocampus", "Right-Amygdala", "Right-Hippocampus"],
-          "regioes": 10
+          "nivel_mm": -12.5,
+          "alvos": ["Left-Accumbens-area", "Left-Amygdala", "Left-VentralDC", "Right-Accumbens-area", "Right-Amygdala", "Right-VentralDC"],
+          "criterio": "accumbens, amígdala e diencéfalo ventral no mesmo plano",
+          "regioes": 14
         },
-        "axial_tronco": {
-          "titulo": "axial · tronco",
-          "plano": "axial",
-          "eixo": "z",
-          "nivel_mm": -30.5,
-          "alvos": ["Brain-Stem"],
-          "regioes": 7
+        "coronal_ant": {
+          "titulo": "coronal anterior · pré-comissural",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": 7.5,
+          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Accumbens-area", "Right-Caudate", "Right-Putamen", "Right-Accumbens-area"],
+          "criterio": "cabeça do caudado, putâmen anterior e accumbens no mesmo plano",
+          "regioes": 9
+        },
+        "coronal_med": {
+          "titulo": "coronal médio · comissural",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": -2.5,
+          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Left-Amygdala", "Right-Caudate", "Right-Putamen", "Right-Pallidum", "Right-Amygdala"],
+          "criterio": "caudado, putâmen, pálido e amígdala no mesmo plano",
+          "regioes": 17
+        },
+        "coronal_post": {
+          "titulo": "coronal posterior · talâmico",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": -15.5,
+          "alvos": ["Left-Thalamus", "Left-Putamen", "Left-VentralDC", "Right-Thalamus", "Right-Putamen", "Right-VentralDC", "Brain-Stem"],
+          "criterio": "tálamo, putâmen posterior, diencéfalo ventral e tronco (pedúnculos) no mesmo plano",
+          "regioes": 15
         }
       },
-      "cortes_2d_origem": "seção plana das malhas 3D do atlas (não vêm prontos no pacote); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo; coordenadas em mm",
+      "cortes_2d_origem": "seção plana das malhas 3D do atlas (não vêm prontos no pacote), em níveis aproximados aos cortes clássicos de Flechsig (axiais) e de Charcot (coronais); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo do corte; coordenadas em mm",
       "convencao_2d": "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       "malhas_3d": {
         "fonte": "ggseg.formats::atlas_meshes(aseg())",
@@ -344,7 +350,7 @@
   },
   "arquivos": {
     "dkt_2d.json": 43848,
-    "aseg_2d.json": 168215,
+    "aseg_2d.json": 163849,
     "dkt_3d.bin": 757816,
     "aseg_3d.bin": 1869672
   }

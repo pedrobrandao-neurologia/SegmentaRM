@@ -12,6 +12,15 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.16.0
+
+- **Cortes subcorticais em planos clássicos.** No mapa topográfico, os seis cortes passam a ser
+  três axiais (superior, pelo corpo ventricular; médio, nucleocapsular, o corte de Flechsig;
+  inferior, subtalâmico) e três coronais (anterior, pré-comissural; médio, comissural; posterior,
+  talâmico), cada um com as estruturas ao redor. Os planos são aproximados. O atlas não tem
+  cápsula interna, claustro, ínsula nem ventrículos, então essas estruturas não aparecem.
+- Nenhum número muda nesta versão.
+
 ## O que mudou na versão 2.15.0
 
 - **Cores novas no mapa topográfico.** Cinza quando o z está entre −1 e +1; do laranja ao bordô

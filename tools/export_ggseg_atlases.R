@@ -80,9 +80,8 @@ contexto_aseg <- setdiff(unique(sf_aseg$label), nucleo_aseg$label)
 # ---------- cortes do aseg em níveis escolhidos: seção plana das malhas 3D do próprio atlas ----------
 # O atlas distribuído traz só três vistas 2D (projeções em fatia espessa: axial_2, coronal_2 e
 # sagittal_left); os outros níveis que o pacote gera são descartados na montagem dele. Para mostrar
-# núcleos da base, amígdala e hipocampo e tronco em cortes próprios, cada malha do atlas é cortada
-# por um plano (coordenadas da malha: x = direita, y = anterior, z = superior, em mm). O nível de
-# cada corte sai dos dados: o plano que maximiza a menor área de seção entre as estruturas-alvo.
+# as estruturas em cortes próprios (níveis em `planos`, abaixo), cada malha do atlas é cortada
+# por um plano (coordenadas da malha: x = direita, y = anterior, z = superior, em mm).
 malhas <- ggseg.formats::atlas_meshes(aseg)
 fatiar <- function(m, eixo, nivel) { # → lista de laços fechados (matriz n×3)
   V <- as.matrix(m$vertices[, c("x", "y", "z")]); Fc <- as.matrix(m$faces[, c("i", "j", "k")])
@@ -113,26 +112,41 @@ fatiar <- function(m, eixo, nivel) { # → lista de laços fechados (matriz n×3
 area2d <- function(p) abs(sum(p[, 1] * c(p[-1, 2], p[1, 2]) - c(p[-1, 1], p[1, 1]) * p[, 2])) / 2
 centro2d <- function(p) { x <- p[, 1]; y <- p[, 2]; x1 <- c(x[-1], x[1]); y1 <- c(y[-1], y[1]); cr <- x * y1 - x1 * y; a <- sum(cr) / 2; c(sum((x + x1) * cr) / (6 * a), sum((y + y1) * cr) / (6 * a)) }
 area_no_plano <- function(id, eixo, nivel) { m <- malhas$mesh[[which(malhas$label == id)]]; uv <- setdiff(1:3, eixo); sum(vapply(fatiar(m, eixo, nivel), function(l) area2d(l[, uv]), 1)) }
-melhor_nivel <- function(alvos, eixo) { # nível (passo de 1 mm) que maximiza a menor área de seção entre os alvos
+melhor_nivel <- function(alvos, eixo, ausentes = NULL) { # nível (passo de 1 mm) que maximiza a menor área de seção entre os alvos
   ext <- do.call(rbind, lapply(alvos, function(id) range(malhas$mesh[[which(malhas$label == id)]]$vertices[[eixo]])))
   niveis <- seq(ceiling(min(ext[, 1])), floor(max(ext[, 2])), by = 1) + 0.5
-  menor <- vapply(niveis, function(nv) min(vapply(alvos, function(id) area_no_plano(id, eixo, nv), 1)), 1)
+  menor <- vapply(niveis, function(nv) {
+    # `ausentes`: estruturas que o plano NÃO pode atravessar (por exemplo, acima do núcleo lentiforme e do tálamo)
+    if (length(ausentes) && any(vapply(ausentes, function(id) area_no_plano(id, eixo, nv), 1) >= 1)) return(-1)
+    min(vapply(alvos, function(id) area_no_plano(id, eixo, nv), 1))
+  }, 1)
+  stopifnot(max(menor) > 0)
   niveis[which.max(menor)]
 }
 dois <- function(b) c(paste0("Left-", b), paste0("Right-", b))
+# Planos pedidos por Pedro em 09/12/2026: aproximadamente os cortes clássicos de Flechsig (axiais) e de
+# Charcot (coronais). O atlas não traz as referências desses cortes (comissuras, corpos mamilares,
+# ventrículos, cápsula interna), então cada nível é definido pelas estruturas do atlas que o corte
+# clássico mostra: o plano em que a menor seção entre elas é a maior.
 planos <- list(
-  coronal_nb = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Pallidum")), titulo = "coronal · núcleos da base"),
-  coronal_ha = list(eixo = 2, alvos = dois(c("Amygdala", "Hippocampus")), titulo = "coronal · amígdala e hipocampo"),
-  coronal_tronco = list(eixo = 2, alvos = "Brain-Stem", titulo = "coronal · tronco"),
-  axial_nb = list(eixo = 3, alvos = dois(c("Caudate", "Putamen", "Pallidum")), titulo = "axial · núcleos da base"),
-  axial_ha = list(eixo = 3, alvos = dois(c("Amygdala", "Hippocampus")), titulo = "axial · amígdala e hipocampo"),
-  axial_tronco = list(eixo = 3, alvos = "Brain-Stem", titulo = "axial · tronco")
+  axial_sup = list(eixo = 3, alvos = dois("Caudate"), ausentes = dois(c("Putamen", "Pallidum", "Thalamus")), titulo = "axial superior · corpo ventricular",
+    criterio = "acima do núcleo lentiforme e do tálamo, onde o caudado (corpo) tem a maior seção"),
+  axial_med = list(eixo = 3, alvos = dois(c("Caudate", "Putamen", "Pallidum", "Thalamus")), titulo = "axial médio · nucleocapsular (Flechsig)",
+    criterio = "caudado, putâmen, pálido e tálamo no mesmo plano"),
+  axial_inf = list(eixo = 3, alvos = dois(c("Accumbens-area", "Amygdala", "VentralDC")), titulo = "axial inferior · subtalâmico",
+    criterio = "accumbens, amígdala e diencéfalo ventral no mesmo plano"),
+  coronal_ant = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Accumbens-area")), titulo = "coronal anterior · pré-comissural",
+    criterio = "cabeça do caudado, putâmen anterior e accumbens no mesmo plano"),
+  coronal_med = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Pallidum", "Amygdala")), titulo = "coronal médio · comissural",
+    criterio = "caudado, putâmen, pálido e amígdala no mesmo plano"),
+  coronal_post = list(eixo = 2, alvos = c(dois(c("Thalamus", "Putamen", "VentralDC")), "Brain-Stem"), titulo = "coronal posterior · talâmico",
+    criterio = "tálamo, putâmen posterior, diencéfalo ventral e tronco (pedúnculos) no mesmo plano")
 )
 todos_v <- do.call(rbind, lapply(malhas$mesh, function(m) as.matrix(m$vertices[, c("x", "y", "z")])))
 lim <- apply(todos_v, 2, range); meia_largura <- ceiling(max(abs(lim[, 1]))) + 2
 cortes_aseg <- list()
 for (nome in names(planos)) {
-  pl <- planos[[nome]]; nivel <- melhor_nivel(pl$alvos, pl$eixo); uv <- setdiff(1:3, pl$eixo) # coronal: (x, z); axial: (x, y)
+  pl <- planos[[nome]]; nivel <- melhor_nivel(pl$alvos, pl$eixo, pl$ausentes); uv <- setdiff(1:3, pl$eixo) # coronal: (x, z); axial: (x, y)
   itens <- list(); vmin <- Inf; vmax <- -Inf
   for (i in seq_len(nrow(malhas))) {
     lacos <- fatiar(malhas$mesh[[i]], pl$eixo, nivel)
@@ -149,7 +163,7 @@ for (nome in names(planos)) {
     d = paste(vapply(it$lacos, function(l) paste0("M", paste(paste(round(l[, 1] + meia_largura, 1), round(vmax - l[, 2], 1), sep = ","), collapse = "L"), "Z"), ""), collapse = ""),
     area = round(it$area, 1), c = round(c(it$centro[1] + meia_largura, vmax - it$centro[2]), 1)
   ))
-  cortes_aseg[[nome]] <- list(titulo = pl$titulo, plano = if (pl$eixo == 2) "coronal" else "axial", eixo = c("x", "y", "z")[pl$eixo], nivel_mm = nivel, alvos = I(pl$alvos), w = 2 * meia_largura, h = vmax - vmin, paths = paths)
+  cortes_aseg[[nome]] <- list(titulo = pl$titulo, plano = if (pl$eixo == 2) "coronal" else "axial", eixo = c("x", "y", "z")[pl$eixo], nivel_mm = nivel, alvos = I(pl$alvos), criterio = pl$criterio, w = 2 * meia_largura, h = vmax - vmin, paths = paths)
 }
 
 writeLines(toJSON(list(
@@ -251,8 +265,8 @@ manifesto <- list(
       nome = "FreeSurfer aseg", fonte = "ggseg.formats::aseg()", licenca = "MIT",
       regioes = nrow(nucleo_aseg), vistas_2d = names(vistas_aseg), contexto_2d = contexto_aseg,
       poligonos_2d = nrow(sf_aseg),
-      cortes_2d = lapply(cortes_aseg, function(ct) list(titulo = ct$titulo, plano = ct$plano, eixo = ct$eixo, nivel_mm = ct$nivel_mm, alvos = I(ct$alvos), regioes = length(ct$paths))),
-      cortes_2d_origem = "seção plana das malhas 3D do atlas (não vêm prontos no pacote); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo; coordenadas em mm",
+      cortes_2d = lapply(cortes_aseg, function(ct) list(titulo = ct$titulo, plano = ct$plano, eixo = ct$eixo, nivel_mm = ct$nivel_mm, alvos = I(ct$alvos), criterio = ct$criterio, regioes = length(ct$paths))),
+      cortes_2d_origem = "seção plana das malhas 3D do atlas (não vêm prontos no pacote), em níveis aproximados aos cortes clássicos de Flechsig (axiais) e de Charcot (coronais); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo do corte; coordenadas em mm",
       convencao_2d = "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       malhas_3d = list(
         fonte = "ggseg.formats::atlas_meshes(aseg())", espaco = "não declarado pelo pacote (esquerda = x negativo)",
