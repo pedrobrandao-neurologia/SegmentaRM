@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { regiaoDoAtlas, conferirAtlas, montarMapa, PARCELAS_DKT, PARCELAS_FORA_DO_DKT, ASEG_MAPEADAS, ASEG_SEM_REGIAO, ASEG_SO_NO_ATLAS } from '../../lib/atlas-mapa.js'
-import { desenharDiagrama2d, notasDoMapa, corDoZ, COR, Z_MAX, dica } from '../../lib/brainDiagram2d.js'
+import { desenharDiagrama2d, notasDoMapa, corDoZ, corDoTexto, COR, Z_MAX, Z_CUCA_STOPS, Z_NA_COLOR, SIGLAS, dica } from '../../lib/brainDiagram2d.js'
 import { interpretarAtlas3d, coresDoHemisferio, VISTAS_CORTEX, VISTAS_SUBCORTICAL } from '../../lib/brainDiagram3d.js'
 import { FLAGS } from '../../lib/cuca-dados.js'
 import { ptNameOf, parseLabelName } from '../../lib/labels.js'
@@ -22,7 +22,7 @@ const linhas = () => [...rotulosSynthSeg.filter(n => !/Cerebral-Cortex/.test(n))
 // exame sintético: z = 0 em tudo que tem norma, salvo as medidas dadas
 const pnorm = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p }
 const caso = (zs) => montarMapa(linhas(), (n) => COM_Z(n) ? { z: zs[n] ?? 0, P: +(100 * pnorm(zs[n] ?? 0)).toFixed(1) } : {}, nivel)
-const regioesComCor = (svg) => [...svg.matchAll(/<path d="[^"]*" data-regiao="([^"]+)" data-z="([^"]+)"(?: data-nivel="(\d)")? fill="([^"]+)"/g)].map(m => ({ id: m[1], z: +m[2], nivel: +(m[3] || 0), fill: m[4] }))
+const regioesComCor = (svg) => [...svg.matchAll(/<path d="[^"]*" data-regiao="([^"]+)"(?: data-corte="1")? data-z="([^"]+)"(?: data-nivel="(\d)")? fill="([^"]+)"/g)].map(m => ({ id: m[1], z: +m[2], nivel: +(m[3] || 0), fill: m[4] }))
 
 test('correspondência: toda medida mapeada encontra exatamente uma região do atlas', () => {
   assert.equal(conferirAtlas(atlas), true)
@@ -57,19 +57,31 @@ test('nome órfão é erro explícito; atlas que não fecha com a correspondênc
   assert.deepEqual(Object.keys(m.valores), []); assert.equal(m.semRegiao.length, 1); assert.equal(m.semRegiao[0].chave, 'ctx-lh-frontalpole')
 })
 
-test('escala de cor: contínua, centrada em 0, saturada em ±3; laranja para menor, azul para maior', () => {
+test('paleta de z do CUCA (estilo vik): âncoras de Pedro, platô cinza entre −1 e +1, contínua, saturada em ±3', () => {
   const rgb = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))
   assert.equal(Z_MAX, 3)
-  assert.equal(corDoZ(-9), corDoZ(-3)); assert.equal(corDoZ(9), corDoZ(3)); assert.equal(corDoZ(null), COR.semDado); assert.equal(corDoZ(NaN), COR.semDado)
-  const [r0, g0, b0] = rgb(corDoZ(0)); assert.ok(Math.max(r0, g0, b0) - Math.min(r0, g0, b0) < 12 && r0 > 235, 'o zero é neutro e claro')
-  for (const z of [-3, -2, -1, -0.5]) { const [r, , b] = rgb(corDoZ(z)); assert.ok(r > b + 15, `z ${z} é quente`) }
-  for (const z of [0.5, 1, 2, 3]) { const [r, , b] = rgb(corDoZ(z)); assert.ok(b > r + 15, `z ${z} é azul`) }
-  // sem degrau: passos de 0,05 em z mudam pouco a cor, e a luminosidade cai monotonicamente para os dois lados
+  // as âncoras, como definidas em 09/12/2026
+  assert.deepEqual(Z_CUCA_STOPS, [[-3, '#590007'], [-2, '#C8622D'], [-1.5, '#EBC5A6'], [-1, '#E3E3E3'], [1, '#E3E3E3'], [1.5, '#A9CBDD'], [2, '#2D80AE'], [3, '#001261']])
+  for (const [z, c] of Z_CUCA_STOPS) assert.equal(corDoZ(z), c.toLowerCase(), 'âncora em z = ' + z)
+  // platô neutro: o mesmo cinza de −1 a +1
+  for (const z of [-1, -0.7, -0.2, 0, 0.3, 0.99, 1]) assert.equal(corDoZ(z), '#e3e3e3')
+  // extremos e região sem dado
+  assert.equal(corDoZ(-9), '#590007'); assert.equal(corDoZ(9), '#001261')
+  assert.equal(Z_NA_COLOR, '#ffffff'); assert.equal(corDoZ(null), '#ffffff'); assert.equal(corDoZ(undefined), '#ffffff'); assert.equal(corDoZ(NaN), '#ffffff'); assert.equal(COR.semDado, '#ffffff')
+  // interpolação linear em RGB: o meio entre duas âncoras é a média, arredondada como no código de Pedro
+  assert.deepEqual(rgb(corDoZ(-2.5)), [Math.round((0x59 + 0xC8) / 2), Math.round((0x00 + 0x62) / 2), Math.round((0x07 + 0x2D) / 2)])
+  assert.deepEqual(rgb(corDoZ(1.75)), [Math.round((0xA9 + 0x2D) / 2), Math.round((0xCB + 0x80) / 2), Math.round((0xDD + 0xAE) / 2)])
+  // negativo quente, positivo azul
+  for (const z of [-3, -2, -1.5, -1.2]) { const [r, , b] = rgb(corDoZ(z)); assert.ok(r > b + 10, `z ${z} é quente`) }
+  for (const z of [1.2, 1.5, 2, 3]) { const [r, , b] = rgb(corDoZ(z)); assert.ok(b > r + 10, `z ${z} é azul`) }
+  // sem degrau: passos de 0,05 em z mudam pouco a cor; fora do platô, a luminosidade cai para os dois lados
   const lum = (c) => { const [r, g, b] = rgb(c); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
-  for (let z = -3; z < 3; z += 0.05) { const a = rgb(corDoZ(z)); const b = rgb(corDoZ(z + 0.05)); assert.ok(Math.max(...a.map((v, i) => Math.abs(v - b[i]))) <= 8, `degrau em z = ${z.toFixed(2)}`) }
-  for (let z = 0; z < 2.95; z += 0.05) { assert.ok(lum(corDoZ(z + 0.05)) <= lum(corDoZ(z)) + 0.01); assert.ok(lum(corDoZ(-z - 0.05)) <= lum(corDoZ(-z)) + 0.01) }
+  for (let z = -3; z < 3; z += 0.05) { const a = rgb(corDoZ(z)); const b = rgb(corDoZ(z + 0.05)); assert.ok(Math.max(...a.map((v, i) => Math.abs(v - b[i]))) <= 14, `degrau em z = ${z.toFixed(2)}`) }
+  for (let z = 1; z < 2.95; z += 0.05) { assert.ok(lum(corDoZ(z + 0.05)) < lum(corDoZ(z)) + 0.01); assert.ok(lum(corDoZ(-z - 0.05)) < lum(corDoZ(-z)) + 0.01) }
   // a cor não muda de degrau nos limiares da regra: quem marca o limiar é o contorno
-  assert.notEqual(corDoZ(-1.49), corDoZ(-1.51)); const d = rgb(corDoZ(-1.49)).map((v, i) => Math.abs(v - rgb(corDoZ(-1.51))[i])); assert.ok(Math.max(...d) <= 4)
+  for (const lim of [FLAGS.limitrofe.z, FLAGS.alterado.z]) { const d = rgb(corDoZ(lim + 0.01)).map((v, i) => Math.abs(v - rgb(corDoZ(lim - 0.01))[i])); assert.ok(Math.max(...d) <= 5, 'limiar ' + lim) }
+  // texto sobre a região: branco nos tons escuros
+  assert.equal(corDoTexto(-2.5), '#ffffff'); assert.equal(corDoTexto(2), '#ffffff'); assert.equal(corDoTexto(-1.9), '#1a1a1a'); assert.equal(corDoTexto(null), '#1a1a1a')
 })
 
 test('caso sintético (a): só o hipocampo esquerdo com z = −2,5 acende, à direita da figura (convenção radiológica)', () => {
@@ -77,7 +89,7 @@ test('caso sintético (a): só o hipocampo esquerdo com z = −2,5 acende, à di
   const svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
   const cores = regioesComCor(svg)
   const acesas = cores.filter(c => c.fill !== corDoZ(0))
-  assert.ok(acesas.length >= 3, 'o hipocampo esquerdo aparece nos três cortes')
+  assert.ok(acesas.length >= 6, 'o hipocampo esquerdo aparece nas três vistas do pacote e nos cortes das malhas')
   assert.deepEqual([...new Set(acesas.map(c => c.id))], ['Left-Hippocampus'])
   for (const c of acesas) { assert.equal(c.fill, corDoZ(-2.5)); assert.equal(c.nivel, 2) }
   assert.equal(cores.filter(c => c.nivel).length, acesas.length, 'nenhuma outra região marcada')
@@ -89,7 +101,9 @@ test('caso sintético (a): só o hipocampo esquerdo com z = −2,5 acende, à di
     assert.ok(E < D, `${vista}: no atlas o hipocampo esquerdo fica à esquerda`)
     assert.ok(v.w - E > v.w - D, `${vista}: espelhado, o hipocampo esquerdo fica à direita da figura`)
   }
-  assert.equal((svg.match(/scale\(-/g) || []).length, 2, 'só os cortes axial e coronal são espelhados')
+  assert.equal((svg.match(/scale\(-/g) || []).length, 8, 'espelhados: as vistas axial e coronal do pacote e os seis cortes das malhas; a sagital não')
+  // nos cortes das malhas (mm), a esquerda do cérebro também vem à esquerda no atlas, e o desenho espelha
+  for (const k of ['coronal_ha', 'axial_ha']) { const c = atlas.aseg.cortes[k]; const E = c.paths.find(p => p.id === 'Left-Hippocampus'); const D = c.paths.find(p => p.id === 'Right-Hippocampus'); assert.ok(E.c[0] < c.w / 2 && D.c[0] > c.w / 2, k) }
   assert.match(svg, />D<\/text>/); assert.match(svg, />E<\/text>/); assert.match(svg, /convenção radiológica/)
   // no corte sagital esquerdo, estruturas do lado direito são contexto, sem cor de z
   assert.ok(!cores.some(c => /^Right-/.test(c.id) && c.id === 'Right-Cerebellum-Cortex'))
@@ -114,7 +128,9 @@ test('caso sintético (b): só o giro pré-central direito com z = −2,5 acende
 test('figura: hachura para região sem z, contexto para o que o CUCA não mede, notas com o que fica de fora', () => {
   const mapa = caso({ 'Left-Lateral-Ventricle': 2.4, 'ctx-lh-entorhinal': -1.7 })
   const svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
-  assert.match(svg, /data-regiao="Left-VentralDC" fill="url\(#cuca-hachura\)"/); assert.match(svg, /data-regiao="Right-Cerebellum-Cortex" fill="url\(#cuca-hachura\)"/)
+  // região medida sem z: branco; o que o CUCA não mede: hachura (o cinza liso é só o platô do z)
+  assert.match(svg, /data-regiao="Left-VentralDC" fill="#ffffff"/); assert.match(svg, /data-regiao="Right-Cerebellum-Cortex" fill="#ffffff"/)
+  assert.ok((svg.match(/fill="url\(#cuca-hachura\)"/g) || []).length >= 10)
   for (const id of ASEG_SO_NO_ATLAS) assert.ok(!svg.includes(`data-regiao="${id}"`), id + ' é contexto, não região com dado')
   assert.ok(!/data-regiao="(lh|rh)_unknown"|data-regiao="cortex"/.test(svg))
   assert.match(svg, /data-regiao="lh_entorhinal" data-z="-1.7" data-nivel="1"/); assert.match(svg, /stroke-dasharray/)
@@ -123,7 +139,7 @@ test('figura: hachura para região sem z, contexto para o que o CUCA não mede, 
   const notas = notasDoMapa(mapa)
   const n1 = notas.find(n => n.tipo === 'sem-regiao').texto
   assert.match(n1, /Ventrículo lateral.*\(z \+2,40\)/); assert.match(n1, /Corno temporal/); assert.ok(!/Hipocampo/.test(n1))
-  assert.match(notas.find(n => n.tipo === 'sem-dado').texto, /Diencéfalo ventral.*Córtex cerebelar/)
+  assert.match(notas.find(n => n.tipo === 'sem-dado').texto, /^Regiões em branco.*Diencéfalo ventral.*Córtex cerebelar/)
   // sem parcelação DKT: a figura traz só os cortes subcorticais
   const semDkt = montarMapa(linhas().filter(l => !/^ctx-/.test(l.name)), (n) => COM_Z(n) ? { z: 0, P: 50 } : {}, nivel)
   const svg2 = desenharDiagrama2d(atlas, semDkt, { flags: FLAGS })
@@ -132,11 +148,44 @@ test('figura: hachura para região sem z, contexto para o que o CUCA não mede, 
   assert.ok(!/https?:|<script|href=/.test(svg))
 })
 
+test('cortes do aseg: seção das malhas em três níveis coronais e três axiais, com as estruturas-alvo', () => {
+  const C = atlas.aseg.cortes
+  assert.deepEqual(Object.keys(C), ['coronal_nb', 'coronal_ha', 'coronal_tronco', 'axial_nb', 'axial_ha', 'axial_tronco'])
+  for (const [k, c] of Object.entries(C)) {
+    assert.equal(c.plano, k.split('_')[0]); assert.equal(c.eixo, c.plano === 'coronal' ? 'y' : 'z'); assert.ok(isFinite(c.nivel_mm))
+    const ids = c.paths.map(p => p.id); assert.equal(new Set(ids).size, ids.length, k + ': uma entrada por região')
+    for (const alvo of c.alvos) { const p = c.paths.find(x => x.id === alvo); assert.ok(p && p.area >= 60, `${k}: ${alvo} aparece com seção de pelo menos 60 mm²`) }
+    for (const p of c.paths) { assert.ok(atlas.aseg.regioes.includes(p.id)); assert.match(p.d, /^M[\d.,LMZ-]+Z$/); assert.ok(p.c[0] >= 0 && p.c[0] <= c.w && p.c[1] >= 0 && p.c[1] <= c.h) }
+    assert.equal(manifesto.atlas.aseg.cortes_2d[k].nivel_mm, c.nivel_mm)
+  }
+  assert.deepEqual(C.coronal_nb.alvos.map(a => a.replace(/^(Left|Right)-/, '')).filter((v, i, a) => a.indexOf(v) === i), ['Caudate', 'Putamen', 'Pallidum'])
+  assert.ok(C.coronal_ha.alvos.includes('Left-Amygdala') && C.axial_ha.alvos.includes('Right-Hippocampus') && C.axial_tronco.alvos[0] === 'Brain-Stem')
+  // os dois hemisférios dos dois lados da linha média (o quadro é centrado nela)
+  for (const c of Object.values(C)) for (const p of c.paths) { if (/^Left-/.test(p.id) && p.area > 60) assert.ok(p.c[0] < c.w / 2, p.id); if (/^Right-/.test(p.id) && p.area > 60) assert.ok(p.c[0] > c.w / 2, p.id) }
+  // no desenho: seis cortes com título, siglas e chave; o caso do hipocampo esquerdo marca só ele também nos cortes
+  const svg = desenharDiagrama2d(atlas, caso({ 'Left-Hippocampus': -2.5 }), { flags: FLAGS })
+  assert.match(svg, /Subcortical · cortes do atlas aseg/)
+  for (const t of ['núcleos da base', 'amígdala e hipocampo', 'tronco']) assert.equal((svg.match(new RegExp('>' + t + '</text>', 'g')) || []).length, 2, t)
+  assert.equal((svg.match(/>coronal<\/text>/g) || []).length, 4, 'a vista do pacote e os três cortes')
+  for (const [sg, nome] of Object.values(SIGLAS)) assert.ok(svg.includes(`${sg} ${nome}`), 'chave das siglas: ' + sg)
+  assert.match(svg, /fill="#ffffff" pointer-events="none">Hi<\/text>/, 'sigla em branco sobre o hipocampo escuro')
+  const nosCortes = [...svg.matchAll(/data-regiao="([^"]+)" data-corte="1" data-z="([^"]+)"/g)]
+  assert.ok(nosCortes.length > 20); assert.deepEqual([...new Set(nosCortes.filter(m => +m[2] !== 0).map(m => m[1]))], ['Left-Hippocampus'])
+  // sem estruturas subcorticais com medida, não há cortes
+  const soCortex = montarMapa(linhas().filter(l => /^ctx-/.test(l.name)), (n) => ({ z: 0, P: 50 }), nivel)
+  assert.ok(!/cortes do atlas aseg/.test(desenharDiagrama2d(atlas, soCortex, { flags: FLAGS })))
+  // versão compacta (painel estreito): os mesmos cortes
+  assert.equal((desenharDiagrama2d(atlas, caso({}), { flags: FLAGS, compacto: true }).match(/data-corte="1"/g) || []).length, (desenharDiagrama2d(atlas, caso({}), { flags: FLAGS }).match(/data-corte="1"/g) || []).length)
+})
+
 test('arquivos do atlas: manifesto, binários 3D e cor por vértice', () => {
   for (const [f, n] of Object.entries(manifesto.arquivos)) assert.equal(fs.statSync(new URL('assets/atlas/' + f, raiz)).size, n, f)
   assert.equal(manifesto.decimacao, 'nenhuma')
   for (const p of ['ggsegDKT', 'ggseg.formats', 'ggseg3d']) { assert.match(manifesto.pacotes[p].commit, /^[0-9a-f]{40}$/, p); assert.ok(manifesto.pacotes[p].versao && manifesto.pacotes[p].licenca) }
-  assert.equal(manifesto.pacotes.ggsegDKT.licenca, 'CC0-1.0'); assert.match(manifesto.citacao, /10\.1177\/2515245920928009/)
+  assert.equal(manifesto.pacotes.ggsegDKT.licenca, 'CC0-1.0'); assert.match(manifesto.citacao, /Vidal-Piñeiro.*10\.1177\/2515245920928009/)
+  // textos em UTF-8 de verdade (em localidade "C" o R escrevia <c3><b1> no lugar dos acentos)
+  for (const f of ['manifest.json', 'aseg_2d.json', 'dkt_2d.json']) assert.ok(!/<[0-9a-f]{2}>/.test(fs.readFileSync(new URL('assets/atlas/' + f, raiz), 'utf8')), f)
+  assert.match(manifesto.atlas.dkt.superficie_3d.hemisferios.lh.origem, /freesurfer.*fsaverage5 lh\.inflated/)
   const buf = (f) => { const b = fs.readFileSync(new URL('assets/atlas/' + f, raiz)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }
   const a3 = interpretarAtlas3d(manifesto, buf('dkt_3d.bin'), buf('aseg_3d.bin'))
   for (const h of ['lh', 'rh']) {

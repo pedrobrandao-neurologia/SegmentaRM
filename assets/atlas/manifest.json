@@ -1,7 +1,7 @@
 {
   "gerado_por": "tools/export_ggseg_atlases.R",
   "data": "2026-12-09",
-  "citacao": "Mowinckel AM, Vidal-Pi<c3><b1>eiro D. Visualization of brain statistics with R packages ggseg and ggseg3d. Adv Methods Pract Psychol Sci. 2020;3(4):466-483. doi:10.1177/2515245920928009",
+  "citacao": "Mowinckel AM, Vidal-Piñeiro D. Visualization of brain statistics with R packages ggseg and ggseg3d. Adv Methods Pract Psychol Sci. 2020;3(4):466-483. doi:10.1177/2515245920928009",
   "pacotes": {
     "ggsegDKT": {
       "versao": "2.0.1",
@@ -39,11 +39,11 @@
         "fonte": "ggseg.formats::get_brain_mesh(surface = \"inflated\")",
         "superficie": "inflated",
         "espaco": "fsaverage5",
-        "observacao": "superf<c3><ad>cie inflada: sem posi<c3><a7><c3><a3>o anat<c3><b4>mica; cada hemisf<c3><a9>rio vem centrado na origem",
-        "origem": "derivada do fsaverage5 do FreeSurfer; a origem de cada hemisf<c3><a9>rio, como o pacote a declara, est<c3><a1> em hemisferios$<h>$origem",
+        "observacao": "superfície inflada: sem posição anatômica; cada hemisfério vem centrado na origem",
+        "origem": "derivada do fsaverage5 do FreeSurfer; a origem de cada hemisfério, como o pacote a declara, está em hemisferios$<h>$origem",
         "arquivo": "dkt_3d.bin",
         "bytes": 757816,
-        "formato": "little-endian; por hemisf<c3><a9>rio: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0), rotulos Uint8[nVertices] (0 = sem r<c3><b3>tulo; k = regioes[k-1]), alinhado a 4 bytes",
+        "formato": "little-endian; por hemisfério: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0), rotulos Uint8[nVertices] (0 = sem rótulo; k = regioes[k-1]), alinhado a 4 bytes",
         "hemisferios": {
           "lh": {
             "nVertices": 10242,
@@ -76,10 +76,61 @@
       "vistas_2d": ["axial_2", "coronal_2", "sagittal_left"],
       "contexto_2d": "cortex",
       "poligonos_2d": 78,
-      "convencao_2d": "nos cortes axial e coronal do pacote, a esquerda do c<c3><a9>rebro fica <c3><a0> esquerda da figura (o app espelha para a conven<c3><a7><c3><a3>o radiol<c3><b3>gica ao desenhar)",
+      "cortes_2d": {
+        "coronal_nb": {
+          "titulo": "coronal · núcleos da base",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": 1.5,
+          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Right-Caudate", "Right-Putamen", "Right-Pallidum"],
+          "regioes": 11
+        },
+        "coronal_ha": {
+          "titulo": "coronal · amígdala e hipocampo",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": -9.5,
+          "alvos": ["Left-Amygdala", "Left-Hippocampus", "Right-Amygdala", "Right-Hippocampus"],
+          "regioes": 15
+        },
+        "coronal_tronco": {
+          "titulo": "coronal · tronco",
+          "plano": "coronal",
+          "eixo": "y",
+          "nivel_mm": -27.5,
+          "alvos": ["Brain-Stem"],
+          "regioes": 8
+        },
+        "axial_nb": {
+          "titulo": "axial · núcleos da base",
+          "plano": "axial",
+          "eixo": "z",
+          "nivel_mm": -2.5,
+          "alvos": ["Left-Caudate", "Left-Putamen", "Left-Pallidum", "Right-Caudate", "Right-Putamen", "Right-Pallidum"],
+          "regioes": 17
+        },
+        "axial_ha": {
+          "titulo": "axial · amígdala e hipocampo",
+          "plano": "axial",
+          "eixo": "z",
+          "nivel_mm": -18.5,
+          "alvos": ["Left-Amygdala", "Left-Hippocampus", "Right-Amygdala", "Right-Hippocampus"],
+          "regioes": 10
+        },
+        "axial_tronco": {
+          "titulo": "axial · tronco",
+          "plano": "axial",
+          "eixo": "z",
+          "nivel_mm": -30.5,
+          "alvos": ["Brain-Stem"],
+          "regioes": 7
+        }
+      },
+      "cortes_2d_origem": "seção plana das malhas 3D do atlas (não vêm prontos no pacote); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo; coordenadas em mm",
+      "convencao_2d": "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       "malhas_3d": {
         "fonte": "ggseg.formats::atlas_meshes(aseg())",
-        "espaco": "n<c3><a3>o declarado pelo pacote (esquerda = x negativo)",
+        "espaco": "não declarado pelo pacote (esquerda = x negativo)",
         "arquivo": "aseg_3d.bin",
         "bytes": 1869672,
         "formato": "little-endian; por malha: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0)",
@@ -293,7 +344,7 @@
   },
   "arquivos": {
     "dkt_2d.json": 43848,
-    "aseg_2d.json": 94637,
+    "aseg_2d.json": 168215,
     "dkt_3d.bin": 757816,
     "aseg_3d.bin": 1869672
   }

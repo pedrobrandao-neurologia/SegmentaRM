@@ -3009,13 +3009,15 @@ function carregarAtlas2d () {
   }
   return atlas2dCarregando
 }
-const rodapeDoMapa = (m) => {
+const rodapeDoMapa = (m, aseg) => {
   const p = m.pacotes; const ref = REFERENCIAS.findIndex(x => /ggseg and ggseg3d/.test(x)) + 1
-  return `Atlas DKT (ggsegDKT ${p.ggsegDKT.versao}, CC0) e aseg (ggseg.formats ${p['ggseg.formats'].versao}, MIT); superfície inflada do fsaverage5; desenho 3D com base no ggseg3d ${p.ggseg3d.versao}. ` +
-    `Mowinckel e Vidal-Piñeiro, 2020${ref ? ` (ref. ${ref})` : ''}. Cor: escala contínua do z, saturada em ±${String(Z_MAX)}; os contornos seguem a regra de "Medidas marcadas". ` +
+  const ct = (aseg && aseg.cortes) || {}; const mm = (k) => ct[k] ? String(ct[k].nivel_mm).replace('.', ',').replace('-', '−') : null
+  const niveis = ct.coronal_nb ? ` Cortes do aseg: seção das malhas 3D do atlas, em mm (coronais em y = ${mm('coronal_nb')}, ${mm('coronal_ha')} e ${mm('coronal_tronco')}; axiais em z = ${mm('axial_nb')}, ${mm('axial_ha')} e ${mm('axial_tronco')}), no nível em que as estruturas-alvo têm a maior seção.` : ''
+  return `Atlas DKT (ggsegDKT ${p.ggsegDKT.versao}, CC0) e aseg (ggseg.formats ${p['ggseg.formats'].versao}, MIT). Mowinckel e Vidal-Piñeiro, 2020${ref ? ` (ref. ${ref})` : ''}.${niveis} ` +
+    `Cor: paleta de z do CUCA, contínua, cinza entre −1 e +1 e saturada em ±${String(Z_MAX)} (inspirada no vik de Crameri; não usa os valores oficiais). Os contornos seguem a regra de "Medidas marcadas". ` +
     'Convenção radiológica: a direita do cérebro fica à esquerda da figura. A figura resume as tabelas; não acrescenta medida.'
 }
-// acrescenta aos dados do relatório o desenho 2D (vetorial) e, se o WebGL permitir, quatro vistas 3D do córtex
+// acrescenta aos dados do relatório o desenho 2D (vetorial); o 3D fica só no painel do app
 async function figuraDoMapa (dados) {
   const mapa = dados && dados.mapa
   if (!mapa || mapa.erro) return
@@ -3023,15 +3025,9 @@ async function figuraDoMapa (dados) {
     const atlas = await carregarAtlas2d()
     mapa.svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
     mapa.notas = notasDoMapa(mapa).map(n => n.texto)
-    mapa.rodape = rodapeDoMapa(atlas.manifesto)
-  } catch (e) { mapa.erro = e.message; return }
-  if (!Object.values(mapa.valores).some(v => v.atlas === 'dkt' && v.z != null)) return
-  try {
-    const m3 = await import('./lib/brainDiagram3d.js')
-    mapa.vistas3d = await m3.vistasEstaticasDoCortex(mapa)
-  } catch (e) { log('Vistas 3D do mapa topográfico fora do relatório: ' + e.message) }
+    mapa.rodape = rodapeDoMapa(atlas.manifesto, atlas.aseg)
+  } catch (e) { mapa.erro = e.message }
 }
-const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const DICA_3D = 'Arraste para girar; passe o cursor para ler a região. Nas vistas de frente e de baixo, a direita do cérebro fica à esquerda da tela.'
 let mapaVez = 0
 // painel estreito (largura padrão do inspetor): figura em duas colunas, para o texto continuar legível
@@ -3051,7 +3047,7 @@ async function renderMapa () {
     state.mapaCompacto = mapaEstreito()
     alvo.innerHTML = desenharDiagrama2d(atlas, mapa, { flags: FLAGS, compacto: state.mapaCompacto })
     notas.innerHTML = notasDoMapa(mapa).map(n => `<li>${escHtml(n.texto)}</li>`).join('')
-    $('mapa-rodape').textContent = rodapeDoMapa(atlas.manifesto)
+    $('mapa-rodape').textContent = rodapeDoMapa(atlas.manifesto, atlas.aseg)
     if (state.mapa3d) state.mapa3d.atualizar(mapa)
   } catch (e) { alvo.textContent = 'Mapa topográfico não desenhado: ' + e.message }
 }
