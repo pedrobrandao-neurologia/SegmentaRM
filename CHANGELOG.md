@@ -4,6 +4,52 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.15.0] — 2026-12-09
+
+**Mapa topográfico: paleta nova do z, cortes subcorticais por nível e, no relatório, só o desenho
+plano.** Três pedidos de Pedro. Só apresentação: nenhuma norma, z, percentil, intervalo, limiar,
+regra de marcação, peso de rede ou conta de volume muda.
+
+### Mudou — figura do mapa topográfico
+- **Relatório sem as vistas 3D.** As quatro vistas da superfície inflada repetiam o desenho plano;
+  a figura do relatório fica só com o desenho vetorial. O 3D continua no painel do app.
+- **Paleta de z do CUCA ("estilo vik"), definida por Pedro:** platô cinza (#E3E3E3) entre −1 e +1;
+  abaixo da norma, do laranja-terroso ao bordô; acima, do azul-claro ao azul-marinho; interpolação
+  linear em RGB entre as âncoras; |z| > 3 com a cor do extremo; região sem z em branco. Paleta
+  própria, inspirada no vik de Fabio Crameri; não usa os valores oficiais do vik.
+- Com o cinza reservado ao platô, o que o CUCA não mede passa a ser **hachurado**, e a região
+  medida sem z, **branca** (antes: hachura e cinza liso, ao contrário).
+- A regra de marcação não mudou: os contornos seguem `FLAGS` (limítrofe: P < 10 ou z < −1,5;
+  alterado: P < 1 ou z < −2,0), como nas tabelas.
+
+### Novo — cortes subcorticais por nível
+- Seis cortes do atlas aseg: coronais e axiais pelos **núcleos da base**, pela **amígdala e
+  hipocampo** e pelo **tronco**, com siglas nas estruturas e a chave abaixo.
+- O atlas distribuído pelo `ggseg.formats` traz só três vistas 2D (uma axial, uma coronal e uma
+  sagital, que são projeções em fatia espessa); os outros níveis que o pacote gera são descartados
+  na montagem dele. Os cortes novos são **seções planas das malhas 3D do próprio atlas**, feitas
+  por `tools/export_ggseg_atlases.R`. O nível de cada corte sai dos dados: o plano, em passos de
+  1 mm, em que a menor seção entre as estruturas-alvo é a maior (coronais em y = 1,5, −9,5 e
+  −27,5 mm; axiais em z = −2,5, −18,5 e −30,5 mm). Esses cortes não têm o contorno do córtex,
+  porque o atlas não traz malha do córtex em posição anatômica.
+
+### Corrigido
+- `assets/atlas/manifest.json`: os textos com acento saíam com códigos no lugar das letras
+  (`<c3><b1>`), porque a exportação rodava em localidade "C". O defeito existia desde a 2.14.0 e
+  não aparecia na tela, que usa só as versões dos pacotes. A exportação agora força UTF-8.
+
+### Testes
+- `tests/unit/mapa_topografico.test.mjs` (8): âncoras e platô da paleta; cortes (níveis,
+  estruturas-alvo, lados, siglas); os dois casos sintéticos, agora também nos cortes.
+- `layout` (94): a figura do relatório sem vistas 3D e com a paleta descrita na legenda. O exame
+  simulado dos testes não tem estruturas subcorticais com z; os cortes são cobertos pelos testes
+  de unidade e pela conferência em captura.
+
+### Não verificado
+- A figura com exame real e inferência no próprio navegador.
+- Leitura da paleta por pessoas com daltonismo; impressão em papel.
+- Os níveis dos cortes foram escolhidos por um critério numérico, não por um neuroanatomista.
+
 ## [2.14.0] — 2026-12-09
 
 **Mapa topográfico do z: diagramas cerebrais por região, em 2D e 3D, no app e no relatório.**

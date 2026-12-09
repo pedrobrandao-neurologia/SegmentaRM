@@ -32,7 +32,7 @@ doi:10.3389/fnins.2012.00171.
 | Arquivo | Conteúdo | Tamanho |
 |---|---|---|
 | `dkt_2d.json` | 172 polígonos do córtex, por vista (lateral, medial, superior, inferior) e hemisfério, como caminhos de SVG | 43 KB |
-| `aseg_2d.json` | 78 polígonos dos cortes do aseg (`axial_2`, `coronal_2`, `sagittal_left`) | 92 KB |
+| `aseg_2d.json` | 78 polígonos das três vistas do pacote (`axial_2`, `coronal_2`, `sagittal_left`) e seis cortes feitos das malhas (`cortes`) | 164 KB |
 | `dkt_3d.bin` | por hemisfério: 10.242 vértices (Float32), 20.480 faces (Uint32, base 0) e o rótulo de cada vértice (Uint8) | 740 KB |
 | `aseg_3d.bin` | 29 malhas, uma por região: vértices (Float32) e faces (Uint32, base 0) | 1.826 KB |
 | `manifest.json` | versões, commits, licenças, data e o índice (posições em bytes) dos dois binários | 10 KB |
@@ -42,6 +42,27 @@ doi:10.3389/fnins.2012.00171.
 - No `dkt_3d.bin`, o rótulo `k` de um vértice aponta para `regioes[k-1]` do hemisfério; `0` é
   vértice sem rótulo (parede medial).
 - No pacote, as faces do aseg têm base 1 e as do córtex, base 0; aqui as duas saem com base 0.
+
+### Cortes do aseg por nível (`aseg_2d.json`, campo `cortes`)
+
+O atlas distribuído traz só três vistas 2D, que são projeções em fatia espessa; o roteiro do pacote
+gera três coronais, três axiais e uma sagital e descarta as mais vazias. Para mostrar os núcleos da
+base, a amígdala e o hipocampo e o tronco em cortes próprios, a exportação corta as **malhas 3D do
+próprio atlas** por planos e grava os contornos (em mm, com a linha média no centro do quadro).
+
+| Corte | Plano | Estruturas-alvo | Nível |
+|---|---|---|---|
+| `coronal_nb` | coronal | caudado, putâmen e pálido | y = 1,5 mm |
+| `coronal_ha` | coronal | amígdala e hipocampo | y = −9,5 mm |
+| `coronal_tronco` | coronal | tronco encefálico | y = −27,5 mm |
+| `axial_nb` | axial | caudado, putâmen e pálido | z = −2,5 mm |
+| `axial_ha` | axial | amígdala e hipocampo | z = −18,5 mm |
+| `axial_tronco` | axial | tronco encefálico | z = −30,5 mm |
+
+O nível é escolhido pelos dados: entre planos a cada 1 mm, o que maximiza a menor área de seção
+entre as estruturas-alvo (dos dois lados). Não foi escolhido nem revisto por neuroanatomista. Os
+cortes não têm contorno do córtex: o atlas não traz malha do córtex em posição anatômica. As
+coordenadas são as das malhas do pacote, que não declara o espaço.
 
 ## O que os atlas têm e não têm (conferido em 09/12/2026)
 

@@ -19,6 +19,9 @@
 # Os commits dos pacotes vêm de RemoteSha (instalação por remotes::install_github) ou da variável
 # CUCA_ATLAS_COMMITS ("ggsegDKT=<sha>,ggseg.formats=<sha>,ggseg3d=<sha>"); ver assets/atlas/README.md.
 
+# textos em UTF-8 qualquer que seja o ambiente (sem isto, em localidade "C" os acentos saem como <c3><a9>)
+invisible(suppressWarnings(Sys.setlocale("LC_ALL", "C.UTF-8")))
+
 suppressMessages({
   library(ggseg.formats)
   library(ggsegDKT)
@@ -73,8 +76,84 @@ sf_aseg <- ggseg.formats::atlas_sf(aseg)
 vistas_aseg <- list()
 for (v in unique(sf_aseg$view)) vistas_aseg[[v]] <- quadro(sf_aseg[sf_aseg$view == v, ])
 contexto_aseg <- setdiff(unique(sf_aseg$label), nucleo_aseg$label)
+
+# ---------- cortes do aseg em níveis escolhidos: seção plana das malhas 3D do próprio atlas ----------
+# O atlas distribuído traz só três vistas 2D (projeções em fatia espessa: axial_2, coronal_2 e
+# sagittal_left); os outros níveis que o pacote gera são descartados na montagem dele. Para mostrar
+# núcleos da base, amígdala e hipocampo e tronco em cortes próprios, cada malha do atlas é cortada
+# por um plano (coordenadas da malha: x = direita, y = anterior, z = superior, em mm). O nível de
+# cada corte sai dos dados: o plano que maximiza a menor área de seção entre as estruturas-alvo.
+malhas <- ggseg.formats::atlas_meshes(aseg)
+fatiar <- function(m, eixo, nivel) { # → lista de laços fechados (matriz n×3)
+  V <- as.matrix(m$vertices[, c("x", "y", "z")]); Fc <- as.matrix(m$faces[, c("i", "j", "k")])
+  d <- V[, eixo] - nivel; d[d == 0] <- 1e-7 # vértice exatamente no plano: empurra para um lado
+  s <- matrix(d[Fc] > 0, ncol = 3); cruza <- which(rowSums(s) %in% c(1, 2))
+  if (!length(cruza)) return(list())
+  chave <- function(a, b) paste(pmin(a, b), pmax(a, b)) # ponto de corte = aresta da malha
+  ponto <- function(a, b) { t <- d[a] / (d[a] - d[b]); V[a, , drop = FALSE] + t * (V[b, , drop = FALSE] - V[a, , drop = FALSE]) }
+  seg <- matrix("", length(cruza), 2); pts <- list()
+  for (q in seq_along(cruza)) {
+    f <- Fc[cruza[q], ]; sf <- s[cruza[q], ]; k <- 0
+    for (e in list(c(1, 2), c(2, 3), c(3, 1))) if (sf[e[1]] != sf[e[2]]) { k <- k + 1; ch <- chave(f[e[1]], f[e[2]]); seg[q, k] <- ch; if (is.null(pts[[ch]])) pts[[ch]] <- ponto(f[e[1]], f[e[2]]) }
+  }
+  viz <- split(c(seg[, 2], seg[, 1]), c(seg[, 1], seg[, 2])) # cada ponto liga a dois vizinhos (malha fechada)
+  usado <- new.env(); lacos <- list()
+  for (ini in names(viz)) {
+    if (!is.null(usado[[ini]])) next
+    cam <- ini; usado[[ini]] <- TRUE; atual <- ini; ant <- ""
+    repeat {
+      prox <- setdiff(viz[[atual]], ant); prox <- prox[vapply(prox, function(z) is.null(usado[[z]]), TRUE)]
+      if (!length(prox)) break
+      ant <- atual; atual <- prox[1]; usado[[atual]] <- TRUE; cam <- c(cam, atual)
+    }
+    if (length(cam) >= 3) lacos[[length(lacos) + 1]] <- do.call(rbind, pts[cam])
+  }
+  lacos
+}
+area2d <- function(p) abs(sum(p[, 1] * c(p[-1, 2], p[1, 2]) - c(p[-1, 1], p[1, 1]) * p[, 2])) / 2
+centro2d <- function(p) { x <- p[, 1]; y <- p[, 2]; x1 <- c(x[-1], x[1]); y1 <- c(y[-1], y[1]); cr <- x * y1 - x1 * y; a <- sum(cr) / 2; c(sum((x + x1) * cr) / (6 * a), sum((y + y1) * cr) / (6 * a)) }
+area_no_plano <- function(id, eixo, nivel) { m <- malhas$mesh[[which(malhas$label == id)]]; uv <- setdiff(1:3, eixo); sum(vapply(fatiar(m, eixo, nivel), function(l) area2d(l[, uv]), 1)) }
+melhor_nivel <- function(alvos, eixo) { # nível (passo de 1 mm) que maximiza a menor área de seção entre os alvos
+  ext <- do.call(rbind, lapply(alvos, function(id) range(malhas$mesh[[which(malhas$label == id)]]$vertices[[eixo]])))
+  niveis <- seq(ceiling(min(ext[, 1])), floor(max(ext[, 2])), by = 1) + 0.5
+  menor <- vapply(niveis, function(nv) min(vapply(alvos, function(id) area_no_plano(id, eixo, nv), 1)), 1)
+  niveis[which.max(menor)]
+}
+dois <- function(b) c(paste0("Left-", b), paste0("Right-", b))
+planos <- list(
+  coronal_nb = list(eixo = 2, alvos = dois(c("Caudate", "Putamen", "Pallidum")), titulo = "coronal · núcleos da base"),
+  coronal_ha = list(eixo = 2, alvos = dois(c("Amygdala", "Hippocampus")), titulo = "coronal · amígdala e hipocampo"),
+  coronal_tronco = list(eixo = 2, alvos = "Brain-Stem", titulo = "coronal · tronco"),
+  axial_nb = list(eixo = 3, alvos = dois(c("Caudate", "Putamen", "Pallidum")), titulo = "axial · núcleos da base"),
+  axial_ha = list(eixo = 3, alvos = dois(c("Amygdala", "Hippocampus")), titulo = "axial · amígdala e hipocampo"),
+  axial_tronco = list(eixo = 3, alvos = "Brain-Stem", titulo = "axial · tronco")
+)
+todos_v <- do.call(rbind, lapply(malhas$mesh, function(m) as.matrix(m$vertices[, c("x", "y", "z")])))
+lim <- apply(todos_v, 2, range); meia_largura <- ceiling(max(abs(lim[, 1]))) + 2
+cortes_aseg <- list()
+for (nome in names(planos)) {
+  pl <- planos[[nome]]; nivel <- melhor_nivel(pl$alvos, pl$eixo); uv <- setdiff(1:3, pl$eixo) # coronal: (x, z); axial: (x, y)
+  itens <- list(); vmin <- Inf; vmax <- -Inf
+  for (i in seq_len(nrow(malhas))) {
+    lacos <- fatiar(malhas$mesh[[i]], pl$eixo, nivel)
+    lacos <- lacos[vapply(lacos, function(l) area2d(l[, uv]) >= 1, TRUE)] # descarta lascas menores que 1 mm²
+    if (!length(lacos)) next
+    maior <- lacos[[which.max(vapply(lacos, function(l) area2d(l[, uv]), 1))]]
+    itens[[length(itens) + 1]] <- list(id = malhas$label[i], lacos = lapply(lacos, function(l) l[, uv]), area = sum(vapply(lacos, function(l) area2d(l[, uv]), 1)), centro = centro2d(maior[, uv]))
+    for (l in lacos) { vmin <- min(vmin, l[, uv[2]]); vmax <- max(vmax, l[, uv[2]]) }
+  }
+  vmin <- floor(vmin) - 2; vmax <- ceiling(vmax) + 2
+  # quadro em mm, com a linha média no centro; y do SVG para baixo. Esquerda do cérebro à esquerda, como nas vistas do pacote
+  paths <- lapply(itens, function(it) list(
+    id = it$id,
+    d = paste(vapply(it$lacos, function(l) paste0("M", paste(paste(round(l[, 1] + meia_largura, 1), round(vmax - l[, 2], 1), sep = ","), collapse = "L"), "Z"), ""), collapse = ""),
+    area = round(it$area, 1), c = round(c(it$centro[1] + meia_largura, vmax - it$centro[2]), 1)
+  ))
+  cortes_aseg[[nome]] <- list(titulo = pl$titulo, plano = if (pl$eixo == 2) "coronal" else "axial", eixo = c("x", "y", "z")[pl$eixo], nivel_mm = nivel, alvos = I(pl$alvos), w = 2 * meia_largura, h = vmax - vmin, paths = paths)
+}
+
 writeLines(toJSON(list(
-  atlas = "aseg", regioes = nucleo_aseg$label, contexto = contexto_aseg, vistas = vistas_aseg
+  atlas = "aseg", regioes = nucleo_aseg$label, contexto = contexto_aseg, vistas = vistas_aseg, cortes = cortes_aseg
 ), auto_unbox = TRUE, digits = NA), file.path(saida, "aseg_2d.json"), useBytes = TRUE)
 
 # ---------- 3D ----------
@@ -116,7 +195,6 @@ for (h in c("lh", "rh")) {
 close(con)
 
 # subcortical: uma malha por região (as faces vêm de base 1 no pacote; saem de base 0)
-malhas <- ggseg.formats::atlas_meshes(aseg)
 con <- file(file.path(saida, "aseg_3d.bin"), "wb")
 pos <- 0
 lista_malhas <- list()
@@ -173,6 +251,8 @@ manifesto <- list(
       nome = "FreeSurfer aseg", fonte = "ggseg.formats::aseg()", licenca = "MIT",
       regioes = nrow(nucleo_aseg), vistas_2d = names(vistas_aseg), contexto_2d = contexto_aseg,
       poligonos_2d = nrow(sf_aseg),
+      cortes_2d = lapply(cortes_aseg, function(ct) list(titulo = ct$titulo, plano = ct$plano, eixo = ct$eixo, nivel_mm = ct$nivel_mm, alvos = I(ct$alvos), regioes = length(ct$paths))),
+      cortes_2d_origem = "seção plana das malhas 3D do atlas (não vêm prontos no pacote); nível = plano, em passos de 1 mm, que maximiza a menor área de seção entre as estruturas-alvo; coordenadas em mm",
       convencao_2d = "nos cortes axial e coronal do pacote, a esquerda do cérebro fica à esquerda da figura (o app espelha para a convenção radiológica ao desenhar)",
       malhas_3d = list(
         fonte = "ggseg.formats::atlas_meshes(aseg())", espaco = "não declarado pelo pacote (esquerda = x negativo)",

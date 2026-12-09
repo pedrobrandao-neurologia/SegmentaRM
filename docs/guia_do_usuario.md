@@ -12,6 +12,17 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.15.0
+
+- **Cores novas no mapa topográfico.** Cinza quando o z está entre −1 e +1; do laranja ao bordô
+  quando o volume é menor que o esperado; do azul-claro ao azul-marinho quando é maior. Região
+  medida sem z fica em branco; o que o CUCA não mede fica hachurado.
+- **Mais cortes das estruturas subcorticais.** Além das três vistas de antes, a figura traz cortes
+  coronais e axiais pelos núcleos da base, pela amígdala e hipocampo e pelo tronco, com siglas.
+- **No relatório, só o desenho plano do córtex.** As vistas 3D saíram do PDF e continuam no botão
+  "Ver em 3D" do app.
+- Nenhum número muda nesta versão.
+
 ## O que mudou na versão 2.14.0
 
 - **Mapa topográfico do z.** O app e o relatório ganham uma figura do cérebro em que cada região
