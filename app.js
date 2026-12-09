@@ -8,7 +8,7 @@ import { Dcm2niix } from './vendor/dcm2niix/index.jpeg.js'
 import { inferenceModelsList, brainChopOpts } from './brainchop/brainchop-parameters.js'
 import { assessQuality } from './lib/quality.js'
 import { computeStats, aplicarVolumesSuaves, statsToCSV, statsToJSON, statsToWideRow, AVISO_ESPESSURA } from './lib/stats.js'
-import { mascaraDoCerebelo, tabelaDoCerebelo } from './lib/cerebnet-volumes.js'
+import { mascaraDoCerebelo, tabelaDoCerebelo, mapaDeCoresDoCerebelo } from './lib/cerebnet-volumes.js'
 import { GROUP_PT, ptNameOf } from './lib/labels.js'
 import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
@@ -496,8 +496,7 @@ async function viewDeliverable (kind, label = '') {
       overlay.hdr.scl_slope = 1
       overlay.hdr.scl_inter = 0
       overlay.img = new Uint8Array(state.cereb.seg)
-      const rot = state.cereb.rotulos
-      overlay.setColormapLabel({ R: rot.map(r => (r.cor || [0, 0, 0])[0]), G: rot.map(r => (r.cor || [0, 0, 0])[1]), B: rot.map(r => (r.cor || [0, 0, 0])[2]), A: rot.map((r, i) => i ? 255 : 0), labels: rot.map(r => r.nome) })
+      overlay.setColormapLabel(mapaDeCoresDoCerebelo(state.cereb.rotulos))
       overlay.hdr.intent_code = 1002
       overlay.opacity = (+$('opacity').value) / 100
       await nv.addVolume(overlay)
@@ -3004,7 +3003,7 @@ async function dadosDoRelatorioCuca (meta) {
   // figura da segmentação: três cortes em níveis anatômicos fixos, sem a mira
   const fig = await capturarCortes(alvosDaFigura(state.stats), { semMira: true })
   const segmentacao = fig.length ? { imagens: fig.map(c => ({ plano: c.plano, legenda: c.legenda, src: c.url })) } : null
-  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null }, imagens: { inspecao, segmentacao } })
+  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, normasParcelas: normasDasParcelasAtivas().normasParcelas || null, normasCerebelo: state.normasPropriasAtivas && state.normasCerebelo ? state.normasCerebelo[amostraDasNormas()] || null : null }, imagens: { inspecao, segmentacao } })
 }
 
 // Abre a página do relatório num quadro oculto, entrega os dados e chama a impressão do navegador.

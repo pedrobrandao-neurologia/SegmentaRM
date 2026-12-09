@@ -101,15 +101,16 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-075 | `unit/cerebnet` › os seis testes do arquivo (manifesto e licença, localização e recorte, máscara e tabela, volumes e agregados, relatório e exportações, rede contra o PyTorch oficial); `unit/pv_calc` › os sete testes (porte do volume parcial contra o `pv_calc` oficial); `layout` › `cerebelo: …` (quatro verificações) e `relatório CUCA: seção do cerebelo com P, z e IC 90% pelas normas do cerebelo, marcações com a nota dos controles, limitações e os hashes das normas e do erro de medida`; `golden/cerebnet` (exame de exemplo, motor Node) | o teste da rede contra o PyTorch precisa do TensorFlow nativo e só roda no fluxo de exames de referência; a suíte de navegador simula o worker; o exame inteiro no WebGL não tem teste automático |
 | RS-076 | `unit/cerebnet` › `normas do cerebelo: z pela mesma conta das normas próprias, no relatório e no CSV, com as marcações do relatório` (z, P, †, marcação e notas); `unit/claims` › `toda medida com norma própria tem claim` e o critério da norma pelo resumo dos centis; `layout` › `cerebelo: o registro diz de que norma vêm P e z` e `relatório CUCA: seção do cerebelo com P e z pelas normas do cerebelo` | o teste de unidade usa normas de ensaio; o ajuste (R, GAMLSS) e a validação em sítio não visto não rodam na CI; nenhum teste em exame real |
 | RS-077 | `unit/cerebnet` › `normas do cerebelo com erro de medida: IC 90% do z, sem mudar o z`; `unit/claims` › `critério de desempenho técnico segue o erro medido` (arquivo do erro de medida do cerebelo); `unit/erro_medida_gerar` (gerador); `layout` › `cerebelo: o registro diz de que norma vêm P e z, com IC 90%` e `relatório CUCA: seção do cerebelo com P, z e IC 90%` | o teste de unidade usa erro de ensaio; a análise do teste-reteste (R) não roda na CI; nenhum teste em exame real |
+| RS-078 | `unit/cerebnet` › `curvas de centil: lobos e agregados do cerebelo sempre; parcelas e lóbulos só quando marcados` e `nomes clássicos do cerebelo: entre parênteses na tabela do relatório`; `layout` › `relatório CUCA: curvas dos lobos, dos agregados do cerebelo e das marcadas` | a suíte de navegador usa inferência simulada; nenhum teste em exame real; a correspondência dos nomes não tem teste de conteúdo anatômico |
 
 ## Resumo
 
 | Categoria | Quantidade | Requisitos |
 |---|---|---|
-| Com ao menos um teste automático nomeado | 69 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 077 (cobertura parcial em várias; ver coluna Observação) |
+| Com ao menos um teste automático nomeado | 70 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 078 (cobertura parcial em várias; ver coluna Observação) |
 | Só script (golden), sem asserção nomeada | 2 | RS-017, RS-055 |
 | Sem teste | 6 | RS-006, 007, 037, 044, 048, 050 |
-| **Total** | **77** | |
+| **Total** | **78** | |
 
 Dos 6 sem teste, 2 dependem de trabalho ainda planejado ou de CI (RS-048, 050). Os outros 4 são requisitos implementados ou em parte sem verificação automática: RS-006 e RS-007 (leitura de DICOM), RS-037 (nível de entrada) e RS-044 (aviso de uso). Mudanças desde a 1.2.0: RS-026 passou a ter teste (só do arquivo de validação e do texto; `estimaVIC` segue sem teste); RS-056 a 059 são novos.
 

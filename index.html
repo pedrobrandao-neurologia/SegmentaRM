@@ -144,14 +144,15 @@
     </section>
 
     <section class="step" id="step-cereb">
-      <h2><b>04b</b> Cerebelo <span class="badge-exp" title="Medidas experimentais, sem referência normativa e sem validade clínica avaliada.">experimental</span></h2>
+      <h2><b>04b</b> Cerebelo <span class="badge-exp" title="Medidas experimentais: norma do mesmo método sem calibração de sítio e sem validade clínica avaliada.">experimental</span></h2>
       <button class="btn" id="run-cereb" disabled>Subsegmentar o cerebelo (CerebNet)</button>
       <p class="note">Passo adicional sobre um resultado <b>SynthSeg</b> pronto: divide o cerebelo em
       27 estruturas (lóbulos I–IV a X de cada hemisfério, vérmis VI a X e corpo medular) com o
       <b>CerebNet</b> (Faber et al., NeuroImage 2022; código do FastSurfer, Apache 2.0; pesos
       CC-BY-4.0). Não altera a segmentação principal. A rede foi treinada em MPRAGE 3T Siemens de
       portadores de SCA3 e controles: a generalização para outros aparelhos e doenças não é
-      garantida. Os volumes saem <b>sem referência normativa</b>.</p>
+      garantida. Com idade e sexo informados, o relatório traz percentil, z e IC 90% pelas normas do
+      cerebelo, sem calibração de sítio.</p>
     </section>
 
     <section class="step" id="step-surf">

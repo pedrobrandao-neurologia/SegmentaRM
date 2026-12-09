@@ -12,6 +12,18 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.11.0
+
+- **Mais curvas de centil no relatório.** Depois das tabelas do córtex e do cerebelo, o relatório
+  mostra a curva por idade de cada lobo cortical e dos três agregados do cerebelo, e também de toda
+  parcela ou lóbulo do cerebelo que sair marcado no exame. As outras parcelas e lóbulos continuam
+  só nas tabelas.
+- **Lóbulos do cerebelo coloridos na tela.** Em "ver lóbulos do cerebelo", cada lóbulo passa a
+  ter a sua cor (antes apareciam todos escuros, por um defeito).
+- **Nomes clássicos no cerebelo.** Na tabela do cerebelo, cada linha traz entre parênteses o nome
+  anatômico clássico (por exemplo, "Lóbulo IX (tonsila cerebelar)"), e a nota explica os lobos e as
+  fissuras.
+
 ## O que mudou na versão 2.10.0
 
 - **Intervalo de 90% no z do cerebelo.** O teste-reteste do cerebelo foi medido (exames repetidos
