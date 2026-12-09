@@ -357,6 +357,22 @@
         <p class="note" id="norm-sub-note" hidden></p>
       </section>
 
+      <section class="panel" id="mapa-panel" hidden>
+        <h3>Mapa topográfico do z <span class="tag-exp" title="Experimental: resume em figura o z das mesmas medidas das tabelas; não acrescenta medida nem tem validação própria.">exp.</span></h3>
+        <div class="mapa-2d" id="mapa-2d"></div>
+        <ul class="note mapa-notas" id="mapa-notas"></ul>
+        <div class="mapa-3d-barra">
+          <button class="btn sm ghost" id="mapa-3d-abrir" type="button" title="Abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez)">Ver em 3D</button>
+          <span id="mapa-3d-controles" hidden>
+            <select class="hud-sel" id="mapa-3d-modo" aria-label="O que mostrar no 3D"><option value="cortex">Córtex (superfície inflada)</option><option value="subcortical">Subcortical</option></select>
+            <span id="mapa-3d-vistas"></span>
+          </span>
+        </div>
+        <div class="mapa-3d" id="mapa-3d" hidden></div>
+        <p class="note" id="mapa-3d-dica"></p>
+        <p class="note" id="mapa-rodape"></p>
+      </section>
+
       <section class="panel" id="contexto-panel" hidden>
         <h3>Painel por contexto clínico</h3>
         <div class="field">

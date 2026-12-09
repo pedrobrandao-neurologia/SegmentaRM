@@ -12,6 +12,20 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.14.0
+
+- **Mapa topográfico do z.** O app e o relatório ganham uma figura do cérebro em que cada região
+  tem a cor do seu z: laranja quando o volume é menor que o esperado para idade e sexo, azul
+  quando é maior. A cor é contínua. As regiões limítrofes têm contorno tracejado e as alteradas,
+  contorno cheio, pela mesma regra de "Medidas marcadas".
+- A figura está em **convenção radiológica**: a direita do cérebro fica à esquerda, com D e E
+  escritos.
+- **Ver em 3D**, no painel do app, abre o córtex numa superfície inflada e as estruturas
+  subcorticais em malhas.
+- Ventrículos e substância branca não têm desenho nos atlas usados: os ventrículos com z vêm
+  escritos abaixo da figura.
+- A figura resume as tabelas. Nenhum número muda nesta versão.
+
 ## O que mudou na versão 2.13.0
 
 - **O endereço do app mudou.** O site passa a abrir numa página inicial, que apresenta o programa.

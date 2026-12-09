@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.13.0'
+const CACHE = 'segmentarm-2.14.0'
 const SHELL = [
   './',
   './index.html', './index2.html', './landing/landing.css', './landing/landing.js',
@@ -29,6 +29,7 @@ const SHELL = [
   './models/normative/normas_parcelas.json', './models/normative/normas_parcelas_ampliadas.json', './models/normative/erro_medida_parcelas.json',
   './wiki/index.html', './wiki/wiki.css', './wiki/wiki.js',
   './models/normative/normas_cerebelo.json', './models/normative/normas_cerebelo_ampliadas.json', './models/normative/erro_medida_cerebelo.json',
+  './lib/atlas-mapa.js', './lib/brainDiagram2d.js', './lib/brainDiagram3d.js',
   './lib/cuca-dados.js', './relatorio/cuca.html', './relatorio/cuca.css', './relatorio/cuca-render.js',
   './assets/fonts/SourceSans3-400.woff2', './assets/fonts/SourceSans3-400-italic.woff2', './assets/fonts/SourceSans3-600.woff2', './assets/fonts/SourceSans3-600-italic.woff2',
   './assets/fonts/SourceSans3-700.woff2', './assets/fonts/SourceSans3-700-italic.woff2', './assets/fonts/PlexMono-400.woff2', './assets/fonts/PlexMono-500.woff2',

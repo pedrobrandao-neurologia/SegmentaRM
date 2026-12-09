@@ -859,6 +859,10 @@ e, no navegador, a verificação de que nenhum pedido sai do app.
 index.html · landing/                  página inicial do site: apresenta o programa e leva ao app e ao wiki
 index2.html · styles.css · app.js      o app: interface e orquestração
 wiki/                                  wiki e tutorial de uso (botão Ajuda do app)
+lib/atlas-mapa.js                      correspondência das medidas com as regiões dos atlas do ggseg
+lib/brainDiagram2d.js · brainDiagram3d.js  mapa topográfico do z: desenho 2D (SVG) e 3D (Three.js)
+assets/atlas/                          geometria dos atlas DKT e aseg (ggseg), com README e manifesto
+tools/export_ggseg_atlases.R           exporta os atlas do ggseg para assets/atlas/
 lib/quality.js                         régua de qualidade A–D
 lib/dicom-scan.js                      triagem DICOM por série + leitura direta (do LUME)
 lib/fsl-prep.js                        reorientação RAS, robustfov, morfologia, normalização

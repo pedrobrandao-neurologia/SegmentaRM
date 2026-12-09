@@ -104,15 +104,16 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-078 | `unit/cerebnet` › `curvas de centil: lobos e agregados do cerebelo sempre; parcelas e lóbulos só quando marcados` e `nomes clássicos do cerebelo: entre parênteses na tabela do relatório`; `layout` › `relatório CUCA: curvas dos lobos, dos agregados do cerebelo e das marcadas` | a suíte de navegador usa inferência simulada; nenhum teste em exame real; a correspondência dos nomes não tem teste de conteúdo anatômico |
 | RS-079 | `unit/wiki` › `wiki: seções pedidas e índice sem elo quebrado`, `wiki: só arquivos locais, todos existentes, e nada carregado de fora` e `wiki: versão e referências em dia com o app; o app leva ao wiki e o guarda para uso offline`; `layout` › `botão Ajuda no topo do app abre o wiki em outra aba`, `wiki: … sem erro e sem pedido para fora`, `wiki: a busca filtra as seções…` | os testes conferem estrutura, elos, versão e referências; não conferem o texto do tutorial nem as telas contra a interface atual |
 | RS-080 | `unit/landing` › `página inicial: elos para o app e o wiki, âncoras e arquivos locais existentes`, `página inicial: nada carregado de fora…`, `página inicial: gráfico de centis em dia com a norma…` e `o app mora em index2.html: manifesto, cache e elos de volta`; `layout` › `página inicial: … sem erro e sem pedido para fora`, `página inicial cabe em 390 px de largura`, `página inicial: o gráfico de centis responde ao cursor`, `página inicial: "Abrir o app" leva a index2.html…` | os testes conferem estrutura, elos, gráfico e ausência de pedido externo; não conferem os demais números da página; instalação antiga do PWA não testada |
+| RS-081 | `unit/mapa_topografico` › `correspondência: toda medida mapeada encontra exatamente uma região do atlas`, `nome órfão é erro explícito…`, `escala de cor: contínua, centrada em 0…`, `caso sintético (a)…`, `caso sintético (b)…`, `figura: hachura para região sem z…` e `arquivos do atlas: manifesto, binários 3D e cor por vértice`; `layout` › `mapa topográfico: … regiões com medida`, `relatório CUCA: figura do mapa topográfico em destaque, antes do QC`, `relatório CUCA: quatro vistas 3D…`, `painel do mapa topográfico no app…`, `mapa 3D: abre sob demanda…` | o lado nas vistas 3D é conferido pela tabela de vistas e à mão em captura, não por pixel; nenhum teste em exame real |
 
 ## Resumo
 
 | Categoria | Quantidade | Requisitos |
 |---|---|---|
-| Com ao menos um teste automático nomeado | 72 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 080 (cobertura parcial em várias; ver coluna Observação) |
+| Com ao menos um teste automático nomeado | 73 | RS-001 a 005, 008 a 016, 018 a 036, 038 a 043, 045 a 047, 049, 051 a 054, 056 a 081 (cobertura parcial em várias; ver coluna Observação) |
 | Só script (golden), sem asserção nomeada | 2 | RS-017, RS-055 |
 | Sem teste | 6 | RS-006, 007, 037, 044, 048, 050 |
-| **Total** | **80** | |
+| **Total** | **81** | |
 
 Dos 6 sem teste, 2 dependem de trabalho ainda planejado ou de CI (RS-048, 050). Os outros 4 são requisitos implementados ou em parte sem verificação automática: RS-006 e RS-007 (leitura de DICOM), RS-037 (nível de entrada) e RS-044 (aviso de uso). Mudanças desde a 1.2.0: RS-026 passou a ter teste (só do arquivo de validação e do texto; `estimaVIC` segue sem teste); RS-056 a 059 são novos.
 

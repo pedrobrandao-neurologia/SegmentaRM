@@ -468,3 +468,17 @@ textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow:
 .painel-det summary { cursor: pointer; color: var(--ink); font-size: 12.5px; }
 .painel-det ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.45; }
 .painel-det li { margin-bottom: 4px; }
+
+/* mapa topográfico (diagramas do ggseg): a figura é a mesma do relatório, sobre papel claro */
+.mapa-2d { background: #fff; border-radius: 8px; padding: 10px 8px 6px; color: #2e2e2e; font-size: 12px; }
+.mapa-2d svg { display: block; width: 100%; height: auto; }
+.mapa-2d path[data-regiao] { cursor: help; }
+.mapa-notas { margin: 8px 0 0; padding-left: 16px; }
+.mapa-notas li { margin-bottom: 3px; }
+.mapa-3d-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+#mapa-3d-controles { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#mapa-3d-controles[hidden] { display: none; }
+#mapa-3d-vistas { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.mapa-3d { height: 320px; margin-top: 8px; background: #fff; border-radius: 8px; overflow: hidden; touch-action: none; }
+.mapa-3d[hidden] { display: none; }
+.mapa-3d canvas { display: block; width: 100% !important; height: 100% !important; }

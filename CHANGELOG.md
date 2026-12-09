@@ -4,6 +4,61 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.14.0] — 2026-12-09
+
+**Mapa topográfico do z: diagramas cerebrais por região, em 2D e 3D, no app e no relatório.**
+Só apresentação: a figura usa o z, o percentil e a regra de marcação que já existiam. Nenhuma
+norma, z, percentil, intervalo, limiar, peso de rede ou conta de volume muda.
+
+### Novo — mapa topográfico (atlas do ggseg)
+- **Relatório:** figura "Mapa topográfico do z", logo depois de "Medidas marcadas": quatro vistas
+  3D do córtex na superfície inflada, as mesmas parcelas em desenho plano (atlas DKT, vistas
+  lateral e medial) e três cortes subcorticais (atlas aseg), com legenda. O desenho plano é
+  vetorial; as vistas 3D entram como imagem e são omitidas se o WebGL não estiver disponível.
+- **App:** painel "Mapa topográfico do z" com a mesma figura, dica por região (volume, z e
+  percentil) e o botão **Ver em 3D**: córtex inflado ou malhas subcorticais, vistas pré-definidas,
+  giro com o mouse e dica sob o cursor. O 3D carrega só quando pedido (cerca de 3 MB).
+- **Cor:** escala divergente contínua do z, centrada em 0 e saturada em ±3 (laranja = volume menor
+  que o esperado; azul = maior). Os pontos de corte não viram degraus de cor: aparecem como
+  contorno da região (tracejado = limítrofe; cheio = alterado), pela regra de "Medidas marcadas",
+  lida de `FLAGS`.
+- **Convenção radiológica:** a direita do cérebro fica à esquerda da figura, com D e E escritos.
+  Os cortes axial e coronal do atlas, que vêm na convenção oposta, são espelhados ao desenhar.
+- **O que fica fora da figura, por escrito:** ventrículos laterais e cornos temporais têm z e não
+  têm região no atlas aseg; saem listados na legenda com o z. Regiões medidas sem z (diencéfalo
+  ventral, córtex cerebelar) ficam hachuradas. Estruturas que o CUCA não mede (vasos, plexo
+  coroide, quiasma, corpo caloso) são contexto em cinza.
+- Só com o SynthSeg e com idade e sexo informados; segue o modo de exibição e a inspeção visual
+  (sem z visível, sem cor).
+
+### Novo — geometria e correspondência
+- `tools/export_ggseg_atlases.R` exporta para `assets/atlas/` o atlas DKT (`ggsegDKT` 2.0.1, CC0),
+  o atlas aseg e a superfície inflada do fsaverage5 (`ggseg.formats` 0.0.4.9050, MIT), com
+  `manifest.json` (versões, commits, licenças, data, índice dos binários). Malhas sem decimação;
+  2,7 MB no total.
+- `lib/atlas-mapa.js`: correspondência CUCA → atlas aprovada por Pedro em 09/12/2026. As 62
+  parcelas e 19 dos 31 rótulos do SynthSeg têm região; os outros 12 ficam na lista "sem região".
+  **Nome desconhecido é erro explícito**, mostrado no lugar da figura.
+- `lib/brainDiagram2d.js` (SVG) e `lib/brainDiagram3d.js` (Three.js 0.168, os arquivos que o
+  `ggseg3d` 2.1.2.9023 distribui, em `vendor/three/`, MIT).
+- Referência 18 do relatório e do wiki: Mowinckel e Vidal-Piñeiro, 2020.
+
+### Testes
+- `tests/unit/mapa_topografico.test.mjs` (7): correspondência um para um; nomes órfãos; escala de
+  cor sem degraus; caso sintético do hipocampo esquerdo (acende só ele, à direita da figura); caso
+  do giro pré-central direito (só ele, nos quadros do hemisfério direito, à esquerda); hachura,
+  contexto e notas; manifesto, binários e cor por vértice.
+- `layout` (+5, total 94): dados do mapa; figura no relatório antes do QC; quatro vistas 3D;
+  painel do app com dica; 3D que abre, troca de vista e fecha.
+
+### Não verificado
+- A figura com um exame real no navegador (os testes usam inferência simulada).
+- Tempo de carregamento dos arquivos do atlas no GitHub Pages (medido só depois da publicação).
+- Navegadores que não o Chromium; impressão em papel; leitura das cores por pessoa com daltonismo
+  (a escala laranja–azul foi escolhida por isso, mas não foi testada com leitores).
+- Volume e páginas da referência 18 em fonte primária (periódico fora do PubMed).
+- Compatibilidade da redistribuição da superfície do fsaverage5 com a licença do FreeSurfer.
+
 ## [2.13.0] — 2026-12-09
 
 **Página inicial do site; o app passa a abrir em `index2.html`.** Só apresentação e endereços:

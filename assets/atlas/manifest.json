@@ -1,0 +1,297 @@
+{
+  "gerado_por": "tools/export_ggseg_atlases.R",
+  "data": "2026-12-09",
+  "citacao": "Mowinckel AM, Vidal-Pi<c3><b1>eiro D. Visualization of brain statistics with R packages ggseg and ggseg3d. Adv Methods Pract Psychol Sci. 2020;3(4):466-483. doi:10.1177/2515245920928009",
+  "pacotes": {
+    "ggsegDKT": {
+      "versao": "2.0.1",
+      "commit": "fbd9416b407743cd8212a9495c6c99971ae466ba",
+      "licenca": "CC0-1.0",
+      "repositorio": "https://github.com/ggseg/ggsegDKT"
+    },
+    "ggseg.formats": {
+      "versao": "0.0.4.9050",
+      "commit": "dacb1febd112c439f7047ee9258bbb5fb1d172b0",
+      "licenca": "MIT",
+      "repositorio": "https://github.com/ggsegverse/ggseg.formats"
+    },
+    "ggseg3d": {
+      "versao": "2.1.2.9023",
+      "commit": "98bdcfa014fdf1e9d3d1972b128deb57c5ab3e69",
+      "licenca": "MIT",
+      "repositorio": "https://github.com/ggsegverse/ggseg3d"
+    }
+  },
+  "R": "4.3.3",
+  "decimacao": "nenhuma",
+  "arredondamento_2d": "0,1 unidade",
+  "atlas": {
+    "dkt": {
+      "nome": "Desikan-Killiany-Tourville",
+      "fonte": "ggsegDKT::dkt()",
+      "licenca": "CC0-1.0",
+      "referencia": "Klein A, Tourville J. Front Neurosci. 2012;6:171. doi:10.3389/fnins.2012.00171",
+      "regioes": 62,
+      "vistas_2d": ["lateral|left", "lateral|right", "medial|left", "medial|right", "superior|left", "superior|right", "inferior|left", "inferior|right"],
+      "contexto_2d": ["rh_unknown", "lh_unknown"],
+      "poligonos_2d": 172,
+      "superficie_3d": {
+        "fonte": "ggseg.formats::get_brain_mesh(surface = \"inflated\")",
+        "superficie": "inflated",
+        "espaco": "fsaverage5",
+        "observacao": "superf<c3><ad>cie inflada: sem posi<c3><a7><c3><a3>o anat<c3><b4>mica; cada hemisf<c3><a9>rio vem centrado na origem",
+        "arquivo": "dkt_3d.bin",
+        "bytes": 757816,
+        "formato": "little-endian; por hemisf<c3><a9>rio: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0), rotulos Uint8[nVertices] (0 = sem r<c3><b3>tulo; k = regioes[k-1]), alinhado a 4 bytes",
+        "hemisferios": {
+          "lh": {
+            "nVertices": 10242,
+            "nFaces": 20480,
+            "regioes": ["lh_caudalanteriorcingulate", "lh_caudalmiddlefrontal", "lh_cuneus", "lh_entorhinal", "lh_fusiform", "lh_inferiorparietal", "lh_inferiortemporal", "lh_isthmuscingulate", "lh_lateraloccipital", "lh_lateralorbitofrontal", "lh_lingual", "lh_medialorbitofrontal", "lh_middletemporal", "lh_parahippocampal", "lh_paracentral", "lh_parsopercularis", "lh_parsorbitalis", "lh_parstriangularis", "lh_pericalcarine", "lh_postcentral", "lh_posteriorcingulate", "lh_precentral", "lh_precuneus", "lh_rostralanteriorcingulate", "lh_rostralmiddlefrontal", "lh_superiorfrontal", "lh_superiorparietal", "lh_superiortemporal", "lh_supramarginal", "lh_transversetemporal", "lh_insula"],
+            "vertices": 0,
+            "faces": 122904,
+            "rotulos": 368664,
+            "rotulados": 9512
+          },
+          "rh": {
+            "nVertices": 10242,
+            "nFaces": 20480,
+            "regioes": ["rh_caudalanteriorcingulate", "rh_caudalmiddlefrontal", "rh_cuneus", "rh_entorhinal", "rh_fusiform", "rh_inferiorparietal", "rh_inferiortemporal", "rh_isthmuscingulate", "rh_lateraloccipital", "rh_lateralorbitofrontal", "rh_lingual", "rh_medialorbitofrontal", "rh_middletemporal", "rh_parahippocampal", "rh_paracentral", "rh_parsopercularis", "rh_parsorbitalis", "rh_parstriangularis", "rh_pericalcarine", "rh_postcentral", "rh_posteriorcingulate", "rh_precentral", "rh_precuneus", "rh_rostralanteriorcingulate", "rh_rostralmiddlefrontal", "rh_superiorfrontal", "rh_superiorparietal", "rh_superiortemporal", "rh_supramarginal", "rh_transversetemporal", "rh_insula"],
+            "vertices": 378908,
+            "faces": 501812,
+            "rotulos": 747572,
+            "rotulados": 9502
+          }
+        }
+      }
+    },
+    "aseg": {
+      "nome": "FreeSurfer aseg",
+      "fonte": "ggseg.formats::aseg()",
+      "licenca": "MIT",
+      "regioes": 29,
+      "vistas_2d": ["axial_2", "coronal_2", "sagittal_left"],
+      "contexto_2d": "cortex",
+      "poligonos_2d": 78,
+      "convencao_2d": "nos cortes axial e coronal do pacote, a esquerda do c<c3><a9>rebro fica <c3><a0> esquerda da figura (o app espelha para a conven<c3><a7><c3><a3>o radiol<c3><b3>gica ao desenhar)",
+      "malhas_3d": {
+        "fonte": "ggseg.formats::atlas_meshes(aseg())",
+        "espaco": "n<c3><a3>o declarado pelo pacote (esquerda = x negativo)",
+        "arquivo": "aseg_3d.bin",
+        "bytes": 1869672,
+        "formato": "little-endian; por malha: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0)",
+        "malhas": [
+          {
+            "id": "Left-Cerebellum-Cortex",
+            "nVertices": 10618,
+            "nFaces": 21228,
+            "vertices": 0,
+            "faces": 127416
+          },
+          {
+            "id": "Left-Thalamus",
+            "nVertices": 1864,
+            "nFaces": 3724,
+            "vertices": 382152,
+            "faces": 404520
+          },
+          {
+            "id": "Left-Caudate",
+            "nVertices": 1512,
+            "nFaces": 3028,
+            "vertices": 449208,
+            "faces": 467352
+          },
+          {
+            "id": "Left-Putamen",
+            "nVertices": 1998,
+            "nFaces": 3992,
+            "vertices": 503688,
+            "faces": 527664
+          },
+          {
+            "id": "Left-Pallidum",
+            "nVertices": 723,
+            "nFaces": 1442,
+            "vertices": 575568,
+            "faces": 584244
+          },
+          {
+            "id": "Brain-Stem",
+            "nVertices": 4608,
+            "nFaces": 9212,
+            "vertices": 601548,
+            "faces": 656844
+          },
+          {
+            "id": "Left-Hippocampus",
+            "nVertices": 1892,
+            "nFaces": 3780,
+            "vertices": 767388,
+            "faces": 790092
+          },
+          {
+            "id": "Left-Amygdala",
+            "nVertices": 710,
+            "nFaces": 1416,
+            "vertices": 835452,
+            "faces": 843972
+          },
+          {
+            "id": "Left-Accumbens-area",
+            "nVertices": 432,
+            "nFaces": 860,
+            "vertices": 860964,
+            "faces": 866148
+          },
+          {
+            "id": "Left-VentralDC",
+            "nVertices": 1683,
+            "nFaces": 3366,
+            "vertices": 876468,
+            "faces": 896664
+          },
+          {
+            "id": "Left-vessel",
+            "nVertices": 77,
+            "nFaces": 150,
+            "vertices": 937056,
+            "faces": 937980
+          },
+          {
+            "id": "Left-choroid-plexus",
+            "nVertices": 877,
+            "nFaces": 1770,
+            "vertices": 939780,
+            "faces": 950304
+          },
+          {
+            "id": "Right-Cerebellum-Cortex",
+            "nVertices": 10823,
+            "nFaces": 21650,
+            "vertices": 971544,
+            "faces": 1101420
+          },
+          {
+            "id": "Right-Thalamus",
+            "nVertices": 1853,
+            "nFaces": 3702,
+            "vertices": 1361220,
+            "faces": 1383456
+          },
+          {
+            "id": "Right-Caudate",
+            "nVertices": 1620,
+            "nFaces": 3244,
+            "vertices": 1427880,
+            "faces": 1447320
+          },
+          {
+            "id": "Right-Putamen",
+            "nVertices": 1935,
+            "nFaces": 3866,
+            "vertices": 1486248,
+            "faces": 1509468
+          },
+          {
+            "id": "Right-Pallidum",
+            "nVertices": 688,
+            "nFaces": 1372,
+            "vertices": 1555860,
+            "faces": 1564116
+          },
+          {
+            "id": "Right-Hippocampus",
+            "nVertices": 1877,
+            "nFaces": 3750,
+            "vertices": 1580580,
+            "faces": 1603104
+          },
+          {
+            "id": "Right-Amygdala",
+            "nVertices": 730,
+            "nFaces": 1456,
+            "vertices": 1648104,
+            "faces": 1656864
+          },
+          {
+            "id": "Right-Accumbens-area",
+            "nVertices": 420,
+            "nFaces": 836,
+            "vertices": 1674336,
+            "faces": 1679376
+          },
+          {
+            "id": "Right-VentralDC",
+            "nVertices": 1683,
+            "nFaces": 3366,
+            "vertices": 1689408,
+            "faces": 1709604
+          },
+          {
+            "id": "Right-vessel",
+            "nVertices": 71,
+            "nFaces": 138,
+            "vertices": 1749996,
+            "faces": 1750848
+          },
+          {
+            "id": "Right-choroid-plexus",
+            "nVertices": 1194,
+            "nFaces": 2352,
+            "vertices": 1752504,
+            "faces": 1766832
+          },
+          {
+            "id": "Optic-Chiasm",
+            "nVertices": 170,
+            "nFaces": 348,
+            "vertices": 1795056,
+            "faces": 1797096
+          },
+          {
+            "id": "CC_Posterior",
+            "nVertices": 518,
+            "nFaces": 1032,
+            "vertices": 1801272,
+            "faces": 1807488
+          },
+          {
+            "id": "CC_Mid_Posterior",
+            "nVertices": 314,
+            "nFaces": 620,
+            "vertices": 1819872,
+            "faces": 1823640
+          },
+          {
+            "id": "CC_Central",
+            "nVertices": 267,
+            "nFaces": 530,
+            "vertices": 1831080,
+            "faces": 1834284
+          },
+          {
+            "id": "CC_Mid_Anterior",
+            "nVertices": 305,
+            "nFaces": 606,
+            "vertices": 1840644,
+            "faces": 1844304
+          },
+          {
+            "id": "CC_Anterior",
+            "nVertices": 504,
+            "nFaces": 1004,
+            "vertices": 1851576,
+            "faces": 1857624
+          }
+        ]
+      }
+    }
+  },
+  "arquivos": {
+    "dkt_2d.json": 43848,
+    "aseg_2d.json": 94637,
+    "dkt_3d.bin": 757816,
+    "aseg_3d.bin": 1869672
+  }
+}
