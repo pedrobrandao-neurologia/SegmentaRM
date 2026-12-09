@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CUCA — Cerebral Unsupervised Computational Anatomy</title>
+<meta name="description" content="Converte DICOM, segmenta o encéfalo (SynthSeg, aparc+aseg, DKT) e exporta estatísticas em CSV, JSON, SPSS e PDF — tudo no seu dispositivo.">
+<meta name="theme-color" content="#0B0C0F">
+<!-- Nada sai do dispositivo: a página só carrega e só se conecta ao próprio endereço (connect-src),
+     não envia formulários e não aceita scripts de fora. Os workers não herdam esta política
+     (o GitHub Pages não envia cabeçalhos); os pedidos deles são barrados pelo sw.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- barra superior: marca, ações de abertura, estado do dispositivo -->
+  <header class="bar">
+    <a class="brand" href="./index.html" title="Página inicial do CUCA">CUCA<span class="rm">.</span> <small>Cerebral Unsupervised Computational Anatomy</small></a>
+    <div class="btn-row">
+      <button class="btn sm" id="pick-folder" title="Selecionar uma pasta com arquivos DICOM">Pasta DICOM</button>
+      <button class="btn sm" id="pick-file" title="Abrir .nii ou .nii.gz">Arquivo NIfTI</button>
+      <button class="btn sm ghost" id="load-example" title="T1 real de exemplo para testar o fluxo">Exemplo</button>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn sm ghost" id="abrir-wiki" href="./wiki/index.html" target="_blank" rel="noopener" title="Wiki do CUCA: início rápido, guia do usuário, exemplos, glossário e referências" style="text-decoration:none;margin-right:10px">Ajuda</a>
+    <span class="badge" id="device-badge" data-gpu="0">verificando o dispositivo</span>
+    <input type="file" id="file-nifti" accept=".nii,.nii.gz,.gz" hidden>
+    <input type="file" id="file-dicom" webkitdirectory directory multiple hidden>
+  </header>
+
+  <!-- rail esquerdo: etapas do pipeline -->
+  <nav class="rail" aria-label="Etapas do pipeline">
+    <section class="step" id="step-input">
+      <h2><b>01</b> Exame</h2>
+      <div class="field">
+        <label for="subject">Identificação</label>
+        <input type="text" id="subject" placeholder="ex.: PD-014_baseline" autocomplete="off">
+      </div>
+      <div class="row field">
+        <div>
+          <label for="age">Idade (anos)</label>
+          <input type="number" id="age" min="1" max="100" step="1" placeholder="ex.: 62">
+        </div>
+        <div>
+          <label for="sex">Sexo</label>
+          <select id="sex">
+            <option value="">—</option>
+            <option value="F">Feminino</option>
+            <option value="M">Masculino</option>
+          </select>
+        </div>
+      </div>
+      <p class="note">Idade e sexo habilitam a comparação normativa (percentil e z) no relatório.</p>
+      <div class="field" id="series-field" hidden>
+        <label for="series">Série convertida (dcm2niix)</label>
+        <select id="series"></select>
+      </div>
+    </section>
+
+    <section class="step" id="step-quality" hidden>
+      <h2><b>02</b> Qualidade</h2>
+      <div class="ruler" id="ruler"></div>
+      <ul class="findings" id="findings"></ul>
+      <div class="field" style="margin-top:10px">
+        <label for="pipeline">Pipeline</label>
+        <select id="pipeline">
+          <option value="auto">Automático (segue a régua)</option>
+          <option value="standard">Padrão — conformação direta</option>
+          <option value="robust">Robusto — reamostragem + viés</option>
+        </select>
+      </div>
+      <label class="check" title="Permuta/flip de eixos pela affine, sem reamostrar, antes de tudo"><input type="checkbox" id="opt-reorient" checked> Reorientação RAS <span class="eq">≈ fslreorient2std</span></label>
+      <label class="check" title="Corta FOV inferior excessivo: mantém 170 mm do topo da cabeça"><input type="checkbox" id="opt-crop"> Recorte de pescoço <span class="eq">≈ robustfov</span></label>
+      <label class="check" title="N4 (Tustison 2010; porte do filtro do ITK), antes da extração cerebral — a imagem corrigida alimenta o resto; homomórfica como alternativa se o N4 falhar"><input type="checkbox" id="opt-bias" checked> Correção de campo de viés <span class="eq">N4</span></label>
+      <label class="check"><input type="checkbox" id="opt-smooth"> Suavização leve</label>
+      <label class="check" title="Máscara MeshNet + limpeza morfológica; a rede recebe só o cérebro"><input type="checkbox" id="opt-bet"> Extração cerebral <span class="eq">≈ BET</span></label>
+      <div class="field" style="margin-top:6px">
+        <label for="bet-f">Limiar f da máscara <output id="bet-f-out">0.50</output></label>
+        <input type="range" id="bet-f" min="0.1" max="0.9" step="0.05" value="0.5" title="Análogo ao -f do BET: maior = máscara menor">
+      </div>
+      <label class="check" title="Reescala [p2,p98]→[0,255] dentro da máscara (efeito ≈ FAST); muda o domínio visto pela rede"><input type="checkbox" id="opt-norm"> Normalização na máscara <span class="eq">≈ FAST</span></label>
+      <label class="check" title="Rede SynthSR v1.0 (Iglesias et al., Sci Adv 2023): sintetiza um MP-RAGE T1 1 mm isotrópico a partir de qualquer contraste/resolução — núcleo do recon-all-clinical. A imagem sintética alimenta a conformação, os modelos treinados em T1 e a visualização. Baixa a rede (26 MB) na primeira vez"><input type="checkbox" id="opt-synthsr"> MP-RAGE sintético 1 mm <span class="eq">SynthSR</span></label>
+      <label class="check" style="padding-left:22px" title="Média com a predição do volume espelhado L/R (test-time flipping do script oficial); padrão do script oficial (desligue para ganhar tempo); melhora a simetria e dobra o tempo"><input type="checkbox" id="opt-synthsr-flip" checked> média com flip L/R</label>
+      <p class="note">A máscara é sobreposta no visualizador para inspeção antes da segmentação.</p>
+    </section>
+
+    <section class="step" id="step-run" hidden>
+      <h2><b>03</b> Segmentação</h2>
+      <div class="field">
+        <label for="model">Modelo</label>
+        <select id="model">
+          <option value="synthseg" selected>SynthSeg 1.0 — rede original (32 estruturas; 27 MB)</option>
+          <option value="aparc104">Aparc+Aseg 104 — DKT E/D, cerebelo, tronco, caloso</option>
+          <option value="aparc50">Aparc+Aseg 50 — sem separar hemisférios</option>
+          <option value="aseg18">Subcortical 18 — aseg compacta</option>
+          <option value="tissue">Tecidos — cinzenta / branca</option>
+          <option value="tissueLight">Tecidos — leve (GPU integrada / CPU)</option>
+          <option value="mask">Máscara encefálica</option>
+        </select>
+      </div>
+      <div class="row field">
+        <div>
+          <label for="backend">Execução</label>
+          <select id="backend">
+            <option value="gpu">GPU (WebGL)</option>
+            <option value="cpu">CPU</option>
+          </select>
+        </div>
+        <div>
+          <label for="mem">Memória</label>
+          <select id="mem">
+            <option value="high">Normal</option>
+            <option value="low">Baixa</option>
+          </select>
+        </div>
+      </div>
+      <label class="check" title="Test-time flipping do predict.py oficial: média dos posteriores com os do volume espelhado E/D (rótulos trocados). Ligado no oficial; dobra o tempo da segmentação"><input type="checkbox" id="opt-synthseg-flip" checked> SynthSeg: média com o volume espelhado E/D <span class="eq">como o oficial</span></label>
+      <button class="btn primary" id="run" disabled>Segmentar</button>
+      <button class="btn ghost" id="cancel" hidden title="Interrompe a etapa em execução e libera a memória do worker; o exame carregado permanece">Cancelar etapa</button>
+      <button class="btn" id="run-clinical" disabled title="Encadeia os passos 03→04: SynthSeg → parcelação DKT (FastSurferCNN). O passo 05 (superfícies) está em revisão e fica de fora.">Pipeline completo <span class="eq">SynthSeg → DKT</span></button>
+      <p class="note">A primeira execução baixa o modelo; depois tudo funciona offline.</p>
+    </section>
+
+    <section class="step" id="step-dkt">
+      <h2><b>04</b> Parcelação DKT</h2>
+      <div class="field">
+        <label for="parc-source">Fonte da parcelação</label>
+        <select id="parc-source">
+          <option value="fastsurfer" selected>FastSurfer — 3 vistas (recomendada)</option>
+          <option value="fastsurfer2">FastSurfer — axial+coronal (mais rápida)</option>
+          <option value="brainchop">Rede DKT brainchop (anterior)</option>
+        </select>
+      </div>
+      <button class="btn" id="run-dkt" disabled>Aplicar DKT ao resultado</button>
+      <p class="note">Passo adicional sobre um resultado <b>SynthSeg</b> ou <b>aseg compacta</b>
+      pronto: parcela a fita cortical em Desikan-Killiany E/D. A fonte recomendada é a
+      <b>FastSurferCNN</b> (Deep-MI/FastSurfer, Apache 2.0) — a mesma rede volumétrica cujo
+      resultado o <code>recon-surf</code> refina em superfícies; roda só na fita cortical,
+      agregando as vistas axial, coronal e sagital. Se falhar, a segmentação já feita
+      permanece intacta. Em GPU (WebGL) leva alguns minutos; em CPU o FastSurfer leva horas.</p>
+    </section>
+
+    <section class="step" id="step-cereb">
+      <h2><b>04b</b> Cerebelo <span class="badge-exp" title="Medidas experimentais: norma do mesmo método sem calibração de sítio e sem validade clínica avaliada.">experimental</span></h2>
+      <button class="btn" id="run-cereb" disabled>Subsegmentar o cerebelo (CerebNet)</button>
+      <p class="note">Passo adicional sobre um resultado <b>SynthSeg</b> pronto: divide o cerebelo em
+      27 estruturas (lóbulos I–IV a X de cada hemisfério, vérmis VI a X e corpo medular) com o
+      <b>CerebNet</b> (Faber et al., NeuroImage 2022; código do FastSurfer, Apache 2.0; pesos
+      CC-BY-4.0). Não altera a segmentação principal. A rede foi treinada em MPRAGE 3T Siemens de
+      portadores de SCA3 e controles: a generalização para outros aparelhos e doenças não é
+      garantida. Com idade e sexo informados, o relatório traz percentil, z e IC 90% pelas normas do
+      cerebelo, sem calibração de sítio.</p>
+    </section>
+
+    <section class="step" id="step-surf">
+      <h2><b>05</b> Superfícies <span class="badge-exp" title="A malha 3D está em revisão e fica só na tela; a espessura volumétrica por região é exportada com aviso metodológico.">em revisão</span></h2>
+      <p class="note warn-note"><b>Experimental.</b> A malha 3D ainda não é confiável; a malha e os dados dela <b>não entram nas exportações</b>. A <b>espessura volumétrica por região DKT</b> entra, sempre com o aviso de método (Laplace, sem comparação sujeito a sujeito com o FreeSurfer).</p>
+      <div class="field">
+        <label for="surf-engine">Fonte das SDFs</label>
+        <select id="surf-engine">
+          <option value="net" selected>Rede SynthDist (recomendada) — pesos incluídos</option>
+          <option value="edt">SDF por EDT das máscaras — alternativa sem rede</option>
+        </select>
+      </div>
+      <button class="btn" id="run-surf" disabled>Reconstruir superfícies</button>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="show-surf" disabled> Mostrar 3D no visualizador</label>
+      <div class="field" style="margin-top:6px">
+        <label for="surf-show-kind">Superfície exibida</label>
+        <select id="surf-show-kind">
+          <option value="pial" selected>Pial (borda externa do córtex)</option>
+          <option value="white">Branca (limite substância branca/córtex)</option>
+          <option value="both">Ambas (pial translúcida)</option>
+        </select>
+      </div>
+      <p class="note">Fluxo do <code>recon-all-clinical</code>: máscaras <code>wm.seg</code>/<code>filled</code>
+      pelas regras do <code>mri_synth_surf</code> → SDFs white/pial (rede SynthDist se instalada —
+      veja <code>licenses/synthsurf.txt</code> — ou EDT das máscaras) → colocação pela energia do
+      artigo (λ₁=6·10⁻⁴, λ₂=2·10⁻⁴, nsmooth 5) → <b>espessura Fischl &amp; Dale</b> (teto 5 mm) +
+      χ de Euler como QC + <code>talairach.xfm</code> + norm sintético. Sem
+      <code>mris_fix_topology</code>/<code>sphere.reg</code>: defeitos são relatados e as parcelas
+      vêm da amostragem volumétrica DKT.</p>
+    </section>
+
+    <section class="step about">
+      <h2>Sobre</h2>
+      <p class="note">SynthSeg (Billot/Iglesias, Apache 2.0) convertido para tfjs; modelos MeshNet do
+      brainchop (MIT); NiiVue; dcm2niix WASM. Tudo roda localmente — nenhuma imagem sai do dispositivo.</p>
+      <p class="note warntext"><b>Uso em pesquisa e ensino.</b> Não é dispositivo médico, não tem registro
+      ANVISA e não substitui leitura radiológica.</p>
+    </section>
+  </nav>
+
+  <!-- divisor arrastável: largura das etapas (duplo clique restaura) -->
+  <div class="splitter" id="split-rail" role="separator" aria-orientation="vertical" tabindex="0"
+    aria-label="Redimensionar o painel de etapas" title="Arraste para redimensionar · duplo clique restaura"></div>
+
+  <!-- palco central: o visualizador é a peça principal -->
+  <main class="view" id="viewer-block">
+    <div class="canvasbox"><canvas id="gl"></canvas><div id="wl-layer" hidden></div></div>
+
+    <div class="hud">
+      <span class="tag" id="loc">—</span>
+      <span class="spacer"></span>
+      <button class="hud-btn" id="wl-toggle" aria-pressed="false"
+        title="Janelamento manual: com o botão ativo, arraste sobre a imagem — ↔ contraste (largura da janela) · ↕ brilho (nível). Duplo clique restaura o automático.">janela</button>
+      <label class="hud-ctl">rótulos <input type="range" id="opacity" min="0" max="100" value="55"></label>
+      <select id="slicetype" class="hud-sel" aria-label="Plano de visualização">
+        <option value="multi" selected>Multiplanar</option>
+        <option value="axial">Axial</option>
+        <option value="coronal">Coronal</option>
+        <option value="sagittal">Sagital</option>
+        <option value="render">3D</option>
+      </select>
+    </div>
+
+    <div class="dropwrap" id="empty">
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="Carregar exame">
+        <strong>Arraste uma pasta DICOM ou um .nii / .nii.gz</strong>
+        <span>O DICOM é convertido com dcm2niix aqui no navegador; o volume é conformado a 256³ · 1 mm
+        e segmentado localmente. Nada é enviado a servidores.</span>
+      </div>
+    </div>
+
+    <div class="progressbar"><i id="progress"></i></div>
+  </main>
+
+  <!-- divisor arrastável: largura do painel de resultados (duplo clique restaura) -->
+  <div class="splitter" id="split-insp" role="separator" aria-orientation="vertical" tabindex="0"
+    aria-label="Redimensionar o painel de resultados" title="Arraste para redimensionar · duplo clique restaura"></div>
+
+  <!-- inspetor direito: exame, resultados, exportação -->
+  <aside class="inspector" aria-label="Inspetor">
+    <div class="insp-tools">
+      <button class="btn sm ghost" id="insp-max" aria-pressed="false" title="Expande o painel de resultados sobre o visualizador, com as seções lado a lado (Esc volta)">Ampliar painel</button>
+      <button class="btn sm ghost" id="insp-collapse" title="Recolhe todas as seções; clique no título de uma seção para abri-la">Recolher seções</button>
+      <span class="spacer"></span>
+      <span class="insp-hint">clique nos títulos para recolher/abrir</span>
+    </div>
+    <div class="insp-body">
+    <section class="panel">
+      <h3>Exame</h3>
+      <h2 class="title" id="stage-title">Nenhum exame carregado</h2>
+      <p class="lede" id="stage-lede">Abra uma pasta DICOM ou um NIfTI na barra superior — ou clique em
+      “Exemplo”. A régua de qualidade decide o pipeline; a segmentação sai como volumes por estrutura,
+      assimetria e relatório.</p>
+    </section>
+
+    <section class="panel" id="tl-panel" hidden>
+      <h3>Processamento</h3>
+      <ol class="timeline" id="timeline" aria-live="polite"></ol>
+      <p class="note">Cada etapa aparece aqui ao rodar — com decisões, avisos e um clique para
+      ver o entregável correspondente no visualizador.</p>
+    </section>
+
+    <section class="panel" id="qc-panel" hidden>
+      <h3>Índice de confiança interno (não validado) — por grupo tecidual</h3>
+      <div class="tablewrap" style="max-height:250px"><table id="qc-table"><thead></thead><tbody></tbody></table></div>
+      <p class="qc-sum" id="qc-summary"></p>
+      <p class="note"><b>Índice interno, não validado</b> = <b>confiança</b> (posterior máxima da rede) × <b>coesão</b> (fração no
+      maior componente conexo) × <b>simetria</b> (excesso de assimetria E/D). Grupos teciduais e
+      nomes são os do regressor de QC do <b>SynthSeg 2.0</b>, mas este índice é próprio — <b>não</b> é o
+      Dice predito daquele regressor, e o corte 0,65 foi calibrado para o regressor real: aqui é só
+      referência de partida. Calibre um corte próprio em teste-reteste.</p>
+    </section>
+
+    <div id="results" hidden>
+      <section class="panel">
+        <h3>Agregados</h3>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="panel grow">
+        <h3>Regiões</h3>
+        <div class="row" style="margin-bottom:8px">
+          <input type="text" id="filter" placeholder="filtrar estrutura…" aria-label="Filtrar estrutura">
+          <select id="group-filter" style="max-width:170px" aria-label="Filtrar por grupo"><option value="">todos os grupos</option></select>
+        </div>
+        <div class="tablewrap"><table id="table"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="panel" id="surf-panel" hidden>
+        <h3>Espessura cortical — por região DKT <span class="badge-exp" title="Exportada com aviso metodológico: método volumétrico, valores absolutos podem diferir do FreeSurfer">exportado com aviso</span></h3>
+        <p class="note" id="thick-summary" style="margin:0 0 8px"></p>
+        <div class="tablewrap" style="max-height:300px"><table id="surf-table"><thead></thead><tbody></tbody></table></div>
+        <p class="note">Espessura <b>volumétrica</b> (sem malha): equação de Laplace entre a borda da
+        substância branca e a borda externa do córtex e comprimentos das linhas de corrente
+        (Jones 2000; Yezzi &amp; Prince 2003), com os sulcos fechados reconstruídos pela linha média,
+        como no CAT12/PBT (Dahnke 2013), e correção de fração de voxel; média ponderada por área na
+        superfície média, teto de 5 mm. Validada em fantomas (erro −0,05 a −0,07 mm); ainda sem
+        comparação com o <code>aparc.stats</code> do FreeSurfer nos mesmos exames. A malha 3D é só
+        para visualização.</p>
+      </section>
+
+      <section class="panel" id="alertas-panel" hidden>
+        <h3>Alertas de QC</h3>
+        <ul class="alertas" id="alertas-list"></ul>
+        <p class="note">Regras declarativas (models/qc_rules.json): limiares <b>provisórios</b> até a calibração em
+        teste-reteste e em controles do sítio. Quando alguma regra pede, o PDF traz cortes automáticos
+        pelas estruturas envolvidas para a inspeção visual.</p>
+      </section>
+
+      <section class="panel" id="inspecao-panel" hidden>
+        <h3>Inspeção visual da segmentação</h3>
+        <p class="insp-status" id="inspecao-status">Inspeção visual: não registrada</p>
+        <div id="inspecao-passos" hidden>
+          <p class="insp-corte"><b id="inspecao-titulo"></b> <span id="inspecao-contagem"></span></p>
+          <p class="note" id="inspecao-conferir" style="margin-top:2px"></p>
+          <div class="btn-row wrap" style="margin-top:8px">
+            <button class="btn sm" type="button" id="inspecao-anterior" aria-label="Corte anterior">◀ Anterior</button>
+            <button class="btn sm" type="button" id="inspecao-proximo" aria-label="Próximo corte">Próximo ▶</button>
+            <label class="check" style="margin:0" title="Esconde os rótulos para comparar o contorno com a anatomia da imagem"><input type="checkbox" id="inspecao-ocultar"> Ocultar rótulos</label>
+          </div>
+          <fieldset class="insp-notas" id="inspecao-notas">
+            <legend>Nota</legend>
+            <label class="check" title="Contornos coerentes com a anatomia em todos os cortes vistos"><input type="radio" name="inspecao-nota" value="aprovada"> Aprovada</label>
+            <label class="check" title="Há erro localizado, descrito na observação; os números seguem exibidos"><input type="radio" name="inspecao-nota" value="ressalvas"> Aprovada com ressalvas</label>
+            <label class="check" title="A segmentação não deve ser usada: z e percentis deixam de ser exibidos"><input type="radio" name="inspecao-nota" value="reprovada"> Reprovada</label>
+          </fieldset>
+          <div class="field">
+            <label for="inspecao-avaliador">Avaliador (iniciais ou nome)</label>
+            <input type="text" id="inspecao-avaliador" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="inspecao-obs">Observação (obrigatória se houver ressalva ou reprovação)</label>
+            <textarea id="inspecao-obs" maxlength="500" rows="2"></textarea>
+          </div>
+          <p class="note warn-note" id="inspecao-erro" role="alert" hidden></p>
+          <div class="btn-row wrap">
+            <button class="btn sm primary" type="button" id="inspecao-registrar">Registrar inspeção</button>
+            <button class="btn sm ghost" type="button" id="inspecao-fechar">Fechar</button>
+          </div>
+        </div>
+        <div class="btn-row wrap" id="inspecao-acoes">
+          <button class="btn sm" type="button" id="inspecao-iniciar">Inspecionar cortes padronizados</button>
+          <button class="btn sm ghost" type="button" id="inspecao-apagar" hidden>Apagar registro</button>
+        </div>
+        <p class="note">Oito cortes em posições fixadas pela anatomia do exame, com a segmentação sobreposta. A nota é sua:
+        o registro (nota, avaliador, data e observação) vai para o relatório e para as exportações. Uma inspeção
+        reprovada retira o z e os percentis, com a razão escrita. Nada sai deste dispositivo.</p>
+      </section>
+
+      <section class="panel" id="norm-panel" hidden>
+        <h3>Normativo — idade e sexo</h3>
+        <p class="note" id="norm-qc-status" hidden></p>
+        <label class="check" id="modo-wrap" title="Pesquisa: mostra todas as comparações normativas e marca como experimentais (exp.) as medidas que ainda não cumprem os cinco critérios de validação. Clínico: mostra só as medidas com claim validada (hoje, nenhuma).">modo <select id="modo-exibicao" aria-label="Modo de exibição das comparações normativas"><option value="pesquisa">pesquisa</option><option value="clinico">clínico</option></select></label>
+        <label class="check" id="normas-proprias-wrap" hidden title="Normas ajustadas em volumes medidos com o MESMO SynthSeg do app (volume suave) em adultos saudáveis de bases abertas, com o sítio modelado: sem calibração local, a variância entre sítios entra no intervalo de 90% do z. Substituem BrainChart e CentileBrain nas medidas que cobrem."><input type="checkbox" id="opt-normas-proprias"> normas CUCA (mesmo SynthSeg, sítio modelado)</label>
+        <label class="check" id="normas-amostra-wrap" hidden title="Amostra de controles das normas CUCA. A ampliada soma às bases CC0 sítios de outros países (1000 Functional Connectomes), cujos dados são de uso não comercial; a amostra só CC0 não tem essa restrição.">amostra <select id="normas-amostra" aria-label="Amostra das normas CUCA"></select></label>
+        <label class="check" id="recentragem-wrap" hidden title="Desconta do z o desvio que controles saudáveis medidos com o MESMO SynthSeg têm contra cada norma, por idade e sexo (nível A do plano metodológico); a escala do z continua a da norma e a incerteza entra no intervalo de 90%"><input type="checkbox" id="opt-recentragem"> recentragem pelo método (controles do mesmo SynthSeg)</label>
+        <div class="tablewrap" style="max-height:260px"><table id="norm-table"><thead></thead><tbody></tbody></table></div>
+        <p class="note" id="norm-note">Normas CUCA (controles medidos com o mesmo SynthSeg; padrão com volume suave) ou,
+        desmarcando a caixa e nas outras redes, BrainChart (Bethlehem et al., Nature 2022) e CentileBrain (Ge et al., 2024),
+        que são de volumes FreeSurfer. Pesquisa e QC, não clínico; |z| ≥ 4 pede conferência da segmentação.</p>
+        <p class="note" id="norm-sub-note" hidden></p>
+      </section>
+
+      <section class="panel" id="contexto-panel" hidden>
+        <h3>Painel por contexto clínico</h3>
+        <div class="field">
+          <label for="painel-contexto">Contexto (a escolha é de quem usa o app)</label>
+          <select id="painel-contexto"><option value="">Nenhum</option></select>
+        </div>
+        <div id="painel-corpo" hidden>
+          <div class="tablewrap" style="max-height:260px"><table id="painel-table"><thead></thead><tbody></tbody></table></div>
+          <details class="painel-det"><summary>A literatura também usa, e o app não calcula</summary><ul id="painel-faltam"></ul></details>
+          <details class="painel-det"><summary>Limites</summary><ul id="painel-limites"></ul></details>
+        </div>
+        <p class="note">Reúne as medidas que o app calcula e que a literatura revisada usa no contexto escolhido
+        (docs/biomarcadores). <b>Não é conclusão diagnóstica e não tem limiar.</b> z e percentis seguem as
+        regras do painel normativo; passe o cursor numa linha para ver o que a literatura mede com ela.
+        Com um contexto escolhido, o PDF ganha a página do painel.</p>
+      </section>
+
+      <section class="panel" id="longitudinal-panel" hidden>
+        <h3>Comparação com exame anterior <span class="tag-exp" title="Medida experimental: a mínima mudança detectável usa erro de medida publicado, ainda não medido com este app">exp.</span></h3>
+        <div class="btn-row wrap">
+          <label class="btn sm" style="cursor:pointer">Abrir JSON do exame anterior<input type="file" id="long-arquivo" accept=".json,application/json" hidden></label>
+          <button class="btn sm ghost" type="button" id="long-remover" hidden>Remover</button>
+        </div>
+        <div id="long-corpo" hidden>
+          <div class="field" style="margin-top:10px">
+            <label for="long-intervalo">Intervalo entre os exames, em anos (pela idade informada; corrija se preciso)</label>
+            <input type="number" id="long-intervalo" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <ul class="alertas" id="long-avisos"></ul>
+          <div class="tablewrap" style="max-height:280px"><table id="long-table"><thead></thead><tbody></tbody></table></div>
+        </div>
+        <p class="note" id="long-nota">Abra o JSON que o CUCA exportou no exame anterior da mesma pessoa: o arquivo é lido
+        aqui e não é guardado. A variação é comparada à mínima mudança detectável (MDC95 = 2,77 × erro de
+        medida): abaixo dela, a diferença não se distingue do erro de medida. <span id="long-nota-erro">O erro usado foi medido pelo projeto em exames
+        repetidos de voluntários saudáveis de bases abertas (docs/validacao/desempenho_tecnico.md).</span> Não é conclusão diagnóstica.</p>
+      </section>
+
+      <section class="panel">
+        <h3>Assimetria — E contra D</h3>
+        <div class="legend">
+          <span><i style="background:#E0655A"></i>esquerda</span>
+          <span><i style="background:#5E7286"></i>direita</span>
+          <span title="Índice de assimetria em %: positivo = esquerda maior, negativo = direita maior; 0 = simetria">IA = 200·(E−D)/(E+D) · + = esquerda maior</span>
+        </div>
+        <div class="ladder" id="ladder"></div>
+        <p class="note" id="ladder-nota" hidden></p>
+      </section>
+    </div>
+
+    <section class="panel" id="step-export" hidden>
+      <h3>Exportar</h3>
+      <div class="btn-row wrap">
+        <button class="btn sm" data-export="csv">CSV</button>
+        <button class="btn sm" data-export="json">JSON</button>
+        <button class="btn sm" data-export="tsv" title="Tabela longa, uma linha por estrutura e medida, pronta para o R (read.delim)">TSV longo</button>
+        <button class="btn sm" data-export="sav">SPSS .sav</button>
+        <button class="btn sm" data-export="pdf">PDF</button>
+        <button class="btn sm" data-export="nii-seg">Segmentação .nii.gz</button>
+        <button class="btn sm" data-export="dicom" disabled title="DICOM SEG (segmentação) e DICOM SR (volumes por estrutura), num .zip. Só com entrada DICOM: os arquivos citam o estudo de origem e levam a identificação do paciente. Sem z nem percentis. Não conferido em visualizador ou PACS.">DICOM SEG + SR</button>
+        <button class="btn sm" data-export="nii-conf" disabled>Conformado .nii.gz</button>
+        <button class="btn sm" data-export="nii-native" disabled>Pré-proc. nativo</button>
+        <button class="btn sm" data-export="nii-synthsr" disabled>MP-RAGE sintético</button>
+        <button class="btn sm" data-export="nii-mask" disabled>Máscara</button>
+        <button class="btn sm" data-export="nii-brain" disabled>Cérebro extraído</button>
+        <button class="btn sm" data-export="qc-csv" disabled title="Índice de confiança interno (não validado) por grupo tecidual: índice, confiança, coesão, simetria — uma linha por exame, na forma do synthseg.qc.csv">QC .csv</button>
+        <button class="btn sm" data-export="nii-confmap" disabled title="Mapa de confiança da rede (posterior máxima por voxel, 0–255)">Confiança .nii.gz</button>
+        <button class="btn sm" data-export="nii-norm" disabled hidden title="Imagem sintética de córtex super-resolvido derivada das SDFs (norm.mgz do recon-all-clinical)">Norm sintético</button>
+        <button class="btn sm" data-export="xfm" disabled hidden title="Transformada linear para o MNI por casamento de centros de massa (talairach.xfm)">talairach.xfm</button>
+        <button class="btn sm" data-export="zip">Pacote .zip</button>
+        <button class="btn sm" data-export="bids" title="Pacote organizado como BIDS-derivatives: imagem conformada, segmentação, tabela longa, proveniência e relatório">BIDS .zip</button>
+        <button class="btn sm" data-export="errlog" disabled title="Registro dos erros desta máquina (contexto completo para diagnóstico e reprocessamento)">Log de erros</button>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label for="decimal">Separador decimal do CSV</label>
+        <select id="decimal">
+          <option value=".">ponto (R, Python)</option>
+          <option value=",">vírgula + ponto-e-vírgula (Excel pt-BR)</option>
+        </select>
+      </div>
+      <h3 style="margin-top:14px">Coorte</h3>
+      <div class="btn-row wrap">
+        <label class="check" title="Marque só para voluntários saudáveis examinados no MESMO equipamento e protocolo: eles estimam o desvio do sítio em relação à norma (calibração de nível C)"><input type="checkbox" id="coorte-controle"> controle saudável</label>
+        <button class="btn sm" data-export="queue">Adicionar exame</button>
+        <button class="btn sm" data-export="cohort-csv" disabled>CSV largo</button>
+        <button class="btn sm" data-export="cohort-sav" disabled>SAV</button>
+        <button class="btn sm ghost" data-export="cohort-clear" hidden>Limpar</button>
+      </div>
+      <p class="queue" id="queue">Coorte vazia.</p>
+      <h3 style="margin-top:14px">Calibração do sítio</h3>
+      <p class="note" id="calib-status">Sem exame carregado.</p>
+      <div class="btn-row wrap">
+        <button class="btn sm" id="calib-calcular" disabled title="Estima, por estrutura, o desvio médio do z dos controles deste protocolo">Calcular calibração</button>
+        <button class="btn sm ghost" id="calib-exportar" disabled title="Só estatísticas agregadas (n, média, DP, IC) — nenhum volume individual">Exportar</button>
+        <label class="btn sm ghost" style="cursor:pointer">Importar<input type="file" id="calib-importar" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="note">Com 10 controles ou mais. Normas CUCA: o z é corrigido pela média dos controles,
+      encolhida conforme o número deles; a escala não é corrigida. Normas de literatura: corrige o
+      deslocamento e, com 30 ou mais, também a escala. Use só controles do mesmo equipamento e protocolo,
+      medidos nesta versão — calibração com outro sítio não se transfere.</p>
+    </section>
+    </div>
+  </aside>
+
+  <!-- rodapé: log de uma linha (histórico no title) -->
+  <footer class="log"><span class="cursor">›</span><div class="console" id="console" role="log" aria-live="off"><p>Pronto para começar.</p></div></footer>
+</div>
+
+<!-- tutorial de erro de etapa + log exportável -->
+<dialog id="dlg-error" class="series-dlg err-dlg" aria-labelledby="err-title">
+  <h3 id="err-title">Erro</h3>
+  <p class="err-stage" id="err-stage"></p>
+  <p class="err-msg" id="err-msg"></p>
+  <p class="note" id="err-why"></p>
+  <p class="err-what">O que fazer:</p>
+  <ol class="err-steps" id="err-steps"></ol>
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn sm" id="err-download">Baixar log de erro (.txt)</button>
+    <span class="spacer"></span>
+    <button class="btn sm primary" id="err-close" autofocus>Entendi</button>
+  </div>
+</dialog>
+
+<!-- triagem de séries DICOM: escolher o que abrir ANTES de alocar memória -->
+<dialog id="dlg-series" class="series-dlg" aria-labelledby="series-title">
+  <h3 id="series-title">Escolher séries para abrir</h3>
+  <p class="note" id="series-info"></p>
+  <ul id="series-list"></ul>
+  <label class="check" style="margin-top:10px" title="Séries não comprimidas são montadas corte a corte, sem o conversor WASM — mais rápido e com pico de memória mínimo"><input type="checkbox" id="series-direct" checked> Leitura direta quando possível <span class="eq">rápida · menos memória</span></label>
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn sm" id="series-all">Todas</button>
+    <button class="btn sm" id="series-none">Nenhuma</button>
+    <span class="spacer"></span>
+    <button class="btn sm ghost" id="series-cancel">Cancelar</button>
+    <button class="btn sm primary" id="series-open">Abrir selecionadas</button>
+  </div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ test('regras de QC sem termos interpretativos', () => {
 })
 
 test('textos do relatório e da tela sem termos interpretativos', () => {
-  for (const arq of ['lib/report.js', 'index.html']) {
+  for (const arq of ['lib/report.js', 'index2.html']) {
     const linhas = ler(arq).split('\n')
     linhas.forEach((l, i) => {
       if (/^\s*(\/\/|\*|\/\*)/.test(l)) return // comentário de código

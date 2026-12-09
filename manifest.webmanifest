@@ -3,7 +3,7 @@
   "short_name": "CUCA",
   "description": "Converte DICOM, segmenta o encéfalo e exporta estatísticas em CSV, JSON, SPSS e PDF — tudo no dispositivo.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "./index2.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0B0C0F",

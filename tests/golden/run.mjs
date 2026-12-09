@@ -45,7 +45,7 @@ async function arquivoDo (ex) {
 }
 
 async function rodar (page, url, arquivo) {
-  await page.goto(url + '/index.html')
+  await page.goto(url + '/index2.html')
   await page.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent), null, { timeout: 120000 })
   await page.setInputFiles('#file-nifti', arquivo)
   await page.waitForSelector('#run:not([disabled])', { timeout: 300000 })

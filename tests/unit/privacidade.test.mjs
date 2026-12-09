@@ -9,7 +9,7 @@ import fs from 'node:fs'
 const raiz = new URL('../../', import.meta.url)
 const ler = (p) => fs.readFileSync(new URL(p, raiz), 'utf8')
 const listar = (dir) => fs.readdirSync(new URL(dir, raiz)).filter(f => f.endsWith('.js')).map(f => dir + f)
-const PROPRIOS = ['app.js', 'sw.js', 'index.html', ...listar('lib/'), ...listar('workers/')]
+const PROPRIOS = ['app.js', 'sw.js', 'index2.html', ...listar('lib/'), ...listar('workers/')]
 
 test('código próprio sem endereços externos nem APIs de envio', () => {
   const achados = []
@@ -36,8 +36,8 @@ test('todo fetch do código próprio usa caminho relativo', () => {
 })
 
 test('a página declara a política de segurança que impede conexões externas', () => {
-  const m = ler('index.html').match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)
-  assert.ok(m, 'CSP declarada no index.html')
+  const m = ler('index2.html').match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)
+  assert.ok(m, 'CSP declarada no index2.html')
   const dir = Object.fromEntries(m[1].split(';').map(d => d.trim().split(/\s+/)).map(([k, ...v]) => [k, v]))
   assert.deepEqual(dir['default-src'], ["'self'"])
   assert.deepEqual(dir['connect-src'].sort(), ["'self'", 'blob:', 'data:'].sort())

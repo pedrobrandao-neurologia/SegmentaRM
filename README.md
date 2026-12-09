@@ -15,6 +15,10 @@ medidos com o mesmo método e calibração do sítio — e exporta tudo em **CSV
 PDF, NIfTI, malhas .mz3 e pacote .zip**. As escolhas de método estão justificadas, item a
 item, em [`docs/plano-metodologico.md`](docs/plano-metodologico.md).
 
+**Como o site está organizado:** a raiz ([`index.html`](index.html)) é a página inicial, que
+apresenta o programa; o app abre em [`index2.html`](index2.html) (botão "Abrir o app"); o tutorial
+fica em [`wiki/index.html`](wiki/index.html). Até a versão 2.12.0 o app abria direto na raiz.
+
 Para quem vai usar o app e não desenvolver: o **wiki** em [`wiki/index.html`](wiki/index.html)
 (botão **Ajuda** no app: início rápido, guia do usuário, exemplos, glossário e referências) e o
 [`docs/guia_do_usuario.md`](docs/guia_do_usuario.md) (passo a passo e como ler cada número).
@@ -852,7 +856,9 @@ e, no navegador, a verificação de que nenhum pedido sai do app.
 ## Estrutura
 
 ```
-index.html · styles.css · app.js       interface e orquestração
+index.html · landing/                  página inicial do site: apresenta o programa e leva ao app e ao wiki
+index2.html · styles.css · app.js      o app: interface e orquestração
+wiki/                                  wiki e tutorial de uso (botão Ajuda do app)
 lib/quality.js                         régua de qualidade A–D
 lib/dicom-scan.js                      triagem DICOM por série + leitura direta (do LUME)
 lib/fsl-prep.js                        reorientação RAS, robustfov, morfologia, normalização

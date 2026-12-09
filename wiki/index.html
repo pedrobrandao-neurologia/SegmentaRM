@@ -11,11 +11,11 @@
 <body>
 <header class="topo">
   <button id="abre-menu" type="button" aria-label="Abrir o índice">☰</button>
-  <div class="marca">CUCA<small>Wiki e tutorial de uso</small></div>
+  <a class="marca" href="../index.html" title="Página inicial do CUCA">CUCA<small>Wiki e tutorial de uso</small></a>
   <div class="espaco"></div>
   <input type="search" id="busca" placeholder="Buscar no wiki ( / )" aria-label="Buscar no wiki">
   <button id="tema" type="button" title="Alternar tema claro e escuro">Tema</button>
-  <a class="botao" href="../index.html">Abrir o app</a>
+  <a class="botao" href="../index2.html">Abrir o app</a>
 </header>
 
 <div class="pagina">
@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.12.0</span>
+  <span class="selo">Wiki · versão 2.13.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -146,7 +146,7 @@
   </ul>
   <h3>Primeiro acesso, passo a passo</h3>
   <ol class="passos">
-    <li><b>Abra o endereço do app</b>Espere a linha de estado, na base da tela, mostrar que está pronto. O navegador pode oferecer "instalar" o app; instalar é opcional e só cria um atalho.</li>
+    <li><b>Abra o site e clique em "Abrir o app"</b>A página inicial apresenta o programa; o app abre em <code>index2.html</code>, que você pode guardar nos favoritos. Espere a linha de estado, na base da tela, mostrar que está pronto. O navegador pode oferecer "instalar" o app; instalar é opcional e só cria um atalho.</li>
     <li><b>Carregue o exame de exemplo</b>Clique em <b>Exemplo</b>. O volume aparece nos três planos e em 3D.</li>
     <li><b>Preencha idade e sexo</b>Qualquer valor serve para treinar; a comparação normativa depende deles.</li>
     <li><b>Rode a segmentação</b>Clique em <b>Segmentar</b> e acompanhe o progresso no painel <b>Processamento</b>. A primeira execução inclui o download da rede.</li>
@@ -408,6 +408,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.13.0</b></td><td>09/12/2026</td><td>Página inicial do site; o app passa a abrir em <code>index2.html</code>.</td></tr>
     <tr><td><b>2.12.0</b></td><td>09/12/2026</td><td>Este wiki, com o botão "Ajuda" no app.</td></tr>
     <tr><td><b>2.11.0</b></td><td>09/12/2026</td><td>Curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes anatômicos clássicos no cerebelo; correção das cores dos lóbulos na tela.</td></tr>
     <tr><td><b>2.10.0</b></td><td>08/12/2026</td><td>Teste-reteste do cerebelo; IC 90% no z dos lóbulos.</td></tr>
@@ -429,7 +430,8 @@
   <p>O código, as normas, os dados dos lotes (só números) e toda a documentação de validação estão em <a href="https://github.com/pedrobrandao-neurologia/SegmentaRM" target="_blank" rel="noopener">github.com/pedrobrandao-neurologia/SegmentaRM</a>. O app publicado é o conteúdo do ramo principal.</p>
   <div class="tabela"><table>
     <tr><th>Pasta ou arquivo</th><th>O que tem</th></tr>
-    <tr><td><code>index.html</code>, <code>app.js</code>, <code>lib/</code>, <code>workers/</code></td><td>O aplicativo e os módulos de cálculo.</td></tr>
+    <tr><td><code>index.html</code>, <code>landing/</code></td><td>A página inicial do site.</td></tr>
+    <tr><td><code>index2.html</code>, <code>app.js</code>, <code>lib/</code>, <code>workers/</code></td><td>O aplicativo e os módulos de cálculo.</td></tr>
     <tr><td><code>models/</code></td><td>Pesos das redes e arquivos de normas, com o manifesto de hashes.</td></tr>
     <tr><td><code>relatorio/</code></td><td>A página e o desenho do relatório.</td></tr>
     <tr><td><code>wiki/</code></td><td>Este wiki.</td></tr>
@@ -595,7 +597,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.12.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.13.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

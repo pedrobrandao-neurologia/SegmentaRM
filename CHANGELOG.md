@@ -4,6 +4,50 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.13.0] — 2026-12-09
+
+**Página inicial do site; o app passa a abrir em `index2.html`.** Só apresentação e endereços:
+nenhuma norma, z, percentil, intervalo, limiar, peso de rede ou conta de volume muda.
+
+### Mudou — endereços
+- A raiz do site (`index.html`) passa a ser a página inicial. **O app, que abria na raiz, agora
+  abre em `index2.html`**; quem tinha a raiz nos favoritos chega à página inicial e entra no app
+  pelo botão "Abrir o app". O arquivo foi renomeado sem mudança de conteúdo, salvo a marca "CUCA."
+  no alto, que virou elo para a página inicial.
+- App instalado (PWA): o manifesto passa a abrir `index2.html` (`start_url`). Não verificado em
+  aparelho real se uma instalação antiga adota o endereço novo sem reinstalar.
+- Wiki: "Abrir o app" leva a `index2.html`; a marca "CUCA" leva à página inicial.
+- Cache do app: entram `index2.html`, `landing/landing.css` e `landing/landing.js`.
+
+### Novo — página inicial (`index.html`, `landing/`)
+- Apresenta o programa em uma página: o que faz, as quatro etapas, o que mede, os números da
+  validação técnica (inclusive os que não são bons), o relatório, privacidade e limites, com botões
+  para o app e o tutorial.
+- Gráfico de centis do hipocampo esquerdo (mulheres, amostra ampliada), com leitura por cursor ou
+  toque e tabela. Ele é gerado da norma embarcada por `tools/landing_curva.mjs`, com as mesmas
+  funções do app; um teste falha se a página e a norma ficarem diferentes. O ponto é um exemplo
+  fictício (3,30 cm³ aos 70 anos), o mesmo do wiki.
+- Não carrega nada de fora (política de conteúdo `default-src 'self'`, sem estilo nem script
+  embutido); o único endereço externo é o elo para o repositório.
+
+### Organização do repositório
+- `index.html` + `landing/` (estilo, script, imagens): página inicial. `index2.html` + `app.js` +
+  `styles.css` + `lib/` + `workers/`: o app. `wiki/`: tutorial. As demais pastas não mudaram.
+- Referências ao arquivo do app atualizadas nos testes, no `sw.js`, no manifesto e nos documentos
+  vivos do QMS. Registros datados (versões anteriores do CHANGELOG, `docs/validacao/versao_*.md`,
+  `docs/roadmap/00_diagnostico.md`) continuam citando `index.html` como era na data.
+
+### Testes
+- `tests/unit/landing.test.mjs` (4): elos e arquivos; nada carregado de fora; gráfico em dia com a
+  norma e exemplo igual ao número do app; app em `index2.html` com manifesto, cache e elos de volta.
+- `layout` (+4, total 89): página inicial sem erro e sem pedido para fora; cabe em 390 px; o gráfico
+  responde ao cursor; "Abrir o app" leva a `index2.html` e a marca do app volta à página inicial.
+
+### Não verificado
+- Navegadores que não o Chromium dos testes; leitor de tela.
+- Os números da página inicial, fora o gráfico, foram copiados à mão do wiki; não têm teste.
+- As imagens da página inicial são capturas fixas (as mesmas do wiki, em JPEG).
+
 ## [2.12.0] — 2026-12-09
 
 **Wiki e tutorial de uso dentro da página.** Só documentação e um botão: nenhuma norma, z,

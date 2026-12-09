@@ -29,7 +29,7 @@ kbd { border: 1px solid var(--linha); }
 
 .topo { position: sticky; top: 0; z-index: 20; background: var(--marca); color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 18px; }
 :root[data-theme="dark"] .topo, .topo { background: #16324a; }
-.topo .marca { font-weight: 700; font-size: 20px; letter-spacing: 0.5px; white-space: nowrap; }
+.topo .marca { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: 0.5px; white-space: nowrap; }
 .topo .marca small { font-weight: 400; font-size: 14px; color: #c5d3df; margin-left: 8px; }
 .topo .espaco { flex: 1; }
 .topo input[type="search"] { width: min(300px, 38vw); padding: 7px 10px; border-radius: 6px; border: 1px solid #47617a; background: #0f2436; color: #fff; font: inherit; font-size: 15px; }

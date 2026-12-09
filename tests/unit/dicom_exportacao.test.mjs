@@ -308,7 +308,7 @@ test('app: a identificação do exame de origem só é usada pela exportação D
   const corpo = (nome) => { const i = app.indexOf(`function ${nome} (`); return app.slice(i, app.indexOf('\n}\n', i)) }
   for (const f of ['metaNow', 'aquisicaoMeta', 'reprodutibilidadeMeta']) assert.ok(!corpo(f).includes('origemDicom'), f)
   // o botão existe, nasce desligado e avisa que os arquivos levam a identificação
-  const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  const html = fs.readFileSync(new URL('../../index2.html', import.meta.url), 'utf8')
   assert.match(html, /data-export="dicom" disabled title="[^"]*identificação do paciente[^"]*"/)
   // os módulos novos estão na lista de cache do service worker
   const sw = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8')
