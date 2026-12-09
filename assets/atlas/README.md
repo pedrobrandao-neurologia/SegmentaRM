@@ -46,23 +46,32 @@ doi:10.3389/fnins.2012.00171.
 ### Cortes do aseg por nível (`aseg_2d.json`, campo `cortes`)
 
 O atlas distribuído traz só três vistas 2D, que são projeções em fatia espessa; o roteiro do pacote
-gera três coronais, três axiais e uma sagital e descarta as mais vazias. Para mostrar os núcleos da
-base, a amígdala e o hipocampo e o tronco em cortes próprios, a exportação corta as **malhas 3D do
-próprio atlas** por planos e grava os contornos (em mm, com a linha média no centro do quadro).
+gera três coronais, três axiais e uma sagital e descarta as mais vazias. Para mostrar as estruturas
+em cortes próprios, a exportação corta as **malhas 3D do próprio atlas** por planos e grava os
+contornos (em mm, com a linha média no centro do quadro).
 
-| Corte | Plano | Estruturas-alvo | Nível |
+Os planos, pedidos por Pedro em 09/12/2026, são próximos aos cortes clássicos de Flechsig (axiais)
+e de Charcot (coronais):
+
+| Corte | Título | Estruturas que definem o nível | Nível |
 |---|---|---|---|
-| `coronal_nb` | coronal | caudado, putâmen e pálido | y = 1,5 mm |
-| `coronal_ha` | coronal | amígdala e hipocampo | y = −9,5 mm |
-| `coronal_tronco` | coronal | tronco encefálico | y = −27,5 mm |
-| `axial_nb` | axial | caudado, putâmen e pálido | z = −2,5 mm |
-| `axial_ha` | axial | amígdala e hipocampo | z = −18,5 mm |
-| `axial_tronco` | axial | tronco encefálico | z = −30,5 mm |
+| `axial_sup` | axial superior · corpo ventricular | caudado, sem putâmen, pálido nem tálamo no plano | z = 17,5 mm |
+| `axial_med` | axial médio · nucleocapsular (Flechsig) | caudado, putâmen, pálido e tálamo | z = −2,5 mm |
+| `axial_inf` | axial inferior · subtalâmico | accumbens, amígdala e diencéfalo ventral | z = −12,5 mm |
+| `coronal_ant` | coronal anterior · pré-comissural | caudado, putâmen e accumbens | y = 7,5 mm |
+| `coronal_med` | coronal médio · comissural | caudado, putâmen, pálido e amígdala | y = −2,5 mm |
+| `coronal_post` | coronal posterior · talâmico | tálamo, putâmen, diencéfalo ventral e tronco | y = −15,5 mm |
 
-O nível é escolhido pelos dados: entre planos a cada 1 mm, o que maximiza a menor área de seção
-entre as estruturas-alvo (dos dois lados). Não foi escolhido nem revisto por neuroanatomista. Os
-cortes não têm contorno do córtex: o atlas não traz malha do córtex em posição anatômica. As
-coordenadas são as das malhas do pacote, que não declara o espaço.
+- O atlas não traz as referências anatômicas desses cortes (comissuras, corpos mamilares,
+  ventrículos). O nível é escolhido pelos dados: entre planos a cada 1 mm, o que maximiza a menor
+  área de seção entre as estruturas da tabela (dos dois lados). São aproximações; não foram
+  revistas por neuroanatomista.
+- Cada corte grava todas as estruturas do atlas que o plano atravessa, não só as da tabela.
+- Não existem no atlas, e por isso não aparecem: cápsula interna, cápsulas externa e extrema,
+  claustro, ínsula, centro semioval, ventrículos, núcleo basal de Meynert; pálido interno e externo
+  separados; núcleo subtalâmico e substância negra separados.
+- Os cortes não têm contorno do córtex: o atlas não traz malha do córtex em posição anatômica. As
+  coordenadas são as das malhas do pacote, que não declara o espaço.
 
 ## O que os atlas têm e não têm (conferido em 09/12/2026)
 

@@ -4,6 +4,43 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.16.0] — 2026-12-09
+
+**Mapa topográfico: cortes subcorticais nos planos de Flechsig e de Charcot.** Pedido de Pedro.
+Só apresentação: nenhuma norma, z, percentil, intervalo, limiar, regra de marcação, peso de rede
+ou conta de volume muda.
+
+### Mudou — os seis cortes do atlas aseg
+- Os cortes da 2.15.0 (núcleos da base, amígdala e hipocampo, tronco) dão lugar a seis planos
+  próximos aos cortes clássicos, cada um com todas as estruturas do atlas que o plano atravessa:
+
+  | Corte | Estruturas que definem o nível | Nível |
+  |---|---|---|
+  | axial superior · corpo ventricular | corpo do caudado, acima do núcleo lentiforme e do tálamo | z = 17,5 mm |
+  | axial médio · nucleocapsular (Flechsig) | caudado, putâmen, pálido e tálamo | z = −2,5 mm |
+  | axial inferior · subtalâmico | accumbens, amígdala e diencéfalo ventral | z = −12,5 mm |
+  | coronal anterior · pré-comissural | cabeça do caudado, putâmen anterior e accumbens | y = 7,5 mm |
+  | coronal médio · comissural | caudado, putâmen, pálido e amígdala | y = −2,5 mm |
+  | coronal posterior · talâmico | tálamo, putâmen posterior, diencéfalo ventral e tronco | y = −15,5 mm |
+
+- **Aproximação, não o plano anatômico exato:** o atlas não traz as referências desses cortes
+  (comissuras anterior e posterior, corpos mamilares, ventrículos). O nível de cada corte é o
+  plano, em passos de 1 mm, em que a menor seção entre as estruturas da tabela é a maior.
+- **O que o atlas não permite mostrar:** cápsula interna, cápsulas externa e extrema, claustro,
+  córtex da ínsula, centro semioval, ventrículos e núcleo basal de Meynert não existem no atlas
+  aseg; o pálido não vem dividido em interno e externo; núcleo subtalâmico e substância negra não
+  vêm separados (a região correspondente do atlas é o diencéfalo ventral e o tronco).
+- O corpo caloso, que o CUCA não mede, ganha a sigla "CC" nos cortes, para situar o plano.
+
+### Testes
+- `tests/unit/mapa_topografico.test.mjs`: cada corte tem as estruturas que o definem; o axial
+  superior não atravessa putâmen, pálido nem tálamo; o coronal anterior não atravessa o pálido; a
+  ordem dos níveis ao longo dos eixos; títulos, siglas e chave.
+
+### Não verificado
+- Os níveis por neuroanatomista, e a distância deles aos planos anatômicos de referência.
+- A figura com exame real e inferência no próprio navegador.
+
 ## [2.15.0] — 2026-12-09
 
 **Mapa topográfico: paleta nova do z, cortes subcorticais por nível e, no relatório, só o desenho
