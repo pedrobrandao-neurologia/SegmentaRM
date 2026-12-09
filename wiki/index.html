@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.16.0</span>
+  <span class="selo">Wiki · versão 2.17.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -236,7 +236,7 @@
     <tr><td><b>Alertas de QC</b></td><td>Regras automáticas que pedem conferência. Avisam e não bloqueiam; os limites são provisórios.</td></tr>
     <tr><td><b>Inspeção visual da segmentação</b></td><td><b>Inspecionar cortes padronizados</b> abre oito cortes em posições fixadas pela anatomia. Você registra a nota (aprovada, com ressalvas, reprovada), o avaliador e uma observação. Reprovar retira z e percentis.</td></tr>
     <tr><td><b>Normativo</b></td><td><b>modo</b>: pesquisa (mostra tudo e marca o que é experimental) ou clínico (só medidas com validação completa; hoje nenhuma). <b>normas CUCA</b>: liga as normas do mesmo método. <b>amostra</b>: só bases CC0 ou a ampliada. <b>recentragem</b>: ajuste usado com as normas da literatura.</td></tr>
-    <tr><td><b>Mapa topográfico do z</b></td><td>Desenha cada região do córtex (atlas DKT) e das estruturas subcorticais (atlas aseg) com a cor do seu z: cinza entre −1 e +1; do laranja ao bordô quando o volume é menor que o esperado; do azul-claro ao azul-marinho quando é maior; a cor é contínua e satura em ±3. As estruturas subcorticais aparecem nas três vistas do atlas e em seis cortes, com siglas: três axiais (superior, pelo corpo ventricular; médio, nucleocapsular, o de Flechsig; inferior, subtalâmico) e três coronais (anterior, pré-comissural; médio, comissural; posterior, talâmico). O atlas não traz cápsula interna, claustro, ínsula nem ventrículos. O contorno marca as regiões limítrofes (tracejado) e alteradas (cheio), pela regra do relatório. A figura está em convenção radiológica, com D e E escritos. Passe o cursor numa região para ler volume, z e percentil. <b>Ver em 3D</b> abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez). Ventrículos e substância branca não têm região nos atlas e ficam listados abaixo da figura. Só aparece com o SynthSeg e com idade e sexo informados.</td></tr>
+    <tr><td><b>Mapa topográfico do z</b></td><td>Desenha cada região do córtex (atlas DKT) e das estruturas subcorticais (atlas aseg) com a cor do seu z: cinza entre −1 e +1; do laranja ao bordô quando o volume é menor que o esperado; do azul-claro ao azul-marinho quando é maior; a cor é contínua e satura em ±3. As estruturas subcorticais aparecem em sete vistas do atlas, com o contorno do córtex e siglas: quatro axiais (de baixo para cima), duas coronais e uma sagital. São projeções em fatia espessa, em que estruturas vizinhas podem se sobrepor. O atlas não traz cápsula interna, claustro, ínsula nem ventrículos. O contorno marca as regiões limítrofes (tracejado) e alteradas (cheio), pela regra do relatório. A figura está em convenção radiológica, com D e E escritos. Passe o cursor numa região para ler volume, z e percentil. <b>Ver em 3D</b> abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez). Ventrículos e substância branca não têm região nos atlas e ficam listados abaixo da figura. Só aparece com o SynthSeg e com idade e sexo informados.</td></tr>
     <tr><td><b>Painel por contexto clínico</b></td><td>Reúne as medidas que a literatura usa em oito contextos (cognição e Alzheimer, hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e afasias, parkinsonismos atípicos, esclerose múltipla, ataxias). Organiza; não conclui e não tem limiar.</td></tr>
     <tr><td><b>Comparação com exame anterior</b></td><td>Abra o JSON do exame anterior da mesma pessoa. Mostra a variação de cada medida e a mínima mudança detectável (MDC95). O app recusa a comparação se os exames não foram medidos do mesmo jeito.</td></tr>
     <tr><td><b>Assimetria</b></td><td>Índice de assimetria de cada par, com z contra controles.</td></tr>
@@ -361,7 +361,7 @@
     <tr><td><b>Cabeçalho e cartões</b></td><td>Identificação, aquisição, idade e sexo, e os volumes principais.</td></tr>
     <tr><td><b>Figura da segmentação</b></td><td>Três cortes em níveis fixos. Confira se os contornos seguem a anatomia antes de ler qualquer número.</td></tr>
     <tr><td><b>Medidas marcadas*</b></td><td>Lista o que ficou limítrofe (P &lt; 10 ou z &lt; −1,5) ou alterado (P &lt; 1 ou z &lt; −2,0). O asterisco remete à nota: com muitas medidas, marcações isoladas são esperadas em pessoas saudáveis.</td></tr>
-    <tr><td><b>Mapa topográfico do z</b></td><td>Figura com o z de cada região: o córtex em desenho plano (vistas lateral e medial), as três vistas subcorticais do atlas e seis cortes, três axiais e três coronais, perto dos planos clássicos de Flechsig e de Charcot. Serve para ver onde ficam as medidas marcadas; os números continuam nas tabelas. A cor é contínua; os pontos de corte aparecem só como contorno. Medidas sem região nos atlas (ventrículos) vêm escritas na legenda.</td></tr>
+    <tr><td><b>Mapa topográfico do z</b></td><td>Figura com o z de cada região: o córtex em desenho plano (vistas lateral e medial), e sete vistas subcorticais do atlas (quatro axiais, duas coronais e uma sagital), com o contorno do córtex. Serve para ver onde ficam as medidas marcadas; os números continuam nas tabelas. A cor é contínua; os pontos de corte aparecem só como contorno. Medidas sem região nos atlas (ventrículos) vêm escritas na legenda.</td></tr>
     <tr><td><b>Controle de qualidade</b></td><td>Índices automáticos, nitidez da imagem e o registro da inspeção visual.</td></tr>
     <tr><td><b>Tabelas de volumes</b></td><td>Globais, subcorticais, hipocampo (ocupação e assimetria), lobos e parcelas e, se rodado, cerebelo. Cada linha traz volume, percentil, z e IC 90%.</td></tr>
     <tr><td><b>Curvas de centil</b></td><td>A posição do exame na curva por idade das medidas principais, dos lobos, dos agregados do cerebelo e de toda parcela ou lóbulo marcado.</td></tr>
@@ -410,6 +410,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.17.0</b></td><td>09/12/2026</td><td>Mapa topográfico: o subcortical passa a ser desenhado nas sete vistas clássicas do atlas aseg (quatro axiais, duas coronais, uma sagital), com o contorno do córtex.</td></tr>
     <tr><td><b>2.16.0</b></td><td>09/12/2026</td><td>Mapa topográfico: os seis cortes subcorticais passam para planos próximos aos clássicos de Flechsig (axiais) e de Charcot (coronais).</td></tr>
     <tr><td><b>2.15.0</b></td><td>09/12/2026</td><td>Mapa topográfico: paleta nova do z (cinza entre −1 e +1), seis cortes coronais e axiais das estruturas subcorticais e, no relatório, só o desenho plano.</td></tr>
     <tr><td><b>2.14.0</b></td><td>09/12/2026</td><td>Mapa topográfico do z: diagramas cerebrais por região (atlas do ggseg), em 2D e 3D, no app e no relatório.</td></tr>
@@ -603,7 +604,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.16.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.17.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

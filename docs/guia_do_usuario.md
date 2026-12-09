@@ -12,6 +12,18 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.17.0
+
+- **Subcortical em sete vistas.** No mapa topográfico, as estruturas subcorticais passam a
+  aparecer em quatro cortes axiais (de baixo para cima), dois coronais e um sagital, com o
+  contorno do córtex ao redor e siglas nas estruturas. São projeções em fatia espessa: estruturas
+  vizinhas podem se sobrepor. Na sagital aparecem as estruturas da linha média e as do lado
+  esquerdo.
+- Em duas das vistas axiais, alguns polígonos do atlas ficam sem cor (hachurados), porque a
+  conferência com as malhas 3D não confirmou a posição deles. O z dessas estruturas aparece nas
+  outras vistas e nas tabelas.
+- Nenhum número muda nesta versão.
+
 ## O que mudou na versão 2.16.0
 
 - **Cortes subcorticais em planos clássicos.** No mapa topográfico, os seis cortes passam a ser

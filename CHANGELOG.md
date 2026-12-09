@@ -4,6 +4,51 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.17.0] — 2026-12-09
+
+**Mapa topográfico: o subcortical nas sete vistas clássicas do atlas aseg.** Pedido de Pedro, a
+partir de uma figura do ggseg. Só apresentação: nenhuma norma, z, percentil, intervalo, limiar,
+regra de marcação, peso de rede ou conta de volume muda.
+
+### Mudou — parte subcortical da figura
+- Uma fileira com **sete vistas do atlas aseg**: quatro axiais (de baixo para cima), duas coronais
+  e uma sagital, todas com o contorno do córtex, como na figura padrão do ggseg. Saem as três
+  vistas da versão atual do pacote e os seis cortes feitos das malhas (2.15.0 e 2.16.0).
+- As sete vistas existiam no `ggseg.formats` até a versão 0.0.4.9010 (commit `84d49a0`, de
+  12/10/2026); as versões seguintes do pacote distribuem só três. Os polígonos 2D são exportados
+  daquela versão; os rótulos e as malhas 3D continuam os da versão atual.
+- Siglas nas estruturas, com a chave ao lado da legenda. Convenção radiológica nos cortes axiais e
+  coronais. Na sagital, que é uma fatia mediana, entram as estruturas da linha média e as do lado
+  esquerdo.
+- As vistas são projeções em fatia espessa, em que vizinhas se sobrepõem. Em cada quadro as
+  regiões marcadas são pintadas depois das sem marca (limítrofes, depois alteradas), para não
+  ficarem escondidas; a sigla só aparece onde nenhuma região medida a cobre. O contorno das
+  marcadas é mais fino nos quadros do aseg.
+
+### Corrigido na exportação — lados trocados no atlas antigo
+- Naquela versão do pacote, **três das quatro vistas axiais trazem pares de estruturas com
+  esquerda e direita trocadas** (o polígono rotulado "esquerdo" está do lado direito do corte).
+  Num mapa lateralizado isso pintaria o lado errado. A exportação audita cada polígono contra as
+  malhas 3D do atlas:
+  - par com os dois lados invertidos tem os rótulos trocados de volta: tálamo, caudado e pálido na
+    axial 1; amígdala (e vasos) na axial 3; accumbens e pálido na axial 4;
+  - polígono de estrutura medida a mais de 23 mm da posição da malha, ou do lado contrário sem par,
+    fica **sem cor** (hachurado): os dois de caudado na axial 1; os dois de amígdala e um de
+    accumbens na axial 3.
+- As coronais e a axial 2 não precisaram de correção. Cada correção fica registrada no
+  `assets/atlas/manifest.json`, e um teste confere que toda estrutura lateralizada com cor está do
+  seu lado da linha média.
+
+### Testes
+- `tests/unit/mapa_topografico.test.mjs`: sete vistas, origem e correções do manifesto, lados
+  depois da auditoria, siglas e chave, sagital sem estruturas do lado direito.
+
+### Não verificado
+- A identidade anatômica de cada polígono do atlas antigo além do que a auditoria mede (lado e
+  distância ao centro da malha). O que cada vista axial ou coronal corta foi inferido das
+  estruturas presentes, não de documentação do pacote.
+- A figura com exame real e inferência no próprio navegador.
+
 ## [2.16.0] — 2026-12-09
 
 **Mapa topográfico: cortes subcorticais nos planos de Flechsig e de Charcot.** Pedido de Pedro.

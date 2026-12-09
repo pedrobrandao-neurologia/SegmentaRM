@@ -22,7 +22,7 @@ const linhas = () => [...rotulosSynthSeg.filter(n => !/Cerebral-Cortex/.test(n))
 // exame sintético: z = 0 em tudo que tem norma, salvo as medidas dadas
 const pnorm = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p }
 const caso = (zs) => montarMapa(linhas(), (n) => COM_Z(n) ? { z: zs[n] ?? 0, P: +(100 * pnorm(zs[n] ?? 0)).toFixed(1) } : {}, nivel)
-const regioesComCor = (svg) => [...svg.matchAll(/<path d="[^"]*" data-regiao="([^"]+)"(?: data-corte="1")? data-z="([^"]+)"(?: data-nivel="(\d)")? fill="([^"]+)"/g)].map(m => ({ id: m[1], z: +m[2], nivel: +(m[3] || 0), fill: m[4] }))
+const regioesComCor = (svg) => [...svg.matchAll(/<path d="[^"]*" data-regiao="([^"]+)" data-z="([^"]+)"(?: data-nivel="(\d)")? fill="([^"]+)"/g)].map(m => ({ id: m[1], z: +m[2], nivel: +(m[3] || 0), fill: m[4] }))
 
 test('correspondência: toda medida mapeada encontra exatamente uma região do atlas', () => {
   assert.equal(conferirAtlas(atlas), true)
@@ -89,23 +89,21 @@ test('caso sintético (a): só o hipocampo esquerdo com z = −2,5 acende, à di
   const svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
   const cores = regioesComCor(svg)
   const acesas = cores.filter(c => c.fill !== corDoZ(0))
-  assert.ok(acesas.length >= 6, 'o hipocampo esquerdo aparece nas três vistas do pacote e nos cortes das malhas')
+  assert.ok(acesas.length >= 5, 'o hipocampo esquerdo aparece nas axiais de baixo e nas duas coronais')
   assert.deepEqual([...new Set(acesas.map(c => c.id))], ['Left-Hippocampus'])
   for (const c of acesas) { assert.equal(c.fill, corDoZ(-2.5)); assert.equal(c.nivel, 2) }
   assert.equal(cores.filter(c => c.nivel).length, acesas.length, 'nenhuma outra região marcada')
   assert.equal((svg.match(/fill="none" stroke="#161616"/g) || []).length, acesas.length, 'um contorno por aparição')
   // lado: no atlas, a esquerda do cérebro está à esquerda do corte; o desenho espelha os cortes axial e coronal
   const xMedio = (d) => { const xs = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m => +m[1]); return xs.reduce((a, b) => a + b, 0) / xs.length }
-  for (const vista of ['axial_2', 'coronal_2']) {
+  for (const vista of ['axial_3', 'axial_4', 'axial_5', 'coronal_1', 'coronal_2']) {
     const v = atlas.aseg.vistas[vista]; const E = xMedio(v.paths.find(p => p.id === 'Left-Hippocampus').d); const D = xMedio(v.paths.find(p => p.id === 'Right-Hippocampus').d)
     assert.ok(E < D, `${vista}: no atlas o hipocampo esquerdo fica à esquerda`)
     assert.ok(v.w - E > v.w - D, `${vista}: espelhado, o hipocampo esquerdo fica à direita da figura`)
   }
-  assert.equal((svg.match(/scale\(-/g) || []).length, 8, 'espelhados: as vistas axial e coronal do pacote e os seis cortes das malhas; a sagital não')
-  // nos cortes das malhas (mm), a esquerda do cérebro também vem à esquerda no atlas, e o desenho espelha
-  for (const k of ['coronal_post', 'axial_inf']) { const c = atlas.aseg.cortes[k]; const E = c.paths.find(p => p.id === 'Left-Hippocampus'); const D = c.paths.find(p => p.id === 'Right-Hippocampus'); assert.ok(E.c[0] < c.w / 2 && D.c[0] > c.w / 2, k) }
+  assert.equal((svg.match(/scale\(-/g) || []).length, 6, 'espelhadas: as quatro axiais e as duas coronais; a sagital não')
   assert.match(svg, />D<\/text>/); assert.match(svg, />E<\/text>/); assert.match(svg, /convenção radiológica/)
-  // no corte sagital esquerdo, estruturas do lado direito são contexto, sem cor de z
+  // nenhuma estrutura do lado direito ganha cor
   assert.ok(!cores.some(c => /^Right-/.test(c.id) && c.id === 'Right-Cerebellum-Cortex'))
   assert.match(dica(mapa.valores['Left-Hippocampus']), /Hipocampo.*4,00 cm³ · z −2,50 · P 0,6 · alterado/)
 })
@@ -148,47 +146,55 @@ test('figura: hachura para região sem z, contexto para o que o CUCA não mede, 
   assert.ok(!/https?:|<script|href=/.test(svg))
 })
 
-test('cortes do aseg: seções das malhas perto dos planos de Flechsig (axiais) e de Charcot (coronais)', () => {
-  const C = atlas.aseg.cortes
-  assert.deepEqual(Object.keys(C), ['axial_sup', 'axial_med', 'axial_inf', 'coronal_ant', 'coronal_med', 'coronal_post'])
-  const base = (c) => [...new Set(c.alvos.map(a => a.replace(/^(Left|Right)-/, '')))]
-  const area = (c, id) => (c.paths.find(p => p.id === id) || { area: 0 }).area
-  for (const [k, c] of Object.entries(C)) {
-    assert.equal(c.plano, k.split('_')[0]); assert.equal(c.eixo, c.plano === 'coronal' ? 'y' : 'z'); assert.ok(isFinite(c.nivel_mm) && c.criterio)
-    const ids = c.paths.map(p => p.id); assert.equal(new Set(ids).size, ids.length, k + ': uma entrada por região')
-    for (const alvo of c.alvos) assert.ok(area(c, alvo) >= 30, `${k}: ${alvo} aparece no corte`)
-    for (const p of c.paths) { assert.ok(atlas.aseg.regioes.includes(p.id)); assert.match(p.d, /^M[\d.,LMZ-]+Z$/); assert.ok(p.c[0] >= 0 && p.c[0] <= c.w && p.c[1] >= 0 && p.c[1] <= c.h) }
-    assert.equal(manifesto.atlas.aseg.cortes_2d[k].nivel_mm, c.nivel_mm)
+test('aseg em sete vistas (quatro axiais, duas coronais, uma sagital), como o ggseg.formats distribuía até a 0.0.4.9010', () => {
+  const V = atlas.aseg.vistas
+  assert.deepEqual(Object.keys(V), ['axial_3', 'axial_4', 'axial_5', 'axial_6', 'coronal_1', 'coronal_2', 'sagittal'])
+  assert.deepEqual([...atlas.aseg.contexto].sort(), ['cortex', 'cortex_'])
+  const fonte = manifesto.atlas.aseg.vistas_2d_fonte
+  assert.equal(fonte.versao, '0.0.4.9010'); assert.match(fonte.commit, /^84d49a0[0-9a-f]{33}$/); assert.match(fonte.sha256, /^[0-9a-f]{64}$/)
+  for (const [k, v] of Object.entries(V)) {
+    assert.ok(v.paths.some(p => /^cortex/.test(p.id)), k + ' tem o contorno do córtex')
+    for (const p of v.paths) { assert.ok(atlas.aseg.regioes.includes(p.id) || atlas.aseg.contexto.includes(p.id), `${k}: ${p.id}`); assert.match(p.d, /^M[\d.,LMZ-]+Z$/); assert.ok(p.area > 0 && p.c[0] >= 0 && p.c[0] <= v.w && p.c[1] >= 0 && p.c[1] <= v.h, `${k}: âncora de ${p.id}`) }
   }
-  // cada plano pedido por Pedro, pelas estruturas que o corte clássico mostra
-  assert.deepEqual(base(C.axial_sup), ['Caudate']) // corpo ventricular: caudado, acima do núcleo lentiforme e do tálamo
-  for (const lado of ['Left-', 'Right-']) for (const e of ['Putamen', 'Pallidum', 'Thalamus']) assert.equal(area(C.axial_sup, lado + e), 0, 'axial superior sem ' + e)
-  assert.deepEqual(base(C.axial_med), ['Caudate', 'Putamen', 'Pallidum', 'Thalamus']) // nucleocapsular (Flechsig)
-  assert.deepEqual(base(C.axial_inf), ['Accumbens-area', 'Amygdala', 'VentralDC']) // subtalâmico e mesencefálico
-  assert.ok(area(C.axial_inf, 'Brain-Stem') > 100, 'o corte inferior passa pelo tronco')
-  assert.deepEqual(base(C.coronal_ant), ['Caudate', 'Putamen', 'Accumbens-area']) // pré-comissural
-  for (const lado of ['Left-', 'Right-']) assert.equal(area(C.coronal_ant, lado + 'Pallidum'), 0, 'coronal anterior é anterior ao pálido')
-  assert.deepEqual(base(C.coronal_med), ['Caudate', 'Putamen', 'Pallidum', 'Amygdala']) // comissural
-  assert.deepEqual(base(C.coronal_post), ['Thalamus', 'Putamen', 'VentralDC', 'Brain-Stem']) // talâmico, com os pedúnculos
-  // ordem ao longo dos eixos: superior > médio > inferior; anterior > médio > posterior
-  assert.ok(C.axial_sup.nivel_mm > C.axial_med.nivel_mm && C.axial_med.nivel_mm > C.axial_inf.nivel_mm)
-  assert.ok(C.coronal_ant.nivel_mm > C.coronal_med.nivel_mm && C.coronal_med.nivel_mm > C.coronal_post.nivel_mm)
-  // os dois hemisférios dos dois lados da linha média (o quadro é centrado nela)
-  for (const c of Object.values(C)) for (const p of c.paths) { if (/^Left-/.test(p.id) && p.area > 60) assert.ok(p.c[0] < c.w / 2, p.id); if (/^Right-/.test(p.id) && p.area > 60) assert.ok(p.c[0] > c.w / 2, p.id) }
-  // no desenho: seis cortes com título, siglas e chave; o caso do hipocampo esquerdo marca só ele também nos cortes
+  // toda estrutura medida aparece em pelo menos duas vistas
+  for (const id of ASEG_MAPEADAS) assert.ok(Object.values(V).filter(v => v.paths.some(p => p.id === id)).length >= 2, id)
+  // lados depois da auditoria da exportação: toda estrutura lateralizada que ganha cor fica do seu lado da linha média
+  const C = manifesto.atlas.aseg.vistas_2d_correcoes.por_vista
+  for (const k of ['axial_3', 'axial_4', 'axial_5', 'axial_6', 'coronal_1', 'coronal_2']) {
+    const xs = (p) => [...p.d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m => +m[1]); const media = (a) => a.reduce((x, y) => x + y, 0) / a.length
+    const ctx = V[k].paths.filter(p => /^cortex/.test(p.id)).flatMap(xs); const meio = (Math.min(...ctx) + Math.max(...ctx)) / 2
+    for (const p of V[k].paths) { if (p.duvidoso || !ASEG_MAPEADAS.includes(p.id) || !/^(Left|Right)-/.test(p.id)) continue; assert.equal(media(xs(p)) < meio, /^Left-/.test(p.id), `${k}: ${p.id} do lado certo`) }
+    assert.deepEqual(V[k].paths.filter(p => p.duvidoso && ASEG_MAPEADAS.includes(p.id)).map(p => p.id).sort(), C[k].sem_cor.map(x => x.rotulo).sort(), k + ': o manifesto lista os polígonos sem cor')
+  }
+  // o que a auditoria achou nessa versão do pacote (registrado, para a troca de versão não passar em silêncio)
+  assert.deepEqual(Object.fromEntries(Object.entries(C).map(([k, c]) => [k, c.pares_com_lado_trocado])), { axial_3: ['Caudate', 'Pallidum', 'Thalamus'], axial_4: [], axial_5: ['Amygdala', 'vessel'], axial_6: ['Accumbens-area', 'Pallidum'], coronal_1: [], coronal_2: [] })
+  assert.deepEqual(Object.fromEntries(Object.entries(C).map(([k, c]) => [k, c.sem_cor.map(x => x.rotulo).sort()])), { axial_3: ['Left-Caudate', 'Right-Caudate'], axial_4: [], axial_5: ['Left-Amygdala', 'Right-Accumbens-area', 'Right-Amygdala'], axial_6: [], coronal_1: [], coronal_2: [] })
+  // polígono sem cor é desenhado como contexto: não entra como região com dado
+  const svgTudo = desenharDiagrama2d(atlas, caso({}), { flags: FLAGS })
+  const nAxial3 = V.axial_3.paths.filter(p => ASEG_MAPEADAS.includes(p.id) && !p.duvidoso).length
+  assert.ok(nAxial3 > 10 && !V.axial_3.paths.filter(p => p.duvidoso).some(p => !/Caudate/.test(p.id)))
+  assert.ok((svgTudo.match(/data-regiao="Left-Caudate"/g) || []).length === Object.values(V).filter(v => v.paths.some(p => p.id === 'Left-Caudate' && !p.duvidoso)).length - (V.sagittal.paths.some(p => p.id === 'Left-Caudate') ? 0 : 0))
+  // de baixo para cima: o córtex cerebelar só nas axiais de baixo; da posterior para a anterior: tronco na coronal 1, quiasma na 2
+  assert.ok(V.axial_3.paths.some(p => p.id === 'Left-Cerebellum-Cortex') && !V.axial_6.paths.some(p => /Cerebellum|Hippocampus|Amygdala|Brain-Stem/.test(p.id)))
+  assert.ok(V.coronal_1.paths.some(p => p.id === 'Brain-Stem') && !V.coronal_2.paths.some(p => p.id === 'Brain-Stem') && V.coronal_2.paths.some(p => p.id === 'Optic-Chiasm'))
+  // no desenho: sete quadros com nome, siglas e chave; o caso do hipocampo esquerdo marca só ele
   const svg = desenharDiagrama2d(atlas, caso({ 'Left-Hippocampus': -2.5 }), { flags: FLAGS })
-  assert.match(svg, /Subcortical · cortes axiais e coronais/); assert.match(svg, /planos de Flechsig e de Charcot/)
-  for (const t of ['axial superior', 'axial médio', 'axial inferior', 'coronal anterior', 'coronal médio', 'coronal posterior', 'corpo ventricular', 'nucleocapsular (Flechsig)', 'subtalâmico', 'pré-comissural', 'comissural', 'talâmico']) assert.equal((svg.match(new RegExp('>' + t.replace(/[()]/g, '\\$&') + '</text>', 'g')) || []).length, 1, t)
-  for (const [sg, nome] of Object.values(SIGLAS)) assert.ok(svg.includes(`${sg} ${nome}`), 'chave das siglas: ' + sg)
-  assert.ok(svg.includes('CC corpo caloso (sem medida)') && />CC<\/text>/.test(svg))
+  for (const t of ['axial 1', 'axial 2', 'axial 3', 'axial 4', 'coronal 1', 'coronal 2', 'sagital', 'inferior', 'superior', 'posterior', 'anterior', 'estruturas E']) assert.equal((svg.match(new RegExp('>' + t + '</text>', 'g')) || []).length, 1, t)
+  for (const [sg, nome] of Object.values(SIGLAS)) assert.ok(svg.includes(`>${sg}</text>`) && svg.includes(`>${nome}</text>`), 'chave das siglas: ' + sg)
   assert.match(svg, /fill="#ffffff" pointer-events="none">Hi<\/text>/, 'sigla em branco sobre o hipocampo escuro')
-  const nosCortes = [...svg.matchAll(/data-regiao="([^"]+)" data-corte="1" data-z="([^"]+)"/g)]
-  assert.ok(nosCortes.length > 20); assert.deepEqual([...new Set(nosCortes.filter(m => +m[2] !== 0).map(m => m[1]))], ['Left-Hippocampus'])
-  // sem estruturas subcorticais com medida, não há cortes
+  // projeções em fatia espessa se sobrepõem: em cada quadro a região marcada é pintada depois de todas as sem marca
+  const quadros = svg.slice(svg.indexOf('Subcortical · atlas aseg')).match(/<g transform="[^"]+">[\s\S]*?<\/g>/g).filter(g => /data-regiao="Left-Hippocampus"/.test(g))
+  assert.equal(quadros.length, 5) // axiais 1 a 3 e as duas coronais
+  for (const g of quadros) assert.ok(g.lastIndexOf('data-regiao="Left-Hippocampus"') > Math.max(...[...g.matchAll(/data-regiao="(?!Left-Hippocampus")/g)].map(m => m.index)), 'marcada por cima')
+  // na sagital (fatia mediana) entram as estruturas da linha média e as do lado esquerdo: nenhuma do direito
+  const sag = /<g transform="translate\([\d.]+,[\d.]+\) scale\([\d.]+\)">((?:(?!<\/g>)[\s\S])*data-regiao="Brain-Stem"(?:(?!<\/g>)[\s\S])*)<\/g>/.exec(svg.slice(svg.indexOf('Subcortical · atlas aseg')))
+  assert.ok(sag && !/data-regiao="Right-/.test(sag[1]) && /data-regiao="Left-Thalamus"/.test(sag[1]))
+  // sem estruturas subcorticais com medida, a figura não traz o aseg
   const soCortex = montarMapa(linhas().filter(l => /^ctx-/.test(l.name)), (n) => ({ z: 0, P: 50 }), nivel)
-  assert.ok(!/cortes axiais e coronais/.test(desenharDiagrama2d(atlas, soCortex, { flags: FLAGS })))
-  // versão compacta (painel estreito): os mesmos cortes
-  assert.equal((desenharDiagrama2d(atlas, caso({}), { flags: FLAGS, compacto: true }).match(/data-corte="1"/g) || []).length, (desenharDiagrama2d(atlas, caso({}), { flags: FLAGS }).match(/data-corte="1"/g) || []).length)
+  assert.ok(!/Subcortical · atlas aseg/.test(desenharDiagrama2d(atlas, soCortex, { flags: FLAGS })))
+  // versão compacta (painel estreito): as mesmas regiões
+  const conta = (o) => (desenharDiagrama2d(atlas, caso({}), { flags: FLAGS, ...o }).match(/data-regiao="/g) || []).length
+  assert.equal(conta({ compacto: true }), conta({}))
 })
 
 test('arquivos do atlas: manifesto, binários 3D e cor por vértice', () => {
