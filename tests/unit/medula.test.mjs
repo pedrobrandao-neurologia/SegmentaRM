@@ -9,7 +9,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { meiaPrecisao, montarPesosDaMedula, redeDaMedula } from '../../lib/medula-rede.js'
 import { eixosDoExame, reamostrarCubico, reamostrarLinear, passosDaJanela, maiorComponente6, caixaDaPMJ, caixaDaMascara, facesTocadas, segmentarMedula, CAIXA_INICIAL } from '../../lib/medula-core.js'
-import { mapaHOG, detectarPMJ } from '../../lib/medula-pmj.js'
+import { mapaHOG, mapaDoDetector, redimensionarU8, redimensionarF32, detectarPMJ, corteMedianoDaCabeca } from '../../lib/medula-pmj.js'
 import { medirMedula, mediaNaJanela, suavizar, ajusteLinear } from '../../lib/medula-medida.js'
 import { JANELAS } from '../../lib/medula.js'
 import { perfilDaMedulaSVG } from '../../lib/medula-figura.js'
@@ -112,6 +112,30 @@ test('detector da junção: mapa HOG + SVM igual ao do OpenCV (o que o binário 
   let a = 0; let b = 0
   for (let i = 1; i < esp.length; i++) { if (mapa[i] > mapa[a]) a = i; if (esp[i] > esp[b]) b = i }
   assert.equal(a, b, 'máximo no mesmo pixel')
+})
+
+test('detector da junção: reamostragem bilinear igual à do OpenCV (pixel diferente de 1 mm)', () => {
+  const R = FX.redimensionar; const img = de64(R.imagem, Uint8Array)
+  for (const c of R.casos) {
+    const ida = redimensionarU8(img, R.W, R.H, c.fx, c.fy)
+    assert.deepEqual([ida.W, ida.H], [c.W2, c.H2], `tamanho com fx ${c.fx}, fy ${c.fy}`)
+    assert.deepEqual(Array.from(ida.img), Array.from(de64(c.ida, Uint8Array)), `ida com fx ${c.fx}, fy ${c.fy}: 8 bits idênticos`)
+    const volta = redimensionarF32(de64(c.mapa, Float32Array), c.W2, c.H2, R.W, R.H)
+    assert.ok(maiorDif(volta, de64(c.volta, Float32Array)) < 1e-5, `volta com fx ${c.fx}: ${maiorDif(volta, de64(c.volta, Float32Array))}`)
+  }
+  // o detector inteiro com pixel de 0,875 × 1,2 mm
+  const h = FX.hog; const m = mapaDoDetector(de64(h.imagem, Uint8Array), h.W, h.H, h.mapaComPixel.px, h.mapaComPixel.py, PMJ)
+  assert.ok(maiorDif(m, de64(h.mapaComPixel.mapa, Float32Array)) < 3e-4, 'maior diferença ' + maiorDif(m, de64(h.mapaComPixel.mapa, Float32Array)))
+  // pixel de 1 mm (a menos do arredondamento do cabeçalho): sem reamostragem
+  assert.deepEqual(Array.from(mapaDoDetector(de64(h.imagem, Uint8Array), h.W, h.H, 1.000004, 0.999999, PMJ)), Array.from(mapaHOG(de64(h.imagem, Uint8Array), h.W, h.H, PMJ)))
+})
+
+test('corte mediano da cabeça: acompanha a cabeça descentrada, na orientação RPI', () => {
+  const dims = [60, 40, 30]; const data = new Float32Array(60 * 40 * 30)
+  for (let k = 5; k < 25; k++) for (let j = 8; j < 32; j++) for (let i = 30; i < 50; i++) data[i + 60 * (j + 40 * k)] = 100 // "cabeça" de i = 30 a 49: centro em 39,5
+  assert.equal(corteMedianoDaCabeca({ dims, data, affine: [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] }), 40)
+  assert.equal(corteMedianoDaCabeca({ dims, data, affine: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] }), 19) // eixo invertido: 59 − 40
+  assert.equal(corteMedianoDaCabeca({ dims, data: new Float32Array(data.length), affine: [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] }), 30)
 })
 
 test('detector da junção: sem nada parecido com a junção, não detecta; num volume constante, não quebra', () => {

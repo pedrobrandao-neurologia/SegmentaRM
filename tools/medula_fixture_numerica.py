@@ -6,7 +6,8 @@ o Spinal Cord Toolbox e o nnU-Net usam, para tests/unit/medula.test.mjs.
                  (order=1), como nnunetv2/preprocessing/resampling/default_resampling.py;
   suavização     spinalcordtoolbox.centerline.curve_fitting.linear (interpolação + janela de Hanning);
   HOG + SVM      cv2.HOGDescriptor.compute(winStride=1, padding=16) · pesos + viés, com o modelo do
-                 sct_detect_pmj (o mapa que o binário isct_spine_detect produz);
+                 sct_detect_pmj (o mapa que o binário isct_spine_detect produz), e o cv2.resize bilinear
+                 que o binário aplica quando o pixel não tem 1 mm;
   medida         spinalcordtoolbox.process_seg.compute_shape (centerline linear, suavização 30) e
                  spinalcordtoolbox.csa_pmj.get_slices_for_pmj_distance num cilindro inclinado sintético.
 
@@ -61,6 +62,20 @@ def main():
     d = hog.compute(img, winStride=(1, 1), padding=(16, 16)).reshape(-1, 576)
     mapa = (d @ w[:576] + w[576]).reshape(H + 1, W + 1)[:H, :W]
     out['hog'] = {'W': W, 'H': H, 'imagem': b64(img, 'u1'), 'mapa': b64(mapa)}
+
+    # reamostragem bilinear do OpenCV, como o binário do detector faz quando o pixel não tem 1 mm
+    casos = []
+    for fx, fy in ((0.875, 1.2), (1.0547, 1.0547), (1.5, 0.859375), (0.5, 0.5), (2.0, 2.0)):
+        ida = cv2.resize(img, None, fx=fx, fy=fy, interpolation=cv2.INTER_LINEAR)
+        fl = rng.standard_normal(ida.shape).astype(np.float32)
+        volta = cv2.resize(fl, (W, H), interpolation=cv2.INTER_LINEAR)
+        casos.append({'fx': fx, 'fy': fy, 'W2': int(ida.shape[1]), 'H2': int(ida.shape[0]), 'ida': b64(ida, 'u1'), 'mapa': b64(fl), 'volta': b64(volta)})
+    out['redimensionar'] = {'W': W, 'H': H, 'imagem': b64(img, 'u1'), 'casos': casos}
+    # o detector inteiro com pixel de 0,875 × 1,2 mm: ida, resposta e volta
+    ida = cv2.resize(img, None, fx=0.875, fy=1.2, interpolation=cv2.INTER_LINEAR)
+    d2 = hog.compute(ida, winStride=(1, 1), padding=(16, 16)).reshape(-1, 576)
+    m2 = (d2 @ w[:576] + w[576]).reshape(ida.shape[0] + 1, ida.shape[1] + 1)[:ida.shape[0], :ida.shape[1]].astype(np.float32)
+    out['hog']['mapaComPixel'] = {'px': 0.875, 'py': 1.2, 'mapa': b64(cv2.resize(m2, (W, H), interpolation=cv2.INTER_LINEAR))}
 
     # medida: cilindro inclinado, voxel de 1,0 × 0,9 × 1,2 mm (x, y, z em RPI)
     from spinalcordtoolbox.image import Image
