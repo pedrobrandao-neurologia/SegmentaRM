@@ -92,7 +92,29 @@ pixel, com a imagem estendida por reflexão; o mapa volta ao tamanho original po
 Aqui entram as diferenças 1 e 2 da seção 2: o app acha a caixa sozinho. 67 exames
 (`cmp_total` da validação; script na seção 9).
 
-@@FLUXO@@
+- **Estado:** os 67 exames terminaram com medula medida no app.
+- **Junção pontomedular:** mesmo voxel que o SCT em 67 de 67.
+- **Máscara:** Dice mediano 0,979; percentil 5 de 0,776; mínimo 0,62; 56 de 67 com Dice ≥ 0,95. Os 11
+  abaixo de 0,95 são de sítios com campo curto (Leiden, Newark, Milwaukee, Oulu, Ann Arbor b), em que a
+  máscara tem de 600 a 2.000 voxels e as duas caixas diferem no quanto incluem do bulbo, acima, e da
+  borda do campo, abaixo.
+- **Alcance:** diferença absoluta mediana de 0,09 mm no último corte com medula; máxima de 4,5 mm.
+- **Área média por janela** (app − SCT, com a medida do app aplicada à máscara e à junção do SCT):
+
+| Janela | n | média do app (mm²) | média do SCT (mm²) | diferença média | DP | mediana de \|dif\| | P95 de \|dif\| | máximo |
+|---|---|---|---|---|---|---|---|---|
+| 30–50 mm | 52 | 70,1 | 70,2 | −0,20% | 1,45% | 0,73% | 2,89% | 5,81% |
+| 54–74 mm | 37 | 68,2 | 68,2 | −0,10% | 2,29% | 0,54% | 5,75% | 7,13% |
+| 74–94 mm | 13 | 66,7 | 66,2 | +0,63% | 1,36% | 0,31% | 3,59% | 3,70% |
+
+  Em nenhum exame a janela existiu só num dos dois. Diferenças acima de 4% em 4 exames (5 janelas): um
+  do NIMH, um de Ann Arbor (a), um de Munique e um de Palo Alto (voxel de 0,86 × 1,5 × 0,86 mm).
+- **Tempo** no motor em Node, CPU de 4 núcleos: mediana de 13 s por exame.
+
+Leitura: não há viés médio entre o app e o SCT, mas exame a exame as áreas diferem com desvio-padrão de
+1,4 a 2,3%. É a mesma ordem da sensibilidade à caixa da seção 6: as duas caixas não são iguais, e a rede
+responde a isso. **O número do app não é intercambiável com o do SCT em menos de alguns por cento.** As
+normas têm de ser medidas com o próprio app.
 
 ## 6. Sensibilidade à caixa de recorte
 
