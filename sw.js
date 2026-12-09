@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.11.0'
+const CACHE = 'segmentarm-2.12.0'
 const SHELL = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ const SHELL = [
   './models/normative/erro_medida.json', './models/normative/recentragem_synthseg.json',
   './models/normative/normas_segmentarm.json', './models/normative/normas_segmentarm_ampliadas.json',
   './models/normative/normas_parcelas.json', './models/normative/normas_parcelas_ampliadas.json', './models/normative/erro_medida_parcelas.json',
+  './wiki/index.html', './wiki/wiki.css', './wiki/wiki.js',
   './models/normative/normas_cerebelo.json', './models/normative/normas_cerebelo_ampliadas.json', './models/normative/erro_medida_cerebelo.json',
   './lib/cuca-dados.js', './relatorio/cuca.html', './relatorio/cuca.css', './relatorio/cuca-render.js',
   './assets/fonts/SourceSans3-400.woff2', './assets/fonts/SourceSans3-400-italic.woff2', './assets/fonts/SourceSans3-600.woff2', './assets/fonts/SourceSans3-600-italic.woff2',

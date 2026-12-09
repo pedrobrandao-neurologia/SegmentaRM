@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Wiki do CUCA</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./wiki.css">
+</head>
+<body>
+<header class="topo">
+  <button id="abre-menu" type="button" aria-label="Abrir o índice">☰</button>
+  <div class="marca">CUCA<small>Wiki e tutorial de uso</small></div>
+  <div class="espaco"></div>
+  <input type="search" id="busca" placeholder="Buscar no wiki ( / )" aria-label="Buscar no wiki">
+  <button id="tema" type="button" title="Alternar tema claro e escuro">Tema</button>
+  <a class="botao" href="../index.html">Abrir o app</a>
+</header>
+
+<div class="pagina">
+<nav class="indice" aria-label="Índice do wiki">
+  <h2>Começar</h2>
+  <ul>
+    <li><a href="#inicio">Visão geral</a></li>
+    <li><a href="#inicio-rapido">Início rápido</a></li>
+  </ul>
+  <h2>Guia do usuário</h2>
+  <ul>
+    <li><a href="#introducao">Introdução</a></li>
+    <li><a href="#o-que-e">O que é o CUCA?</a></li>
+    <li><a href="#primeira-vez">Usando pela primeira vez</a></li>
+    <li><a href="#metodos">Métodos de processamento</a></li>
+    <li><a href="#funcoes">O que faz cada função</a></li>
+    <li class="sub"><a href="#f-barra">Barra superior e etapas</a></li>
+    <li class="sub"><a href="#f-visualizador">Visualizador</a></li>
+    <li class="sub"><a href="#f-resultados">Painel de resultados</a></li>
+    <li><a href="#validacao">Validação técnica</a></li>
+    <li><a href="#normas">Dados normativos atuais</a></li>
+    <li><a href="#relatorios">Relatórios e exportações</a></li>
+    <li><a href="#versoes">Versões</a></li>
+    <li><a href="#repositorio">Repositório GitHub</a></li>
+  </ul>
+  <h2>Prática</h2>
+  <ul>
+    <li><a href="#exemplos">Exemplos</a></li>
+    <li><a href="#problemas">Solução de problemas</a></li>
+    <li><a href="#limites">Limites e avisos</a></li>
+  </ul>
+  <h2>Consulta</h2>
+  <ul>
+    <li><a href="#glossario">Glossário</a></li>
+    <li><a href="#referencias">Referências bibliográficas</a></li>
+  </ul>
+  <p id="sem-resultado" hidden>Nenhuma seção contém esses termos.</p>
+</nav>
+
+<main>
+
+<section id="inicio">
+  <span class="selo">Wiki · versão 2.12.0</span>
+  <h1>CUCA: tutorial de uso</h1>
+  <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
+  <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
+  <div class="cartoes">
+    <a href="#inicio-rapido"><b>Início rápido</b><span>Do exame ao relatório em seis passos.</span></a>
+    <a href="#funcoes"><b>O que faz cada função</b><span>Todos os botões e painéis, um por um.</span></a>
+    <a href="#relatorios"><b>Relatórios e exportações</b><span>Como ler o PDF e quando usar cada arquivo.</span></a>
+    <a href="#exemplos"><b>Exemplos</b><span>Seis casos de uso resolvidos.</span></a>
+    <a href="#normas"><b>Dados normativos</b><span>De onde vêm as curvas e como são calculadas.</span></a>
+    <a href="#glossario"><b>Glossário</b><span>z, percentil, IC 90%, wCV, GAMLSS e outros.</span></a>
+  </div>
+</section>
+
+<section id="inicio-rapido">
+  <h2>Início rápido</h2>
+  <p>Para treinar sem um exame próprio, use o botão <b>Exemplo</b>, que carrega um T1 público.</p>
+  <ol class="passos">
+    <li><b>Abra o exame</b>Na barra superior, clique em <b>Pasta DICOM</b>, <b>Arquivo NIfTI</b> (<code>.nii</code> ou <code>.nii.gz</code>) ou <b>Exemplo</b>. Também dá para arrastar a pasta ou o arquivo para o visualizador. Use um T1 volumétrico.</li>
+    <li><b>Informe idade e sexo</b>Em <b>01 Exame</b>. Sem eles o app mede os volumes, mas não calcula percentil nem z.</li>
+    <li><b>Confira a qualidade</b>Em <b>02 Qualidade</b>, a régua vai de A (volumétrico) a D. O nível decide o pré-processamento automático.</li>
+    <li><b>Segmente</b>Em <b>03 Segmentação</b>, clique em <b>Segmentar</b>, ou em <b>Pipeline completo</b> para fazer também a parcelação cortical (DKT). Na primeira vez o app baixa a rede; depois funciona sem internet.</li>
+    <li><b>Inspecione</b>No painel da direita, abra <b>Inspeção visual da segmentação</b>, percorra os oito cortes e registre a nota. Uma inspeção reprovada retira o z e os percentis.</li>
+    <li><b>Leia e exporte</b>Veja os resultados no painel da direita e, em <b>Exportar</b>, clique em <b>PDF</b> para o relatório (na janela de impressão, escolha "Salvar como PDF"). Guarde o <b>JSON</b> se pretender comparar com um exame futuro.</li>
+  </ol>
+  <figure>
+    <img src="./img/tela_exame.png" alt="Tela do CUCA com o exame de exemplo carregado: etapas à esquerda, visualizador no centro e painel de resultados à direita" loading="lazy">
+    <figcaption>Tela com o exame de exemplo carregado. À esquerda, as etapas numeradas; no centro, o visualizador; à direita, o painel de resultados, que vai sendo preenchido a cada etapa.</figcaption>
+  </figure>
+  <div class="nota"><p><b>Opcional:</b> depois da segmentação, <b>04 Parcelação DKT</b> mede lobos e parcelas corticais e <b>04b Cerebelo</b> mede os lóbulos do cerebelo. Os dois entram no relatório.</p></div>
+</section>
+
+<section id="introducao">
+  <span class="selo">Guia do usuário</span>
+  <h2>Introdução</h2>
+  <p>Este guia descreve o CUCA do ponto de vista de quem usa: o que cada tela faz, como os números são obtidos, o que já foi validado e como ler os relatórios. Ele vale para a versão indicada no topo; o que muda a cada versão está em <a href="#versoes">Versões</a>.</p>
+  <p>O texto afirma só o que foi medido e documentado no projeto. Onde algo não foi verificado, isso está escrito, com a expressão "não verificado".</p>
+  <h3>Para quem é</h3>
+  <ul>
+    <li>Pesquisadores que precisam de volumetria regional com referência normativa, sem enviar imagens a servidores.</li>
+    <li>Professores e estudantes de neuroimagem, neurologia e radiologia.</li>
+    <li>Quem quer entender, passo a passo, como um número de volumetria é produzido e quão incerto ele é.</li>
+  </ul>
+  <h3>O que o CUCA não faz</h3>
+  <ul>
+    <li>Não dá diagnóstico nem classifica o exame.</li>
+    <li>Não detecta artefato de movimento.</li>
+    <li>Não substitui a leitura das imagens por um radiologista.</li>
+  </ul>
+</section>
+
+<section id="o-que-e">
+  <h2>O que é o CUCA?</h2>
+  <p>É um aplicativo web (PWA) de volumetria cerebral. A partir de um T1, ele:</p>
+  <ul>
+    <li>segmenta 32 estruturas com a rede <b>SynthSeg 1.0</b> e mede o volume de cada uma;</li>
+    <li>estima o <b>volume intracraniano</b> (VIC) por registro afim a um atlas;</li>
+    <li>opcionalmente, parcela o córtex em 31 regiões por hemisfério (atlas <b>DKT</b>, rede FastSurferCNN) e divide o cerebelo em 27 estruturas (rede <b>CerebNet</b>);</li>
+    <li>compara cada volume com <b>normas próprias</b>, obtidas em 1.026 adultos saudáveis medidos pelo mesmo método, e dá percentil, z e intervalo de 90%;</li>
+    <li>calcula assimetria entre os lados e a ocupação hipocampal;</li>
+    <li>gera relatório em PDF e exporta os números em vários formatos.</li>
+  </ul>
+  <h3>O que o diferencia</h3>
+  <div class="tabela"><table>
+    <tr><th>Característica</th><th>O que significa na prática</th></tr>
+    <tr><td><b>Processamento local</b></td><td>As redes rodam no navegador (TensorFlow.js). O app não faz pedido de rede para fora do próprio endereço; isso é conferido por teste automático.</td></tr>
+    <tr><td><b>Norma do mesmo método</b></td><td>Os controles foram medidos com o mesmo código que mede o paciente. Normas da literatura medidas com outra ferramenta deslocam o z.</td></tr>
+    <tr><td><b>Incerteza declarada</b></td><td>Cada z traz um intervalo de 90% que soma o erro de medida (teste-reteste) e a diferença entre aparelhos.</td></tr>
+    <tr><td><b>Rastreabilidade</b></td><td>Cada relatório cita a versão e o hash SHA-256 dos pesos das redes e dos arquivos de normas usados.</td></tr>
+    <tr><td><b>Situação de cada medida</b></td><td>Um registro (claims) diz quais critérios de validação cada medida cumpre. Hoje todas são "experimentais".</td></tr>
+  </table></div>
+  <figure class="escura">
+    <img src="./img/segmentacao_exemplo.jpg" alt="Segmentação do exame de exemplo: cortes axial, coronal e sagital com as estruturas, e dois cortes do cerebelo com os lóbulos" loading="lazy">
+    <figcaption>Exame de exemplo segmentado pelo mesmo código do app (motor em Node). Três cortes com as estruturas do SynthSeg e dois cortes do cerebelo com os lóbulos do CerebNet.</figcaption>
+  </figure>
+</section>
+
+<section id="primeira-vez">
+  <h2>Usando pela primeira vez</h2>
+  <h3>O que é preciso</h3>
+  <ul>
+    <li><b>Navegador:</b> um navegador de base Chromium (Chrome, Edge) atualizado. Os testes automáticos rodam só no Chromium; outros navegadores não foram verificados.</li>
+    <li><b>Placa de vídeo:</b> o app usa a GPU pelo WebGL. O selo no canto superior direito mostra o dispositivo detectado. Sem GPU, dá para escolher <b>CPU</b> em <b>03 Segmentação</b>, bem mais lento.</li>
+    <li><b>Exame:</b> T1 volumétrico (idealmente 1 mm isotrópico), em pasta DICOM ou arquivo NIfTI.</li>
+    <li><b>Internet:</b> só para abrir o app e baixar cada rede na primeira vez que ela é usada (o SynthSeg tem 27 MB; o CerebNet, 21 MB). Depois disso o app funciona offline.</li>
+  </ul>
+  <h3>Primeiro acesso, passo a passo</h3>
+  <ol class="passos">
+    <li><b>Abra o endereço do app</b>Espere a linha de estado, na base da tela, mostrar que está pronto. O navegador pode oferecer "instalar" o app; instalar é opcional e só cria um atalho.</li>
+    <li><b>Carregue o exame de exemplo</b>Clique em <b>Exemplo</b>. O volume aparece nos três planos e em 3D.</li>
+    <li><b>Preencha idade e sexo</b>Qualquer valor serve para treinar; a comparação normativa depende deles.</li>
+    <li><b>Rode a segmentação</b>Clique em <b>Segmentar</b> e acompanhe o progresso no painel <b>Processamento</b>. A primeira execução inclui o download da rede.</li>
+    <li><b>Explore o resultado</b>Use os botões que aparecem em cada etapa do painel <b>Processamento</b> ("ver segmentação", "mapa de confiança") para trocar o que o visualizador mostra.</li>
+  </ol>
+  <figure>
+    <img src="./img/tela_inicial.png" alt="Tela inicial do CUCA, antes de abrir um exame" loading="lazy">
+    <figcaption>Tela inicial. Os três botões de abertura ficam na barra superior.</figcaption>
+  </figure>
+  <h3>Privacidade</h3>
+  <ul>
+    <li>O DICOM é convertido no próprio navegador (dcm2niix em WebAssembly).</li>
+    <li>O app declara uma política que só permite conexão com o próprio endereço, e o seu service worker recusa qualquer pedido para fora.</li>
+    <li>CSV, JSON, PDF e os demais arquivos são gerados no navegador e salvos por você. Atenção ao <b>DICOM SEG + SR</b>: ele leva o nome e o ID do paciente que vieram no exame.</li>
+    <li>O JSON de um exame anterior, quando aberto para comparação, é lido na hora e não é guardado.</li>
+  </ul>
+</section>
+
+<section id="metodos">
+  <h2>Descrição dos métodos de processamento</h2>
+  <p>O processamento segue etapas fixas. O painel <b>Processamento</b> registra cada uma, com as decisões tomadas e os avisos.</p>
+  <div class="tabela"><table>
+    <tr><th>Etapa</th><th>O que acontece</th><th>Origem do método</th></tr>
+    <tr><td><b>Entrada</b></td><td>Leitura de DICOM (conversão no navegador, com escolha da série) ou NIfTI.</td><td>dcm2niix (ref. 7)</td></tr>
+    <tr><td><b>Régua de qualidade</b></td><td>Classifica a entrada de A a D por tamanho do voxel, anisotropia, número de cortes, campo de visão e contraste entre tecidos.</td><td>Regras do app</td></tr>
+    <tr><td><b>Pré-processamento</b></td><td>Conforme a régua ou a sua escolha: reorientação, recorte de pescoço, correção de campo de viés (N4), suavização, extração cerebral e, se pedido, MP-RAGE sintético de 1 mm.</td><td>Equivalentes aproximados do FSL; SynthSR (ref. 3)</td></tr>
+    <tr><td><b>Conformação</b></td><td>O volume é reamostrado para 256³ voxels de 1 mm, com intensidade em 8 bits.</td><td>Convenção do FreeSurfer</td></tr>
+    <tr><td><b>Segmentação</b></td><td>SynthSeg 1.0 em blocos de 128³. O volume de cada estrutura é a soma das probabilidades da rede (volume "suave"), como no programa oficial.</td><td>SynthSeg (refs. 1 e 2)</td></tr>
+    <tr><td><b>VIC</b></td><td>Volume intracraniano estimado pela escala de um registro afim ao atlas MNI152.</td><td>Refs. 8 e 9</td></tr>
+    <tr><td><b>Parcelação DKT</b> (opcional)</td><td>FastSurferCNN em três vistas, aplicada só à fita cortical: 31 parcelas e 5 lobos por hemisfério. O córtex do hemisfério é repartido entre as parcelas.</td><td>FastSurfer (ref. 4); atlas DKT (ref. 6)</td></tr>
+    <tr><td><b>Cerebelo</b> (opcional)</td><td>CerebNet num recorte de 128³ centrado no cerebelo: 27 estruturas, com correção de volume parcial.</td><td>CerebNet (ref. 5)</td></tr>
+    <tr><td><b>Superfícies e espessura</b> (experimental)</td><td>Espessura cortical volumétrica por região e malhas 3D para visualização. A malha não entra nas exportações.</td><td>Em revisão</td></tr>
+    <tr><td><b>Controle de qualidade</b></td><td>Índice de confiança interno por grupo de tecido, alertas por regras e inspeção visual guiada em oito cortes.</td><td>Regras do app, não validadas</td></tr>
+    <tr><td><b>Comparação normativa</b></td><td>Percentil e z por idade e sexo, com IC 90%.</td><td>Normas CUCA (ver <a href="#normas">Dados normativos</a>)</td></tr>
+  </table></div>
+  <h3>Como o z é calculado</h3>
+  <p>Para cada medida há um modelo GAMLSS ajustado no logaritmo do volume, com a idade como curva suave, o sexo e o sítio (aparelho × protocolo) como efeito aleatório. O z do exame usa a curva da população, com o efeito de sítio igual a zero, porque o aparelho de quem usa o app não está na norma.</p>
+  <p>O <b>IC 90%</b> do z soma três fontes, em quadratura: o erro de medida do teste-reteste no mesmo aparelho, a variância entre sítios da norma e o erro-padrão da curva.</p>
+  <h3>Medidas derivadas</h3>
+  <ul>
+    <li><b>Índice de assimetria (IA):</b> 200 × (E − D) ÷ (E + D), em %. Positivo quer dizer esquerda maior. O z do IA usa uma referência própria.</li>
+    <li><b>Ocupação hipocampal (HOC):</b> hipocampo ÷ (hipocampo + corno temporal), por lado.</li>
+    <li><b>Volumes agregados:</b> cérebro total, córtex, substância branca, cinzenta subcortical, ventrículos, cerebelo e tronco, somados das estruturas.</li>
+  </ul>
+</section>
+
+<section id="funcoes">
+  <h2>O que faz cada função do software</h2>
+  <p>A tela tem três áreas: as <b>etapas</b> à esquerda, o <b>visualizador</b> no centro e o <b>painel de resultados</b> à direita. As divisórias podem ser arrastadas; duplo clique restaura a largura.</p>
+
+  <h3 id="f-barra">Barra superior e etapas</h3>
+  <div class="tabela"><table>
+    <tr><th>Onde</th><th>Função</th><th>O que faz</th></tr>
+    <tr><td>Barra superior</td><td><b>Pasta DICOM</b></td><td>Abre uma pasta de exame. Se houver mais de uma série, o app pede para escolher quais abrir.</td></tr>
+    <tr><td>Barra superior</td><td><b>Arquivo NIfTI</b></td><td>Abre um <code>.nii</code> ou <code>.nii.gz</code>.</td></tr>
+    <tr><td>Barra superior</td><td><b>Exemplo</b></td><td>Carrega um T1 de exemplo (3 MB) para treinar o fluxo.</td></tr>
+    <tr><td>Barra superior</td><td><b>Ajuda</b></td><td>Abre este wiki.</td></tr>
+    <tr><td>Barra superior</td><td>Selo do dispositivo</td><td>Mostra a GPU detectada pelo navegador.</td></tr>
+    <tr><td><b>01 Exame</b></td><td>Identificação, idade, sexo</td><td>A identificação vai para os nomes dos arquivos exportados. Idade e sexo habilitam percentil e z.</td></tr>
+    <tr><td><b>02 Qualidade</b></td><td>Régua A a D</td><td>Resume a adequação da entrada e lista os motivos (voxel, anisotropia, cortes, contraste).</td></tr>
+    <tr><td><b>02 Qualidade</b></td><td>Pipeline</td><td><b>Automático</b> segue a régua; <b>Padrão</b> conforma direto; <b>Robusto</b> reamostra e corrige o viés. As caixas abaixo ligam cada passo do pré-processamento.</td></tr>
+    <tr><td><b>03 Segmentação</b></td><td>Modelo</td><td>O padrão é o <b>SynthSeg 1.0</b>, o único com normas do mesmo método. As outras redes (brainchop) são alternativas leves, comparadas a normas da literatura.</td></tr>
+    <tr><td><b>03 Segmentação</b></td><td>Execução e memória</td><td>GPU (WebGL) ou CPU; memória normal ou baixa. Com memória baixa o app trabalha em blocos menores e avisa quando isso pode mudar o resultado.</td></tr>
+    <tr><td><b>03 Segmentação</b></td><td><b>Segmentar</b> · <b>Cancelar etapa</b> · <b>Pipeline completo</b></td><td>Roda a segmentação; interrompe a etapa em curso; ou roda segmentação e parcelação DKT em sequência.</td></tr>
+    <tr><td><b>04 Parcelação DKT</b></td><td><b>Aplicar DKT ao resultado</b></td><td>Parcela o córtex. Fonte recomendada: FastSurfer em 3 vistas. Em GPU leva alguns minutos; em CPU, horas.</td></tr>
+    <tr><td><b>04b Cerebelo</b></td><td><b>Subsegmentar o cerebelo</b></td><td>Divide o cerebelo em 27 estruturas. Não altera a segmentação principal. Experimental.</td></tr>
+    <tr><td><b>05 Superfícies</b></td><td><b>Reconstruir superfícies</b></td><td>Calcula a espessura cortical volumétrica e malhas 3D. Em revisão: a malha serve só para visualizar.</td></tr>
+  </table></div>
+
+  <h3 id="f-visualizador">Visualizador</h3>
+  <ul>
+    <li><b>Modo de exibição:</b> Multiplanar, Axial, Coronal, Sagital ou 3D.</li>
+    <li><b>janela:</b> ajusta brilho e contraste da imagem.</li>
+    <li><b>rótulos:</b> controla a opacidade da segmentação sobreposta.</li>
+    <li><b>Entregáveis:</b> cada etapa concluída ganha botões no painel <b>Processamento</b> ("ver exame original", "volume conformado", "ver segmentação", "mapa de confiança", "ver parcelação DKT", "ver lóbulos do cerebelo"). Um clique troca o que está no visualizador.</li>
+  </ul>
+
+  <h3 id="f-resultados">Painel de resultados</h3>
+  <p>Os botões <b>Ampliar painel</b> e <b>Recolher seções</b> ficam no topo; clique no título de uma seção para abri-la ou fechá-la.</p>
+  <div class="tabela"><table>
+    <tr><th>Seção</th><th>O que mostra e o que faz</th></tr>
+    <tr><td><b>Exame</b></td><td>Dimensões, voxel e nível da régua de qualidade.</td></tr>
+    <tr><td><b>Processamento</b></td><td>Linha do tempo das etapas, com avisos e os botões dos entregáveis.</td></tr>
+    <tr><td><b>Índice de confiança interno</b></td><td>Um índice por grupo de tecido (confiança da rede × coesão × simetria). É do próprio app e não foi validado: serve para apontar onde olhar.</td></tr>
+    <tr><td><b>Agregados</b> e <b>Regiões</b></td><td>Volume, % do VIC, percentil, z e IC 90% de cada medida. "exp." marca medida experimental; z em cinza indica idade com poucos controles.</td></tr>
+    <tr><td><b>Espessura cortical</b></td><td>Espessura por região DKT, em mm, sem z.</td></tr>
+    <tr><td><b>Alertas de QC</b></td><td>Regras automáticas que pedem conferência. Avisam e não bloqueiam; os limites são provisórios.</td></tr>
+    <tr><td><b>Inspeção visual da segmentação</b></td><td><b>Inspecionar cortes padronizados</b> abre oito cortes em posições fixadas pela anatomia. Você registra a nota (aprovada, com ressalvas, reprovada), o avaliador e uma observação. Reprovar retira z e percentis.</td></tr>
+    <tr><td><b>Normativo</b></td><td><b>modo</b>: pesquisa (mostra tudo e marca o que é experimental) ou clínico (só medidas com validação completa; hoje nenhuma). <b>normas CUCA</b>: liga as normas do mesmo método. <b>amostra</b>: só bases CC0 ou a ampliada. <b>recentragem</b>: ajuste usado com as normas da literatura.</td></tr>
+    <tr><td><b>Painel por contexto clínico</b></td><td>Reúne as medidas que a literatura usa em oito contextos (cognição e Alzheimer, hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e afasias, parkinsonismos atípicos, esclerose múltipla, ataxias). Organiza; não conclui e não tem limiar.</td></tr>
+    <tr><td><b>Comparação com exame anterior</b></td><td>Abra o JSON do exame anterior da mesma pessoa. Mostra a variação de cada medida e a mínima mudança detectável (MDC95). O app recusa a comparação se os exames não foram medidos do mesmo jeito.</td></tr>
+    <tr><td><b>Assimetria</b></td><td>Índice de assimetria de cada par, com z contra controles.</td></tr>
+    <tr><td><b>Exportar</b></td><td>Todos os formatos de saída (ver <a href="#relatorios">Relatórios e exportações</a>).</td></tr>
+    <tr><td><b>Coorte</b></td><td><b>Adicionar exame</b> guarda o exame atual numa lista; <b>CSV largo</b> e <b>SAV</b> exportam uma linha por exame. Marque "controle saudável" nos controles do seu serviço.</td></tr>
+    <tr><td><b>Calibração do sítio</b></td><td>Com 10 controles ou mais do mesmo aparelho e protocolo, corrige o z pelo deslocamento do seu sítio. Dá para exportar e importar a calibração.</td></tr>
+  </table></div>
+</section>
+
+<section id="validacao">
+  <h2>Processo de validação técnica</h2>
+  <p>A validação responde a três perguntas, com dados públicos. O protocolo do teste-reteste foi escrito antes dos dados. Os relatórios completos estão na pasta <code>docs/validacao/</code> do repositório.</p>
+
+  <h3>1. O código portado reproduz as ferramentas de origem?</h3>
+  <div class="tabela"><table>
+    <tr><th>Comparação</th><th>Dados</th><th>Resultado</th></tr>
+    <tr><td>App × SynthSeg 1.0 oficial</td><td>24 exames, 31 estruturas</td><td>Mediana do viés absoluto de volume de 0,25%; nenhuma estrutura acima de 2%; maior viés de −1,15%; menor Dice médio de 0,975</td></tr>
+    <tr><td>App × CerebNet oficial</td><td>16 exames de 16 sítios</td><td>Menor Dice de 0,998; maior diferença de volume de 0,77%</td></tr>
+    <tr><td>Mesmo exame repetido</td><td>3 repetições</td><td>Volumes idênticos nas 31 estruturas (motor em Node)</td></tr>
+  </table></div>
+  <figure>
+    <img src="../docs/poster/figuras/equivalencia_synthseg.svg" alt="Viés de volume e Dice por estrutura contra o SynthSeg oficial" loading="lazy">
+    <figcaption>Viés de volume e sobreposição dos rótulos, por estrutura, contra o SynthSeg oficial. Tracejado: ±2%.</figcaption>
+  </figure>
+
+  <h3>2. Quanto a medida varia entre exames repetidos?</h3>
+  <p>Teste-reteste em 1.142 exames de 222 pessoas, de 8 bases abertas, todos em 3 T. O resultado é o coeficiente de variação da mesma pessoa (wCV), em % do volume.</p>
+  <div class="tabela"><table>
+    <tr><th>Medida</th><th class="n">Mesmo scanner, outro dia</th><th class="n">Entre scanners</th></tr>
+    <tr><td>Cérebro total</td><td class="n">0,54%</td><td class="n">0,89%</td></tr>
+    <tr><td>Hipocampo esquerdo</td><td class="n">1,08%</td><td class="n">2,07%</td></tr>
+    <tr><td>Corno temporal esquerdo</td><td class="n">3,87%</td><td class="n">6,04%</td></tr>
+    <tr><td>Lobos corticais (mediana e faixa)</td><td class="n">1,12% (0,71 a 1,64)</td><td class="n">1,50% (1,16 a 2,51)</td></tr>
+    <tr><td>Parcelas DKT (mediana e faixa)</td><td class="n">2,43% (0,96 a 4,60)</td><td class="n">3,36% (1,71 a 6,10)</td></tr>
+    <tr><td>Lóbulos do cerebelo (mediana e faixa)</td><td class="n">3,28% (2,10 a 5,43)</td><td class="n">4,25% (2,30 a 7,50)</td></tr>
+  </table></div>
+  <figure>
+    <img src="../docs/poster/figuras/reteste_wcv.svg" alt="Coeficiente de variação por medida, no mesmo scanner e entre scanners" loading="lazy">
+    <figcaption>Erro de medida de cada volume no mesmo scanner e entre scanners, com intervalo de 95%.</figcaption>
+  </figure>
+
+  <h3>3. Os centis valem num aparelho que não participou da norma?</h3>
+  <p>Cada controle foi avaliado pela norma ajustada sem o sítio dele. Numa norma bem calibrada, 5% dos controles ficam abaixo do P5 e 5% acima do P95.</p>
+  <div class="tabela"><table>
+    <tr><th>Família de medidas</th><th class="n">Com P5 e P95 calibrados</th></tr>
+    <tr><td>Volumes globais e subcorticais</td><td class="n">17 de 26</td></tr>
+    <tr><td>Lobos corticais</td><td class="n">9 de 10</td></tr>
+    <tr><td>Parcelas DKT</td><td class="n">40 de 62</td></tr>
+    <tr><td>Cerebelo (amostra ampliada)</td><td class="n">14 de 30</td></tr>
+    <tr><td>Cerebelo (amostra só CC0)</td><td class="n">27 de 30</td></tr>
+  </table></div>
+  <figure>
+    <img src="../docs/poster/figuras/calibracao_centis.svg" alt="Fração dos controles abaixo do P5 e acima do P95, por medida, com o sítio deixado de fora" loading="lazy">
+    <figcaption>Fração dos controles abaixo do P5 e acima do P95 em sítio não visto. Azul: o intervalo de 95% contém 5%; laranja: não contém.</figcaption>
+  </figure>
+
+  <h3>Outras verificações</h3>
+  <ul>
+    <li><b>VIC × eTIV do FreeSurfer</b> (194 controles): correlação de 0,936; viés médio de −1,44%; limites de concordância de −13,0 a 10,2%.</li>
+    <li><b>Imagem degradada:</b> borrão sintético de 2 mm reduz o córtex em 11,6%. Em exames com movimento real dados como inutilizáveis por especialista, o córtex ficou 4,2% menor em média.</li>
+    <li><b>Multiplicidade:</b> 78,7% dos controles têm ao menos um volume de parcela ou lobo marcado pela regra do relatório; contando o cerebelo, 88,7%.</li>
+  </ul>
+  <div class="aviso"><p><b>Não verificado:</b> acurácia contra traçado manual; comparação das parcelas e da espessura com o FastSurfer oficial; exame inteiro em GPU física comparado ao motor em Node; 1,5 T; exames clínicos de rotina; qualquer validade clínica.</p></div>
+</section>
+
+<section id="normas">
+  <h2>Dados normativos atuais</h2>
+  <h3>De onde vêm</h3>
+  <p>1.026 adultos saudáveis (548 mulheres, 478 homens), de 18 a 89 anos, de 35 sítios e 10 bases públicas abertas. Cada exame foi baixado, medido pelo código do app e apagado; ficam só os números.</p>
+  <div class="tabela"><table>
+    <tr><th>Base</th><th class="n">Controles</th><th>Licença</th></tr>
+    <tr><td>1000 Functional Connectomes (21 sítios)</td><td class="n">385</td><td>CC BY-NC</td></tr>
+    <tr><td>Dallas Lifespan Brain Study</td><td class="n">201</td><td>CC0</td></tr>
+    <tr><td>PAN / Healthy Minds for Life (4 sítios)</td><td class="n">200</td><td>CC0</td></tr>
+    <tr><td>NIMH Healthy Research Volunteer</td><td class="n">60</td><td>CC0</td></tr>
+    <tr><td>Neurocognitive aging (2 sítios)</td><td class="n">60</td><td>CC0</td></tr>
+    <tr><td>AOMIC (ID1000, PIOP1, PIOP2)</td><td class="n">50</td><td>CC0</td></tr>
+    <tr><td>MR-ART (aquisição padrão)</td><td class="n">40</td><td>CC0</td></tr>
+    <tr><td>UCLA LA5c (controles)</td><td class="n">30</td><td>CC0</td></tr>
+  </table></div>
+  <figure>
+    <img src="../docs/poster/figuras/amostra_idade.svg" alt="Idade dos controles por sexo" loading="lazy">
+    <figcaption>Idade dos controles por sexo. Há menos controles entre 30 e 50 anos e acima de 80.</figcaption>
+  </figure>
+  <h3>As duas amostras</h3>
+  <ul>
+    <li><b>Ampliada</b> (padrão): os 1.026 controles. Inclui o 1000 Functional Connectomes, de uso não comercial.</li>
+    <li><b>Só CC0:</b> 641 controles de 14 sítios, sem restrição de uso.</li>
+  </ul>
+  <p>A escolha fica em <b>Normativo › amostra</b>. Todas as famílias de medidas usam a mesma amostra.</p>
+  <h3>O que tem norma</h3>
+  <div class="tabela"><table>
+    <tr><th>Família</th><th class="n">Medidas</th><th>Observação</th></tr>
+    <tr><td>Volumes globais e subcorticais e VIC</td><td class="n">26</td><td>Medidos com o SynthSeg do app</td></tr>
+    <tr><td>Lobos corticais</td><td class="n">10</td><td>Exigem o passo DKT</td></tr>
+    <tr><td>Parcelas DKT</td><td class="n">62</td><td>Exigem o passo DKT</td></tr>
+    <tr><td>Cerebelo</td><td class="n">30</td><td>Exigem o passo do cerebelo; 27 estruturas e 3 agregados</td></tr>
+    <tr><td>Espessura cortical</td><td class="n">64</td><td>A norma existe, mas o app mostra a espessura só em mm, sem z</td></tr>
+  </table></div>
+  <h3>Como ler uma curva</h3>
+  <figure>
+    <img src="../docs/poster/normas/exemplo_anotado.svg" alt="Curvas do hipocampo esquerdo por sexo, com um exame de exemplo" loading="lazy">
+    <figcaption>Hipocampo esquerdo. Linha grossa: mediana (P50); linhas finas: P5 e P95; faixa escura: P25 a P75. O exemplo é fictício: 3,30 cm³ aos 70 anos, numa mulher, dá z = −1,43 (percentil 8).</figcaption>
+  </figure>
+  <p>As curvas de todas as 128 medidas de volume estão no pôster das normas: <a href="../docs/poster/poster_normas.pdf">poster_normas.pdf</a>. O pôster geral do método está em <a href="../docs/poster/poster_cuca.pdf">poster_cuca.pdf</a>.</p>
+  <h3>Pontos a lembrar</h3>
+  <ul>
+    <li><b>80 anos ou mais:</b> 63 controles, 57 deles de um único sítio.</li>
+    <li><b>Aparelho:</b> o campo é informado em 14 sítios, todos 3 T. Não há 1,5 T identificado.</li>
+    <li><b>População:</b> voluntários de pesquisa; nenhum sítio da América Latina; etnia não informada pelas bases.</li>
+    <li><b>Fora de 18 a 89 anos</b> a norma é extrapolada: o z aparece em cinza e não deve ser usado.</li>
+    <li><b>Dados transversais:</b> as curvas comparam pessoas diferentes em cada idade; não descrevem a mudança de uma pessoa.</li>
+  </ul>
+</section>
+
+<section id="relatorios">
+  <h2>Uso dos relatórios e exportações dos resultados</h2>
+  <h3>O relatório em PDF</h3>
+  <p>O botão <b>PDF</b> monta o relatório e abre a janela de impressão do navegador. Escolha "Salvar como PDF", papel A4. O rodapé de cada página lembra o uso em pesquisa e ensino.</p>
+  <div class="tabela"><table>
+    <tr><th>Parte do relatório</th><th>Como usar</th></tr>
+    <tr><td><b>Cabeçalho e cartões</b></td><td>Identificação, aquisição, idade e sexo, e os volumes principais.</td></tr>
+    <tr><td><b>Figura da segmentação</b></td><td>Três cortes em níveis fixos. Confira se os contornos seguem a anatomia antes de ler qualquer número.</td></tr>
+    <tr><td><b>Medidas marcadas*</b></td><td>Lista o que ficou limítrofe (P &lt; 10 ou z &lt; −1,5) ou alterado (P &lt; 1 ou z &lt; −2,0). O asterisco remete à nota: com muitas medidas, marcações isoladas são esperadas em pessoas saudáveis.</td></tr>
+    <tr><td><b>Controle de qualidade</b></td><td>Índices automáticos, nitidez da imagem e o registro da inspeção visual.</td></tr>
+    <tr><td><b>Tabelas de volumes</b></td><td>Globais, subcorticais, hipocampo (ocupação e assimetria), lobos e parcelas e, se rodado, cerebelo. Cada linha traz volume, percentil, z e IC 90%.</td></tr>
+    <tr><td><b>Curvas de centil</b></td><td>A posição do exame na curva por idade das medidas principais, dos lobos, dos agregados do cerebelo e de toda parcela ou lóbulo marcado.</td></tr>
+    <tr><td><b>Painel por contexto</b></td><td>Só aparece se você escolheu um contexto.</td></tr>
+    <tr><td><b>Métodos, multiplicidade e reprodutibilidade</b></td><td>Como cada número foi obtido, a situação das medidas e os hashes dos arquivos usados. As referências fecham o relatório.</td></tr>
+  </table></div>
+  <div class="duas">
+    <figure><img src="./img/relatorio_modelo_p1.png" alt="Primeira página do relatório-modelo" loading="lazy"><figcaption>Relatório-modelo do repositório, página 1: cartões, medidas marcadas e controle de qualidade.</figcaption></figure>
+    <figure><img src="./img/relatorio_modelo_p2.png" alt="Segunda página do relatório-modelo" loading="lazy"><figcaption>Página 2: tabelas de volumes com percentil, z e IC 90%.</figcaption></figure>
+  </div>
+  <p class="rodape">As duas páginas são do relatório-modelo guardado em <code>docs/relatorio/</code>, gerado na versão 2.4.0. As versões seguintes acrescentaram a figura da segmentação, as curvas de centil e a seção do cerebelo.</p>
+
+  <h3>Como ler os números</h3>
+  <div class="tabela"><table>
+    <tr><th>O que aparece</th><th>O que é</th><th>O que não é</th></tr>
+    <tr><td><b>Volume</b></td><td>O volume medido da estrutura neste exame.</td><td>Não é comparável ao de outras ferramentas.</td></tr>
+    <tr><td><b>Percentil e z</b></td><td>Posição em relação a adultos saudáveis da mesma idade e sexo, medidos pelo mesmo método. z = 0 é a mediana.</td><td>Não é probabilidade de doença. z baixo pode vir de variação normal, de erro de segmentação ou do aparelho.</td></tr>
+    <tr><td><b>IC 90% do z</b></td><td>Faixa em que o z poderia estar por causa do erro de medida e da diferença entre aparelhos.</td><td>Não cobre erro grosseiro de segmentação; para isso serve a inspeção.</td></tr>
+    <tr><td><b>† ao lado do z</b> (cerebelo)</td><td>Medida cujos centis não ficaram calibrados em sítio não visto.</td><td>Não invalida o volume.</td></tr>
+    <tr><td><b>|z| ≥ 3</b></td><td>Achado atípico: confira a segmentação antes de qualquer leitura.</td><td>—</td></tr>
+    <tr><td><b>IA e z IA</b></td><td>Diferença entre os lados e a sua posição contra controles.</td><td>Não lateraliza doença por si só.</td></tr>
+  </table></div>
+
+  <h3>Exportações</h3>
+  <div class="tabela"><table>
+    <tr><th>Botão</th><th>O que contém</th><th>Quando usar</th></tr>
+    <tr><td><b>CSV</b></td><td>Uma linha por medida: volume, % do VIC, norma, z, percentil, IC 90%.</td><td>Planilhas e análise em R ou Python. Escolha o separador decimal antes.</td></tr>
+    <tr><td><b>JSON</b></td><td>Tudo: medidas, normas usadas, QC, inspeção, versão e hashes.</td><td>Arquivo completo do exame. É o que a comparação com exame anterior lê.</td></tr>
+    <tr><td><b>TSV longo</b></td><td>Formato longo, uma linha por medida e variável.</td><td>Bancos de dados e análises em formato "tidy".</td></tr>
+    <tr><td><b>SPSS .sav</b></td><td>Arquivo do SPSS com nomes e rótulos em português.</td><td>SPSS, <code>haven</code> (R) ou <code>pyreadstat</code> (Python).</td></tr>
+    <tr><td><b>PDF</b></td><td>O relatório.</td><td>Leitura e arquivo.</td></tr>
+    <tr><td><b>Segmentação .nii.gz</b></td><td>Os rótulos, no espaço conformado.</td><td>Conferir em outro visualizador ou reutilizar a máscara.</td></tr>
+    <tr><td><b>DICOM SEG + SR</b></td><td>Segmentação e volumes em DICOM. Só com entrada DICOM. Leva nome e ID do paciente; traz só volumes, sem z; sai como preliminar.</td><td>Testes de integração. A exibição em PACS não foi verificada.</td></tr>
+    <tr><td><b>Conformado</b>, <b>Pré-proc. nativo</b>, <b>MP-RAGE sintético</b>, <b>Máscara</b>, <b>Cérebro extraído</b></td><td>Volumes intermediários em NIfTI, disponíveis conforme as etapas rodadas.</td><td>Auditoria do pré-processamento.</td></tr>
+    <tr><td><b>QC .csv</b> e <b>Confiança .nii.gz</b></td><td>Índices de QC por grupo e o mapa de confiança da rede.</td><td>Controle de qualidade em lote.</td></tr>
+    <tr><td><b>Pacote .zip</b></td><td>Os arquivos principais do exame, incluindo o relatório em página autocontida.</td><td>Guardar tudo de um exame de uma vez.</td></tr>
+    <tr><td><b>BIDS .zip</b></td><td>Os derivados na estrutura BIDS.</td><td>Projetos organizados em BIDS.</td></tr>
+    <tr><td><b>Log de erros</b></td><td>Registro técnico, sem imagens.</td><td>Relatar um problema.</td></tr>
+    <tr><td><b>Coorte: CSV largo e SAV</b></td><td>Uma linha por exame da lista da coorte.</td><td>Estudos com vários exames.</td></tr>
+  </table></div>
+  <div class="nota"><p>Se a inspeção visual <b>reprovou</b> a segmentação, o app não mostra z nem percentis e não gera o DICOM SEG + SR.</p></div>
+</section>
+
+<section id="versoes">
+  <h2>Versões</h2>
+  <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
+  <div class="tabela"><table>
+    <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.12.0</b></td><td>09/12/2026</td><td>Este wiki, com o botão "Ajuda" no app.</td></tr>
+    <tr><td><b>2.11.0</b></td><td>09/12/2026</td><td>Curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes anatômicos clássicos no cerebelo; correção das cores dos lóbulos na tela.</td></tr>
+    <tr><td><b>2.10.0</b></td><td>08/12/2026</td><td>Teste-reteste do cerebelo; IC 90% no z dos lóbulos.</td></tr>
+    <tr><td><b>2.9.0</b></td><td>08/12/2026</td><td>Medidas do cerebelo entram em "Medidas marcadas".</td></tr>
+    <tr><td><b>2.8.0</b></td><td>08/12/2026</td><td>Normas do cerebelo: percentil e z nos lóbulos.</td></tr>
+    <tr><td><b>2.7.0</b></td><td>07/12/2026</td><td>Passo novo: subsegmentação do cerebelo (CerebNet).</td></tr>
+    <tr><td><b>2.6.0</b></td><td>06/12/2026</td><td>Relatório com curvas de centil, figura da segmentação e referências completas.</td></tr>
+    <tr><td><b>2.5.0</b></td><td>05/12/2026</td><td>O programa passa a se chamar CUCA; relatório novo, com "Medidas marcadas".</td></tr>
+    <tr><td><b>2.4.0</b></td><td>02/12/2026</td><td>A espessura cortical passa a aparecer só em mm, sem z.</td></tr>
+    <tr><td><b>2.1.0 a 2.3.1</b></td><td>02/12/2026</td><td>Normas de parcelas e lobos; parcelas nos painéis por contexto; referência de assimetria cortical.</td></tr>
+    <tr><td><b>2.0.0</b></td><td>01/12/2026</td><td>Muda os números, uma vez: conta exata do volume, normas ajustadas a ela e erro de medida medido no teste-reteste.</td></tr>
+    <tr><td><b>1.5.0 a 1.13.0</b></td><td>11/2026</td><td>Inspeção visual, painéis por contexto, comparação com exame anterior, avisos de qualidade e calibração de sítio.</td></tr>
+  </table></div>
+  <div class="aviso"><p><b>Ao comparar exames de versões diferentes</b>, prefira reprocessar os dois na versão atual. A comparação com exame anterior recusa pares medidos com rede, pesos ou conta de volume diferentes.</p></div>
+</section>
+
+<section id="repositorio">
+  <h2>Repositório GitHub</h2>
+  <p>O código, as normas, os dados dos lotes (só números) e toda a documentação de validação estão em <a href="https://github.com/pedrobrandao-neurologia/SegmentaRM" target="_blank" rel="noopener">github.com/pedrobrandao-neurologia/SegmentaRM</a>. O app publicado é o conteúdo do ramo principal.</p>
+  <div class="tabela"><table>
+    <tr><th>Pasta ou arquivo</th><th>O que tem</th></tr>
+    <tr><td><code>index.html</code>, <code>app.js</code>, <code>lib/</code>, <code>workers/</code></td><td>O aplicativo e os módulos de cálculo.</td></tr>
+    <tr><td><code>models/</code></td><td>Pesos das redes e arquivos de normas, com o manifesto de hashes.</td></tr>
+    <tr><td><code>relatorio/</code></td><td>A página e o desenho do relatório.</td></tr>
+    <tr><td><code>wiki/</code></td><td>Este wiki.</td></tr>
+    <tr><td><code>docs/validacao/</code></td><td>Relatórios de validação e o registro de cada versão.</td></tr>
+    <tr><td><code>docs/claims/</code></td><td>A situação de cada medida frente aos critérios de validação.</td></tr>
+    <tr><td><code>docs/poster/</code></td><td>Os dois pôsteres científicos e as suas figuras.</td></tr>
+    <tr><td><code>dados/</code></td><td>Resultados numéricos dos lotes (normas, teste-reteste, equivalência). Nenhuma imagem.</td></tr>
+    <tr><td><code>tools/</code>, <code>tests/</code></td><td>Ferramentas de análise e os testes automáticos.</td></tr>
+    <tr><td><code>licenses/</code>, <code>docs/licencas.md</code></td><td>Licença de cada componente e de cada base de dados.</td></tr>
+    <tr><td><code>CHANGELOG.md</code></td><td>Histórico de versões.</td></tr>
+  </table></div>
+  <h3>Licenças dos componentes</h3>
+  <p>SynthSeg, SynthSR e FastSurfer: Apache 2.0. CerebNet: código Apache 2.0 e pesos CC-BY-4.0. brainchop e brain2print: MIT. As normas da amostra ampliada incluem dados de uso não comercial. Os detalhes e o que não foi verificado estão em <code>docs/licencas.md</code>.</p>
+  <h3>Relatar um problema</h3>
+  <p>Exporte o <b>Log de erros</b> (não contém imagens) e abra uma issue no repositório descrevendo o navegador, o tipo de entrada e a etapa em que o erro ocorreu. Não anexe exames de pacientes.</p>
+</section>
+
+<section id="exemplos">
+  <span class="selo">Prática</span>
+  <h2>Exemplos</h2>
+
+  <h3>Exemplo 1 · Primeiro exame, do início ao PDF</h3>
+  <ol>
+    <li>Clique em <b>Exemplo</b>. A régua mostra nível A.</li>
+    <li>Em <b>01 Exame</b>, digite a idade e escolha o sexo.</li>
+    <li>Clique em <b>Pipeline completo</b> e aguarde as etapas 03 e 04.</li>
+    <li>Abra <b>Inspeção visual</b>, percorra os oito cortes e registre "Aprovada".</li>
+    <li>Em <b>Exportar</b>, clique em <b>PDF</b> e salve.</li>
+  </ol>
+  <p><b>O que observar:</b> no relatório, a figura da segmentação, o quadro "Medidas marcadas" e as curvas de centil com o ponto do exame.</p>
+
+  <h3>Exemplo 2 · Ler um z com o seu intervalo</h3>
+  <p>Suponha, numa mulher de 70 anos, hipocampo esquerdo de 3,30 cm³. Pela norma, isso dá z = −1,43 (percentil 8): o volume está abaixo de 92% das mulheres saudáveis dessa idade na amostra.</p>
+  <ul>
+    <li>Pela regra do relatório, P &lt; 10 marca a medida como <b>limítrofe</b>.</li>
+    <li>Olhe o IC 90%. Se ele vai, por exemplo, de −2,1 a −0,8, o z "verdadeiro" pode estar tanto na faixa alterada quanto na normal: o número sozinho não decide.</li>
+    <li>Confira a segmentação do hipocampo nos cortes da inspeção antes de usar o valor.</li>
+    <li>Lembre da multiplicidade: a maioria das pessoas saudáveis tem alguma medida marcada.</li>
+  </ul>
+
+  <h3>Exemplo 3 · Acrescentar o cerebelo</h3>
+  <ol>
+    <li>Com a segmentação pronta, vá a <b>04b Cerebelo</b> e clique em <b>Subsegmentar o cerebelo</b>.</li>
+    <li>No painel <b>Processamento</b>, clique em "ver lóbulos do cerebelo" para conferir os lóbulos coloridos sobre a imagem.</li>
+    <li>Gere o PDF: a seção do cerebelo traz volume, percentil, z e IC 90% por lóbulo, com o nome anatômico clássico entre parênteses.</li>
+  </ol>
+  <p><b>Atenção:</b> a rede foi treinada em exames 3 T Siemens de 1 mm. Em vários lóbulos (VIIb, VIIIa, VIIIb, X) o aparelho desloca o z tanto quanto a variação entre pessoas; as medidas com † têm centis não calibrados.</p>
+
+  <h3>Exemplo 4 · Comparar com um exame anterior</h3>
+  <ol>
+    <li>No primeiro exame, exporte o <b>JSON</b> e guarde.</li>
+    <li>No exame novo da mesma pessoa, processe do mesmo jeito e, em <b>Comparação com exame anterior</b>, abra o JSON guardado.</li>
+    <li>Confira o intervalo em anos e leia a variação de cada medida ao lado da MDC95.</li>
+  </ol>
+  <p><b>Como ler:</b> variação menor que a MDC95 não se distingue do erro de medida. Para o hipocampo, o erro medido foi de 1,1% no mesmo scanner e 2,1% entre scanners.</p>
+
+  <h3>Exemplo 5 · Montar uma tabela de pesquisa</h3>
+  <ol>
+    <li>Processe o primeiro exame e, em <b>Coorte</b>, clique em <b>Adicionar exame</b>.</li>
+    <li>Repita para cada participante. Marque "controle saudável" quando for o caso.</li>
+    <li>Ao final, exporte <b>CSV largo</b> ou <b>SAV</b>: uma linha por exame, uma coluna por medida.</li>
+  </ol>
+  <p>A lista da coorte fica só neste navegador. Exporte antes de limpar os dados do navegador.</p>
+
+  <h3>Exemplo 6 · Calibrar para o seu aparelho</h3>
+  <ol>
+    <li>Reúna 10 ou mais controles saudáveis do mesmo aparelho e protocolo, processados nesta versão, e adicione-os à coorte como "controle saudável".</li>
+    <li>Em <b>Calibração do sítio</b>, clique em <b>Calcular calibração</b>.</li>
+    <li>Use <b>Exportar</b> para guardar a calibração e <b>Importar</b> para reusá-la em outro computador.</li>
+  </ol>
+  <p>A calibração corrige o deslocamento médio do seu sítio. Ela não se transfere para outro aparelho ou protocolo, e hoje cobre os volumes globais e subcorticais, não as parcelas nem o cerebelo.</p>
+</section>
+
+<section id="problemas">
+  <h2>Solução de problemas</h2>
+  <div class="tabela"><table>
+    <tr><th>Situação</th><th>O que fazer</th></tr>
+    <tr><td>O percentil e o z não aparecem</td><td>Confira se idade e sexo foram informados, se o modo é "pesquisa", se as normas CUCA estão ligadas e se a inspeção não foi registrada como reprovada.</td></tr>
+    <tr><td>z muito extremo (|z| de 4 ou mais)</td><td>Antes de qualquer leitura, confira a segmentação da estrutura.</td></tr>
+    <tr><td>Contorno errado na inspeção</td><td>Registre a inspeção como reprovada ou com ressalvas, com a observação.</td></tr>
+    <tr><td>Aviso "Imagem com bordas largas"</td><td>A resolução efetiva é baixa (borrão, cortes espessos, voxel maior que 1 mm). Imagem borrada dá córtex menor e corno temporal maior, um padrão parecido com atrofia.</td></tr>
+    <tr><td>Exame com movimento</td><td>O app não detecta movimento. Olhe a imagem e, na dúvida, não use os números.</td></tr>
+    <tr><td>Cortes espessos ou sequência que não é T1</td><td>O resultado é menos confiável: cortes de 3 e 5 mm mudaram os volumes de 1% a 10% conforme a estrutura.</td></tr>
+    <tr><td>Segmentação lenta ou que não termina</td><td>Confira o selo do dispositivo. Tente memória "Baixa" ou feche outras abas. Em CPU, o SynthSeg é viável; o DKT leva horas.</td></tr>
+    <tr><td>A parcelação DKT ou o cerebelo falhou</td><td>A segmentação principal permanece intacta. Rode o passo de novo; se persistir, exporte o log de erros.</td></tr>
+    <tr><td>O DICOM SEG + SR está desabilitado</td><td>Ele exige entrada DICOM e inspeção não reprovada.</td></tr>
+    <tr><td>Mensagem de erro do app</td><td>Use <b>Log de erros</b> ou "Baixar log de erro" na própria mensagem.</td></tr>
+  </table></div>
+</section>
+
+<section id="limites">
+  <h2>Limites e avisos</h2>
+  <ul>
+    <li><b>Uso:</b> pesquisa e ensino. Não é dispositivo médico e não tem registro na ANVISA.</li>
+    <li><b>Validade clínica:</b> não avaliada em nenhuma doença. Todas as medidas são experimentais no registro de claims; por isso o modo clínico não mostra z.</li>
+    <li><b>Acurácia:</b> sem comparação com traçado manual.</li>
+    <li><b>Aparelho:</b> normas e teste-reteste em 3 T, com voluntários saudáveis. 1,5 T e exames clínicos de rotina não foram medidos.</li>
+    <li><b>Sítio:</b> parte das medidas não tem os centis calibrados em aparelho não visto (9 de 26 volumes; 16 de 30 do cerebelo na amostra ampliada).</li>
+    <li><b>Controle de qualidade automático:</b> avisa e não bloqueia; não detecta movimento; os limites são provisórios.</li>
+    <li><b>Navegador:</b> testado só no Chromium; exame inteiro em GPU física não comparado com o motor de referência.</li>
+    <li><b>Idade:</b> normas só para adultos de 18 a 89 anos; fora disso o z é extrapolação.</li>
+  </ul>
+</section>
+
+<section id="glossario">
+  <span class="selo">Consulta</span>
+  <h2>Glossário</h2>
+  <dl class="glossario">
+    <dt>BIDS</dt><dd>Brain Imaging Data Structure: padrão de organização de pastas e nomes para dados de neuroimagem.</dd>
+    <dt>Calibração de sítio</dt><dd>Correção do z pelo deslocamento médio medido em controles do próprio aparelho e protocolo.</dd>
+    <dt>Centil (percentil)</dt><dd>Porcentagem dos controles da mesma idade e sexo com valor menor. P5 quer dizer que 5% têm volume menor.</dd>
+    <dt>Claim</dt><dd>Declaração do que uma medida é e de quais critérios de validação ela cumpre. Enquanto não cumpre todos, a medida é "experimental".</dd>
+    <dt>Conformação</dt><dd>Reamostragem do exame para 256³ voxels de 1 mm, a grade em que as redes trabalham.</dd>
+    <dt>Dice</dt><dd>Medida de sobreposição entre duas segmentações, de 0 (nenhuma) a 1 (idênticas).</dd>
+    <dt>DICOM SEG e SR</dt><dd>Objetos DICOM de segmentação e de relatório estruturado, para sistemas de imagem.</dd>
+    <dt>DKT</dt><dd>Atlas cortical de Desikan-Killiany-Tourville: 31 parcelas por hemisfério.</dd>
+    <dt>Efeito de sítio</dt><dd>Deslocamento sistemático das medidas causado pelo aparelho e pelo protocolo.</dd>
+    <dt>eTIV / VIC</dt><dd>Volume intracraniano estimado. No CUCA, pela escala de um registro afim a um atlas.</dd>
+    <dt>GAMLSS</dt><dd>Modelo aditivo generalizado para locação, escala e forma: ajusta, por idade, não só a mediana, mas também a dispersão e a forma da distribuição.</dd>
+    <dt>Hash SHA-256</dt><dd>Impressão digital de um arquivo. Se o arquivo muda, o hash muda; serve para saber exatamente quais pesos e normas geraram um resultado.</dd>
+    <dt>HOC</dt><dd>Ocupação hipocampal: hipocampo ÷ (hipocampo + corno temporal).</dd>
+    <dt>IA</dt><dd>Índice de assimetria: 200 × (E − D) ÷ (E + D), em %. Positivo = esquerda maior.</dd>
+    <dt>IC 90% do z</dt><dd>Intervalo que reúne o erro de medida, a variância entre sítios e o erro da curva.</dd>
+    <dt>ICC</dt><dd>Coeficiente de correlação intraclasse: concordância entre medidas repetidas, de 0 a 1.</dd>
+    <dt>MDC95</dt><dd>Mínima mudança detectável: 2,77 × erro de medida. Variação menor não se distingue do erro.</dd>
+    <dt>NIfTI</dt><dd>Formato de arquivo de neuroimagem (<code>.nii</code>, <code>.nii.gz</code>).</dd>
+    <dt>Posterior</dt><dd>Probabilidade que a rede atribui a cada estrutura em cada voxel.</dd>
+    <dt>PWA</dt><dd>Aplicativo web que pode ser instalado e funciona offline.</dd>
+    <dt>QC</dt><dd>Controle de qualidade.</dd>
+    <dt>RC</dt><dd>Coeficiente de repetibilidade: 2,77 × wCV. O mesmo conceito da MDC95.</dd>
+    <dt>SHASH</dt><dd>Distribuição sinh-arcsinh, que acomoda assimetria e caudas pesadas; usada nas medidas em que a normal não serve, como os ventrículos.</dd>
+    <dt>Sítio</dt><dd>Combinação de aparelho e protocolo de aquisição.</dd>
+    <dt>Sítio não visto</dt><dd>Validação em que a norma é ajustada sem um sítio e depois aplicada a ele, como acontece com o aparelho de quem usa o app.</dd>
+    <dt>Volume suave</dt><dd>Volume obtido somando as probabilidades da rede, em vez de contar voxels rotulados.</dd>
+    <dt>wCV</dt><dd>Coeficiente de variação intrassujeito: o erro de medida em % do volume, obtido de exames repetidos da mesma pessoa.</dd>
+    <dt>z</dt><dd>Distância do valor à mediana esperada para idade e sexo, em desvios-padrão. z = 0 é a mediana; z = −2 corresponde ao percentil 2,3.</dd>
+  </dl>
+</section>
+
+<section id="referencias">
+  <h2>Referências bibliográficas</h2>
+  <p>As mesmas referências do relatório do app, em formato AMA. As de 1 a 13 foram conferidas no PubMed; 14 e 15 são de periódicos fora do PubMed; 16 e 17 são programas.</p>
+  <ol class="refs">
+<!-- REFERENCIAS:INICIO -->
+    <li>Billot B, Greve DN, Puonti O, et al. SynthSeg: segmentation of brain MRI scans of any contrast and resolution without retraining. <i>Med Image Anal</i>. 2023;86:102789. <a href="https://doi.org/10.1016/j.media.2023.102789" target="_blank" rel="noopener">doi:10.1016/j.media.2023.102789</a></li>
+    <li>Billot B, Magdamo C, Cheng Y, Arnold SE, Das S, Iglesias JE. Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets. <i>Proc Natl Acad Sci U S A</i>. 2023;120(9):e2216399120. <a href="https://doi.org/10.1073/pnas.2216399120" target="_blank" rel="noopener">doi:10.1073/pnas.2216399120</a></li>
+    <li>Iglesias JE, Billot B, Balbastre Y, et al. SynthSR: a public AI tool to turn heterogeneous clinical brain scans into high-resolution T1-weighted images for 3D morphometry. <i>Sci Adv</i>. 2023;9(5):eadd3607. <a href="https://doi.org/10.1126/sciadv.add3607" target="_blank" rel="noopener">doi:10.1126/sciadv.add3607</a></li>
+    <li>Henschel L, Conjeti S, Estrada S, Diers K, Fischl B, Reuter M. FastSurfer: a fast and accurate deep learning based neuroimaging pipeline. <i>Neuroimage</i>. 2020;219:117012. <a href="https://doi.org/10.1016/j.neuroimage.2020.117012" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2020.117012</a></li>
+    <li>Faber J, Kügler D, Bahrami E, et al. CerebNet: a fast and reliable deep-learning pipeline for detailed cerebellum sub-segmentation. <i>Neuroimage</i>. 2022;264:119703. <a href="https://doi.org/10.1016/j.neuroimage.2022.119703" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2022.119703</a></li>
+    <li>Klein A, Tourville J. 101 labeled brain images and a consistent human cortical labeling protocol. <i>Front Neurosci</i>. 2012;6:171. <a href="https://doi.org/10.3389/fnins.2012.00171" target="_blank" rel="noopener">doi:10.3389/fnins.2012.00171</a></li>
+    <li>Li X, Morgan PS, Ashburner J, Smith J, Rorden C. The first step for neuroimaging data analysis: DICOM to NIfTI conversion. <i>J Neurosci Methods</i>. 2016;264:47-56. <a href="https://doi.org/10.1016/j.jneumeth.2016.03.001" target="_blank" rel="noopener">doi:10.1016/j.jneumeth.2016.03.001</a></li>
+    <li>Buckner RL, Head D, Parker J, et al. A unified approach for morphometric and functional data analysis in young, old, and demented adults using automated atlas-based head size normalization: reliability and validation against manual measurement of total intracranial volume. <i>Neuroimage</i>. 2004;23(2):724-738. <a href="https://doi.org/10.1016/j.neuroimage.2004.06.018" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2004.06.018</a></li>
+    <li>Fonov V, Evans AC, Botteron K, et al. Unbiased average age-appropriate atlases for pediatric studies. <i>Neuroimage</i>. 2011;54(1):313-327. <a href="https://doi.org/10.1016/j.neuroimage.2010.07.033" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2010.07.033</a></li>
+    <li>Bethlehem RAI, Seidlitz J, White SR, et al. Brain charts for the human lifespan. <i>Nature</i>. 2022;604(7906):525-533. <a href="https://doi.org/10.1038/s41586-022-04554-y" target="_blank" rel="noopener">doi:10.1038/s41586-022-04554-y</a></li>
+    <li>Ge R, Yu Y, Qi YX, et al. Normative modelling of brain morphometry across the lifespan with CentileBrain: algorithm benchmarking and model optimisation. <i>Lancet Digit Health</i>. 2024;6(3):e211-e221. <a href="https://doi.org/10.1016/S2589-7500(23)00250-9" target="_blank" rel="noopener">doi:10.1016/S2589-7500(23)00250-9</a></li>
+    <li>Park DC, Hennessee JP, Smith ET, et al. The Dallas Lifespan Brain Study: a comprehensive adult lifespan data set of brain and cognitive aging. <i>Sci Data</i>. 2025;12(1):846. <a href="https://doi.org/10.1038/s41597-025-04847-7" target="_blank" rel="noopener">doi:10.1038/s41597-025-04847-7</a></li>
+    <li>Biswal BB, Mennes M, Zuo XN, et al. Toward discovery science of human brain function. <i>Proc Natl Acad Sci U S A</i>. 2010;107(10):4734-4739. <a href="https://doi.org/10.1073/pnas.0911855107" target="_blank" rel="noopener">doi:10.1073/pnas.0911855107</a></li>
+    <li>Rigby RA, Stasinopoulos DM. Generalized additive models for location, scale and shape. <i>J R Stat Soc Ser C Appl Stat</i>. 2005;54(3):507-554. <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9876.2005.00510.x</a></li>
+    <li>Holm S. A simple sequentially rejective multiple test procedure. <i>Scand J Stat</i>. 1979;6(2):65-70.</li>
+    <li>neuroneural. brainchop. Programa de computador. Disponível em: github.com/neuroneural/brainchop</li>
+    <li>NiiVue. Programa de computador. Versão 0.69.0. Disponível em: github.com/niivue/niivue</li>
+<!-- REFERENCIAS:FIM -->
+  </ol>
+</section>
+
+<p class="rodape">CUCA · wiki da versão 2.12.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+</main>
+</div>
+<script src="./wiki.js"></script>
+</body>
+</html>

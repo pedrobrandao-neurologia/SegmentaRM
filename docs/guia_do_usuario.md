@@ -12,6 +12,13 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.12.0
+
+- **Wiki dentro da página.** O botão **Ajuda**, no alto do app, abre um tutorial completo: início
+  rápido, guia do usuário, exemplos resolvidos, solução de problemas, glossário e referências. Ele
+  tem busca, funciona no celular e abre sem internet depois da primeira visita. Nenhum número do
+  app muda nesta versão.
+
 ## O que mudou na versão 2.11.0
 
 - **Mais curvas de centil no relatório.** Depois das tabelas do córtex e do cerebelo, o relatório
