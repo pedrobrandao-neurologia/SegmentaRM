@@ -1,0 +1,54 @@
+{
+ "n": 1026,
+ "sitios": 35,
+ "faixa": [
+  18,
+  89
+ ],
+ "familias": {
+  "volumes": {
+   "medidas": 26,
+   "normal": 12,
+   "shash": 14,
+   "excluidos_max": 1
+  },
+  "lobos": {
+   "medidas": 10,
+   "normal": 8,
+   "shash": 2,
+   "excluidos_max": 0
+  },
+  "parcelas": {
+   "medidas": 62,
+   "normal": 40,
+   "shash": 22,
+   "excluidos_max": 1
+  },
+  "cerebelo": {
+   "medidas": 30,
+   "normal": 9,
+   "shash": 21,
+   "excluidos_max": 1
+  }
+ },
+ "exemplo": {
+  "medida": "Left-Hippocampus",
+  "sexo": "F",
+  "idade": 70,
+  "cm3": 3.3,
+  "z": -1.43,
+  "percentil": 7.6
+ },
+ "mediana_75_contra_25_pct": {
+  "cérebro total": -9.5,
+  "córtex cerebral": -10.1,
+  "substância branca": -8.8,
+  "hipocampo E": -10.9,
+  "ventrículos (total)": 115.8,
+  "corno temporal E": 39.4,
+  "lobo frontal E": -12.0,
+  "lobo occipital E": -7.2,
+  "córtex cerebelar E": -13.2,
+  "Crus I E": -16.8
+ }
+}

@@ -1,4 +1,9 @@
-# Pôster científico do CUCA
+# Pôsteres científicos do CUCA
+
+Dois pôsteres em A0 retrato: o geral (`poster_cuca.pdf`) e o das normas (`poster_normas.pdf`, seção
+no fim deste arquivo).
+
+## Pôster geral
 
 `poster_cuca.pdf` (A0 retrato, 841 × 1189 mm), versão 2.11.0, 09/12/2026. Pedido de Pedro: método de
 processamento no navegador, dados normativos (origem e cálculo com GAMLSS) e validação até aqui.
@@ -51,3 +56,38 @@ node tools/poster_pdf.mjs                                              # docs/po
   calibradas da tabela usa a regra completa (as duas caudas e a largura do intervalo).
 - Autor e afiliação: o pôster traz só o nome; coautores e instituição não foram informados.
 - As referências são as já conferidas para o relatório do app (`lib/cuca-dados.js`, `REFERENCIAS`).
+
+## Pôster das normas
+
+`poster_normas.pdf` (A0 retrato), 09/12/2026. Pedido de Pedro: um pôster só com os dados normativos,
+com muitas curvas GAMLSS ilustrativas ao longo da vida para as variáveis. Traz as 128 curvas de
+volume (26 globais e subcorticais, 10 lobos, 62 parcelas DKT, 30 do cerebelo), cada uma por sexo,
+sobre os 1.026 controles. As curvas cobrem a vida adulta (18 a 89 anos), que é a faixa das normas.
+
+```
+node tools/reteste_preparar.mjs dados/normas_v2 <tabelas>/volumes.csv --volume exato
+node tools/parcelas_preparar.mjs dados/parcelas <tabelas>/parcelas.csv
+node tools/cerebelo_preparar.mjs <pasta só com dados/cerebnet/resultados_cerebelo.jsonl> <tabelas>/cerebelo.csv
+# nomes_parcelas.json: nome em português de cada parcela (ptNameOf de lib/labels.js), sem o hemisfério
+python tools/poster_normas_figuras.py <tabelas>            # figuras em docs/poster/normas/
+node tools/poster_pdf.mjs docs/poster/poster_normas.html    # docs/poster/poster_normas.pdf
+```
+
+| No pôster | Origem |
+|---|---|
+| Curvas (P5, P50, P95; P25 e P75 no exemplo) | parâmetros de `models/normative/normas_segmentarm_ampliadas.json`, `normas_parcelas_ampliadas.json` e `normas_cerebelo_ampliadas.json`, pela conta inversa do z do app |
+| Pontos | volumes dos 1.026 controles (`dados/normas_v2`, `dados/parcelas`, `dados/cerebnet/resultados_cerebelo.jsonl`), sem remover o efeito de sítio; VIC com aviso do registro fica fora |
+| Família de cada modelo, exemplo e diferenças entre idades | `docs/poster/normas/numeros.json`, gravado pelo script |
+| Controles por base, sexo e idade | `dados/normas/manifesto.json` |
+| Centis calibrados em sítio não visto | os mesmos arquivos da tabela do pôster geral |
+
+Ressalvas:
+
+- A escala vertical de cada painel segue o intervalo P5 a P95 das curvas, com folga; controles muito
+  além dela não aparecem no quadro.
+- O exame do painel "Como ler" é fictício (3,30 cm³ aos 70 anos, mulher) e serve só para mostrar a
+  leitura do z e do percentil.
+- As diferenças entre idades são transversais (pessoas diferentes), não mudança individual. A
+  mediana relativa é a média das curvas dos dois sexos, cada uma em relação aos seus 25 anos.
+- As normas da espessura cortical existem nos arquivos, mas o app não mostra o z delas (DEC-21) e o
+  pôster não as traz.
