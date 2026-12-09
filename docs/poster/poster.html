@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CUCA — pôster científico</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url('../../fonts/inter/Inter-400.ttf'); }
+@font-face { font-family: Inter; font-weight: 600; src: url('../../fonts/inter/Inter-600.ttf'); }
+@font-face { font-family: Inter; font-weight: 700; src: url('../../fonts/inter/Inter-700.ttf'); }
+@page { size: 841mm 1189mm; margin: 0; }
+:root { --tinta:#191919; --mudo:#5c5c5c; --linha:#d9d9d9; --fundo:#f6f5f2; --marca:#16324a; --azul:#257de0; --laranja:#f47230; --realce:#eef3f8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 841mm; height: 1189mm; font-family: Inter, sans-serif; color: var(--tinta); background: var(--fundo); font-size: 6.3mm; line-height: 1.3; overflow: hidden; }
+header { background: var(--marca); color: #fff; padding: 12mm 22mm 9.5mm; display: grid; grid-template-columns: 1fr auto; column-gap: 16mm; align-items: end; }
+header h1 { font-size: 22mm; line-height: 1.04; margin: 0 0 4mm; font-weight: 700; letter-spacing: -0.4mm; }
+header .sub { font-size: 8.8mm; line-height: 1.22; color: #d5e0ea; max-width: 560mm; }
+header .autor { font-size: 7.4mm; margin-top: 4.5mm; color: #fff; }
+header .autor span { color: #b9c8d6; }
+header .selo { text-align: right; font-size: 6.4mm; color: #b9c8d6; line-height: 1.35; }
+header .selo b { display: block; font-size: 27mm; line-height: 1; color: #fff; letter-spacing: 1mm; }
+.cifras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: #fff; border-bottom: 0.5mm solid var(--linha); padding: 0 22mm; }
+.cifras div { padding: 5mm 6mm 4.6mm 0; border-right: 0.4mm solid var(--linha); margin-right: 6mm; }
+.cifras div:last-child { border-right: 0; margin-right: 0; }
+.cifras b { display: block; font-size: 13.5mm; line-height: 1.05; color: var(--marca); font-weight: 700; }
+.cifras span { font-size: 5.6mm; color: var(--mudo); line-height: 1.25; display: block; margin-top: 1.4mm; }
+main { padding: 7mm 22mm 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12mm; row-gap: 6.5mm; }
+section { background: #fff; border-radius: 3mm; padding: 6.5mm 8.5mm 6mm; border: 0.35mm solid #e6e4df; }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+h2 { font-size: 10mm; line-height: 1.12; margin: 0 0 3.6mm; color: var(--marca); font-weight: 700; display: flex; gap: 3.4mm; align-items: baseline; }
+h2 i { font-style: normal; font-size: 7mm; background: var(--marca); color: #fff; border-radius: 1.4mm; padding: 0.8mm 2.6mm; position: relative; top: -0.7mm; }
+h3 { font-size: 6.9mm; margin: 3.4mm 0 1.4mm; font-weight: 700; }
+p { margin: 0 0 2.6mm; }
+ul { margin: 0 0 2.6mm; padding-left: 6.5mm; }
+li { margin-bottom: 1.2mm; }
+.pq { font-size: 5.6mm; color: var(--mudo); line-height: 1.3; }
+figure { margin: 0; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: 5.5mm; color: var(--mudo); line-height: 1.3; margin-top: 2.2mm; }
+figcaption b { color: var(--tinta); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 10mm; }
+.fluxo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2.2mm; margin: 1mm 0 5mm; }
+.fluxo div { background: var(--realce); border-radius: 2mm; padding: 3.2mm 3mm 3.4mm; font-size: 5.25mm; line-height: 1.24; position: relative; border-top: 1.5mm solid var(--marca); }
+.fluxo div b { display: block; font-size: 5.9mm; margin-bottom: 1.2mm; color: var(--marca); }
+.fluxo div:not(:last-child)::after { content: '›'; position: absolute; right: -2.1mm; top: 42%; font-size: 9mm; color: var(--marca); z-index: 2; line-height: 0; }
+.caixa { background: var(--realce); border-left: 1.5mm solid var(--marca); border-radius: 0 2mm 2mm 0; padding: 4.4mm 5.5mm; margin: 2mm 0 4mm; }
+.caixa .eq { font-family: 'Inter', sans-serif; font-size: 6.5mm; line-height: 1.5; }
+.caixa .eq em { font-style: italic; }
+table { border-collapse: collapse; width: 100%; font-size: 5.6mm; line-height: 1.24; margin: 1mm 0 3mm; }
+th { text-align: left; font-weight: 600; color: var(--mudo); border-bottom: 0.5mm solid var(--tinta); padding: 1.3mm 2mm 1.3mm 0; vertical-align: bottom; }
+td { border-bottom: 0.3mm solid var(--linha); padding: 1.35mm 2mm 1.35mm 0; vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.n + td, th.n + th { padding-left: 6mm; }
+td.n + td.n, th.n + th.n { padding-left: 4mm; }
+.ok { color: #0d6a1c; font-weight: 600; } .nao { color: #9a3b12; font-weight: 600; }
+.lim li { margin-bottom: 1.5mm; }
+.conc { background: var(--marca); color: #fff; border: 0; }
+.conc h2 { color: #fff; } .conc h2 i { background: #fff; color: var(--marca); }
+.conc li { margin-bottom: 2mm; }
+.refs { font-size: 4.75mm; line-height: 1.27; color: var(--mudo); }
+.refs ol { margin: 0; padding-left: 7mm; } .refs li { margin-bottom: 1mm; }
+footer { position: absolute; left: 22mm; right: 22mm; bottom: 7.5mm; font-size: 4.9mm; color: var(--mudo); display: flex; justify-content: space-between; gap: 10mm; border-top: 0.35mm solid var(--linha); padding-top: 3mm; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Volumetria cerebral por RM inteiramente no navegador, com normas próprias por GAMLSS e validação técnica</h1>
+    <div class="sub">Segmentação por redes neurais, normas ajustadas ao próprio método em 1.026 controles de bases abertas e erro de medida em exames repetidos, sem que a imagem saia do computador.</div>
+    <div class="autor">Pedro Brandão <span>· Projeto CUCA (Cerebral Unsupervised Computational Anatomy) · versão 2.11.0 · dezembro de 2026</span></div>
+  </div>
+  <div class="selo"><b>CUCA</b>uso em pesquisa e ensino<br>não é dispositivo médico</div>
+</header>
+
+<div class="cifras">
+  <div><b>0</b><span>pedidos de rede para fora do app no teste automático de navegador</span></div>
+  <div><b>1.026</b><span>controles saudáveis, 18 a 89 anos, de 35 sítios e 10 bases abertas</span></div>
+  <div><b>192</b><span>modelos GAMLSS: 26 volumes, 136 medidas corticais e 30 do cerebelo</span></div>
+  <div><b>0 de 31</b><span>estruturas com viés de volume acima de 2% contra o SynthSeg oficial</span></div>
+  <div><b>1.142</b><span>exames repetidos de 222 pessoas no teste-reteste</span></div>
+</div>
+
+<main>
+  <section>
+    <h2><i>1</i>Problema e perguntas</h2>
+    <p>A volumetria com referência normativa costuma exigir o envio do exame a um servidor ou a instalação de um pipeline pesado. Além disso, a norma quase sempre foi medida com outra ferramenta, o que desloca o z.</p>
+    <p><b>Objetivo.</b> Medir volumes regionais em T1, compará-los a normas obtidas com o mesmo método e relatar a incerteza de cada z, com todo o processamento local.</p>
+    <h3>Perguntas</h3>
+    <ul>
+      <li><b>P1.</b> O código portado reproduz as ferramentas de origem?</li>
+      <li><b>P2.</b> Quanto a medida varia entre exames repetidos da mesma pessoa?</li>
+      <li><b>P3.</b> Os centis da norma valem num sítio que não participou do ajuste?</li>
+    </ul>
+    <h3>Desenho e estatística</h3>
+    <p>Estudo metodológico em exames públicos: 24 para a equivalência, 1.142 para o teste-reteste e 1.026 para as normas. Viés, ICC(A,1), Dice e HD95 (P1); wCV e RC (P2); GAMLSS com validação por sítio deixado de fora (P3). Intervalos de 95% por bootstrap de pessoas ou de sítios, 2.000 reamostragens.</p>
+    <p class="pq">Escritos antes dos dados: o protocolo do teste-reteste (wCV combinado entre bases pelos graus de liberdade) e a regra dos centis (o intervalo de 95% de cada cauda deve conter 5%). Em P1, o limite de 2% é descritivo.</p>
+  </section>
+
+  <section class="s2">
+    <h2><i>2</i>Método: processamento no navegador</h2>
+    <div class="fluxo">
+      <div><b>Entrada</b>DICOM ou NIfTI lidos no próprio navegador (dcm2niix em WebAssembly)</div>
+      <div><b>Conformação</b>256³ voxels de 1 mm, intensidade em 8 bits</div>
+      <div><b>SynthSeg 1.0</b>U-Net 3D em TensorFlow.js (WebGL), blocos de 128³; volume = soma dos posteriores</div>
+      <div><b>VIC</b>registro afim ao MNI152 2009c</div>
+      <div><b>Córtex</b>FastSurferCNN em 3 vistas: 31 parcelas DKT e 5 lobos por hemisfério</div>
+      <div><b>Cerebelo</b>CerebNet: 27 estruturas, com correção de volume parcial</div>
+      <div><b>Qualidade</b>índices automáticos e inspeção guiada; reprovação retira o z</div>
+      <div><b>Relatório</b>z, percentil, IC 90%, curvas e hashes SHA-256</div>
+    </div>
+    <figure>
+      <img src="figuras/segmentacao_exemplo.png" alt="Segmentação do exame de exemplo: cortes axial, coronal e sagital e dois cortes do cerebelo com os lóbulos">
+      <figcaption><b>Figura 1.</b> Exame de exemplo segmentado pelo mesmo código do app (motor em Node, CPU de 4 núcleos, 155 s: SynthSeg 128 s, CerebNet 26 s). Três cortes com as estruturas do SynthSeg e dois cortes do cerebelo com os lóbulos do CerebNet. As redes rodam em Web Workers; pesos e normas levam hash SHA-256, citado em cada relatório.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><i>3</i>Dados normativos: origem</h2>
+    <p>Adultos saudáveis de <b>10 bases públicas abertas</b>. Cada exame foi baixado, medido com o código do app e apagado: norma e paciente passam pelo mesmo método. Sítio = scanner × protocolo.</p>
+    <figure>
+      <img src="figuras/amostra_idade.svg" alt="Histograma da idade dos controles por sexo">
+      <figcaption><b>Figura 2.</b> Idade dos 1.026 controles (548 mulheres, 478 homens).</figcaption>
+    </figure>
+    <table>
+      <tr><th>Base</th><th class="n">n</th><th>Licença</th></tr>
+      <tr><td>1000 Functional Connectomes (21 sítios)</td><td class="n">385</td><td>CC BY-NC</td></tr>
+      <tr><td>Dallas Lifespan Brain Study</td><td class="n">201</td><td>CC0</td></tr>
+      <tr><td>PAN / Healthy Minds for Life (4 sítios)</td><td class="n">200</td><td>CC0</td></tr>
+      <tr><td>NIMH Healthy Research Volunteer</td><td class="n">60</td><td>CC0</td></tr>
+      <tr><td>Neurocognitive aging (2 sítios)</td><td class="n">60</td><td>CC0</td></tr>
+      <tr><td>AOMIC (ID1000, PIOP1, PIOP2)</td><td class="n">50</td><td>CC0</td></tr>
+      <tr><td>MR-ART (aquisição padrão)</td><td class="n">40</td><td>CC0</td></tr>
+      <tr><td>UCLA LA5c (controles)</td><td class="n">30</td><td>CC0</td></tr>
+    </table>
+  </section>
+
+  <section class="s2">
+    <h2><i>4</i>Dados normativos: modelo GAMLSS</h2>
+    <div class="cols2">
+      <div>
+        <p>Um modelo aditivo generalizado para locação, escala e forma (GAMLSS) por medida, no logaritmo do volume, com idade suave, sexo e sítio como efeito aleatório. A distribuição é normal ou sinh-arcsinh (SHASH), escolhida pelo BIC.</p>
+        <div class="caixa"><div class="eq">ln <em>V</em> ~ SHASH(<em>μ</em>, <em>σ</em>, <em>ν</em>, <em>τ</em>)<br><em>μ</em> = <em>s</em>(idade) + sexo + <em>b</em><sub>sítio</sub>, &nbsp;<em>b</em><sub>sítio</sub> ~ N(0, <em>σ</em><sub>sítio</sub>²)<br><em>σ</em> = <em>s</em>(idade) + sexo; &nbsp;<em>ν</em>, <em>τ</em> constantes<br><em>z</em> = sinh{<em>τ</em> · asinh[(ln <em>V</em> − <em>μ</em>)/<em>σ</em>] − <em>ν</em>}</div></div>
+      </div>
+      <div>
+        <ul>
+          <li>O z do paciente usa a <b>curva populacional</b> (<em>b</em><sub>sítio</sub> = 0): o aparelho dele não está na norma.</li>
+          <li><b>IC 90% do z</b>: erro de medida do teste-reteste, variância entre sítios e erro-padrão da curva (bootstrap de sítios), somados em quadratura.</li>
+          <li>Exames com |z| &gt; 5 no primeiro ajuste saem do modelo como falha técnica.</li>
+          <li>Validação com <b>um sítio deixado de fora</b> por vez (seção 7).</li>
+          <li>Duas amostras: só CC0 (641 exames, 14 sítios) e ampliada (1.026 exames, 35 sítios; uso não comercial). Campo informado em 14 sítios, todos 3 T.</li>
+        </ul>
+      </div>
+    </div>
+    <figure>
+      <img src="figuras/curvas_gamlss.svg" alt="Curvas de centil por idade e sexo com os controles: hipocampo esquerdo, ventrículo lateral esquerdo e Crus I esquerdo">
+      <figcaption><b>Figura 3.</b> Curvas ajustadas (P5, P50, P95) e os controles, por sexo, em três das 192 medidas. O ventrículo lateral mostra a assimetria que a família SHASH acomoda. Os pontos são os volumes medidos, sem remover o efeito de sítio.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><i>5</i>P1 · Equivalência com a origem</h2>
+    <figure>
+      <img src="figuras/equivalencia_synthseg.svg" alt="Viés de volume e Dice por estrutura contra o SynthSeg oficial">
+      <figcaption><b>Figura 4.</b> App contra o SynthSeg 1.0 oficial (Python) em 24 exames públicos, 31 estruturas. Tracejado: ±2%.</figcaption>
+    </figure>
+    <table>
+      <tr><th>Medida</th><th class="n">Resultado</th></tr>
+      <tr><td>Mediana do viés absoluto por estrutura</td><td class="n">0,25%</td></tr>
+      <tr><td>Maior viés (córtex cerebelar E)</td><td class="n">−1,15%</td></tr>
+      <tr><td>Menor ICC(A,1)</td><td class="n">0,969</td></tr>
+      <tr><td>Menor Dice médio (pálido E)</td><td class="n">0,975</td></tr>
+      <tr><td>CerebNet oficial, 16 exames: menor Dice</td><td class="n">0,998</td></tr>
+      <tr><td>CerebNet oficial: maior diferença de volume</td><td class="n">0,77%</td></tr>
+      <tr><td>Mesmo exame repetido 3 vezes (motor em Node)</td><td class="n">idêntico</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><i>6</i>P2 · Teste-reteste</h2>
+    <figure>
+      <img src="figuras/reteste_wcv.svg" alt="Coeficiente de variação intrassujeito por medida, no mesmo scanner e entre scanners">
+      <figcaption><b>Figura 5.</b> Coeficiente de variação intrassujeito (wCV) em 8 bases abertas, 3 T; 678 exames sem movimento deliberado. Mudança mínima detectável: RC = 2,77 × wCV.</figcaption>
+    </figure>
+    <table>
+      <tr><th>Família (wCV %, mediana e faixa)</th><th class="n">Mesmo scanner</th><th class="n">Entre scanners</th></tr>
+      <tr><td>Lobos corticais (10)</td><td class="n">1,12 (0,71–1,64)</td><td class="n">1,50 (1,16–2,51)</td></tr>
+      <tr><td>Parcelas DKT (62)</td><td class="n">2,43 (0,96–4,60)</td><td class="n">3,36 (1,71–6,10)</td></tr>
+      <tr><td>Lóbulos do cerebelo (20)</td><td class="n">3,28 (2,10–5,43)</td><td class="n">4,25 (2,30–7,50)</td></tr>
+      <tr><td>Agregados do cerebelo (3)</td><td class="n">1,48 (1,31–1,84)</td><td class="n">2,09 (1,74–2,38)</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><i>7</i>P3 · Centis em sítio não visto</h2>
+    <figure>
+      <img src="figuras/calibracao_centis.svg" alt="Fração dos controles abaixo do P5 e acima do P95 da norma, por medida, com o sítio deixado de fora">
+      <figcaption><b>Figura 6.</b> Cada controle avaliado pela norma ajustada sem o sítio dele (1.006 controles, 32 sítios; IC 95% por bootstrap de sítios). O esperado é 5% em cada cauda. <b style="color:#257de0">Azul:</b> o IC contém 5%; <b style="color:#c9541e">laranja:</b> não contém.</figcaption>
+    </figure>
+    <table>
+      <tr><th>Família</th><th class="n">P5 e P95 calibrados</th></tr>
+      <tr><td>Volumes globais e subcorticais</td><td class="n">17 de 26</td></tr>
+      <tr><td>Lobos corticais</td><td class="n">9 de 10</td></tr>
+      <tr><td>Parcelas DKT</td><td class="n">40 de 62</td></tr>
+      <tr><td>Cerebelo, amostra ampliada</td><td class="n">14 de 30</td></tr>
+      <tr><td>Cerebelo, amostra só CC0</td><td class="n">27 de 30</td></tr>
+      <tr><td colspan="2" style="border-bottom:0;color:#5c5c5c">Medida não calibrada é sinalizada no relatório.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><i>8</i>Outras verificações</h2>
+    <h3 style="margin-top:0">VIC contra o eTIV do FreeSurfer</h3>
+    <p>194 controles do DLBS: r = 0,936 (IC 95% 0,92 a 0,95); viés de −1,44% (−2,24 a −0,51); limites de concordância de −13,0 a 10,2%.</p>
+    <h3>Multiplicidade</h3>
+    <p>78,7% dos controles têm ao menos um volume de parcela ou lobo marcado pela regra do relatório (P &lt; 10 ou z &lt; −1,5); com o cerebelo, 88,7%. O relatório cita essa fração.</p>
+    <h3>Imagem degradada</h3>
+    <p>Borrão sintético de 2 mm: córtex −11,6%. Movimento real (MR-ART, nota 3): córtex −4,2% (DP 5,6). O alerta automático marca 3,5% dos exames inutilizáveis: <b>movimento real não é detectado</b>.</p>
+  </section>
+
+  <section>
+    <h2><i>9</i>Limitações e o que não foi verificado</h2>
+    <ul class="lim">
+      <li><b>Acurácia:</b> sem comparação com traçado manual.</li>
+      <li><b>Córtex:</b> o FastSurfer oficial completo não foi executado; parcelas e espessura não foram comparadas com a origem.</li>
+      <li><b>Navegador:</b> exame inteiro em GPU física não comparado com o motor em Node; só Chromium.</li>
+      <li><b>População:</b> voluntários saudáveis, 3 T, protocolos de pesquisa. Sem 1,5 T, sem exames clínicos de rotina, sem sítio brasileiro.</li>
+      <li><b>Sítio:</b> 9 de 26 volumes e 16 de 30 medidas do cerebelo (amostra ampliada) não têm os centis calibrados em sítio não visto.</li>
+      <li><b>Clínica:</b> nenhuma validade clínica avaliada. Todas as medidas constam como experimentais no registro de claims.</li>
+    </ul>
+  </section>
+
+  <section class="conc">
+    <h2><i>10</i>Conclusões</h2>
+    <ul>
+      <li><b>P1.</b> O porte reproduz o SynthSeg oficial dentro de 2% em todas as 31 estruturas e o CerebNet oficial com Dice de 0,998 ou mais.</li>
+      <li><b>P2.</b> No mesmo scanner, o erro vai de 0,5% (substância branca) a 3,9% (corno temporal) nos volumes e de 2,1 a 5,4% nos lóbulos do cerebelo.</li>
+      <li><b>P3.</b> Normas do mesmo método ficam calibradas em sítio não visto na maioria dos volumes e lobos; onde não ficam, o relatório sinaliza e alarga o intervalo.</li>
+      <li>Tudo roda no computador de quem usa: nenhuma imagem é enviada.</li>
+    </ul>
+    <p style="margin:3mm 0 0;font-size:5.5mm;color:#d5e0ea">Cada número deste pôster tem o documento de origem listado em docs/poster/README.md, no repositório do projeto.</p>
+  </section>
+
+  <section class="s3 refs" style="padding:4mm 8.5mm">
+    <ol style="columns:3; column-gap:13mm">
+      <li>Billot B, Greve DN, Puonti O, et al. SynthSeg: segmentation of brain MRI scans of any contrast and resolution without retraining. <i>Med Image Anal</i>. 2023;86:102789.</li>
+      <li>Henschel L, Conjeti S, Estrada S, et al. FastSurfer: a fast and accurate deep learning based neuroimaging pipeline. <i>Neuroimage</i>. 2020;219:117012.</li>
+      <li>Faber J, Kügler D, Bahrami E, et al. CerebNet: a fast and reliable deep-learning pipeline for detailed cerebellum sub-segmentation. <i>Neuroimage</i>. 2022;264:119703.</li>
+      <li>Rigby RA, Stasinopoulos DM. Generalized additive models for location, scale and shape. <i>J R Stat Soc Ser C Appl Stat</i>. 2005;54(3):507-554.</li>
+      <li>Klein A, Tourville J. 101 labeled brain images and a consistent human cortical labeling protocol. <i>Front Neurosci</i>. 2012;6:171.</li>
+      <li>Biswal BB, Mennes M, Zuo XN, et al. Toward discovery science of human brain function. <i>Proc Natl Acad Sci U S A</i>. 2010;107(10):4734-4739.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <span>Dados: bases públicas abertas (OpenNeuro e 1000 Functional Connectomes); nenhuma imagem de paciente. Licenças do código e dos pesos: Apache 2.0, MIT e CC-BY-4.0, conforme a origem.</span>
+  <span>CUCA 2.11.0 · uso em pesquisa e ensino · não é dispositivo médico</span>
+</footer>
+</body>
+</html>
