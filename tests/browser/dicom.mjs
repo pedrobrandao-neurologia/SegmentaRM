@@ -100,7 +100,7 @@ export async function testeDicom () {
     await p.click('#run'); await p.waitForFunction(() => window.__segrm.stats && !window.__segrm.running, null, { timeout: 600000 })
   }
   try {
-    await p.goto(url + '/index.html?mockbet')
+    await p.goto(url + '/index2.html?mockbet')
     await p.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent))
 
     // entrada NIfTI: não há estudo DICOM a citar, o botão fica desligado

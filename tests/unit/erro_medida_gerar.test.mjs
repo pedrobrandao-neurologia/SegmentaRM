@@ -57,11 +57,11 @@ test('origem do erro de medida: os textos acompanham o arquivo (literatura ou me
   const ex = (hip) => ({ modelo: 'SynthSeg 1.0', metodoVolume: 'suave', volumeSuave: 'top3', pesos: 'x', protocolo: 'p1', volumes: { 'Left-Hippocampus': hip }, z: {}, rotulos: {}, idade: 70, sexo: 'F', inspecao: true, bloco: 128, qualidade: 'A' })
   assert.equal(compararExames(ex(3600), ex(3500), { intervaloAnos: 1, erro: medido }).erroMedido, true)
   assert.equal(compararExames(ex(3600), ex(3500), { intervaloAnos: 1, erro: literatura }).erroMedido, false)
-  // a frase fixa da tela (index.html) é a do arquivo embarcado
+  // a frase fixa da tela (index2.html) é a do arquivo embarcado
   const embarcado = JSON.parse(fs.readFileSync(new URL('../../models/normative/erro_medida.json', import.meta.url), 'utf8'))
-  const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  const html = fs.readFileSync(new URL('../../index2.html', import.meta.url), 'utf8')
   const frase = (html.match(/<span id="long-nota-erro">([\s\S]*?)<\/span>/) || [])[1]
-  assert.ok(frase, 'index.html tem a frase da origem do erro de medida')
+  assert.ok(frase, 'index2.html tem a frase da origem do erro de medida')
   assert.equal(frase.replace(/\s+/g, ' ').trim(), textoDoErroDeMedida(embarcado))
 })
 

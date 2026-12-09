@@ -44,7 +44,7 @@ test('wiki: versão e referências em dia com o app; o app leva ao wiki e o guar
   assert.ok(html.includes(`<td><b>${VERSION}</b></td>`), 'a tabela de versões traz a versão atual')
   assert.equal(aplicar(html), html, 'referências desatualizadas: rode node tools/wiki_referencias.mjs')
   assert.equal((html.match(/<ol class="refs">[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length, REFERENCIAS.length)
-  assert.match(ler('index.html'), /<a [^>]*id="abrir-wiki"[^>]*href="\.\/wiki\/index\.html"/)
+  assert.match(ler('index2.html'), /<a [^>]*id="abrir-wiki"[^>]*href="\.\/wiki\/index\.html"/)
   const sw = ler('sw.js')
   for (const f of ['./wiki/index.html', './wiki/wiki.css', './wiki/wiki.js']) assert.ok(sw.includes(`'${f}'`), f + ' fora do cache do app')
   assert.ok(fs.existsSync(path.join(new URL('.', raiz).pathname, 'wiki/img/tela_exame.png')))

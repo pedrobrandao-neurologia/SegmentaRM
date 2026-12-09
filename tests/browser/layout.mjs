@@ -20,7 +20,7 @@ export async function testeLayout () {
   await p.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
   await p.addInitScript((m) => { window.__fakeVolumeSuave = m }, VOLUME_SUAVE)
   try {
-    await p.goto(url + '/index.html?mockbet')
+    await p.goto(url + '/index2.html?mockbet')
     await p.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent))
     const w = (sel) => p.$eval(sel, e => Math.round(e.getBoundingClientRect().width))
     const insp0 = await w('.inspector'); const view0 = await w('.view'); const rail0 = await w('.rail')
@@ -340,6 +340,29 @@ export async function testeLayout () {
       R.ok(ajuda.href === './wiki/index.html' && ajuda.alvo === '_blank' && ajuda.visivel, 'botão Ajuda no topo do app abre o wiki em outra aba')
       R.ok(w.secoes >= 17 && w.imgs >= 8 && w.quebradas === 0 && ew.length === 0 && fora.length === 0, `wiki: ${w.secoes} seções, ${w.imgs} imagens, nenhuma quebrada, sem erro e sem pedido para fora ${ew.concat(fora).slice(0, 2).join(' | ')}`)
       R.ok(w.comBusca > 0 && w.comBusca < w.secoes && w.sw <= w.cw, `wiki: a busca filtra as seções (${w.comBusca} de ${w.secoes}) e a página cabe em 390 px de largura (${w.sw})`)
+    }
+    { // página inicial: abre sem erro e sem pedido para fora; o gráfico responde; o botão leva ao app
+      const pl = await ctx.newPage(); const el = []; const fora = []
+      pl.on('pageerror', e => el.push(e.message)); pl.on('console', m => { if (m.type() === 'error') el.push(m.text()) })
+      pl.on('request', r => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) fora.push(r.url()) })
+      await pl.setViewportSize({ width: 390, height: 800 }); await pl.goto(url + '/'); await pl.waitForLoadState('networkidle')
+      const estreita = await pl.evaluate(async () => {
+        for (const i of document.images) i.loading = 'eager'
+        await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); await document.fonts.ready
+        return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, imgs: document.images.length, quebradas: [...document.images].filter(i => i.naturalWidth === 0).length, fontes: [...document.fonts].filter(f => f.status === 'loaded').length, h1: document.querySelector('h1').textContent }
+      })
+      await pl.setViewportSize({ width: 1320, height: 860 }); await pl.evaluate(() => scrollTo(0, 0))
+      const caixa = await pl.$eval('#area', e => { const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height } })
+      await pl.mouse.move(caixa.x + caixa.w * 0.55, caixa.y + caixa.h * 0.5)
+      const leitura = (await pl.$eval('#leitura', e => e.textContent)).replace(/\s+/g, ' ')
+      const miraVisivel = await pl.$eval('#mira', e => !e.classList.contains('oculta'))
+      await pl.click('.abertura a.btn.cheio'); await pl.waitForSelector('#load-example')
+      const noApp = { caminho: new URL(pl.url()).pathname, marca: await pl.$eval('a.brand', a => a.getAttribute('href')) }
+      await pl.close()
+      R.ok(/Do exame ao percentil/.test(estreita.h1) && estreita.imgs === 3 && estreita.quebradas === 0 && estreita.fontes >= 3 && el.length === 0 && fora.length === 0, `página inicial: ${estreita.imgs} imagens, ${estreita.fontes} fontes locais, sem erro e sem pedido para fora ${el.concat(fora).slice(0, 2).join(' | ')}`)
+      R.ok(estreita.sw <= estreita.cw, `página inicial cabe em 390 px de largura (${estreita.sw})`)
+      R.ok(/^\s*\d\d anos\s*P5 \d,\d\d\s*P25 \d,\d\d\s*P50 \d,\d\d\s*P75 \d,\d\d\s*P95 \d,\d\d cm³/.test(leitura) && miraVisivel, `página inicial: o gráfico de centis responde ao cursor (${leitura.trim()})`)
+      R.ok(noApp.caminho === '/index2.html' && noApp.marca === './index.html', 'página inicial: "Abrir o app" leva a index2.html, e a marca do app volta à página inicial')
     }
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
     R.ok(errs.length === 0, 'sem erros de página ' + errs.slice(0, 3).join(' | '))

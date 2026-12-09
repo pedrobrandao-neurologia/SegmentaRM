@@ -22,7 +22,7 @@ export async function testeEstado () {
   await page.addInitScript((m) => { window.__fakeVolumeSuave = m }, VOLUME_SUAVE)
   const outro = niftiSintetico('outro_exame.nii.gz', [96, 112, 90])
   try {
-    await page.goto(url + '/index.html?mockbet')
+    await page.goto(url + '/index2.html?mockbet')
     await page.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent))
     const st = () => page.evaluate(() => {
       const S = window.__segrm; const $ = id => document.getElementById(id)

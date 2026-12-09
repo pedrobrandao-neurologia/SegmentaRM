@@ -2,10 +2,10 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.12.0'
+const CACHE = 'segmentarm-2.13.0'
 const SHELL = [
   './',
-  './index.html',
+  './index.html', './index2.html', './landing/landing.css', './landing/landing.js',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
@@ -58,7 +58,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
   // Nada sai do dispositivo: o app só LÊ arquivos do próprio endereço. Pedido a outro endereço
   // ou que envie dados (método diferente de GET/HEAD) é recusado aqui. Vale para a página e
-  // para os workers, que não herdam a política de segurança (CSP) declarada no index.html.
+  // para os workers, que não herdam a política de segurança (CSP) declarada no index2.html.
   const local = url.protocol === 'data:' || url.protocol === 'blob:' || url.origin === location.origin
   if (!local || !/^(GET|HEAD)$/.test(e.request.method)) {
     e.respondWith(new Response('Bloqueado: o SegmentaRM não envia nem busca dados fora do próprio endereço.', { status: 403, statusText: 'Bloqueado pelo SegmentaRM' }))

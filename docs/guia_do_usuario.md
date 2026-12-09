@@ -12,6 +12,13 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.13.0
+
+- **O endereço do app mudou.** O site passa a abrir numa página inicial, que apresenta o programa.
+  O app agora abre em `index2.html`: clique em **Abrir o app** na página inicial e, se quiser,
+  guarde esse endereço nos favoritos. Clicar em "CUCA." no alto do app volta à página inicial.
+- Nenhum número do app muda nesta versão.
+
 ## O que mudou na versão 2.12.0
 
 - **Wiki dentro da página.** O botão **Ajuda**, no alto do app, abre um tutorial completo: início

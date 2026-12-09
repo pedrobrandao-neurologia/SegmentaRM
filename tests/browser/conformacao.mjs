@@ -48,7 +48,7 @@ export async function compararConformacao (nav, url, arquivo) {
   const ctx = await nav.newContext()
   const page = await ctx.newPage()
   try {
-    await page.goto(url + '/')
+    await page.goto(url + '/index2.html')
     await page.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent), null, { timeout: 120000 })
     await page.setInputFiles('#file-nifti', arquivo)
     await page.waitForFunction(() => window.__segrm.rawVol && !window.__segrm.running, null, { timeout: 120000 })
