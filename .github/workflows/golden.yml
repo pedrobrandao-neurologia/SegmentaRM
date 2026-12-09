@@ -21,6 +21,9 @@ on:
       - 'lib/fastsurfer-core.js'
       - 'models/cerebnet/**'
       - 'tools/cerebnet_node.mjs'
+      - 'lib/medula*.js'
+      - 'models/medula/**'
+      - 'tools/medula_node.mjs'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   pull_request:
@@ -39,6 +42,9 @@ on:
       - 'lib/fastsurfer-core.js'
       - 'models/cerebnet/**'
       - 'tools/cerebnet_node.mjs'
+      - 'lib/medula*.js'
+      - 'models/medula/**'
+      - 'tools/medula_node.mjs'
       - 'tests/golden/**'
       - '.github/workflows/golden.yml'
   workflow_dispatch:
@@ -74,3 +80,7 @@ jobs:
       # e o exame de exemplo inteiro no motor em Node
       - run: node --test tests/unit/cerebnet.test.mjs
       - run: node tests/golden/cerebnet.mjs
+      # medula cervical: a rede convertida contra o PyTorch oficial e a segmentação de um desenho sintético
+      # (precisam do TensorFlow nativo), e o exame de exemplo inteiro no motor em Node
+      - run: node --test tests/unit/medula.test.mjs
+      - run: node tests/golden/medula.mjs

@@ -1,0 +1,58 @@
+Medula cervical — porte do Spinal Cord Toolbox
+==============================================
+
+Programa de origem
+  Spinal Cord Toolbox (SCT), versão 7.4, commit 2fd7a721449a75c072ab9477be9c42cf2dac1ca7 (04/12/2026),
+  https://github.com/spinalcordtoolbox/spinalcordtoolbox
+  Copyright (c) Polytechnique Montreal (NeuroPoly). Licença: GNU Lesser General Public License v3.0
+  (arquivo LICENSE do repositório, copiado em licenses/LGPL-3.0.txt; a LGPL-3.0 incorpora a GPL-3.0,
+  copiada em licenses/GPL-3.0.txt, texto da lista de licenças SPDX).
+  Artigo: De Leener B, Lévy S, Dupont SM, et al. SCT: Spinal Cord Toolbox, an open-source software for
+  processing spinal cord MRI data. Neuroimage. 2017;145(Pt A):24-43. doi:10.1016/j.neuroimage.2016.10.009
+
+O que foi portado para JavaScript (escrito a partir da leitura do código do SCT; são obras derivadas)
+  lib/medula-core.js    spinalcordtoolbox/deepseg/inference.py (segment_nnunet), deepseg/crop.py (crop,
+                        uncrop, check_seg_truncation, margens), deepseg_/postprocessing.py
+                        (keep_largest_object); e o pré e o pós-processamento do nnU-Net v2
+                        (nnunetv2-neuropoly 2.6.2, Apache 2.0)
+  lib/medula-pmj.js     spinalcordtoolbox/scripts/sct_detect_pmj.py, image.py (compute_cross_corr_3d)
+  lib/medula-medida.js  spinalcordtoolbox/process_seg.py, csa_pmj.py, centerline/core.py,
+                        centerline/curve_fitting.py, types.py
+  lib/medula.js, lib/medula-rede.js, lib/medula-figura.js, workers/medula.worker.js,
+  tools/medula_node.mjs, tools/medula_lote.mjs: código deste projeto que usa os arquivos acima.
+  Mudanças em relação ao original: descritas no cabeçalho de cada arquivo e em docs/validacao/medula.md.
+  Estes arquivos são distribuídos nos termos da LGPL-3.0; o código-fonte é o próprio repositório.
+
+Modelo de segmentação (convertido em models/medula/pesos-*.bin por tools/convert_medula_tfjs.py)
+  "contrast-agnostic spinal cord segmentation", versão v4.0 (model_contrast_agnostic_20260628),
+  https://github.com/sct-pipeline/contrast-agnostic-softseg-spinalcord — licença MIT (arquivo LICENSE do
+  repositório, Copyright (c) 2021 sct-pipeline, lido em 09/12/2026).
+  Arquivo: releases/download/v4.0/model_contrast_agnostic_20260628.zip
+    sha256 do zip             0b7e5cbea6ceb63d6e8cae4583af8fd91371d8235816d104e20837685b92bc52
+    sha256 do checkpoint      de46f09d42d623fb0ea6079aba680391e0136c03be4dd687f8c586320376d25d
+                              (nnUNetTrainer__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth)
+  Artigo: Bédard S, Karthik EN, Tsagkas C, et al. Towards contrast-agnostic soft segmentation of the
+  spinal cord. Med Image Anal. 2025;101:103473. doi:10.1016/j.media.2025.103473
+  Mudanças na conversão: só os pesos da rede foram aproveitados (o checkpoint traz também o otimizador);
+  as camadas de supervisão profunda ficaram de fora; a ordem dos eixos passou para a do TensorFlow.js;
+  valores em float16 (erro máximo de arredondamento 4,5e-4).
+  O dataset.json do modelo traz "licence": "TBD"; a licença adotada aqui é a do repositório (MIT).
+  Dados de treino declarados pelo SCT: controles da base pública Spine Generic e pacientes de bases
+  privadas (mielopatia cervical degenerativa, esclerose múltipla, lesão medular).
+
+Detector da junção pontomedular (convertido em models/medula/pmj_t1.json)
+  data/pmj_models/t1_model.yml, baixado por `sct_download_data -d pmj_models` (SCT 7.4).
+    sha256  a5fa01683ac68233c4def0923f29929b957a01db09322644a459381d1b2fb155
+  Descritor HOG do OpenCV e SVM linear, treinados como em Gros C, De Leener B, Dupont SM, et al.
+  Automatic spinal cord localization, robust to MRI contrasts using global curve optimization.
+  Med Image Anal. 2018;44:215-227. doi:10.1016/j.media.2017.12.001 (seção 2.1.2; cabeçalho do
+  sct_detect_pmj.py).
+  NÃO VERIFICADO: a licença própria desse arquivo. O repositório spinalcordtoolbox/pmj_models não tem
+  arquivo de licença que eu tenha conseguido ler; o arquivo é distribuído pelo SCT (LGPL-3.0) e é tratado
+  aqui nesses termos. Pendência em docs/roadmap/pendencias_pedro.md.
+  O binário `isct_spine_detect` do SCT (sem código-fonte publicado) NÃO é distribuído nem usado pelo app:
+  o cálculo foi reescrito sobre o algoritmo HOG do OpenCV (Apache 2.0) e conferido contra o binário.
+
+O que NÃO é usado
+  O detector de recorte do SCT (ivadomed/sc-crop, modelo YOLO treinado com a biblioteca Ultralytics, que
+  é AGPL-3.0) não foi portado nem é distribuído. Ele foi usado só offline, como referência, na validação.
