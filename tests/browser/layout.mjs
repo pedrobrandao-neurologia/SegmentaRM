@@ -317,6 +317,32 @@ export async function testeLayout () {
     R.ok(/Referências/.test(txt) && /Med Image Anal\. 2023;86:102789/.test(txt), 'relatório CUCA: referências completas ao final')
     R.ok(D.cerebelo && D.cerebelo.lobulos.length === 10 && D.cerebelo.lobulos.every(l => l.E && l.D && typeof l.E.z === 'number' && !('flag' in l.E) && !('flag' in l.D)) && /Normas CUCA do cerebelo/.test(D.cerebelo.referencia_normativa || '') && /Cerebelo: subsegmentação lobular \(CerebNet\)/.test(txt) && /entram em "Medidas marcadas" pelas mesmas regras/.test(txt) && /Contando também as 30 medidas do cerebelo \(102 medidas/.test(txt) && /das 30 medidas têm os centis P5 e P95 calibrados/.test(txt) && /SCA3/.test(txt) && D.reprodutibilidade.hashes.some(h => /^normas_cerebelo/.test(h.nome)) && D.reprodutibilidade.hashes.some(h => h.nome === 'erro_medida_cerebelo') && D.cerebelo.lobulos.every(l => Array.isArray(l.E.ic) && Array.isArray(l.D.ic)) && /IC 90% do z: erro de medida do cerebelo no teste-reteste/.test(txt), 'relatório CUCA: seção do cerebelo com P, z e IC 90% pelas normas do cerebelo, marcações com a nota dos controles, limitações e os hashes das normas e do erro de medida')
     R.ok(cuca.fontes >= 2, `relatório CUCA: fontes locais carregadas (${cuca.fontes})`)
+    { // mapa topográfico (diagramas do ggseg): painel do app, figura do relatório e 3D sob demanda
+      const M = D.mapa || {}
+      const fig = await p.evaluate(async () => {
+        const doc = document.getElementById('cuca-quadro').contentDocument; const f = doc.querySelector('.mapafig')
+        const imgs = f ? [...f.querySelectorAll('.mapa3d img')] : []
+        await Promise.all(imgs.map(i => i.decode().catch(() => {})))
+        return { tem: !!f, svg: !!(f && f.querySelector('.mapa2d svg')), regioes: f ? f.querySelectorAll('path[data-regiao]').length : 0, comZ: f ? f.querySelectorAll('path[data-z]').length : 0, vistas: imgs.length, vistasOk: imgs.filter(i => i.naturalWidth > 100).length, legenda: f ? f.querySelector(':scope > figcaption').textContent : '', antesDoQC: f ? !!(f.compareDocumentPosition(doc.querySelector('.destaque')) & 4) : false }
+      })
+      R.ok(M.valores && !M.erro && Object.values(M.valores).filter(v => v.atlas === 'dkt' && v.z != null).length >= 30 && /^<svg class="cuca-mapa"/.test(M.svg || '') && M.semRegiao.some(v => /Lateral-Ventricle/.test(v.chave)), `mapa topográfico: ${Object.keys(M.valores || {}).length} regiões com medida, ${(M.semRegiao || []).length} medidas sem região no atlas ${M.erro || ''}`)
+      R.ok(fig.tem && fig.svg && fig.regioes >= 60 && fig.comZ >= 40 && fig.antesDoQC && /Mapa topográfico do z/.test(txt) && /ggsegDKT \d/.test(fig.legenda) && /Mowinckel e Vidal-Piñeiro, 2020 \(ref\. \d+\)/.test(fig.legenda) && /Convenção radiológica/.test(fig.legenda) && /sem região nos atlas/.test(fig.legenda), `relatório CUCA: figura do mapa topográfico em destaque, antes do QC (${fig.regioes} polígonos, ${fig.comZ} com z)`)
+      R.ok(Array.isArray(M.vistas3d) && M.vistas3d.length === 4 && M.vistas3d.every(v => /^data:image\/png/.test(v.src)) && fig.vistas === 4 && fig.vistasOk === 4, `relatório CUCA: quatro vistas 3D do córtex na superfície inflada (${fig.vistasOk} de ${fig.vistas} carregadas)`)
+      const painel = await p.evaluate(() => ({ visivel: !document.getElementById('mapa-panel').hidden, regioes: document.querySelectorAll('#mapa-2d svg path[data-regiao]').length, dica: (document.querySelector('#mapa-2d path[data-z] title') || {}).textContent || '', notas: document.querySelectorAll('#mapa-notas li').length, rodape: document.getElementById('mapa-rodape').textContent }))
+      R.ok(painel.visivel && painel.regioes === fig.regioes && / cm³ · z [+−]?\d,\d\d/.test(painel.dica) && painel.notas >= 1 && /ggseg3d/.test(painel.rodape), `painel do mapa topográfico no app, com dica por região (${painel.dica})`)
+      await p.click('#mapa-3d-abrir'); await p.waitForFunction(() => window.__segrm.mapa3d && document.querySelector('#mapa-3d canvas'), null, { timeout: 60000 })
+      const c3 = await p.evaluate(() => { const c = document.querySelector('#mapa-3d canvas'); const b = c.getBoundingClientRect(); return { w: b.width, h: b.height, x: b.x + b.width / 2, y: b.y + b.height / 2, vistas: [...document.querySelectorAll('#mapa-3d-vistas button')].map(x => x.textContent) } })
+      await p.evaluate(() => document.getElementById('mapa-3d').scrollIntoView({ block: 'center' }))
+      const cc = await p.evaluate(() => { const b = document.querySelector('#mapa-3d canvas').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 } })
+      let dica3d = '' // o exame simulado não tem todas as parcelas: procura um ponto do córtex com medida
+      for (const [dx, dy] of [[0, 0], [-60, -30], [60, -30], [-60, 30], [60, 30], [0, -50], [0, 50], [-100, 0], [100, 0]]) { await p.mouse.move(cc.x + dx, cc.y + dy); await p.waitForTimeout(80); dica3d = await p.$eval('#mapa-3d-dica', e => e.textContent); if (/ cm³ · /.test(dica3d)) break }
+      if (process.env.SALVAR_PDF) await (await p.$('#mapa-panel')).screenshot({ path: process.env.SALVAR_PDF.replace(/\.pdf$/, '') + '.mapa.png' }) // inspeção visual do painel
+      await p.selectOption('#mapa-3d-modo', 'subcortical'); await p.waitForTimeout(150)
+      const vistasSub = await p.$$eval('#mapa-3d-vistas button', bs => bs.map(x => x.textContent))
+      await p.click('#mapa-3d-abrir')
+      const fechado = await p.evaluate(() => !window.__segrm.mapa3d && document.getElementById('mapa-3d').hidden && !document.querySelector('#mapa-3d canvas'))
+      R.ok(c3.w > 200 && c3.h > 200 && c3.vistas.join('|') === 'D · lateral|D · medial|E · medial|E · lateral|inferior' && / cm³ · /.test(dica3d) && vistasSub.join('|') === 'anterior|inferior|lateral E|lateral D' && fechado, `mapa 3D: abre sob demanda, vistas pré-definidas, dica sob o cursor (${dica3d}) e fecha`)
+    }
     if (process.env.SALVAR_PDF) { // inspeção visual: a mesma página, impressa pelo Chromium
       const p2 = await b.newPage(); await p2.goto(url + '/relatorio/cuca.html'); await p2.evaluate((d) => window.cucaRender(d), D)
       await p2.evaluate(() => document.fonts.ready)

@@ -148,3 +148,11 @@ table.cereb { width:auto; min-width:70%; }
 table.cereb .tz { color:var(--mute); font-size:6.4pt; margin-left:1.2mm; }
 table.cereb .cls { color:var(--mute); font-size:6.4pt; font-weight:400; }
 table.cereb th.l, table.cereb td.l { white-space:normal; min-width:62mm; }
+
+/* mapa topográfico (diagramas do ggseg): vistas 3D do córtex e desenho vetorial 2D */
+.mapafig { margin-top:2.6mm; }
+.mapafig .mapa3d { display:grid; grid-template-columns:repeat(4,1fr); gap:1mm; margin-top:1mm; }
+.mapafig .mapa3d img { width:100%; display:block; }
+.mapafig .mapa3d figcaption { padding-top:0; text-align:center; font-size:6.4pt; color:var(--mute); }
+.mapafig .mapa3d-leg { font-size:6.6pt; color:var(--mute); margin:.6mm 0 1.2mm; }
+.mapafig .mapa2d svg { display:block; width:100%; height:auto; }

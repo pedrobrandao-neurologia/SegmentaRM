@@ -13,7 +13,9 @@ import { GROUP_PT, ptNameOf } from './lib/labels.js'
 import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
 import { buildReport } from './lib/report.js'
-import { buildCucaReportData } from './lib/cuca-dados.js'
+import { buildCucaReportData, FLAGS, REFERENCIAS } from './lib/cuca-dados.js'
+import { conferirAtlas } from './lib/atlas-mapa.js'
+import { desenharDiagrama2d, notasDoMapa, Z_MAX } from './lib/brainDiagram2d.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
@@ -936,6 +938,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   $('surf-panel').hidden = true
   $('qc-panel').hidden = true
   $('norm-panel').hidden = true
+  $('mapa-panel').hidden = true; fecharMapa3d()
   $('results').hidden = true
   $('step-export').hidden = true
   delete $('step-run').dataset.done
@@ -2464,6 +2467,7 @@ async function updateNorms () {
   if (!state.stats || !(age > 0) || !(sex === 'F' || sex === 'M')) {
     state.norms = null
     $('norm-panel').hidden = true
+    $('mapa-panel').hidden = true; fecharMapa3d()
     atualizarAlertas()
     return
   }
@@ -2660,6 +2664,7 @@ function renderNorms () {
   const n = state.norms
   renderPainel()
   renderLongitudinal()
+  renderMapa()
   if (!n || !n.available) { $('norm-panel').hidden = true; return }
   $('norm-panel').hidden = false
   const thead = $('norm-table').querySelector('thead')
@@ -2992,6 +2997,85 @@ async function snapshotJpeg () {
   } catch { return null }
 }
 
+// ---------- mapa topográfico (diagramas do ggseg): z por região, em 2D e 3D ----------
+// Os números são os do relatório (buildCucaReportData → mapa); a geometria vem de assets/atlas/.
+const metaDoRelatorioCuca = (meta) => ({ ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, normasParcelas: normasDasParcelasAtivas().normasParcelas || null, normasCerebelo: state.normasPropriasAtivas && state.normasCerebelo ? state.normasCerebelo[amostraDasNormas()] || null : null })
+let atlas2dCarregando = null
+function carregarAtlas2d () {
+  if (!atlas2dCarregando) {
+    atlas2dCarregando = Promise.all(['dkt_2d.json', 'aseg_2d.json', 'manifest.json'].map(f => fetch('./assets/atlas/' + f).then(r => { if (!r.ok) throw new Error('atlas: ' + f + ' não carregou'); return r.json() })))
+      .then(([dkt, aseg, manifesto]) => { const atlas = { dkt, aseg, manifesto }; conferirAtlas(atlas); return atlas })
+    atlas2dCarregando.catch(() => { atlas2dCarregando = null })
+  }
+  return atlas2dCarregando
+}
+const rodapeDoMapa = (m) => {
+  const p = m.pacotes; const ref = REFERENCIAS.findIndex(x => /ggseg and ggseg3d/.test(x)) + 1
+  return `Atlas DKT (ggsegDKT ${p.ggsegDKT.versao}, CC0) e aseg (ggseg.formats ${p['ggseg.formats'].versao}, MIT); superfície inflada do fsaverage5; desenho 3D com base no ggseg3d ${p.ggseg3d.versao}. ` +
+    `Mowinckel e Vidal-Piñeiro, 2020${ref ? ` (ref. ${ref})` : ''}. Cor: escala contínua do z, saturada em ±${String(Z_MAX)}; os contornos seguem a regra de "Medidas marcadas". ` +
+    'Convenção radiológica: a direita do cérebro fica à esquerda da figura. A figura resume as tabelas; não acrescenta medida.'
+}
+// acrescenta aos dados do relatório o desenho 2D (vetorial) e, se o WebGL permitir, quatro vistas 3D do córtex
+async function figuraDoMapa (dados) {
+  const mapa = dados && dados.mapa
+  if (!mapa || mapa.erro) return
+  try {
+    const atlas = await carregarAtlas2d()
+    mapa.svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
+    mapa.notas = notasDoMapa(mapa).map(n => n.texto)
+    mapa.rodape = rodapeDoMapa(atlas.manifesto)
+  } catch (e) { mapa.erro = e.message; return }
+  if (!Object.values(mapa.valores).some(v => v.atlas === 'dkt' && v.z != null)) return
+  try {
+    const m3 = await import('./lib/brainDiagram3d.js')
+    mapa.vistas3d = await m3.vistasEstaticasDoCortex(mapa)
+  } catch (e) { log('Vistas 3D do mapa topográfico fora do relatório: ' + e.message) }
+}
+const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const DICA_3D = 'Arraste para girar; passe o cursor para ler a região. Nas vistas de frente e de baixo, a direita do cérebro fica à esquerda da tela.'
+let mapaVez = 0
+// painel estreito (largura padrão do inspetor): figura em duas colunas, para o texto continuar legível
+const mapaEstreito = () => { const w = $('mapa-2d').clientWidth; return w > 0 && w < 600 }
+async function renderMapa () {
+  const painel = $('mapa-panel'); const vez = ++mapaVez
+  let mapa = null
+  try { if (state.stats && state.norms && state.norms.available) mapa = buildCucaReportData({ stats: state.stats, meta: metaDoRelatorioCuca(metaNow()) }).mapa || null } catch (e) { mapa = { erro: e.message } }
+  state.mapa = mapa
+  if (!mapa) { painel.hidden = true; fecharMapa3d(); return }
+  painel.hidden = false
+  const alvo = $('mapa-2d'); const notas = $('mapa-notas')
+  if (mapa.erro) { alvo.textContent = mapa.erro; notas.innerHTML = ''; fecharMapa3d(); return }
+  try {
+    const atlas = await carregarAtlas2d()
+    if (vez !== mapaVez) return
+    state.mapaCompacto = mapaEstreito()
+    alvo.innerHTML = desenharDiagrama2d(atlas, mapa, { flags: FLAGS, compacto: state.mapaCompacto })
+    notas.innerHTML = notasDoMapa(mapa).map(n => `<li>${escHtml(n.texto)}</li>`).join('')
+    $('mapa-rodape').textContent = rodapeDoMapa(atlas.manifesto)
+    if (state.mapa3d) state.mapa3d.atualizar(mapa)
+  } catch (e) { alvo.textContent = 'Mapa topográfico não desenhado: ' + e.message }
+}
+function fecharMapa3d () {
+  if (state.mapa3d) { state.mapa3d.destruir(); state.mapa3d = null }
+  $('mapa-3d').hidden = true; $('mapa-3d-controles').hidden = true; $('mapa-3d-dica').textContent = ''
+  $('mapa-3d-abrir').textContent = 'Ver em 3D'
+}
+function botoesDeVista () {
+  const c = $('mapa-3d-vistas'); c.innerHTML = ''
+  for (const v of state.mapa3d.vistas()) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ghost'; b.textContent = v; b.onclick = () => state.mapa3d.definirVista(v); c.appendChild(b) }
+}
+async function alternarMapa3d () {
+  if (state.mapa3d) { fecharMapa3d(); return }
+  const bt = $('mapa-3d-abrir'); bt.disabled = true; bt.textContent = 'Carregando o 3D…'
+  try {
+    $('mapa-3d').hidden = false
+    const m3 = await import('./lib/brainDiagram3d.js')
+    state.mapa3d = await m3.criarDiagrama3d($('mapa-3d'), state.mapa, { modo: $('mapa-3d-modo').value, dica: (t) => { $('mapa-3d-dica').textContent = t || DICA_3D } })
+    $('mapa-3d-controles').hidden = false; botoesDeVista(); bt.textContent = 'Fechar o 3D'
+    $('mapa-3d-dica').textContent = DICA_3D
+  } catch (e) { $('mapa-3d').hidden = true; $('mapa-3d-dica').textContent = 'O 3D não abriu: ' + e.message; bt.textContent = 'Ver em 3D' } finally { bt.disabled = false }
+}
+
 // ---------- relatório CUCA (template de docs/relatorio; impressão do navegador) ----------
 // Os números vêm de metaNow(); as imagens da inspeção guiada, dos mesmos cortes do relatório antigo.
 async function dadosDoRelatorioCuca (meta) {
@@ -3003,7 +3087,9 @@ async function dadosDoRelatorioCuca (meta) {
   // figura da segmentação: três cortes em níveis anatômicos fixos, sem a mira
   const fig = await capturarCortes(alvosDaFigura(state.stats), { semMira: true })
   const segmentacao = fig.length ? { imagens: fig.map(c => ({ plano: c.plano, legenda: c.legenda, src: c.url })) } : null
-  return buildCucaReportData({ stats: state.stats, meta: { ...meta, claimsRegistro: state.claims, normasProprias: state.normasPropriasAtivas ? state.normasProprias : null, normasParcelas: normasDasParcelasAtivas().normasParcelas || null, normasCerebelo: state.normasPropriasAtivas && state.normasCerebelo ? state.normasCerebelo[amostraDasNormas()] || null : null }, imagens: { inspecao, segmentacao } })
+  const dados = buildCucaReportData({ stats: state.stats, meta: metaDoRelatorioCuca(meta), imagens: { inspecao, segmentacao } })
+  await figuraDoMapa(dados)
+  return dados
 }
 
 // Abre a página do relatório num quadro oculto, entrega os dados e chama a impressão do navegador.
@@ -3553,6 +3639,9 @@ function wireInputs () {
     } catch (err) { log('Erro na entrada: ' + err.message, 'err'); progress(0) }
   }
 
+  $('mapa-3d-abrir').onclick = alternarMapa3d
+  if (window.ResizeObserver) new ResizeObserver(() => { if (state.mapa && !state.mapa.erro && !$('mapa-panel').hidden && mapaEstreito() !== state.mapaCompacto) renderMapa() }).observe($('mapa-2d'))
+  $('mapa-3d-modo').onchange = () => { if (state.mapa3d) { state.mapa3d.definirModo($('mapa-3d-modo').value); botoesDeVista() } }
   $('load-example').onclick = async () => {
     if (refuseWhileBusy()) return
     try {

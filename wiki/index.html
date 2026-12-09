@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.13.0</span>
+  <span class="selo">Wiki · versão 2.14.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -236,6 +236,7 @@
     <tr><td><b>Alertas de QC</b></td><td>Regras automáticas que pedem conferência. Avisam e não bloqueiam; os limites são provisórios.</td></tr>
     <tr><td><b>Inspeção visual da segmentação</b></td><td><b>Inspecionar cortes padronizados</b> abre oito cortes em posições fixadas pela anatomia. Você registra a nota (aprovada, com ressalvas, reprovada), o avaliador e uma observação. Reprovar retira z e percentis.</td></tr>
     <tr><td><b>Normativo</b></td><td><b>modo</b>: pesquisa (mostra tudo e marca o que é experimental) ou clínico (só medidas com validação completa; hoje nenhuma). <b>normas CUCA</b>: liga as normas do mesmo método. <b>amostra</b>: só bases CC0 ou a ampliada. <b>recentragem</b>: ajuste usado com as normas da literatura.</td></tr>
+    <tr><td><b>Mapa topográfico do z</b></td><td>Desenha cada região do córtex (atlas DKT) e das estruturas subcorticais (atlas aseg) com a cor do seu z: laranja = menor que o esperado; azul = maior; a cor é contínua e satura em ±3. O contorno marca as regiões limítrofes (tracejado) e alteradas (cheio), pela regra do relatório. A figura está em convenção radiológica, com D e E escritos. Passe o cursor numa região para ler volume, z e percentil. <b>Ver em 3D</b> abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez). Ventrículos e substância branca não têm região nos atlas e ficam listados abaixo da figura. Só aparece com o SynthSeg e com idade e sexo informados.</td></tr>
     <tr><td><b>Painel por contexto clínico</b></td><td>Reúne as medidas que a literatura usa em oito contextos (cognição e Alzheimer, hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e afasias, parkinsonismos atípicos, esclerose múltipla, ataxias). Organiza; não conclui e não tem limiar.</td></tr>
     <tr><td><b>Comparação com exame anterior</b></td><td>Abra o JSON do exame anterior da mesma pessoa. Mostra a variação de cada medida e a mínima mudança detectável (MDC95). O app recusa a comparação se os exames não foram medidos do mesmo jeito.</td></tr>
     <tr><td><b>Assimetria</b></td><td>Índice de assimetria de cada par, com z contra controles.</td></tr>
@@ -360,6 +361,7 @@
     <tr><td><b>Cabeçalho e cartões</b></td><td>Identificação, aquisição, idade e sexo, e os volumes principais.</td></tr>
     <tr><td><b>Figura da segmentação</b></td><td>Três cortes em níveis fixos. Confira se os contornos seguem a anatomia antes de ler qualquer número.</td></tr>
     <tr><td><b>Medidas marcadas*</b></td><td>Lista o que ficou limítrofe (P &lt; 10 ou z &lt; −1,5) ou alterado (P &lt; 1 ou z &lt; −2,0). O asterisco remete à nota: com muitas medidas, marcações isoladas são esperadas em pessoas saudáveis.</td></tr>
+    <tr><td><b>Mapa topográfico do z</b></td><td>Figura com o z de cada região: quatro vistas 3D do córtex (superfície inflada), as mesmas parcelas em desenho plano e três cortes subcorticais. Serve para ver onde ficam as medidas marcadas; os números continuam nas tabelas. A cor é contínua; os pontos de corte aparecem só como contorno. Medidas sem região nos atlas (ventrículos) vêm escritas na legenda.</td></tr>
     <tr><td><b>Controle de qualidade</b></td><td>Índices automáticos, nitidez da imagem e o registro da inspeção visual.</td></tr>
     <tr><td><b>Tabelas de volumes</b></td><td>Globais, subcorticais, hipocampo (ocupação e assimetria), lobos e parcelas e, se rodado, cerebelo. Cada linha traz volume, percentil, z e IC 90%.</td></tr>
     <tr><td><b>Curvas de centil</b></td><td>A posição do exame na curva por idade das medidas principais, dos lobos, dos agregados do cerebelo e de toda parcela ou lóbulo marcado.</td></tr>
@@ -408,6 +410,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.14.0</b></td><td>09/12/2026</td><td>Mapa topográfico do z: diagramas cerebrais por região (atlas do ggseg), em 2D e 3D, no app e no relatório.</td></tr>
     <tr><td><b>2.13.0</b></td><td>09/12/2026</td><td>Página inicial do site; o app passa a abrir em <code>index2.html</code>.</td></tr>
     <tr><td><b>2.12.0</b></td><td>09/12/2026</td><td>Este wiki, com o botão "Ajuda" no app.</td></tr>
     <tr><td><b>2.11.0</b></td><td>09/12/2026</td><td>Curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes anatômicos clássicos no cerebelo; correção das cores dos lóbulos na tela.</td></tr>
@@ -573,7 +576,7 @@
 
 <section id="referencias">
   <h2>Referências bibliográficas</h2>
-  <p>As mesmas referências do relatório do app, em formato AMA. As de 1 a 13 foram conferidas no PubMed; 14 e 15 são de periódicos fora do PubMed; 16 e 17 são programas.</p>
+  <p>As mesmas referências do relatório do app, em formato AMA. As de 1 a 13 foram conferidas no PubMed; 14 e 15 são de periódicos fora do PubMed; 16 e 17 são programas; a 18 é de periódico fora do PubMed, citada pelo DOI.</p>
   <ol class="refs">
 <!-- REFERENCIAS:INICIO -->
     <li>Billot B, Greve DN, Puonti O, et al. SynthSeg: segmentation of brain MRI scans of any contrast and resolution without retraining. <i>Med Image Anal</i>. 2023;86:102789. <a href="https://doi.org/10.1016/j.media.2023.102789" target="_blank" rel="noopener">doi:10.1016/j.media.2023.102789</a></li>
@@ -593,11 +596,12 @@
     <li>Holm S. A simple sequentially rejective multiple test procedure. <i>Scand J Stat</i>. 1979;6(2):65-70.</li>
     <li>neuroneural. brainchop. Programa de computador. Disponível em: github.com/neuroneural/brainchop</li>
     <li>NiiVue. Programa de computador. Versão 0.69.0. Disponível em: github.com/niivue/niivue</li>
+    <li>Mowinckel AM, Vidal-Piñeiro D. Visualization of brain statistics with R packages ggseg and ggseg3d. <i>Adv Methods Pract Psychol Sci</i>. 2020;3(4):466-483. <a href="https://doi.org/10.1177/2515245920928009" target="_blank" rel="noopener">doi:10.1177/2515245920928009</a></li>
 <!-- REFERENCIAS:FIM -->
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.13.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.14.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

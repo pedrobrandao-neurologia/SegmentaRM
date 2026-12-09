@@ -1,0 +1,45 @@
+Atlas e desenho cerebral do ggseg (assets/atlas/, vendor/three/)
+================================================================
+
+Citação
+  Mowinckel AM, Vidal-Piñeiro D. Visualization of brain statistics with R packages ggseg and
+  ggseg3d. Adv Methods Pract Psychol Sci. 2020;3(4):466-483. doi:10.1177/2515245920928009
+  (periódico não indexado no PubMed; volume e páginas não conferidos em fonte primária).
+  Atlas DKT: Klein A, Tourville J. 101 labeled brain images and a consistent human cortical
+  labeling protocol. Front Neurosci. 2012;6:171. doi:10.3389/fnins.2012.00171
+
+O que foi usado, de onde e com que licença (lido em 09/12/2026)
+  ggsegDKT 2.0.1          github.com/ggseg/ggsegDKT           commit fbd9416b407743cd8212a9495c6c99971ae466ba
+    Licença: CC0 1.0 Universal (DESCRIPTION: "License: CC0"; LICENSE.md).
+    Usado: polígonos 2D e índices de vértice do atlas DKT (dkt()).
+  ggseg.formats 0.0.4.9050 github.com/ggsegverse/ggseg.formats commit dacb1febd112c439f7047ee9258bbb5fb1d172b0
+    Licença: MIT. Copyright (c) 2026 ggseg.formats authors.
+    Usado: atlas aseg (polígonos 2D e malhas 3D) e a superfície inflada do fsaverage5.
+    O pacote declara a origem da superfície: FreeSurfer 8.2.0, fsaverage5, lh.inflated e rh.inflated.
+  ggseg3d 2.1.2.9023       github.com/ggsegverse/ggseg3d       commit 98bdcfa014fdf1e9d3d1972b128deb57c5ab3e69
+    Licença: MIT. Copyright (c) 2026 Athanasia Mowinckel & Didac Vidal Pineiro.
+    Usado: os arquivos three.min.js e OrbitControls.js que o pacote distribui (vendor/three/),
+    e o desenho do widget (inst/htmlwidgets/) como referência para lib/brainDiagram3d.js.
+    Nenhum código do widget foi copiado.
+  Three.js 0.168.0 e OrbitControls (dentro do ggseg3d)
+    Licença: MIT. Copyright 2010-2024 Three.js Authors.
+
+Texto da licença MIT (vale para ggseg.formats, ggseg3d e Three.js, cada um com o seu copyright)
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without
+  restriction, including without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+  BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Ponto em aberto
+  A superfície inflada do fsaverage5 deriva de dados do FreeSurfer. O ggseg.formats a distribui
+  sob MIT; a compatibilidade dessa redistribuição com a licença do FreeSurfer não foi verificada aqui.
