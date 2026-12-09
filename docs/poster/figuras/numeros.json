@@ -1,0 +1,38 @@
+{
+ "normas": {
+  "n": 1026,
+  "mulheres": 548,
+  "homens": 478,
+  "sitios": 35,
+  "bases": 10,
+  "idade": [
+   18.0,
+   89.0
+  ]
+ },
+ "equivalencia": {
+  "exames": 24,
+  "estruturas": 31,
+  "mediana_vies_abs_pct": 0.25,
+  "maior_vies_pct": -1.15,
+  "menor_dice_medio": 0.9746
+ },
+ "reteste": {
+  "TCV": [
+   0.54,
+   0.89
+  ],
+  "CortexVol": [
+   0.65,
+   0.98
+  ],
+  "Left-Hippocampus": [
+   1.08,
+   2.07
+  ],
+  "Left-Inf-Lat-Vent": [
+   3.87,
+   6.04
+  ]
+ }
+}
