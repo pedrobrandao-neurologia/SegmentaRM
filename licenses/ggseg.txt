@@ -40,6 +40,8 @@ Texto da licença MIT (vale para ggseg.formats, ggseg3d e Three.js, cada um com 
   DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Ponto em aberto
-  A superfície inflada do fsaverage5 deriva de dados do FreeSurfer. O ggseg.formats a distribui
-  sob MIT; a compatibilidade dessa redistribuição com a licença do FreeSurfer não foi verificada aqui.
+Origem da superfície do córtex
+  A superfície inflada do fsaverage5 deriva de dados do FreeSurfer (FreeSurfer 8.2.0, fsaverage5,
+  lh.inflated e rh.inflated, conforme declarado pelo ggseg.formats, que a distribui sob MIT).
+  Decisão de Pedro em 09/12/2026 (DEC-25): manter como está, citando a origem. A compatibilidade
+  dessa redistribuição com a licença do FreeSurfer não foi verificada.

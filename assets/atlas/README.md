@@ -13,6 +13,12 @@ são atlas de referência.
 | Superfície do córtex: fsaverage5 inflada | `ggseg.formats::get_brain_mesh(surface = "inflated")` | idem | MIT |
 | Three.js 0.168.0 e OrbitControls (`vendor/three/`) | arquivos distribuídos pelo `ggseg3d` | 2.1.2.9023 (`98bdcfa`) | MIT |
 
+**Origem da superfície:** a malha inflada do fsaverage5 deriva de dados do FreeSurfer. O
+`ggseg.formats` a distribui sob MIT e declara a origem (FreeSurfer 8.2.0, `fsaverage5`,
+`lh.inflated` e `rh.inflated`), copiada para o `manifest.json`. Decisão de Pedro em 09/12/2026
+(DEC-25): manter, citando a origem. A compatibilidade dessa redistribuição com a licença do
+FreeSurfer não foi verificada.
+
 Os commits completos, a data e o tamanho de cada arquivo estão em `manifest.json`. Os textos das
 licenças e os copyrights estão em `licenses/ggseg.txt`.
 
