@@ -40,8 +40,11 @@ clínica avaliada: todas aparecem como **experimentais**.
   medida sem z fica em branco; o que o CUCA não mede fica hachurado.
 - **Mais cortes das estruturas subcorticais.** Além das três vistas de antes, a figura traz cortes
   coronais e axiais pelos núcleos da base, pela amígdala e hipocampo e pelo tronco, com siglas.
-- **No relatório, só o desenho plano do córtex.** As vistas 3D saíram do PDF e continuam no botão
-  "Ver em 3D" do app.
+- **No relatório, o córtex vai só em desenho plano; o subcortical ganha também quatro vistas 3D**
+  (lateral direita, anterior, inferior e lateral esquerda), feitas das malhas do atlas aseg, com as
+  mesmas cores e contornos. Elas só entram quando há estrutura subcortical com z e o navegador tem
+  WebGL; sem isso, o relatório sai só com o desenho plano. Estruturas translúcidas não têm z ou não
+  são medidas pelo CUCA. O córtex em 3D continua só no botão "Ver em 3D" do app.
 - Nenhum número muda nesta versão.
 
 ## O que mudou na versão 2.14.0

@@ -25,6 +25,16 @@ regra de marcação, peso de rede ou conta de volume muda.
   ficarem escondidas; a sigla só aparece onde nenhuma região medida a cobre. O contorno das
   marcadas é mais fino nos quadros do aseg.
 
+### Novo — vistas 3D do subcortical no relatório
+- Pedido de Pedro: abaixo do desenho plano, o relatório traz **quatro vistas 3D das estruturas
+  subcorticais** (lateral direita, anterior, inferior, lateral esquerda), renderizadas no navegador
+  a partir das malhas do atlas aseg (versão atual do pacote), na mesma escala, com as cores do z e
+  o contorno escuro nas marcadas. Estruturas sem z ou que o CUCA não mede ficam translúcidas.
+- Nas vistas anterior e inferior a direita do cérebro fica à esquerda da figura (convenção
+  radiológica). Só entram quando há estrutura subcortical com z e o navegador tem WebGL; sem isso
+  o relatório sai só com o desenho plano, com aviso no registro do app.
+- O córtex continua só em desenho plano no relatório (decisão da 2.15.0).
+
 ### Corrigido na exportação — lados trocados no atlas antigo
 - Naquela versão do pacote, **três das quatro vistas axiais trazem pares de estruturas com
   esquerda e direita trocadas** (o polígono rotulado "esquerdo" está do lado direito do corte).

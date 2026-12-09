@@ -3027,7 +3027,13 @@ async function figuraDoMapa (dados) {
     mapa.svg = desenharDiagrama2d(atlas, mapa, { flags: FLAGS })
     mapa.notas = notasDoMapa(mapa).map(n => n.texto)
     mapa.rodape = rodapeDoMapa(atlas.manifesto)
-  } catch (e) { mapa.erro = e.message }
+  } catch (e) { mapa.erro = e.message; return }
+  // vistas 3D do subcortical: só quando há estrutura do aseg com z; sem WebGL, o relatório sai só com o desenho plano
+  if (!Object.values(mapa.valores).some(v => v.atlas === 'aseg' && v.z != null)) return
+  try {
+    const m3 = await import('./lib/brainDiagram3d.js')
+    mapa.vistas3d = await m3.vistasEstaticasDoSubcortical(mapa)
+  } catch (e) { log('Vistas 3D do subcortical fora do relatório: ' + e.message) }
 }
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const DICA_3D = 'Arraste para girar; passe o cursor para ler a região. Nas vistas de frente e de baixo, a direita do cérebro fica à esquerda da tela.'

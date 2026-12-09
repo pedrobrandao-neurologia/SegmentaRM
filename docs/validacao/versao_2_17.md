@@ -1,4 +1,4 @@
-# Versão 2.17.0: o subcortical do mapa topográfico nas sete vistas clássicas do atlas aseg
+# Versão 2.17.0: o subcortical do mapa topográfico nas sete vistas clássicas do atlas aseg e em 3D
 
 09/12/2026 · pedido de Pedro de 09/12/2026, com uma figura do ggseg ("aseg subcortical atlas":
 quatro cortes axiais, dois coronais e um sagital, com o contorno do córtex). Escrito à mão a partir
@@ -78,6 +78,24 @@ inferido das estruturas presentes em cada uma, não de documentação do pacote.
 - O contorno das marcadas é mais fino nos quadros do aseg (62% do usado no córtex), que são menores.
 - Paleta, contornos e notas: os da 2.15.0.
 
+## 3b. Vistas 3D do subcortical no relatório
+
+Segundo pedido de Pedro, no mesmo dia, com duas figuras de exemplo: uma figura 3D do atlas
+subcortical em diferentes vistas (lateral direita e esquerda, frontal).
+
+- Quatro vistas, na ordem lateral D, anterior, inferior, lateral E, renderizadas no navegador
+  (WebGL, Three.js já embarcado) das malhas do aseg da versão atual do pacote. Mesma escala em
+  todas (4 px por mm), fundo transparente, imagens PNG embutidas no relatório.
+- Cores do z e contorno escuro nas marcadas, como no desenho plano. Estruturas sem z ou que o
+  CUCA não mede ficam translúcidas.
+- Anterior e inferior em convenção radiológica (direita do cérebro à esquerda da figura). Não há
+  vista posterior nem superior, em que os lados ficariam invertidos.
+- Entram só quando há estrutura subcortical com z. Sem WebGL, o relatório sai só com o desenho
+  plano e o app registra o motivo.
+- O córtex continua só em desenho plano no relatório (2.15.0).
+- As malhas 3D não passaram pela correção de lados da seção 2: a auditoria usou justamente o sinal
+  de x dessas malhas como referência, e o teste abaixo confere o lado na imagem.
+
 ## 4. Validação
 
 - Unidade: as sete vistas, com contorno do córtex; origem e correções iguais às do manifesto; toda
@@ -85,6 +103,10 @@ inferido das estruturas presentes em cada uma, não de documentação do pacote.
   caso sintético do hipocampo esquerdo acende só ele, à direita da figura, pintado depois das
   regiões sem marca nos cinco quadros em que aparece; sagital sem estruturas do lado direito;
   versão compacta com as mesmas regiões.
+- Navegador (`layout`): com o caso sintético do hipocampo esquerdo, as quatro vistas saem com o
+  tamanho declarado e a cor do hipocampo aparece na metade direita das vistas anterior e inferior
+  (x médio 0,74 da largura, medido antes do PR) e na lateral E. O exame simulado desse teste não
+  tem estrutura subcortical com z, então ali o relatório sai sem as vistas 3D, e isso é conferido.
 - À mão, em captura: caso sintético com várias regiões marcadas e o relatório do exame público de
   exemplo, refeito com inferência real pelo motor Node.
 
@@ -93,3 +115,5 @@ inferido das estruturas presentes em cada uma, não de documentação do pacote.
 - A identidade anatômica dos polígonos do atlas antigo, além do que a auditoria mede.
 - O nível anatômico de cada vista.
 - A figura com exame real e inferência no próprio navegador.
+- As vistas 3D em outros navegadores, sem WebGL (só o caminho de falha foi lido no código) e na
+  impressão em papel.

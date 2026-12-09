@@ -327,7 +327,25 @@ export async function testeLayout () {
       })
       R.ok(M.valores && !M.erro && Object.values(M.valores).filter(v => v.atlas === 'dkt' && v.z != null).length >= 30 && /^<svg class="cuca-mapa"/.test(M.svg || '') && M.semRegiao.some(v => /Lateral-Ventricle/.test(v.chave)), `mapa topográfico: ${Object.keys(M.valores || {}).length} regiões com medida, ${(M.semRegiao || []).length} medidas sem região no atlas ${M.erro || ''}`)
       R.ok(fig.tem && fig.svg && fig.regioes >= 60 && fig.comZ >= 40 && fig.antesDoQC && /Mapa topográfico do z/.test(txt) && /ggsegDKT \d/.test(fig.legenda) && /Mowinckel e Vidal-Piñeiro, 2020 \(ref\. \d+\)/.test(fig.legenda) && /Convenção radiológica/.test(fig.legenda) && /sem região nos atlas/.test(fig.legenda), `relatório CUCA: figura do mapa topográfico em destaque, antes do QC (${fig.regioes} polígonos, ${fig.comZ} com z)`)
-      R.ok(!('vistas3d' in M) && fig.vistas === 0 && /paleta de z do CUCA/.test(fig.legenda) && /cinza entre −1 e \+1/.test(fig.legenda), 'relatório CUCA: a figura do mapa traz só o desenho plano (sem vistas 3D) e descreve a paleta')
+      R.ok(!('vistas3d' in M) && fig.vistas === 0 && /paleta de z do CUCA/.test(fig.legenda) && /cinza entre −1 e \+1/.test(fig.legenda), 'relatório CUCA: sem estrutura subcortical com z (exame simulado), a figura do mapa traz só o desenho plano, e descreve a paleta')
+      { // vistas 3D do subcortical que vão ao relatório quando há z subcortical: caso sintético do hipocampo esquerdo
+        const v3 = await p.evaluate(async () => {
+          const m3 = await import(new URL('./lib/brainDiagram3d.js', location.href).href)
+          const vs = await m3.vistasEstaticasDoSubcortical({ valores: { 'Left-Hippocampus': { z: -2.5, nivel: 2, atlas: 'aseg' } } })
+          const medir = async (v) => {
+            const img = new Image(); img.src = v.src; await img.decode()
+            const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight
+            const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data
+            let n = 0; let sx = 0; let opacos = 0
+            for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 200) { opacos++; if (d[i] - d[i + 2] > 50 && d[i] - d[i + 1] > 35) { n++; sx += (i / 4) % c.width } } }
+            return { rotulo: v.rotulo, w: c.width, h: c.height, igual: c.width === v.w && c.height === v.h, opacos, n, x: n ? sx / n / c.width : null }
+          }
+          return Promise.all(vs.map(medir))
+        })
+        const de = (r) => v3.find(v => v.rotulo === r) || {}
+        R.ok(v3.map(v => v.rotulo).join('|') === 'lateral D|anterior|inferior|lateral E' && v3.every(v => v.igual && v.w > 300 && v.opacos > 5000), `vistas 3D do subcortical para o relatório: ${v3.map(v => `${v.rotulo} ${v.w}×${v.h}`).join(', ')}`)
+        R.ok(de('lateral E').n > 800 && de('anterior').n > 200 && de('anterior').x > 0.55 && de('inferior').n > 200 && de('inferior').x > 0.55, `vistas 3D: hipocampo esquerdo marcado aparece à direita nas vistas anterior e inferior (convenção radiológica; x médio ${[de('anterior').x, de('inferior').x].map(x => x == null ? '—' : x.toFixed(2)).join(' e ')}; ${de('lateral E').n} px na lateral E)`)
+      }
       const painel = await p.evaluate(() => ({ visivel: !document.getElementById('mapa-panel').hidden, regioes: document.querySelectorAll('#mapa-2d svg path[data-regiao]').length, dica: (document.querySelector('#mapa-2d path[data-z] title') || {}).textContent || '', notas: document.querySelectorAll('#mapa-notas li').length, rodape: document.getElementById('mapa-rodape').textContent }))
       R.ok(painel.visivel && painel.regioes === fig.regioes && / cm³ · z [+−]?\d,\d\d/.test(painel.dica) && painel.notas >= 1 && /ggseg\.formats \d/.test(painel.rodape), `painel do mapa topográfico no app, com dica por região (${painel.dica})`)
       await p.click('#mapa-3d-abrir'); await p.waitForFunction(() => window.__segrm.mapa3d && document.querySelector('#mapa-3d canvas'), null, { timeout: 60000 })
