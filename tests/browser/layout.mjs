@@ -322,6 +322,25 @@ export async function testeLayout () {
       await p2.evaluate(() => document.fonts.ready)
       fs.writeFileSync(process.env.SALVAR_PDF, await p2.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })); await p2.close()
     }
+    { // wiki: o botão Ajuda leva ao tutorial, que abre sem erro, sem pedido externo e com a busca funcionando
+      const ajuda = await p.$eval('#abrir-wiki', a => ({ href: a.getAttribute('href'), alvo: a.target, visivel: a.getBoundingClientRect().width > 0 }))
+      const pw = await ctx.newPage(); const ew = []; const fora = []
+      pw.on('pageerror', e => ew.push(e.message)); pw.on('console', m => { if (m.type() === 'error') ew.push(m.text()) })
+      pw.on('request', r => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) fora.push(r.url()) })
+      await pw.setViewportSize({ width: 390, height: 800 }); await pw.goto(url + '/wiki/index.html'); await pw.waitForLoadState('networkidle')
+      const w = await pw.evaluate(async () => {
+        for (const i of document.images) i.loading = 'eager'
+        await Promise.all([...document.images].map(i => i.decode().catch(() => {})))
+        const busca = document.getElementById('busca'); busca.value = 'centil'; busca.dispatchEvent(new Event('input', { bubbles: true }))
+        const vis = [...document.querySelectorAll('main > section')].filter(s => s.offsetParent !== null).length
+        busca.value = ''; busca.dispatchEvent(new Event('input', { bubbles: true }))
+        return { secoes: document.querySelectorAll('main > section').length, comBusca: vis, quebradas: [...document.images].filter(i => i.naturalWidth === 0).length, imgs: document.images.length, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, versao: (document.querySelector('.selo') || document.body).textContent }
+      })
+      await pw.close()
+      R.ok(ajuda.href === './wiki/index.html' && ajuda.alvo === '_blank' && ajuda.visivel, 'botão Ajuda no topo do app abre o wiki em outra aba')
+      R.ok(w.secoes >= 17 && w.imgs >= 8 && w.quebradas === 0 && ew.length === 0 && fora.length === 0, `wiki: ${w.secoes} seções, ${w.imgs} imagens, nenhuma quebrada, sem erro e sem pedido para fora ${ew.concat(fora).slice(0, 2).join(' | ')}`)
+      R.ok(w.comBusca > 0 && w.comBusca < w.secoes && w.sw <= w.cw, `wiki: a busca filtra as seções (${w.comBusca} de ${w.secoes}) e a página cabe em 390 px de largura (${w.sw})`)
+    }
     R.ok(await p.$eval('[data-export="xfm"]', e => e.hidden) && await p.$eval('[data-export="nii-norm"]', e => e.hidden), 'botões de norm/talairach ocultos')
     R.ok(errs.length === 0, 'sem erros de página ' + errs.slice(0, 3).join(' | '))
   } finally {

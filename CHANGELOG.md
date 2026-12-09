@@ -4,6 +4,38 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.12.0] — 2026-12-09
+
+**Wiki e tutorial de uso dentro da página.** Só documentação e um botão: nenhuma norma, z,
+percentil, intervalo, limiar, peso de rede ou conta de volume muda.
+
+### Novo — wiki (`wiki/`)
+- Botão **Ajuda** na barra superior do app abre o wiki em outra aba (`wiki/index.html`). Uma página
+  só, com índice lateral, busca no texto, tema claro e escuro, versão para celular e para impressão.
+- Conteúdo: visão geral; início rápido (seis passos); guia do usuário (introdução; o que é o CUCA;
+  usando pela primeira vez; descrição dos métodos de processamento; o que faz cada função do
+  software, botão a botão; processo de validação técnica; dados normativos atuais; uso dos
+  relatórios e das exportações; versões; repositório GitHub); seis exemplos resolvidos; solução de
+  problemas; limites e avisos; glossário; referências bibliográficas.
+- As referências do wiki saem da mesma lista do relatório (`REFERENCIAS` em `lib/cuca-dados.js`),
+  por `tools/wiki_referencias.mjs`; um teste falha se as duas ficarem diferentes.
+- Figuras: telas do app com o exame de exemplo, páginas do relatório-modelo (dados fictícios de
+  `docs/relatorio/CUCA_exemplo_dados.json`) e gráficos já publicados nos pôsteres.
+- O wiki não carrega nada de fora (política de conteúdo `default-src 'self'`); os únicos endereços
+  externos são elos que a pessoa clica (repositório e DOI das referências). Página, estilo e script
+  entram no cache do app e abrem offline; as imagens do wiki entram no cache quando vistas.
+
+### Testes
+- `tests/unit/wiki.test.mjs` (3): seções pedidas e índice sem elo quebrado; só arquivos locais, todos
+  existentes, nada carregado de fora; versão e referências em dia com o app, botão no app e cache.
+- `layout` (+3, total 85): botão Ajuda; wiki abre sem erro, sem imagem quebrada e sem pedido para
+  fora; a busca filtra as seções e a página cabe em 390 px de largura.
+
+### Não verificado
+- O wiki em navegador que não seja o Chromium dos testes; leitura por leitor de tela.
+- As telas do wiki são do exame de exemplo com inferência real feita antes desta versão; não foram
+  refeitas a cada mudança de interface (o teste não compara imagem com a tela atual).
+
 ## [2.11.0] — 2026-12-09
 
 **Relatório: curvas de centil dos lobos, do cerebelo e das medidas marcadas; nomes clássicos no

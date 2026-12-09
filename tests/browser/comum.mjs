@@ -11,7 +11,7 @@ import { writeNifti } from '../../lib/nifti-writer.js'
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const TMP = fs.mkdtempSync(path.join((await import('node:os')).tmpdir(), 'segmentarm-testes-'))
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf' }
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf' }
 
 export function servidor () {
   return new Promise((resolve) => {
