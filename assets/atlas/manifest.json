@@ -40,6 +40,7 @@
         "superficie": "inflated",
         "espaco": "fsaverage5",
         "observacao": "superf<c3><ad>cie inflada: sem posi<c3><a7><c3><a3>o anat<c3><b4>mica; cada hemisf<c3><a9>rio vem centrado na origem",
+        "origem": "derivada do fsaverage5 do FreeSurfer; a origem de cada hemisf<c3><a9>rio, como o pacote a declara, est<c3><a1> em hemisferios$<h>$origem",
         "arquivo": "dkt_3d.bin",
         "bytes": 757816,
         "formato": "little-endian; por hemisf<c3><a9>rio: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0), rotulos Uint8[nVertices] (0 = sem r<c3><b3>tulo; k = regioes[k-1]), alinhado a 4 bytes",
@@ -51,7 +52,8 @@
             "vertices": 0,
             "faces": 122904,
             "rotulos": 368664,
-            "rotulados": 9512
+            "rotulados": 9512,
+            "origem": "freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45 fsaverage5 lh.inflated"
           },
           "rh": {
             "nVertices": 10242,
@@ -60,7 +62,8 @@
             "vertices": 378908,
             "faces": 501812,
             "rotulos": 747572,
-            "rotulados": 9502
+            "rotulados": 9502,
+            "origem": "freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45 fsaverage5 rh.inflated"
           }
         }
       }

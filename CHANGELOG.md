@@ -59,6 +59,11 @@ norma, z, percentil, intervalo, limiar, peso de rede ou conta de volume muda.
 - Volume e páginas da referência 18 em fonte primária (periódico fora do PubMed).
 - Compatibilidade da redistribuição da superfície do fsaverage5 com a licença do FreeSurfer.
 
+### Registro posterior, sem mudança de versão (09/12/2026)
+- DEC-25 respondida por Pedro: manter a superfície do fsaverage5 como está, citando a origem. A
+  origem declarada pelo `ggseg.formats` (FreeSurfer 8.2.0, `lh.inflated` e `rh.inflated`) passa a
+  constar do `assets/atlas/manifest.json` e do `assets/atlas/README.md`. Os binários não mudaram.
+
 ## [2.13.0] — 2026-12-09
 
 **Página inicial do site; o app passa a abrir em `index2.html`.** Só apresentação e endereços:

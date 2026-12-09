@@ -108,7 +108,8 @@ for (h in c("lh", "rh")) {
   hemis[[h]] <- list(
     nVertices = nv, nFaces = nf, regioes = regs,
     vertices = pos, faces = pos + nv * 12, rotulos = pos + nv * 12 + nf * 12,
-    rotulados = sum(rot > 0)
+    rotulados = sum(rot > 0),
+    origem = if (is.null(esp$source)) NA else esp$source # origem declarada pelo pacote (FreeSurfer)
   )
   pos <- pos + nv * 12 + nf * 12 + nv + enchimento
 }
@@ -162,6 +163,7 @@ manifesto <- list(
       superficie_3d = list(
         fonte = 'ggseg.formats::get_brain_mesh(surface = "inflated")', superficie = "inflated", espaco = "fsaverage5",
         observacao = "superfície inflada: sem posição anatômica; cada hemisfério vem centrado na origem",
+        origem = "derivada do fsaverage5 do FreeSurfer; a origem de cada hemisfério, como o pacote a declara, está em hemisferios$<h>$origem",
         arquivo = "dkt_3d.bin", bytes = tamanho("dkt_3d.bin"),
         formato = "little-endian; por hemisfério: vertices Float32[nVertices*3], faces Uint32[nFaces*3] (base 0), rotulos Uint8[nVertices] (0 = sem rótulo; k = regioes[k-1]), alinhado a 4 bytes",
         hemisferios = hemis

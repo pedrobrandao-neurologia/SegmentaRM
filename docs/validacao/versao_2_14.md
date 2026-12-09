@@ -143,5 +143,6 @@ local. O tempo de carregamento no GitHub Pages não foi medido antes da publica�
 - Volume e páginas da referência de Mowinckel e Vidal-Piñeiro em fonte primária (periódico fora do
   PubMed; DOI fornecido por Pedro).
 - Compatibilidade da redistribuição da superfície do fsaverage5 com a licença do FreeSurfer.
+  Decisão de Pedro em 09/12/2026 (DEC-25): manter como está, citando a origem.
 - As versões dos pacotes são as do ramo principal no GitHub em 09/12/2026, não necessariamente as
   do r-universe.
