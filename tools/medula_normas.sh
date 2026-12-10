@@ -27,7 +27,7 @@ mkdir -p "$W/amp" "$W/cc0" "$W/docs/figuras"
 quer () { [ "$ETAPA" = todas ] || [ "$ETAPA" = "$1" ]; }
 N_TOTAL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('dados/normas/manifesto.json','utf8')).length)")
 export NORMAS_FENOTIPOS="$FEN"
-export NORMAS_FONTE="Normas CUCA da medula cervical: GAMLSS por janela na área de seção transversa média (mm², com correção de ângulo) em janelas de 20 mm de distância à junção pontomedular ao longo da linha central, medida com o porte do app (modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox; lib/medula.js) nos controles das normas CUCA; só exames em que a máscara segue além da janela pela margem do app; sítio como efeito aleatório"
+export NORMAS_FONTE="Normas CUCA da medula cervical: GAMLSS por janela na área de seção transversa média (mm², com correção de ângulo) em janelas de 20 mm de distância à junção pontomedular ao longo da linha central, medida com o porte do app (modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox; lib/medula.js) nos controles das normas CUCA; a janela conta quando está inteira dentro da máscara da medula (lib/medula.js: MARGEM_DA_JANELA); sítio como efeito aleatório"
 export NORMAS_GERADOR="tools/normas_selecao.py → tools/medula_lote.mjs → tools/medula_preparar.mjs → tools/normas_ajuste.R"
 if quer tabelas; then
   node tools/medula_preparar.mjs "$RES" "$W/tabela_completa.csv"
