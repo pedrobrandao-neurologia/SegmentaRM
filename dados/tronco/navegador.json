@@ -1,0 +1,75 @@
+[
+ {
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "pedido": "webgl",
+  "backend": "webgl",
+  "erro": "page.evaluate: Error: Requested texture size [10295x10296] greater than WebGL maximum on this browser / GPU [8192x8192].\n    at RR (http://127.0.0.1:41999/vendor/tf.fesm.min.js:17:770371)\n    at G_ (http://127.0.0.1:41999/vendor/tf.fesm.min.js:17:828445)\n    at j_ (http://127.0.0.1:41999/vendor/tf.f",
+  "pssBaseMB": 175,
+  "pssPicoMB": 4943,
+  "pesos": "f0_fp16",
+  "cpus": 4,
+  "nota": "primeira tentativa, com o SynthSeg rodando ao mesmo tempo (tempo não medido: falhou)"
+ },
+ {
+  "forma": [
+   128,
+   96,
+   64
+  ],
+  "pedido": "webgl",
+  "backend": "webgl",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "maxTextura": 8192,
+  "float32": true,
+  "versaoWebGL": 2,
+  "s": 861.5331000000001,
+  "picoTensoresMB": 261.892112,
+  "pesosEEntradaMB": 127.922192,
+  "maxAbsLogit": 0.01949453353881836,
+  "voxelsArgmaxDiferente": 2,
+  "pssBaseMB": 171,
+  "pssPicoMB": 3406,
+  "pesos": "f0_fp16",
+  "cpus": 4
+ },
+ {
+  "forma": [
+   128,
+   96,
+   64
+  ],
+  "pedido": "cpu",
+  "backend": "cpu",
+  "s": 985.8120000000005,
+  "picoTensoresMB": 261.892112,
+  "pesosEEntradaMB": 127.922192,
+  "maxAbsLogit": 0.019507169723510742,
+  "voxelsArgmaxDiferente": 2,
+  "pssBaseMB": 177,
+  "pssPicoMB": 1459,
+  "pesos": "f0_fp16",
+  "cpus": 4
+ },
+ {
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "pedido": "cpu",
+  "backend": "cpu",
+  "s": 2190.5231000000003,
+  "picoTensoresMB": 399.00776,
+  "pesosEEntradaMB": 131.06792,
+  "maxAbsLogit": 0.026065826416015625,
+  "voxelsArgmaxDiferente": 0,
+  "pssBaseMB": 178,
+  "pssPicoMB": 2600,
+  "pesos": "f0_fp16",
+  "cpus": 4
+ }
+]

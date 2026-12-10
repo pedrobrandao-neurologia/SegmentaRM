@@ -1,17 +1,26 @@
-# Tronco cerebral (Gesierich 2025): Fase 1, levantamento e viabilidade — PARCIAL
+# Tronco cerebral (Gesierich 2025): Fase 1, levantamento e viabilidade no navegador
 
 10/12/2026 · pedido de Pedro de 09/12/2026 (portar a segmentação de tronco cerebral de Gesierich et al.,
 Hum Brain Mapp 2025;46:e70141, doi:10.1002/hbm.70141).
 
-**Situação: os itens 1 e 2 da Fase 1 estão feitos; os itens 3 e 4 não puderam ser feitos.** Os pesos ficam
-no Zenodo, e o ambiente em que esta sessão roda não alcança `zenodo.org` nem os arquivos do container
-dos autores. Nenhuma medição de viabilidade foi feita: o que aparece abaixo sobre tamanho, memória, tempo
-e precisão é leitura de arquivos ou está marcado como não verificado. As seções 5 e 6 dizem o que falta e
-o que depende de Pedro, incluindo uma questão de licença que vem antes de qualquer implementação.
+**Situação: Fase 1 concluída (itens 1 a 5). A Fase 2 não foi iniciada e depende das decisões da seção 7.**
+Os itens 1 e 2 foram feitos numa sessão sem acesso ao Zenodo; os itens 3 a 5, numa sessão no ambiente
+"SegmentaRM", que alcança `zenodo.org` (DEC-34, resolvida).
+
+**Resumo.** Os pesos são uma Generic_UNet 3D do nnU-Net 1.7.1 com 5 folds (31,2 M parâmetros por fold;
+62 MB em float16). A rede portada para TensorFlow.js reproduz o PyTorch, inclusive em WebGL. Mas **nenhuma
+forma de rodar a rede no navegador atingiu a precisão pedida para a Fase 2**: o modelo só reproduz o
+container com o recorte inteiro de treino (192×192×160) e 5 folds; esse recorte não cabe na textura do WebGL
+e leva horas por passada no CPU do TF.js. Recortes menores, que cabem, encolhem o volume de 2% a 16%. A
+recomendação é importar no app o mapa de rótulos gerado pelo container dos autores (seção 7). A licença dos
+pesos no Zenodo é CC BY-NC-ND 4.0 (seção 6).
+
+Marcação usada: **medido** (rodado nesta sessão, números em `dados/tronco/`), **estimado** (conta a partir
+de medidas, com a conta dita) e **não verificado**.
 
 Fontes lidas: o repositório do CUCA; `miac-research/dl-brainstem` (commit `ef51c7b`, 28/10/2025);
-`miac-research/mdgru` (commit `791ee4f`, o que o container do MD-GRU instala); o código-fonte do pacote
-`nnunet` 1.7.1 do PyPI (o que o container do nnU-Net instala).
+`miac-research/mdgru` (commit `791ee4f`); o código do pacote `nnunet` 1.7.1 do PyPI; os registros Zenodo
+13323293 e 12578294 (metadados, o tar do nnU-Net inteiro, e o `.meta` e o `.index` do MD-GRU).
 
 ## 1. Como as redes já foram portadas no CUCA
 
@@ -37,8 +46,9 @@ Levantamento feito nos arquivos da versão 2.19.0, em 10/12/2026.
 
 O porte mais próximo do que a tarefa pede é o da medula: rede 3D do nnU-Net, exame na grade original,
 janela deslizante. Duas diferenças já visíveis nos arquivos: o modelo do tronco é do nnU-Net **versão 1**
-(seção 2), e o conversor e a rede do app foram escritos para um checkpoint da versão 2. Se a rede da
-versão 1 usa os mesmos blocos, não foi verificado (depende dos pesos).
+(seção 2), e o conversor e a rede do app foram escritos para um checkpoint da versão 2. **Conferido nos pesos
+(seção 3):** a Generic_UNet da versão 1 usa os mesmos blocos; só os nomes dos tensores mudam, e falta o viés na
+convolução transposta e na camada de saída.
 
 A exigência da Fase 2 de exportar em CSV, TSV, .sav, NIfTI e BIDS vai além do que o cerebelo e a medula
 fazem hoje.
@@ -60,8 +70,13 @@ fazem hoje.
 - **Depois da rede:** se houve reorientação, o mapa de rótulos volta à grade do exame por vizinho mais
   próximo; qform copiado para o sform.
 - **Consequência para o navegador:** com 5 folds e espelhamento em três eixos (8 orientações), cada
-  recorte passa 40 vezes pela rede. Quantos folds há, quais eixos são espelhados, o tamanho do recorte, o
-  espaçamento alvo e se há `postprocessing.json`: **não verificado** (estão nos pesos).
+  janela passa 40 vezes pela rede. **Conferido nos pesos (seção 3):** são 5 folds; o treinador espelha os
+  eixos (0, 1, 2); recorte de 192×192×160 a 1 mm; não há `postprocessing.json` (nenhum pós além da volta à
+  grade); os planos não trazem `segmentation_export_params` (exportação com ordem 1).
+- **Precisão numérica no container:** o `nnUNet_predict` liga a precisão mista por padrão
+  (`mixed_precision=True`, `torch.cuda.amp.autocast`). Em GPU a rede roda em float16; em CPU o autocast se
+  desliga e tudo roda em float32. O container dá resultados numericamente diferentes conforme a máquina;
+  quanto, **não verificado** (não há GPU neste ambiente; a referência desta fase é em CPU).
 
 ### 2.2 Container do MD-GRU (`mdgru/Dockerfile`, `mdgru/pipeline_mdgru.py`)
 
@@ -86,85 +101,304 @@ fazem hoje.
 - Número de componentes conexos por rótulo e do conjunto, com conectividade 1 (por faces).
 - Avisa quando há rótulos inesperados ou não inteiros.
 
-## 3. Pesos e arquitetura
+## 3. Pesos e arquitetura (lidos nos arquivos)
 
-**Não inspecionados.** `zenodo.org` (registros 13323293 e 12578294) e os arquivos do container
-(`pkg-containers.githubusercontent.com`) são recusados pela política de rede do ambiente desta sessão.
+Registro Zenodo 13323293 ("Deep learning-based brainstem segmentation: nnU-Net model", versão 1.0.2,
+14/08/2024, acesso aberto). Licença nos metadados do registro: **CC BY-NC-ND 4.0** (`cc-by-nc-nd-4.0`).
+Um arquivo, `nnUNet_brainstem.tar.gz`, 1.249.399.296 bytes; MD5 do download conferido com o publicado
+(`0b13a0ea…`). Apesar do nome, **é um tar sem compressão**. Leitura: `tools/tronco_inspecionar.py` (leitor
+restrito de pickle: só dicionários, listas, arrays e tensores, nada é instanciado); saída em
+`dados/tronco/inspecao_pesos.json` (com o SHA-256 de cada arquivo).
 
-O que se sabe só pelos arquivos dos autores:
+| Arquivo | O que tem |
+|---|---|
+| `nnUNetTrainerV2__nnUNetPlansv2.1_24GB/plans.pkl` (45.565 B) | 1 estágio (só `3d_fullres`); recorte **192×192×160**; espaçamento **1×1×1 mm**; 5 reduções por eixo, todas 2×2×2; núcleos 3×3×3 nos 6 estágios; 32 filtros na base, 2 convoluções por estágio; 3 classes + fundo; modalidade "T1"; normalização `nonCT` (z-score) sem máscara; sem transposição de eixos; 218 casos de treino (comprimento de `original_spacings`); tamanho mediano 255×254×192; sem `segmentation_export_params`; `keep_only_largest_region` vazio |
+| `fold_0` a `fold_4/model_final_checkpoint.model` (≈249,8 MB cada) | zip do `torch.save`; época 1000; `state_dict` com **31.196.384 parâmetros** (124,8 MB em float32) mais o estado do otimizador (por isso o arquivo tem o dobro), `amp_grad_scaler`, `plot_stuff`, `best_stuff`. Os 5 folds têm os mesmos 100 tensores, com os mesmos nomes e formas |
+| `fold_k/model_final_checkpoint.model.pkl` (47.286 B) | `name` = `nnUNetTrainerV2`, `init` (caminhos do treino, fold k), `plans` |
+| (ausentes) | `postprocessing.json`, `dataset.json`, arquivo de licença |
 
-| Pergunta | Resposta | De onde |
+**Arquitetura real** (nomes do `state_dict`): Generic_UNet do nnU-Net 1 com `convolutional_pooling` e
+`convolutional_upsampling` (padrão do `nnUNetTrainerV2`):
+
+- codificador: 6 estágios de 32, 64, 128, 256, 320 e 320 filtros, 2 × [convolução 3×3×3 com viés →
+  InstanceNorm afim → LeakyReLU]; passo 2 na primeira convolução dos estágios 1 a 5;
+- decodificador: 5 estágios de [convolução transposta 2×2×2 **sem viés** → concatena com o atalho → 2 ×
+  bloco de convolução];
+- saída: `seg_outputs.4`, convolução 1×1×1 de 32 para 4 canais, **sem viés** (as outras 4 saídas são de
+  supervisão profunda e não entram na inferência).
+- eps da InstanceNorm (1e-5) e inclinação da LeakyReLU (0,01) não estão nos arquivos: vêm do código do
+  `nnUNetTrainerV2` 1.7.1. A equivalência numérica da seção 4.2 confirma que são esses.
+
+Um fold convertido para o formato do app (`tools/tronco_converter.py`, mesmo formato da medula): 100
+tensores, 31.194.116 valores (sem as 4 saídas de supervisão profunda, com viés zero onde não há).
+**float32: 124,8 MB; float16: 62,4 MB** (57,5 MB com gzip); erro máximo do arredondamento para float16,
+4,7·10⁻⁴. Os 5 folds em float16: 312 MB. **Nada disso foi gravado no repositório** (DEC-33): o conversor se
+recusa a gravar dentro dele.
+
+**MD-GRU** (Zenodo 12578294, versão 1.0.0, 28/06/2024, licença **CC BY-NC-ND 4.0**): baixei só
+`brainstem_140000.meta` e `.index` (MD5 conferidos) e li o grafo com `tools/tronco_mdgru_grafo.py` (leitor
+mínimo de protobuf, sem TensorFlow; `dados/tronco/mdgru_grafo.json`): 16.413 nós; 3 camadas de GRU
+convolucional (estados de 16, 32 e 64 canais; filtros 7×7 bidimensionais), cada uma varrendo os 3 eixos nos
+2 sentidos (18 varreduras); **36 laços `while` do TensorFlow 1** (`TensorArrayV3`, `Enter`/`Exit`/
+`NextIteration`); 8,0 M parâmetros do modelo (sem as variáveis do otimizador Adadelta); entrada de 2
+canais.
+
+## 4. Viabilidade no navegador: medições
+
+Todas as medições desta seção foram feitas nesta sessão, numa máquina de **4 núcleos, 16 GB, sem GPU**.
+Scripts em `tools/tronco_*`, números brutos em `dados/tronco/` (sem imagens). Os exames ficaram só no disco
+local e foram apagados ao fim.
+
+### 4.1 Referência usada e fidelidade
+
+A imagem do container não foi rodada (não há Docker no ambiente; o registro de imagens não foi tentado).
+**Referência usada:** o `nnunet` 1.7.1 oficial do PyPI com os pesos do Zenodo, em CPU, num ambiente com as
+versões fixadas no `Dockerfile` dos autores (Python 3.12.3, `numpy` 1.26.4, `setuptools` 69.0.3, o mesmo
+remendo `weights_only=False` no `model_restore.py`) e, no que o `Dockerfile` não fixa, versões compatíveis
+com o `numpy` 1.26.4: `torch` 2.12.1 (do PyPI: o índice de CPU do `download.pytorch.org` redireciona para
+um endereço bloqueado aqui), `scipy` 1.15.3, `scikit-image` 0.25.2, `SimpleITK` 2.5.8, `batchgenerators`
+0.25.6, `nibabel` 5.3.3. As versões exatas dentro da imagem dos autores **não foram verificadas**.
+
+`tools/tronco_referencia.py` roda, por exame, o caminho do container: as funções `qfrom_2_sform` e
+`resample` importadas do `pipeline_nnunet.py` dos autores, a mesma regra de reorientação, e as funções do
+próprio `nnunet` (pré-processamento, janela deslizante com peso gaussiano, espelhamento, exportação). Numa
+só rodada guarda o que é preciso para todas as variantes: a passada sem espelho é a primeira das 8 que o
+`nnunet` já faz com espelhamento, e é reaproveitada.
+
+**Conferência:** rodei o `pipeline_nnunet.py` dos autores **sem nenhuma modificação**, chamando o
+`nnUNet_predict`, com uma pasta de modelo que só tinha o fold 0, num exame que passa pela reorientação
+(PSR). O mapa de rótulos saiu **idêntico** (0 voxels diferentes, mesma grade) ao da variante "fold 0 com
+espelhamento" da rodada instrumentada. A média dos 5 folds é a soma que o próprio `predict_cases` faz.
+
+O que fica sem verificar: o container em GPU (precisão mista, seção 2.1); as versões exatas da imagem.
+
+**Exames medidos:** 3 exames de controles de 3 fabricantes, todos do OpenNeuro (CC0):
+ds004856 sub-1225 (DLBS; Philips Achieva 3 T; 89 anos; orientação PSR, que o roteiro dos autores reorienta),
+ds007522 sub-HML1355 (Siemens MAGNETOM Prisma Fit 3 T; 78 anos; RAS) e ds005752 sub-ON85981 (NIMH; GE
+Discovery MR750 3 T; 71 anos; RAS). O SynthSeg do app rodou em 8 (estes 3, mais ds000030, ds003097, o
+exame de exemplo do app e um do FCP/ICBM), usados só na seção 4.5 e nos testes de equivalência. Escolhidos entre os controles de `dados/normas/manifesto.json` (o mais
+velho de cada sítio) para variar fabricante e orientação; poucos, porque cada referência completa custa de
+40 a 80 minutos de CPU aqui (cada janela passa 40 vezes por uma rede de 31 M parâmetros a 14 s por
+passada).
+
+### 4.2 Equivalência da rede em TensorFlow.js
+
+`tools/tronco_rede.mjs` é o algoritmo de `lib/medula-rede.js` com os tensores sem a dimensão do lote
+(o `tf.pad` em 5 dimensões não compila no WebGL do TF.js 4.22). Comparação com os logits do PyTorch no
+mesmo recorte real (`tools/tronco_dump_recorte.py`, `tools/tronco_equivalencia.mjs`,
+`tools/tronco_navegador.mjs`; `dados/tronco/equivalencia_tfjs_node.json` e `navegador.json`):
+
+| Motor | Pesos | Recorte | Maior diferença de logit | Voxels com rótulo diferente |
+|---|---|---|---|---|
+| TF.js no Node (TensorFlow nativo) | float32 | 128×128×96 | 0,0043 | 0 de 1.572.864 |
+| TF.js no Node | float16 | 128×128×96 | 0,023 | 0 |
+| TF.js no Node | float16 | 128×96×64 | 0,019 | 1 de 786.432 |
+| Chromium, **WebGL** (SwiftShader) | float16 | 128×96×64 | 0,019 | 2 de 786.432 |
+| Chromium, CPU | float16 | 128×96×64 | 0,020 | 2 |
+| Chromium, CPU | float16 | 128×128×96 | 0,026 | 0 |
+
+A rede portada reproduz o PyTorch em WebGL de verdade (não só em CPU). Os poucos voxels diferentes vêm do
+arredondamento dos pesos para float16.
+
+### 4.3 Tempo e memória de uma passada
+
+| Onde | Recorte | Tempo por passada (1 fold, sem espelho) | Memória |
+|---|---|---|---|
+| PyTorch, CPU, 4 fios | 192×192×160 | 14,1 s | — |
+| PyTorch, CPU, 3 fios | 128×96×64 / 128×128×96 / 160×128×128 / 192×192×160 | 2,2 / 4,7 / 8,0 / 17,4 s | — |
+| TF.js no Node, 4 fios | 128×96×64 / 128×128×96 | 5,5 / 10,3 s | tensores: 262 / 399 MB (pesos 125 MB incluídos) |
+| TF.js no Node, 4 fios | 192×192×160 | 11,0 s | tensores 1.153 MB; **pico de RSS do processo: 10,7 GB** (medido sozinho; com outro processo na máquina, foi morto por falta de memória) |
+| Chromium, **WebGL** por software (SwiftShader, 1 núcleo) | 128×96×64 | 861 s | tensores 262 MB; PSS do Chromium 3,4 GB |
+| Chromium, WebGL por software | 128×128×96 | **falha** | "textura de 10295×10296 maior que o máximo de 8192×8192"; PSS 4,9 GB até falhar |
+| Chromium, **CPU** do TF.js (1 núcleo; o backend é de uma thread) | 128×96×64 / 128×128×96 | 986 s / **2.190 s** | PSS 1,5 / 2,6 GB |
+
+Leituras:
+
+- **"Tensores" foi medido nas fronteiras dos estágios** (`tf.memory()`); o pico dentro de cada bloco
+  (preenchimento, InstanceNorm) é maior. A PSS soma os processos do Chromium.
+- **Limite de textura do WebGL.** O maior tensor é a entrada acolchoada do último estágio do decodificador:
+  (z+2)(y+2)(x+2) × 64 canais, um valor por texel. Cabe numa textura de N×N se for ≤ N². Com N = 8192
+  (SwiftShader; muitas GPUs integradas e de celular), o recorte precisa ter até ~1,05 M voxels acolchoados
+  (128×96×64 cabe; 128×128×96 não). Com N = 16384 (comum em GPU de mesa; não verificado aqui), até ~4,2 M:
+  160×128×128 cabe; **192×192×160 (6,1 M acolchoados, 390 M valores) não cabe em nenhuma das duas**. Para
+  rodá-lo no WebGL seria preciso fatiar os estágios de resolução cheia (inclusive a InstanceNorm, que usa a
+  média do recorte inteiro). Não implementado, não medido.
+- **GPU física: não verificado.** O tempo do SwiftShader não diz nada sobre uma GPU real. O tempo em CPU do
+  TF.js diz: uma passada de 192×192×160 (3,8 vezes os voxels de 128×128×96) levaria, por extrapolação
+  linear, cerca de 2 h por fold nesta máquina (**estimado**, não medido).
+- Os pesos em float16 não pesam na memória de execução: o app os expande para float32 ao montar a rede.
+
+### 4.4 Custo de cada simplificação na precisão (contra a referência dos autores)
+
+Variantes, todas da mesma rodada (`tools/tronco_referencia.py`) e comparadas com R = 5 folds, espelhamento,
+janela deslizante na imagem inteira (o padrão do container). "C" = um único recorte centrado na caixa do
+tronco do SynthSeg do app, com o tamanho indicado (eixos I→S × P→A × lateral, voxels de 1 mm), fundo fora
+dele; a normalização (z-score) continua sendo a da imagem inteira, como no nnU-Net. Dice e diferença de
+volume por `tools/tronco_analise.py` (volume = voxels × volume do voxel, como o script dos autores);
+completo em `dados/tronco/precisao.json`.
+
+| Variante | Dice mediano (mín.): mesencéfalo · ponte · bulbo · tronco | \|Δ volume\| mediana (máx.), %: mesencéfalo · ponte · bulbo · tronco |
 |---|---|---|
-| Versão do nnU-Net | 1.7.1 | `nnunet/Dockerfile` |
-| Tarefa, planos, treinador | `Task600_Brainstem`, `nnUNetPlansv2.1_24GB`, `nnUNetTrainerV2`, `3d_fullres` | `nnunet/pipeline_nnunet.py` |
-| Número de folds, tamanho de um fold | não verificado | — |
-| Arquitetura (estágios, canais, normalização, tamanho do recorte, espaçamento) | não verificado; "patch 192×192×160" e "1 mm isotrópico" vêm do texto do pedido | — |
-| Formato do checkpoint | não verificado (o nnU-Net 1 grava `.model` e `.model.pkl`) | — |
-| Licença dos pesos no Zenodo | não verificado | — |
-| MD-GRU: canais e camadas deste checkpoint | não verificado; o padrão do código é 3 camadas (16, 32, 64 canais) | `mdgru/model/mdgru_classification.py` |
+| 5 folds, sem espelhamento, janela deslizante | 0.995 (0.988) · 0.997 (0.994) · 0.995 (0.993) · 0.998 (0.994) | 0.24 (0.72) · 0.13 (0.30) · 0.25 (0.26) · 0.05 (0.08) |
+| fold 0, com espelhamento, janela deslizante | 0.985 (0.982) · 0.992 (0.992) · 0.987 (0.982) · 0.992 (0.992) | 0.41 (0.96) · 0.27 (0.39) · 0.25 (0.90) · 0.25 (0.50) |
+| fold 0, sem espelhamento, janela deslizante | 0.980 (0.977) · 0.992 (0.986) · 0.986 (0.982) · 0.991 (0.987) | 0.85 (1.46) · 0.18 (0.44) · 0.49 (0.61) · 0.17 (0.53) |
+| idem, pesos float16 | 0.980 (0.977) · 0.992 (0.986) · 0.986 (0.982) · 0.991 (0.987) | 0.83 (1.46) · 0.19 (0.45) · 0.49 (0.61) · 0.16 (0.53) |
+| C 192×192×160, 5 folds, com espelhamento (40 passadas) | 0.994 (0.993) · 0.998 (0.997) · 0.997 (0.995) · 0.998 (0.996) | 0.32 (0.52) · 0.12 (0.13) · 0.40 (0.49) · 0.06 (0.07) |
+| C 192×192×160, 5 folds, sem espelhamento (5 passadas) | 0.992 (0.987) · 0.996 (0.994) · 0.992 (0.990) · 0.996 (0.994) | 0.22 (0.63) · 0.19 (0.26) · 0.18 (0.36) · 0.08 (0.17) |
+| C 192×192×160, fold 0, com espelhamento (8 passadas) | 0.985 (0.980) · 0.991 (0.991) · 0.987 (0.981) · 0.991 (0.991) | 0.99 (1.01) · 0.30 (0.49) · 0.47 (1.11) · 0.20 (0.45) |
+| C 192×192×160, fold 0, sem espelhamento (1 passada) | 0.982 (0.975) · 0.991 (0.986) · 0.982 (0.981) · 0.991 (0.986) | 0.99 (1.08) · 0.19 (0.25) · 0.72 (1.11) · 0.25 (0.38) |
+| idem, pesos float16 | 0.982 (0.975) · 0.991 (0.986) · 0.982 (0.981) · 0.991 (0.986) | 0.98 (1.08) · 0.20 (0.25) · 0.72 (1.11) · 0.25 (0.39) |
+| C 160×128×128, 5 folds, sem espelhamento | 0.968 (0.964) · 0.984 (0.984) · 0.979 (0.979) · 0.985 (0.984) | 1.76 (1.86) · 2.48 (3.12) · 2.29 (2.32) · 2.28 (2.67) |
+| C 160×128×128, fold 0, sem espelhamento | 0.969 (0.956) · 0.983 (0.976) · 0.973 (0.972) · 0.984 (0.977) | 1.57 (1.65) · 2.88 (3.06) · 2.62 (2.96) · 2.45 (2.71) |
+| C 128×128×96, 5 folds, sem espelhamento | 0.955 (0.941) · 0.973 (0.968) · 0.967 (0.964) · 0.973 (0.971) | 3.65 (4.99) · 4.79 (5.94) · 4.90 (4.99) · 4.56 (5.53) |
+| C 128×128×96, fold 0, sem espelhamento | 0.958 (0.918) · 0.969 (0.965) · 0.961 (0.950) · 0.969 (0.965) | 5.32 (5.79) · 5.02 (5.89) · 5.53 (6.49) · 5.19 (5.98) |
+| C 128×96×64, fold 0, sem espelhamento | 0.905 (0.893) · 0.927 (0.907) · 0.910 (0.892) · 0.923 (0.913) | 13.27 (14.41) · 13.52 (16.92) · 15.48 (17.15) · 14.15 (16.07) |
 
-## 4. Viabilidade no navegador
+Leituras:
 
-**Nenhuma das medições pedidas foi feita** (tamanho em fp32 e fp16, margem do recorte, memória, tempo,
-custo de 1 fold contra 5, de fp16 e do recorte, comparação com o container). Todas dependem dos pesos.
+- **Espelhamento e folds.** 5 folds sem espelhamento ficam muito perto da referência (Dice mínimo 0,988;
+  |Δ volume| ≤ 0,72%). Com 1 fold o mesencéfalo é a estrutura mais sensível: Dice mediano 0,980 (mínimo
+  0,977) e diferença de volume de até 1,46%. Os folds isolados variam entre si (Dice do tronco de 0,982 a
+  0,994 conforme o fold e o exame); o fold 0 não foi escolhido por ser o melhor.
+- **float16 nos pesos não custa nada mensurável** (diferenças ≤ 0,02 ponto percentual de volume).
+- **Um único recorte do tamanho do patch de treino (192×192×160) basta:** com 5 folds e espelhamento, Dice
+  ≥ 0,993 e |Δ volume| ≤ 0,52% contra a janela deslizante. A janela deslizante não é necessária, porque o
+  tronco cabe com folga num patch.
+- **Recortes menores que o patch enviesam o volume para baixo, sempre**, mesmo contendo o tronco inteiro:
+  −2,2 a −2,7% (tronco) em 160×128×128; −3,5 a −6,0% em 128×128×96; −9 a −16% em 128×96×64, nos 3 exames.
+  Mais folds e espelhamento não corrigem. Explicação provável, **não testada isoladamente**: a InstanceNorm
+  usa média e variância do recorte inteiro, e a rede foi treinada com recortes de 192×192×160.
+- **Meta da Fase 2** (Dice mediano ≥ 0,98 e diferença de volume < 1%): nestes 3 exames, atendem as
+  variantes com **5 folds** (com ou sem espelhamento, janela deslizante ou recorte 192×192×160). Com 1 fold,
+  não: o mesencéfalo passa de 1% (até 1,1 a 1,5%) e fica no limite do Dice. Recortes menores não atendem.
+- Componentes conexos na referência (conectividade 1): mesencéfalo com 2 a 3 componentes nos 3 controles;
+  ponte e bulbo com 1. Um limiar de QC para componentes precisa de base (seção 7).
+- Volumes da referência: mesencéfalo 4,6–6,8 mL, ponte 12,0–16,8 mL, bulbo 4,2–5,3 mL, tronco 20,9–29,0 mL.
+- Tempo da referência (5 folds × 8 orientações, PyTorch em CPU com 4 fios): 36 min com 4 janelas e 68 min
+  com 8 janelas.
 
-O que a leitura dos arquivos já permite dizer:
+### 4.5 Margem do recorte
 
-- **O padrão dos autores não cabe no navegador como está.** São 5 folds (a confirmar) com espelhamento:
-  até 40 passagens da rede por recorte. O porte teria de usar menos folds e menos espelhamentos, e o custo
-  disso em precisão é exatamente o que a Fase 1 pede para medir.
-- **Recorte pelo tronco do SynthSeg.** O CerebNet já faz o equivalente (recorte centrado no cerebelo do
-  SynthSeg). Se um único recorte da rede cobre o tronco com folga, a janela deslizante some. Não medido.
-- **MD-GRU: não há conversão limpa.** O modelo é um grafo do TensorFlow 1 com `tf.nn.dynamic_rnn` sobre
-  células GRU convolucionais que varrem o volume em cada eixo, nos dois sentidos, por camada
-  (`mdgru/model/mdrnn/mdgru.py`). Não existe formato intermediário que o TensorFlow.js carregue direto
-  de um checkpoint assim; seria preciso reescrever as varreduras à mão, com dezenas de convoluções em
-  sequência por janela. Os próprios autores recomendam o nnU-Net. **Proposta: descartar o MD-GRU**,
-  sujeita à conferência do checkpoint.
+O SynthSeg do app (rótulo Brain-Stem; `tools/tronco_synthseg_caixa.mjs`, `dados/tronco/synthseg_caixas.json`)
+deu, nos 8 exames baixados, caixas de 28–37 mm (lateral) × 28–33 mm (ântero-posterior) × 61–69 mm
+(crânio-caudal). Quanto a segmentação de referência passa dessa caixa, em mm (positivo = passa):
 
-## 5. Licença: precisa ser resolvida antes de implementar
+| Exame | Esquerda | Direita | Trás | Frente | Baixo | Cima |
+|---|---|---|---|---|---|---|
+| ds004856 sub-1225 | 6 | 5 | 0 | −1 | 2 | −1 |
+| ds005752 sub-ON85981 | 5 | 6 | 0 | 1 | 3 | −1 |
+| ds007522 sub-HML1355 | 4 | 6 | −1 | 0 | 1 | 0 |
 
-O arquivo `LICENSE` do repositório dos autores diz: "This work is licensed under **CC BY-NC-ND 4.0**",
-"for research use only", sem uso comercial, com citação obrigatória do artigo. O README repete: "for
-non-commercial, academic research use only".
+A segmentação dos autores passa 4 a 6 mm da caixa do SynthSeg para os lados e 1 a 3 mm para baixo; não
+passa para cima nem para trás, e para frente só 1 mm num exame (por quê, não verificado; provavelmente os pedúnculos cerebrais,
+que o SynthSeg conta no diencéfalo ventral). Como o recorte precisa ter o tamanho do patch de qualquer
+forma (seção 4.4), a margem sobra: a caixa do SynthSeg mede no máximo 37×33×69 mm, e o recorte de
+192×192×160 centrado nela deixa pelo menos 60 mm de cada lado. Para um recorte menor, a margem mínima
+medida seria de 6 mm lateral e 3 mm caudal, mas recortes menores enviesam o volume.
 
-- **ND (sem obras derivadas).** A licença permite copiar e redistribuir o material sem modificação; não
-  permite distribuir material adaptado. Converter os pesos para o formato do app (float16, outro
-  arranjo) e publicá-los no repositório, ou publicar um porte do roteiro dos autores, pode ser
-  distribuição de obra derivada. Se isso vale para os pesos do Zenodo depende da licença do registro, que
-  não pude ler.
-- **NC.** O CUCA é de uso em pesquisa e ensino, e a amostra normativa ampliada já é de uso não comercial.
-- Não sou advogado: registro o risco e a pergunta (DEC-33).
+### 4.6 Baixar do Zenodo no navegador (sem redistribuir nada)
 
-Caminhos possíveis, para Pedro escolher:
+Medido com `tools/tronco_zenodo_faixas.py` e `tools/tronco_zenodo_cors.mjs` (`dados/tronco/zenodo_*.json`):
 
-1. **Pedir autorização aos autores** (MIAC AG; o `LICENSE` manda contatar o autor correspondente para uso
-   fora da licença) para distribuir os pesos convertidos e o porte no CUCA.
-2. **Não redistribuir nada dos autores:** o app baixaria os pesos originais do Zenodo no navegador do
-   usuário e os converteria ali. O pedido já fala em "carregamento por URL configurável, download sob
-   demanda". Não verificado: se o Zenodo permite esse download a partir de outra página (CORS), o custo
-   de baixar 1,2 GB para usar um fold, e a leitura do formato do nnU-Net 1 em JavaScript.
-3. **Não portar:** documentar o uso do container dos autores fora do app e importar o mapa de rótulos
-   pronto para o relatório.
+- O Zenodo responde a uma página de **outra origem** (servida de 127.0.0.1) no Chromium com
+  `access-control-allow-origin: *` e aceita `Range` (HTTP 206). Os bytes recebidos conferem (SHA-256) com o
+  arquivo baixado e conferido pelo MD5.
+- Os pesos de um fold são 124.785.536 bytes espalhados em **98 faixas** dentro do checkpoint de 249,8 MB
+  (o resto é o estado do otimizador), e os checkpoints estão em posições fixas do tar. O navegador pode
+  pedir só o checkpoint de um fold (250 MB) numa requisição, ou só os pesos (125 MB) em até 98.
+- Cada requisição levou ~13,5 s de latência a partir deste ambiente (proxy incluído); vazão de download
+  medida no `curl`: 1,5 a 2,3 MB/s, isto é, **minutos** por fold. O Zenodo expõe cabeçalhos de limite de
+  requisições (`X-RateLimit-*`); o limite em si não foi lido.
+- Ler o checkpoint no navegador exige um leitor do zip e do pickle do PyTorch em JavaScript (não escrito)
+  ou uma tabela de posições e hashes conferida no app. **Não implementado.**
 
-## 6. O que falta e o que depende de Pedro
+### 4.7 MD-GRU
 
-Para terminar a Fase 1 (itens 3 e 4) é preciso alcançar os pesos. O ambiente "SegmentaRM" da conta já
-libera `zenodo.org`, mas uma sessão em andamento não pode ser movida para ele, e a abertura de uma sessão
-auxiliar nesse ambiente foi negada pela verificação de permissões desta sessão. Opções (DEC-34):
+**Proposta: descartar.** O grafo lido (seção 3) tem 36 laços `while` do TensorFlow 1 e 18 varreduras
+recorrentes de 100 passos cada por janela de 100³, em sequência; o checkpoint é de TensorFlow 1, para o
+qual não há conversão direta ao TF.js. Converter exigiria reescrever as varreduras à mão em JavaScript
+(milhares de convoluções 2D sequenciais por janela, ruim para o WebGL), ou congelar o grafo com o
+TensorFlow 1 e confiar no suporte do conversor a esse fluxo de controle (**não testado**). Os autores
+recomendam o nnU-Net, a meta de equivalência da Fase 2 é contra o container do nnU-Net, e o MD-GRU tem a
+mesma licença. Não medi tempo nem precisão do MD-GRU.
 
-- (a) Pedro abre uma sessão nova no ambiente "SegmentaRM" e passa esta tarefa (este documento serve de
-  ponto de partida);
-- (b) Pedro libera `zenodo.org` no ambiente "Default" (e, para rodar o container original,
-  `pkg-containers.githubusercontent.com`);
-- (c) Pedro autoriza a sessão auxiliar.
+## 5. Opções
 
-Com acesso, a ordem de trabalho é: ler `plans.pkl` e os checkpoints (item 3); instalar o `nnunet` 1.7.1 e
-gerar a referência dos autores em alguns exames públicos; converter um fold; medir tamanho, memória,
-tempo e o custo de cada simplificação (item 4); só então apresentar as opções com números (item 5).
+Números das seções 4.3 e 4.4 (3 exames; "medido" e "estimado" como lá). Em todas, o pré e o pós seriam os
+do container (reorientação, z-score da imagem inteira, volta à grade) e os volumes, os do script dos autores.
 
-## 7. Não verificado
+| Opção | Passadas da rede | Precisão contra o container (3 exames) | No navegador | Licença |
+|---|---|---|---|---|
+| **A.** Igual ao container: janela deslizante, 5 folds, espelhamento | 160 a 320 de 192×192×160 | idêntica (é a referência) | **inviável**: cada passada não cabe na textura do WebGL e leva horas no CPU do TF.js | pesos convertidos: autorização dos autores, ou download do Zenodo no navegador |
+| **B.** Um recorte 192×192×160 no tronco do SynthSeg, 5 folds, sem espelhamento | 5 | **atende à meta**: Dice mín. 0,987 (mesencéfalo); \|Δvol\| ≤ 0,63% (medido) | **inviável hoje**: não cabe na textura (8192 nem 16384) sem fatiar a rede (não implementado); CPU do TF.js: {{CPU192}} por passada, ×5; memória de uma passada no TF.js nativo: 10,7 GB de RSS (medido) | idem A; 5 folds = 312 MB em float16 (ou 1,25 GB do Zenodo) |
+| **C.** Igual a B com 1 fold | 1 | **não atende**: mesencéfalo Dice mediano 0,982 (mín. 0,975), \|Δvol\| até 1,1% (medido) | idem B, uma passada | 62 MB em float16 |
+| **D.** Recorte 160×128×128, 1 fold | 1 | **não atende**: volume do tronco 2,2–2,7% menor, sempre (medido) | cabe só em GPU com textura de 16384 (não verificado aqui); CPU do TF.js ~1 h por passada (estimado pela proporção de voxels) | 62 MB |
+| **E.** Recorte que cabe em textura de 8192 (≤ 128×96×64), 1 fold | 1 | **não atende**: volume 9–16% menor (medido) | roda: 861 s no WebGL por software e 986 s no CPU do TF.js (medidos); em GPU real, não verificado | 62 MB |
+| **F.** Não portar a rede: o container dos autores roda fora do app (na máquina do usuário) e o CUCA importa o mapa de rótulos | 0 no app | **idêntica** (é a saída do container) | leve: ler um NIfTI de rótulos, calcular volumes, QC e relatório | nada dos autores é redistribuído; o app só lê a saída |
 
-Tudo o que depende dos pesos (seção 3); a licença dos registros do Zenodo; se a imagem do container traz
-algo além do que o `Dockerfile` do repositório descreve; o artigo em si (não foi lido nesta fase: as
-afirmações sobre o método vêm do repositório dos autores).
+O MD-GRU fica fora (seção 4.7).
+
+## 6. Licença (DEC-33)
+
+Lido: `LICENSE` do repositório dos autores (CC BY-NC-ND 4.0, "for research use only") e o campo `license`
+dos **dois registros do Zenodo: CC BY-NC-ND 4.0** (13323293 e 12578294). O tar dos pesos não traz arquivo
+de licença. Os autores pedem a citação de Gesierich et al., Hum Brain Mapp 2025;46:e70141.
+
+- **ND:** a licença permite redistribuir os pesos **sem modificação**; os pesos convertidos para float16
+  no formato do app são material adaptado. Publicá-los (no repositório ou no cache do app servido por nós)
+  pede autorização dos autores. Publicar o arquivo original sem modificação é permitido pela licença, mas
+  são 1,25 GB.
+- **Baixar do Zenodo no navegador do usuário** (seção 4.6) não redistribui nada: tecnicamente viável no
+  que foi medido; o código do app seria nosso. Se a conversão feita no navegador do próprio usuário,
+  para uso dele, é aceitável sob a ND, é pergunta jurídica: **não sou advogado**.
+- **NC:** o CUCA é de pesquisa e ensino.
+- Nada foi embarcado nesta fase; `docs/licencas.md` não foi alterado.
+
+## 7. Recomendação e perguntas para Pedro
+
+**Nenhuma opção que rode a rede dentro do navegador é viável hoje com a precisão pedida.** A única forma de
+chegar à meta da Fase 2 é usar o patch inteiro (192×192×160) com 5 folds (opção B), e uma passada desse
+tamanho não cabe na textura do WebGL e leva {{CPU192}} no CPU do TF.js nesta máquina. As versões que cabem
+(recortes menores, opções D e E) enviesam o volume de 2% a 16% para baixo, o que não serve para uma medida
+com norma.
+
+Recomendo:
+
+1. **Opção F para a Fase 2:** o módulo "Tronco cerebral" importa o mapa de rótulos produzido pelo container
+   dos autores (`miac-research/dl-brainstem`), confere a grade com o exame carregado, e faz no app o
+   que o pedido prevê: volumes pelo script dos autores, QC (bulbo cortado, componentes), cortes da inspeção,
+   tabela do relatório, exportações e hash. Equivalência com o container por construção; nenhum peso
+   redistribuído. O que muda em relação ao pedido: a segmentação não roda dentro do app; o usuário precisa
+   do Docker ou Apptainer e de rodar um comando fora do navegador. Os exames não saem da máquina dele.
+2. **Opção B só como experimento separado**, se Pedro quiser: fatiar os estágios de resolução cheia da rede
+   (incluindo a InstanceNorm em duas passadas) para caber no WebGL, e medir numa GPU real. Estas sessões não
+   têm GPU, então a medição dependeria de Pedro abrir uma página de teste no computador dele. Mesmo dando
+   certo, são 5 passadas e 312 MB de pesos (ou o download do Zenodo), e a licença (DEC-33) continua.
+
+Perguntas para Pedro:
+
+1. **(DEC-35)** Aceita a opção F (importar o mapa de rótulos do container dos autores, sem rodar a rede no
+   app) para a Fase 2? Ou prefere parar o módulo do tronco aqui?
+2. **(DEC-35)** Quer o experimento da opção B (fatiar a rede e medir numa GPU sua)? Ele depende de você
+   rodar uma página de teste.
+3. **(DEC-33)** Se a rede for para o app algum dia: pedir autorização aos autores (MIAC) para distribuir os
+   pesos convertidos, ou seguir pelo download do Zenodo no navegador do usuário?
+4. **(DEC-36)** A meta da Fase 2 (Dice mediano ≥ 0,98 e diferença de volume < 1%) vale por estrutura? O
+   mesencéfalo é a estrutura que decide.
+5. **(DEC-36)** QC de componentes conexos: a referência deu 2 a 3 componentes no mesencéfalo nos 3
+   controles. Sem base para um limiar, fica "a definir": quer que a Fase 2 meça isso num lote de controles
+   antes de fixar?
+
+## 8. Não verificado e pendências
+
+- O container dos autores em si (Docker indisponível aqui) e em GPU (precisão mista); as versões exatas
+  dos pacotes dentro da imagem.
+- Tempo e memória em **GPU física** (só WebGL por software).
+- O recorte 192×192×160 em WebGL (não cabe na textura; fatiamento não implementado) e no TF.js no Node com
+  memória livre (o único teste foi morto por falta de memória).
+- A latência e o limite de requisições do Zenodo fora deste ambiente.
+- Precisão em mais exames, em exames com o bulbo cortado pelo campo de visão e em exames com patologia: a
+  amostra é de 3 exames de controles; a Fase 2 pede 20.
+- O artigo (Gesierich et al., 2025) não foi lido; tudo o que está aqui vem do repositório, dos pesos e das
+  medições.
+- O MD-GRU não foi rodado nem convertido.
