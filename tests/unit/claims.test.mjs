@@ -140,6 +140,14 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
     assert.equal(emb.centisSitioNaoVisto.familias.lobos.calibradas + emb.centisSitioNaoVisto.familias.parcelas.calibradas, cal.filter(Boolean).length)
     assert.match(ac.notaNorma, new RegExp(`${emb.centisSitioNaoVisto.familias.lobos.calibradas} dos 5 lobos e ${emb.centisSitioNaoVisto.familias.parcelas.calibradas} das 31 parcelas`))
   }
+  // normas da medula: a mesma regra, pelo resumo gravado no arquivo de normas (tools/medula_normas_resumo.mjs)
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-medula')) {
+    const npm = JSON.parse(ler('models/normative/normas_medula_ampliadas.json')); const cv = npm.centisSitioNaoVisto
+    assert.deepEqual(m.chaves.filter(k => /^medula-/.test(k)).map(k => 'med-' + k.slice(7)).sort(), Object.keys(npm.fenotipos).sort(), 'as chaves da claim são as janelas com norma')
+    assert.equal(cv.calibradas + cv.naoCalibradas.length, cv.medidas)
+    assert.equal(m.criterios.normaMesmoMetodo, cv.calibradas === cv.medidas ? true : 'parcial', `${m.id}: o registro diverge da calibração medida`)
+    assert.match(m.notaNorma, new RegExp(`${cv.calibradas} das ${cv.medidas} janelas`))
+  }
   // normas do cerebelo: a mesma regra, pelo resumo gravado no arquivo de normas (tools/cerebelo_normas_resumo.mjs)
   for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-cerebelo')) {
     const cv = JSON.parse(ler('models/normative/normas_cerebelo_ampliadas.json')).centisSitioNaoVisto
@@ -148,7 +156,7 @@ test('critério da norma segue a calibração medida dos centis (docs/validacao/
     assert.equal(m.criterios.normaMesmoMetodo, cv.calibradas === cv.medidas ? true : 'parcial', `${m.id}: o registro diverge da calibração medida`)
     assert.match(m.notaNorma, new RegExp(`${cv.calibradas} das ${cv.medidas} medidas`))
   }
-  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas', 'referencia_assimetria_parcelas', 'segmentarm-cerebelo'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
+  for (const m of reg.medidas.filter(x => !['segmentarm', 'referencia_mesmo_metodo', 'segmentarm-parcelas', 'referencia_assimetria_parcelas', 'segmentarm-cerebelo', 'segmentarm-medula'].includes(x.norma))) assert.equal(m.criterios.normaMesmoMetodo, false, m.id)
 })
 
 test('critério de desempenho técnico segue o erro medido (arquivo do app e teste-reteste)', async () => {
@@ -185,6 +193,14 @@ test('critério de desempenho técnico segue o erro medido (arquivo do app e tes
     assert.equal(medidas.length, 27, m.id)
     const tem = (k) => { const e = erroC && erroC.estruturas[k]; return !!(e && e.fonte === 'medido' && e.intraPct != null && e.entrePct != null) }
     assert.equal(m.criterios.desempenhoTecnico, !!(erroC && erroC.fontes && erroC.fontes.medido) && medidas.every(tem), `${m.id}: o registro diverge do erro medido`)
+  }
+  // medula cervical: vale o erro medido no teste-reteste da medula (chave medula-<janela> → med-<janela>)
+  const erroM = existe('models/normative/erro_medida_medula.json') ? JSON.parse(ler('models/normative/erro_medida_medula.json')) : null
+  for (const m of reg.medidas.filter(x => x.norma === 'segmentarm-medula')) {
+    const medidas = m.chaves.filter(k => /^medula-/.test(k)).map(k => 'med-' + k.slice(7))
+    assert.deepEqual(medidas, ['med-pmj40', 'med-pmj64'], m.id)
+    const tem = (k) => { const e = erroM && erroM.estruturas[k]; return !!(e && e.fonte === 'medido' && e.intraPct != null && e.entrePct != null) }
+    assert.equal(m.criterios.desempenhoTecnico, !!(erroM && erroM.fontes && erroM.fontes.medido) && medidas.every(tem), `${m.id}: o registro diverge do erro medido`)
   }
   const erroP = existe('models/normative/erro_medida_parcelas.json') ? JSON.parse(ler('models/normative/erro_medida_parcelas.json')) : null
   const temErroP = (k) => { const e = erroP && erroP.estruturas[k]; return !!(e && e.intraPct != null && e.entrePct != null) }

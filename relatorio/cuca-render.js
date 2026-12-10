@@ -108,6 +108,24 @@ function cucaMontar (D) {
       `<th class="fc">${SCALE}</th><th>% VIC</th>${lat ? '<th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  /* ---------- medula cervical: área por janela; P e z quando há norma, com as marcações do relatório ---------- */
+  function tMedula() {
+    const M = D.medula;
+    const comZ = M.janelas.some(j => j.pz), comIc = M.janelas.some(j => j.pz && j.pz.ic);
+    const semMargem = M.janelas.some(j => j.sem_margem);
+    const semNorma = M.janelas.filter(j => j.sem_norma);
+    const linhas = M.janelas.map(j => {
+      const m = j.pz || null, lv = level(m);
+      note(lv, `Área da medula cervical, ${j.de_mm} a ${j.ate_mm} mm da junção pontomedular`, m);
+      return `<tr><td class="l fn${fc(lv)}">${j.de_mm}–${j.ate_mm} mm</td><td class="${fc(lv).trim()}">${j.area_mm2 == null ? 'fora da máscara' : fmt(j.area_mm2, 1) + (j.sem_margem ? '‡' : '')}</td>` +
+        (comZ ? `<td class="${fc(lv).trim()}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>` + (comIc ? `<td class="ic${fc(lv)}">${m ? ic(m.ic) : ''}</td>` : '') : '') +
+        `<td>${j.cortes || '—'}</td></tr>`;
+    }).join('');
+    return `<table class="data"><thead><tr><th class="l">Distância à junção pontomedular</th><th>Área média (mm²)</th>${comZ ? '<th>P</th><th>z</th>' + (comIc ? '<th>IC 90%</th>' : '') : ''}<th>Cortes</th></tr></thead><tbody>${linhas}</tbody></table>` +
+      (semMargem ? `<p class="note">‡ A máscara da medula termina a menos de ${M.margem_mm} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '') +
+      (semNorma.length ? `<p class="note">Sem P e z na janela de ${semNorma.map(j => `${j.de_mm}–${j.ate_mm} mm`).join(' e na de ')}: não há norma para ela.</p>` : '');
+  }
+
   /* ---------- cerebelo (CerebNet): P e z quando há norma, com as marcações do relatório ---------- */
   function tCereb() {
     const C = D.cerebelo;
@@ -237,7 +255,7 @@ function cucaMontar (D) {
   }
 
   /* ---------- montagem (as tabelas são geradas antes do resumo, que depende delas) ---------- */
-  const T = { globais: tGlobais(), sub: tSub(), hipo: tHipo(), parc: tParc(), cereb: D.cerebelo ? tCereb() : '' };
+  const T = { globais: tGlobais(), sub: tSub(), hipo: tHipo(), parc: tParc(), cereb: D.cerebelo ? tCereb() : '', medula: D.medula && D.medula.estado === 'ok' ? tMedula() : '' };
   const N = D.notas;
   const insp = D.qc.inspecao;
   const fig = D.segmentacao;
@@ -283,12 +301,10 @@ function cucaMontar (D) {
   ${D.cerebelo ? `<section>${kick(++nSec, 'Cerebelo: subsegmentação lobular (CerebNet)', D.cerebelo.referencia_normativa ? 'Volume por lóbulo, com P e z' : 'Volume por lóbulo, sem referência normativa')}
   ${cap('Tabela 6', 'Volume por lóbulo do cerebelo, vérmis e corpo medular', D.cerebelo.modelo + ' · ' + (D.cerebelo.referencia_normativa || 'sem referência normativa'))}${T.cereb}<p class="note">${N.cerebelo || ''}</p></section>` : ''}
 
-  ${D.medula ? `<section>${kick(++nSec, 'Medula cervical', 'Área de seção transversa por distância à junção pontomedular · sem referência normativa')}` +
+  ${D.medula ? `<section>${kick(++nSec, 'Medula cervical', 'Área de seção transversa por distância à junção pontomedular' + (D.medula.referencia_normativa ? ', com P e z' : ' · sem referência normativa'))}` +
     (D.medula.estado === 'ok'
       ? `<div class="medula nb">${D.medula.sagital ? `<figure class="medsag"><img src="${D.medula.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula"><figcaption>Corte sagital pela junção pontomedular (cruz); máscara da medula em laranja.</figcaption></figure>` : ''}<div>` +
-        cap('Tabela 7', 'Área de seção transversa da medula por janela de distância', D.medula.modelo) +
-        `<table class="data"><thead><tr><th class="l">Distância à junção pontomedular</th><th>Área média (mm²)</th><th>Cortes</th></tr></thead><tbody>` +
-        D.medula.janelas.map(j => `<tr><td class="l">${j.de_mm}–${j.ate_mm} mm</td><td>${j.area_mm2 == null ? 'fora do campo de visão' : fmt(j.area_mm2, 1)}</td><td>${j.cortes || '—'}</td></tr>`).join('') + `</tbody></table>` +
+        cap('Tabela 7', 'Área de seção transversa da medula por janela de distância', D.medula.modelo + ' · ' + (D.medula.referencia_normativa || 'sem referência normativa')) + T.medula +
         `<p class="note">Medula visível de ${D.medula.alcance_mm.de} a ${D.medula.alcance_mm.ate} mm abaixo da junção pontomedular (${D.medula.cortes} cortes).</p>` +
         `<div class="medperfil">${D.medula.perfil_svg}</div></div></div>`
       : `<p>${esc(D.medula.motivo)}</p>`) +

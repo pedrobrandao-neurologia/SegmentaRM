@@ -1,6 +1,6 @@
 # Volume dos lóbulos do cerebelo, do vérmis e do corpo medular (CerebNet)
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.13.0, 2026-12-08). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.14.0, 2026-12-10). Não edite à mão.
 
 **Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
@@ -26,7 +26,7 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): ataxias e degeneraç
 
 ## (d) Desempenho técnico medido
 
-**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_cerebelo.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) da medida, usado no intervalo de 90% do z (`models/normative/erro_medida.json`, versão 1.0):
+**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_cerebelo.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) da medida, usado no intervalo de 90% do z (`models/normative/erro_medida_cerebelo.json`, versão 1.0):
 
 | Chave | Mesmo scanner, outro dia | Entre scanners |
 |---|---|---|

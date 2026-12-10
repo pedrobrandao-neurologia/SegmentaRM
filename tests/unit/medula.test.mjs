@@ -184,15 +184,20 @@ test('janelas: média só quando a janela inteira está coberta; cortes escolhid
   assert.equal(mediaNaJanela(cortes, 25, 20), null) // precisaria começar a 15 mm
   assert.equal(mediaNaJanela(cortes.filter(c => c.z !== 30), 40, 20), null) // um corte sem medida dentro da janela
   assert.equal(mediaNaJanela(cortes.map(c => ({ ...c, dist: null })), 40, 20), null)
+  // margem: a máscara tem de seguir além da borda de baixo da janela (aqui ela vai até 70 mm)
+  assert.equal(mediaNaJanela(cortes, 40, 20, 20).media, j.media) // 50 + 20 = 70 mm: no limite, a média é a mesma
+  assert.equal(mediaNaJanela(cortes, 40, 20, 20.5), null)
+  assert.equal(mediaNaJanela(cortes, 50, 20, 10).cortes, 20) // 60 + 10 = 70 mm
+  assert.equal(mediaNaJanela(cortes, 51, 20, 10), null)
   assert.deepEqual(JANELAS.map(x => [x.id, x.centro, x.extensao]), [['pmj40', 40, 20], ['pmj64', 64, 20], ['pmj84', 84, 20]])
 })
 
-test('figura do perfil: um ponto por corte, as três janelas e "fora do campo" quando não há média', () => {
+test('figura do perfil: um ponto por corte, as três janelas e "fora da máscara" quando não há média', () => {
   const cortes = Array.from({ length: 50 }, (_, i) => ({ z: i, dist: 70 - i, area: 60 + i * 0.1 }))
   const svg = perfilDaMedulaSVG({ cortes, janelas: [{ centro: 40, extensao: 20, area: 62.95 }, { centro: 64, extensao: 20, area: null }, { centro: 84, extensao: 20, area: null }] })
   assert.equal((svg.match(/<circle /g) || []).length, 50)
   assert.match(svg, />30–50 mm</); assert.match(svg, />63,0 mm²</) // 62,95 → uma casa
-  assert.equal((svg.match(/>fora do campo</g) || []).length, 2)
+  assert.equal((svg.match(/>fora da máscara</g) || []).length, 2)
   assert.ok(!/https?:/.test(svg))
   assert.equal(perfilDaMedulaSVG({ cortes: [], janelas: [] }), '')
 })

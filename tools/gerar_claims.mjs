@@ -55,6 +55,8 @@ const npp = lerSeHouver('models/normative/normas_parcelas_ampliadas.json')
 const erroP = lerSeHouver('models/normative/erro_medida_parcelas.json')
 const npc = lerSeHouver('models/normative/normas_cerebelo_ampliadas.json')
 const erroC = lerSeHouver('models/normative/erro_medida_cerebelo.json')
+const npm = lerSeHouver('models/normative/normas_medula_ampliadas.json')
+const erroM = lerSeHouver('models/normative/erro_medida_medula.json')
 const DIR = path.join(RAIZ, 'docs/claims')
 // calibração dos centis em sítio não visto (tools/normas_centis.R), por chave e centil
 const centis = new Map()
@@ -112,6 +114,21 @@ function populacao (m) {
       mc ? `As ${mc.medidas} medidas são correlacionadas e, desde a 2.9.0, são marcadas no relatório pelas regras de "Medidas marcadas". Nos ${mc.n} controles com z em todas elas, cada um avaliado sem o próprio sítio, ${v(100 * mc.comAlgumaMarca, 1)}% têm ao menos uma abaixo dos limites do relatório (P < 10 ou z < −1,5) e ${v(100 * mc.comAlgumaAlterada, 1)}% ao menos uma no nível alterado (P < 1 ou z < −2,0).` : null,
       'A norma vale só para o método com que foi medida (CerebNet v1.0.0 portado, localização pelo cerebelo do SynthSeg, correção de volume parcial sobre a imagem conformada). Não há calibração de sítio para estas medidas.',
       'Aquisições: T1 estrutural de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina; o comportamento nesses casos não foi medido.'
+    ].filter(Boolean)
+  }
+  if (m.norma === 'segmentarm-medula' && npm) {
+    const cv = npm.centisSitioNaoVisto; const mc = npm.marcadosNosControles; const md = npm.medida
+    const jan = md ? Object.entries(md.janelas).filter(([, j]) => j.comNorma).map(([k, j]) => `${j.de_mm} a ${j.ate_mm} mm (\`${k}\`): ${npm.fenotipos[k].n} exames de ${npm.fenotipos[k].nSitios} sítios`).join('; ') : null
+    const cob = md ? Object.entries(md.janelas).map(([k, j]) => `${j.de_mm} a ${j.ate_mm} mm em ${md.cobertura[k].exames} (${v(100 * md.cobertura[k].exames / md.cobertura.exames, 0)}%)`).join('; ') : null
+    return [
+      `Normas CUCA da medula cervical v${npm.versao}: ${npm.n} adultos saudáveis de ${npm.nSitios} sítios, ${npm.faixa[0]} a ${npm.faixa[1]} anos, de bases públicas (os controles das normas CUCA com ao menos uma janela), medidos com o passo da medula do app; licença dos dados: ${npm.licenca}.`,
+      jan ? `Por janela de distância à junção pontomedular: ${jan}.` : null,
+      cob ? `Cobertura: dos ${md.cobertura.exames} exames do lote, a janela existiu (inteira na máscara${md.margem_mm ? ` e com ${md.margem_mm} mm de margem além dela` : ''}) de ${cob}. O exame de crânio nem sempre alcança a medula cervical: sem a janela, a medida não tem P nem z.` : null,
+      textoCamposDosSitios(camposDosSitios(npm)) + ' Nenhum sítio brasileiro.',
+      cv ? `Em sítio não visto (${cv.controles} controles de ${cv.sitios} sítios, \`${cv.validacao}\`): ${cv.calibradas} das ${cv.medidas} janelas com os centis P5 e P95 calibrados pela regra.${cv.naoCalibradas.length ? ' Fora da regra: ' + cv.naoCalibradas.map(k => '`' + k + '`').join(', ') + '.' : ''}` : null,
+      mc ? `Nos ${mc.n} controles com z em ao menos uma janela com norma, cada um avaliado sem o próprio sítio, ${v(100 * mc.comAlgumaMarca, 1)}% têm ao menos uma abaixo dos limites do relatório (P < 10 ou z < −1,5) e ${v(100 * mc.comAlgumaAlterada, 1)}% ao menos uma no nível alterado (P < 1 ou z < −2,0).` : null,
+      'A norma vale só para o método com que foi medida (modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox portado, área por corte com correção de ângulo, distância à junção pontomedular). Não há calibração de sítio para estas medidas.',
+      'Aquisições: T1 estrutural de crânio de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina; o comportamento nesses casos não foi medido.'
     ].filter(Boolean)
   }
   if (m.norma === 'referencia_mesmo_metodo') {
@@ -183,12 +200,14 @@ function desempenho (m) {
   // medidas do passo DKT: o erro de medida delas está em outro arquivo e em outro relatório
   const dkt = m.norma === 'segmentarm-parcelas'
   const cb = m.norma === 'segmentarm-cerebelo'
-  const fonteErro = cb ? erroC : dkt ? erroP : erro
-  const medido = cb ? !!(erroC && erroC.fontes && erroC.fontes.medido) : dkt ? !!(erroP && erroP.fontes && erroP.fontes.medido) : MEDIDO
-  const docErro = cb ? 'docs/validacao/desempenho_tecnico_cerebelo.md' : dkt ? 'docs/validacao/desempenho_tecnico_parcelas.md' : 'docs/validacao/desempenho_tecnico.md'
+  const mdl = m.norma === 'segmentarm-medula'
+  if (mdl && !erroM) return ['**Não medido.** O teste-reteste da área da medula com o método do app não foi feito; o z não tem intervalo.']
+  const fonteErro = mdl ? erroM : cb ? erroC : dkt ? erroP : erro
+  const medido = mdl ? !!(erroM.fontes && erroM.fontes.medido) : cb ? !!(erroC && erroC.fontes && erroC.fontes.medido) : dkt ? !!(erroP && erroP.fontes && erroP.fontes.medido) : MEDIDO
+  const docErro = mdl ? 'docs/validacao/desempenho_tecnico_medula.md' : cb ? 'docs/validacao/desempenho_tecnico_cerebelo.md' : dkt ? 'docs/validacao/desempenho_tecnico_parcelas.md' : 'docs/validacao/desempenho_tecnico.md'
   const linhas = []
   // os agregados do cerebelo não têm chave própria no registro: entram junto das 27 estruturas
-  const chavesDoErro = cb ? [...m.chaves.filter(k => /^cerebnet-/.test(k)).map(k => 'cbm-' + k.slice(9)), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis'] : m.chaves
+  const chavesDoErro = mdl ? m.chaves.filter(k => /^medula-/.test(k)).map(k => 'med-' + k.slice(7)) : cb ? [...m.chaves.filter(k => /^cerebnet-/.test(k)).map(k => 'cbm-' + k.slice(9)), 'cbm-cortex-lh', 'cbm-cortex-rh', 'cbm-vermis'] : m.chaves
   for (const k of chavesDoErro) {
     const e = fonteErro && fonteErro.estruturas[k]
     if (!e) continue
@@ -204,7 +223,7 @@ function desempenho (m) {
   if (!linhas.length) return ['**Não medido.** Não há erro de medida para esta medida; o relatório não exibe intervalo de medida para ela.']
   if (medido) {
     return [
-      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`${docErro}\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) ${dkt || cb ? 'da medida, usado no intervalo de 90% do z' : 'do volume, usado no intervalo de 90% do z e na MDC95'} (\`models/normative/${dkt ? 'erro_medida_parcelas' : 'erro_medida'}.json\`, versão ${fonteErro.versao}):`,
+      `**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (\`${docErro}\`; protocolo em \`docs/validacao/protocolo_desempenho_tecnico.md\`). Coeficiente de variação intrassujeito (wCV) ${dkt || cb || mdl ? 'da medida, usado no intervalo de 90% do z' : 'do volume, usado no intervalo de 90% do z e na MDC95'} (\`models/normative/${mdl ? 'erro_medida_medula' : cb ? 'erro_medida_cerebelo' : dkt ? 'erro_medida_parcelas' : 'erro_medida'}.json\`, versão ${fonteErro.versao}):`,
       '',
       '| Chave | Mesmo scanner, outro dia | Entre scanners |',
       '|---|---|---|',

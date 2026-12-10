@@ -1,0 +1,49 @@
+"base","medida","sitio","fabricante","modelo","n","vies_pct","dp_pct"
+"ds000206","med.pmj40","thp_CCF","Siemens","TrioTim",5,1.98885356012062,1.99168673386728
+"ds000206","med.pmj40","thp_DART","Philips","Achieva",5,1.23977983571928,2.43642369009224
+"ds000206","med.pmj40","thp_IOWA","Siemens","TrioTim",4,0.0234832765504178,1.01791768744693
+"ds000206","med.pmj40","thp_JHU","Philips","Achieva",5,-5.67279832109469,2.76815780936849
+"ds000206","med.pmj40","thp_MGH","Siemens","TrioTim",4,1.93764509352317,1.19093961387995
+"ds000206","med.pmj40","thp_UCI","Siemens","TrioTim",5,1.13435638976185,1.2403191203422
+"ds000206","med.pmj40","thp_UMN","Siemens","TrioTim",5,-0.821084563703911,3.23885133777697
+"ds000206","med.pmj40","thp_UW","Philips","Achieva",5,0.784053254706718,1.83172193015114
+"ds000206","med.pmj64","thp_CCF","Siemens","TrioTim",4,2.21561332832076,2.11805938571762
+"ds000206","med.pmj64","thp_DART","Philips","Achieva",4,1.1417792775495,2.35418560521556
+"ds000206","med.pmj64","thp_IOWA","Siemens","TrioTim",3,2.73436440264545,0.865810854679824
+"ds000206","med.pmj64","thp_JHU","Philips","Achieva",2,-12.5696167024871,2.32116975738431
+"ds000206","med.pmj64","thp_MGH","Siemens","TrioTim",3,-0.349313717304134,6.28641526672656
+"ds000206","med.pmj64","thp_UCI","Siemens","TrioTim",4,1.5720913675596,3.91467524001132
+"ds000206","med.pmj64","thp_UMN","Siemens","TrioTim",4,1.34111456922301,1.07757386110627
+"ds000206","med.pmj64","thp_UW","Philips","Achieva",2,-2.49480161647732,8.12959327249491
+"ds003011","med.pmj40","spins_CMH","GE","DISCOVERY_MR750",4,3.33765730679045,1.94644888595914
+"ds003011","med.pmj40","spins_CMP","Siemens","Prisma",3,1.47646224524907,2.26558199889723
+"ds003011","med.pmj40","spins_MRC","Siemens","TrioTim",3,3.11018301452874,2.34318736920432
+"ds003011","med.pmj40","spins_MRP","Siemens","Prisma_fit",3,-3.2832469639797,1.31124555536769
+"ds003011","med.pmj40","spins_ZHH","GE","Signa_HDxt",3,-4.18840644010291,0.485436609572971
+"ds003011","med.pmj40","spins_ZHP","Siemens","Prisma",3,-1.28074474353659,1.46360709388135
+"ds003011","med.pmj64","spins_CMH","GE","DISCOVERY_MR750",2,2.24538128064451,1.45370498336112
+"ds003011","med.pmj64","spins_CMP","Siemens","Prisma",3,4.79593679100017,4.33551247865713
+"ds003011","med.pmj64","spins_MRC","Siemens","TrioTim",2,6.33359109580516,3.49755225694986
+"ds003011","med.pmj64","spins_MRP","Siemens","Prisma_fit",3,-2.06294508510656,0.625058908863636
+"ds003011","med.pmj64","spins_ZHH","GE","Signa_HDxt",3,-7.84921007984295,1.24164396293457
+"ds003011","med.pmj64","spins_ZHP","Siemens","Prisma",0,NA,NA
+"ds004712","med.pmj40","onharmony_NOT1ACH","Philips","Achieva",1,0,NA
+"ds004712","med.pmj40","onharmony_NOT2ING","Philips","Ingenia",2,0.0954632165669933,0.134940976321577
+"ds004712","med.pmj40","onharmony_NOT3GEM","GE","DISCOVERY MR750",0,NA,NA
+"ds004712","med.pmj40","onharmony_NOT4GEP","GE","SIGNA Premier",0,NA,NA
+"ds004712","med.pmj40","onharmony_OXF1PRI","Siemens","Prisma",1,-1.59229071356716,NA
+"ds004712","med.pmj40","onharmony_OXF2PRI","Siemens","Prisma",1,1.60187679606327,NA
+"ds004712","med.pmj40","onharmony_OXF3TRI","Siemens","TrioTim",1,-0.174760753671943,NA
+"ds004712","med.pmj40","onharmony_OXF4GEP","GE","SIGNA Premier",0,NA,NA
+"ds004712","med.pmj64","onharmony_NOT1ACH","Philips","Achieva",0,NA,NA
+"ds004712","med.pmj64","onharmony_NOT2ING","Philips","Ingenia",0,NA,NA
+"ds004712","med.pmj64","onharmony_NOT3GEM","GE","DISCOVERY MR750",0,NA,NA
+"ds004712","med.pmj64","onharmony_NOT4GEP","GE","SIGNA Premier",0,NA,NA
+"ds004712","med.pmj64","onharmony_OXF1PRI","Siemens","Prisma",0,NA,NA
+"ds004712","med.pmj64","onharmony_OXF2PRI","Siemens","Prisma",0,NA,NA
+"ds004712","med.pmj64","onharmony_OXF3TRI","Siemens","TrioTim",0,NA,NA
+"ds004712","med.pmj64","onharmony_OXF4GEP","GE","SIGNA Premier",0,NA,NA
+"ds005664","med.pmj40","sdsuts_cfmri","GE","DISCOVERY MR750",9,-0.665402918274816,2.0600776808516
+"ds005664","med.pmj40","sdsuts_sdsu","Siemens","Prisma",9,0.669860187510873,2.06007768085155
+"ds005664","med.pmj64","sdsuts_cfmri","GE","DISCOVERY MR750",9,-1.96264835335187,4.0811827531577
+"ds005664","med.pmj64","sdsuts_sdsu","Siemens","Prisma",8,2.2549834624531,4.28999375832621
