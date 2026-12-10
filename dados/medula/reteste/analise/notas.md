@@ -1,2 +1,1 @@
-- Os 464 exames com movimento deliberado das bases de reteste não entraram nesta análise: o efeito do movimento na área da medula não foi medido.
 - A janela de 74–94 mm não tem norma e não foi analisada.

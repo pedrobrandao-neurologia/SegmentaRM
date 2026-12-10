@@ -57,8 +57,9 @@ de dados"). Nenhuma norma, z, percentil, limiar ou conta de volume das outras me
   origem da diferença entre sítios; se a junção foi localizada abaixo do lugar nos 87 exames em que
   a máscara começa a menos de 10 mm dela (DEC-32); exames clínicos e pacientes; contraste diferente
   de T1; licença do modelo do detector da junção (DEC-27).
-- Efeito do movimento deliberado na área: os 464 exames com movimento das bases de reteste não
-  foram analisados.
+- Efeito do movimento deliberado na área: na publicação da 2.19.0 os 464 exames com movimento das
+  bases de reteste não estavam analisados. Foram medidos depois, no mesmo dia, sem mudança no app
+  nem no erro de medida: seção 4 de `docs/validacao/desempenho_tecnico_medula.md`.
 
 ## [2.18.0] — 2026-12-09
 

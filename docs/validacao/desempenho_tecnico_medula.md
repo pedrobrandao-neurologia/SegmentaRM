@@ -3,7 +3,7 @@
 > Gerado por `tools/medula_reteste_relatorio.mjs` a partir das tabelas de `tools/reteste_analise.R`. Não edite à mão.
 > Protocolo de análise: o do teste-reteste dos volumes (`protocolo_desempenho_tecnico.md`), aplicado à área da medula.
 
-Exames medidos: 678 (678 sem movimento deliberado), de 222 pessoas, das mesmas bases abertas do teste-reteste dos volumes (`dados/reteste/manifesto.json`). Medida: área média de seção transversa da medula, em mm², por janela de distância à junção pontomedular, medida pelo motor do app em Node (`tools/medula_lote.mjs`). A janela entra quando está inteira dentro da máscara da medula (a mesma regra das normas; `medula.md`, seção 8). A análise é na escala logarítmica: wCV em % da área.
+Exames medidos: 1142 (678 sem movimento deliberado), de 222 pessoas, das mesmas bases abertas do teste-reteste dos volumes (`dados/reteste/manifesto.json`). Medida: área média de seção transversa da medula, em mm², por janela de distância à junção pontomedular, medida pelo motor do app em Node (`tools/medula_lote.mjs`). A janela entra quando está inteira dentro da máscara da medula (a mesma regra das normas; `medula.md`, seção 8). A análise é na escala logarítmica: wCV em % da área.
 
 ## 1. Cobertura
 
@@ -15,7 +15,7 @@ Exames sem movimento deliberado em que cada janela existe pela regra acima.
 | 54–74 mm | 417 | 62% |
 | 74–94 mm | 86 | 13% |
 
-Estado da medida nos 678 exames: ok 675, sem-medula 3.
+Estado da medida nos 1142 exames: ok 1133, sem-medula 9.
 
 ## 2. Repetibilidade e reprodutibilidade
 
@@ -60,6 +60,36 @@ O ICC não é combinado entre bases: depende de quanto as pessoas de cada base d
 | SDSU-TS | outro scanner | 30–50 mm | 9 | 18 | 2,91 | 0,836 |
 | SDSU-TS | outro scanner | 54–74 mm | 8 | 16 | 6,50 | 0,568 |
 
+## 4. Efeito do movimento deliberado
+
+Diferença entre o exame com movimento e o exame sem movimento da mesma pessoa, por nota de qualidade do exame com movimento, em % (média ± DP). No MR-ART a nota vai de 1 (boa) a 3 (inutilizável); no ds004332 o sentido da escala não é declarado pela base. Estes exames não entram na repetibilidade da seção 2.
+
+### MR-ART
+
+| Janela | Nota | n | Diferença média ± DP | Mediana da diferença absoluta | P95 da diferença absoluta |
+|---|---|---|---|---|---|
+| 30–50 mm | 1 | 10 | −0,58 ± 2,25% | 1,50% | 3,84% |
+| 30–50 mm | 2 | 81 | −0,85 ± 2,34% | 1,53% | 4,13% |
+| 30–50 mm | 3 | 186 | −4,59 ± 9,17% | 2,78% | 24,88% |
+| 54–74 mm | 1 | 9 | −0,53 ± 3,13% | 1,76% | 5,33% |
+| 54–74 mm | 2 | 74 | −2,63 ± 3,92% | 2,84% | 9,96% |
+| 54–74 mm | 3 | 158 | −6,26 ± 9,43% | 4,51% | 19,81% |
+
+### ds004332
+
+| Janela | Nota | n | Diferença média ± DP | Mediana da diferença absoluta | P95 da diferença absoluta |
+|---|---|---|---|---|---|
+| 30–50 mm | 1 | 19 | −3,52 ± 6,35% | 2,29% | 15,04% |
+| 30–50 mm | 2 | 29 | −5,27 ± 11,00% | 2,87% | 26,78% |
+| 30–50 mm | 3 | 43 | −0,90 ± 4,00% | 1,37% | 7,33% |
+| 30–50 mm | 4 | 57 | 0,09 ± 3,30% | 1,29% | 4,60% |
+| 30–50 mm | 5 | 23 | 0,77 ± 1,56% | 1,48% | 3,10% |
+| 54–74 mm | 1 | 13 | −0,99 ± 4,26% | 2,78% | 7,49% |
+| 54–74 mm | 2 | 21 | −5,62 ± 11,29% | 4,24% | 28,43% |
+| 54–74 mm | 3 | 32 | −2,97 ± 5,52% | 1,72% | 14,13% |
+| 54–74 mm | 4 | 47 | −1,95 ± 4,89% | 1,63% | 11,88% |
+| 54–74 mm | 5 | 18 | −1,95 ± 3,87% | 2,46% | 8,02% |
+
 ## Limites
 
 - Só 3 T, voluntários saudáveis, protocolos de pesquisa de crânio: o erro em exames clínicos, com lesões ou com atrofia da medula não foi medido.
@@ -67,5 +97,4 @@ O ICC não é combinado entre bases: depende de quanto as pessoas de cada base d
 - A medula fica na borda do campo de visão de um exame de crânio. A distorção geométrica nessa região não foi medida, e entre aparelhos ela entra no erro "entre scanners" sem ser separada.
 - Repetibilidade não é acurácia: a comparação da medida com o Spinal Cord Toolbox está em `medula.md`.
 - As tabelas por base e desenho, com intervalo de 95% por bootstrap de pessoas, estão em `dados/medula/reteste/analise/repetibilidade.csv`.
-- Os 464 exames com movimento deliberado das bases de reteste não entraram nesta análise: o efeito do movimento na área da medula não foi medido.
 - A janela de 74–94 mm não tem norma e não foi analisada.

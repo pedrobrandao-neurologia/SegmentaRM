@@ -14,8 +14,8 @@ imagens aqui: cada exame foi baixado do endereço público, medido com o mesmo n
 - `loso_z_medula_cc0.csv.gz` e `loso_z_medula_ampliadas.csv.gz` — z de cada controle pela norma ajustada
   sem o sítio dele (`fenotipo, id, sitio, z`), de onde saem a calibração dos centis e a fração de controles
   marcados.
-- `reteste/medula_f0de1.jsonl` — o mesmo registro para os 678 exames sem movimento deliberado de
-  `dados/reteste/manifesto.json` (teste-reteste); os 464 com movimento não estão aqui. `reteste/tabela.csv`
+- `reteste/medula_f0de1.jsonl` — o mesmo registro para os 1.142 exames de
+  `dados/reteste/manifesto.json` (teste-reteste): 678 sem movimento deliberado e 464 com movimento. `reteste/tabela.csv`
   é a tabela de `tools/medula_preparar.mjs --manifesto` e `reteste/analise/` são as saídas de
   `tools/reteste_analise.R` (`RETESTE_FENOTIPOS='^med\.pmj(40|64)$'`, bootstrap de 2.000), de onde saem
   `models/normative/erro_medida_medula.json` e `docs/validacao/desempenho_tecnico_medula.md`.
