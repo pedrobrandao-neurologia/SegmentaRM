@@ -157,13 +157,14 @@
     </section>
 
     <section class="step" id="step-medula">
-      <h2><b>04c</b> Medula cervical <span class="badge-exp" title="Medida experimental: sem norma, sem teste-reteste próprio e sem validade clínica avaliada.">experimental</span></h2>
+      <h2><b>04c</b> Medula cervical <span class="badge-exp" title="Medida experimental: norma do mesmo método sem calibração de sítio e sem validade clínica avaliada.">experimental</span></h2>
       <button class="btn" id="run-medula" disabled>Medir a medula cervical</button>
       <p class="note">Passo independente da segmentação: procura a junção pontomedular, segmenta a medula
       cervical que aparece na parte de baixo do exame de crânio e mede a área de seção transversa por
       distância à junção. É um porte do <b>Spinal Cord Toolbox</b> (LGPL-3.0) com o modelo
       contraste-agnóstico (Bédard et al., Med Image Anal 2025; MIT). Usa o exame na grade original.
-      Baixa cerca de 60 MB na primeira vez. Ainda sem referência normativa: o relatório traz só as áreas.</p>
+      Baixa cerca de 60 MB na primeira vez. Com idade e sexo informados, as janelas de 30–50 e 54–74 mm
+      ganham percentil e z pelas normas da medula; nem todo exame de crânio alcança essas janelas.</p>
     </section>
 
     <section class="step" id="step-surf">
@@ -384,7 +385,7 @@
       </section>
 
       <section class="panel" id="medula-panel" hidden>
-        <h3>Medula cervical <span class="tag-exp" title="Experimental: área de seção transversa da medula por distância à junção pontomedular, sem norma.">exp.</span></h3>
+        <h3>Medula cervical <span class="tag-exp" title="Experimental: área de seção transversa da medula por distância à junção pontomedular; norma do mesmo método sem calibração de sítio.">exp.</span></h3>
         <p class="note" id="medula-resumo"></p>
         <div class="medula-grade">
           <div class="medula-sagital" id="medula-sagital"></div>
