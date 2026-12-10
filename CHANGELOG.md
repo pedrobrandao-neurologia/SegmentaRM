@@ -4,6 +4,58 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.19.0] — 2026-12-10
+
+**Normas da medula cervical: percentil e z da área, com intervalo de 90%.** Segunda parte do pedido
+de Pedro de 09/12/2026 ("que segmente e produza os dados normativos […] a partir das mesmas bases
+de dados"). Nenhuma norma, z, percentil, limiar ou conta de volume das outras medidas muda.
+
+### Novo
+- **Lote nos 1.026 exames das normas** (`tools/medula_lote.mjs`): 1.012 com medula medida, 14 sem
+  medula. Registro por exame, com o perfil por corte, em `dados/medula/medula_f0de1.jsonl`.
+- **Normas CUCA da medula v1.0** (`models/normative/normas_medula.json`, só CC0, e
+  `normas_medula_ampliadas.json`): o mesmo modelo das outras normas (GAMLSS no logaritmo da área,
+  idade, sexo, sítio como efeito aleatório), nas janelas de 30–50 mm (844 exames de 30 sítios na
+  ampliada; 610 de 14 na CC0) e de 54–74 mm (684 de 23; 488 de 11). Validação com sítio deixado
+  de fora em `docs/validacao/normas_medula.md` e `normas_medula_ampliadas.md`.
+- **Teste-reteste da área** nas bases abertas de reteste do projeto
+  (`docs/validacao/desempenho_tecnico_medula.md`): @@RETESTE_CL@@ O z ganha IC 90% com esse erro, a
+  variância entre sítios e o erro-padrão da curva (`models/normative/erro_medida_medula.json`).
+- **No app e no relatório**: colunas P, z e IC 90% na tabela da medula (painel e Tabela 7), † nos
+  centis não calibrados, P e z no JSON (`medula_cervical.normativo`, `referencia_normativa`). As
+  janelas com P e z entram em "Medidas marcadas" pelas regras das demais (a confirmar: DEC-31). O z
+  só aparece no modo pesquisa.
+- **Claim** `medula-cervical` no registro (26 medidas; todas experimentais).
+- **Ferramentas**: `tools/medula_preparar.mjs`, `medula_normas.sh`, `medula_normas_resumo.mjs`,
+  `medula_normas_relatorio.mjs`, `medula_reteste_relatorio.mjs`, `medula_borda_corte.py`,
+  `medula_borda_janela.py`; opção `--medula` em `tools/erro_medida_gerar.mjs`.
+
+### O que os dados mostraram
+- **Cobertura.** A janela de 30–50 mm existe em 82% dos 1.026 exames, a de 54–74 mm em 67% e a de
+  74–94 mm em 19%.
+- **A janela de 74–94 mm ficou sem norma**: 59 exames nas bases CC0, com ajuste instável; na
+  ampliada, num ensaio, o desvio entre sítios foi de 2,3 z. A área segue no relatório, sem P e z.
+- **Diferença entre sítios grande.** Em sítio não visto, o z tem desvio-padrão entre sítios de 0,69
+  nas duas janelas (ampliada). Na amostra ampliada o P5 e o P95 não estão calibrados pela regra
+  (30–50 mm: 6,0% abaixo de P5 e 7,7% acima de P95; 54–74 mm: 6,2% e 9,9%); na CC0, estão.
+- **Controles marcados** (ampliada, cada um sem o próprio sítio): 13,6% com ao menos uma janela
+  marcada, 4,8% com ao menos uma no nível alterado.
+- **Borda da máscara.** Por corte, a área cai nos últimos 4 a 6 mm da máscara; na média da janela de
+  20 mm o efeito não aparece (`docs/validacao/medula.md`, seção 8). A norma não exige margem além
+  da janela (DEC-30). Uma margem de 10 mm, cogitada com o lote pela metade, não se sustentou.
+
+### Corrigido
+- Máscara da medula em um corte só: o passo parava com erro (3 dos 1.026 exames). Agora é tratada
+  como medula não encontrada.
+- A tabela da medula dizia "fora do campo de visão" para a janela não coberta; passa a dizer "fora
+  da máscara", que é o que o app mede.
+
+### Não verificado
+- Inferência no navegador com placa de vídeo; efeito da distorção geométrica na borda do campo;
+  origem da diferença entre sítios; se a junção foi localizada abaixo do lugar nos 87 exames em que
+  a máscara começa a menos de 10 mm dela (DEC-32); exames clínicos e pacientes; contraste diferente
+  de T1; licença do modelo do detector da junção (DEC-27).@@RETESTE_NV@@
+
 ## [2.18.0] — 2026-12-09
 
 **Medula cervical alta no T1 de crânio (experimental, sem norma).** Pedido de Pedro: segmentar a
