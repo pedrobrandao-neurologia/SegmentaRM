@@ -19,7 +19,9 @@ fragment shader". Nenhuma norma, z, percentil, limiar ou conta de área muda: o 
   decodificador pedia uma textura de 9061 × 9061, acima do limite de 8192 de parte das GPUs. A concatenação
   do decodificador deixou de ser criada: a convolução é feita em cada parte, com o núcleo dividido.
 - **Memória de GPU**: os intermediários de cada bloco da rede são descartados assim que o seguinte existe, e
-  a InstanceNorm é calculada como y·a + b. @@MEM@@
+  a InstanceNorm é calculada como y·a + b. No bloco do app, em WebGL por software, a memória de GPU alocada
+  ao fim ficou em 2,9 GB (antes, 3,7 GB; as duas medidas não foram feitas nas mesmas condições). No Node a
+  rede ficou mais rápida (exame de referência: 17 s, antes 29 s).
 - **Contexto WebGL perdido**: o passo esperava a GPU para sempre; agora desiste com erro claro (o mesmo
   cuidado que o SynthSeg já tinha).
 - **Mensagens**: a falha na GPU diz como tentar em CPU; o aviso do cão de guarda não sugere mais "Memória:
