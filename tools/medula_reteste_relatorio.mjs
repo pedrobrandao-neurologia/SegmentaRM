@@ -81,7 +81,7 @@ for (const r of rep.filter(q => /^med\./.test(q.medida))) {
 
 if (mov.length) {
   w(); w('## 4. Efeito do movimento deliberado'); w()
-  w('Diferença entre o exame com movimento e o exame sem movimento da mesma pessoa, por nota de qualidade do exame com movimento, em % (média ± DP).')
+  w('Diferença entre o exame com movimento e o exame sem movimento da mesma pessoa, por nota de qualidade do exame com movimento, em % (média ± DP). No MR-ART a nota vai de 1 (boa) a 3 (inutilizável); no ds004332 o sentido da escala não é declarado pela base. Estes exames não entram na repetibilidade da seção 2.')
   for (const b of [...new Set(mov.map(r => r.base))]) {
     w(); w(`### ${BASES[b] || b}`); w()
     w('| Janela | Nota | n | Diferença média ± DP | Mediana da diferença absoluta | P95 da diferença absoluta |')
