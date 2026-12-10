@@ -1,0 +1,1117 @@
+{
+ "nos": 16413,
+ "ops": {
+  "Const": 3031,
+  "Enter": 2190,
+  "Identity": 1186,
+  "Reshape": 867,
+  "StackV2": 762,
+  "StackPushV2": 762,
+  "StackPopV2": 762,
+  "Assign": 686,
+  "Shape": 676,
+  "Sum": 408,
+  "Mul": 404,
+  "NoOp": 353,
+  "VariableV2": 343,
+  "Add": 267,
+  "Merge": 264,
+  "Switch": 264,
+  "NextIteration": 264,
+  "Exit": 264,
+  "BroadcastGradientArgs": 204,
+  "Fill": 183,
+  "AddV2": 129,
+  "Transpose": 117,
+  "Cast": 115,
+  "ApplyAdadelta": 114,
+  "Sub": 111,
+  "StridedSlice": 99,
+  "RealDiv": 85,
+  "AddN": 77,
+  "Conv2D": 75,
+  "ShapeN": 75,
+  "Conv2DBackpropInput": 75,
+  "Conv2DBackpropFilter": 75,
+  "ConcatV2": 74,
+  "Sqrt": 72,
+  "RandomStandardNormal": 72,
+  "Range": 72,
+  "TensorArrayGradV3": 60,
+  "TruncatedNormal": 57,
+  "InvertPermutation": 54,
+  "TensorArrayV3": 36,
+  "TensorArrayScatterV3": 36,
+  "Less": 36,
+  "LoopCond": 36,
+  "TensorArrayReadV3": 36,
+  "Sigmoid": 36,
+  "SigmoidGrad": 36,
+  "ReverseV2": 33,
+  "TensorArrayWriteV3": 30,
+  "TensorArrayGatherV3": 30,
+  "ImageSummary": 30,
+  "Split": 27,
+  "ExpandDims": 26,
+  "Neg": 22,
+  "Pack": 21,
+  "Tanh": 20,
+  "TanhGrad": 20,
+  "Maximum": 19,
+  "ZerosLike": 19,
+  "Minimum": 18,
+  "LogicalAnd": 18,
+  "TensorArraySizeV3": 18,
+  "GreaterEqual": 18,
+  "ControlTrigger": 18,
+  "Placeholder": 4,
+  "Squeeze": 3,
+  "Slice": 3,
+  "Mean": 2,
+  "ScalarSummary": 2,
+  "Prod": 2,
+  "PlaceholderWithDefault": 2,
+  "SoftmaxCrossEntropyWithLogits": 1,
+  "Tile": 1,
+  "FloorDiv": 1,
+  "LogSoftmax": 1,
+  "AssignAdd": 1,
+  "Softmax": 1,
+  "SaveV2": 1,
+  "RestoreV2": 1
+ },
+ "fluxo_de_controle": {
+  "TensorArrayV3": 36,
+  "Enter": 2190,
+  "Merge": 264,
+  "LoopCond": 36,
+  "Switch": 264,
+  "NextIteration": 264,
+  "Exit": 264
+ },
+ "funcoes_na_biblioteca": 1,
+ "variaveis_total": 343,
+ "variaveis_modelo": [
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim1/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim2/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    32
+   ],
+   "n": 3136
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    32
+   ],
+   "n": 25088
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    2,
+    16
+   ],
+   "n": 1568
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    16,
+    16
+   ],
+   "n": 12544
+  },
+  {
+   "nome": "atmp_exp03_plain/1/mdgru/dim3/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    16
+   ],
+   "n": 16
+  },
+  {
+   "nome": "atmp_exp03_plain/1/W",
+   "forma": [
+    1,
+    16,
+    25
+   ],
+   "n": 400
+  },
+  {
+   "nome": "atmp_exp03_plain/1/b",
+   "forma": [
+    25
+   ],
+   "n": 25
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim1/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim2/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    64
+   ],
+   "n": 78400
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    64
+   ],
+   "n": 100352
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    25,
+    32
+   ],
+   "n": 39200
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    32,
+    32
+   ],
+   "n": 50176
+  },
+  {
+   "nome": "atmp_exp03_plain/2/mdgru/dim3/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    32
+   ],
+   "n": 32
+  },
+  {
+   "nome": "atmp_exp03_plain/2/W",
+   "forma": [
+    1,
+    32,
+    45
+   ],
+   "n": 1440
+  },
+  {
+   "nome": "atmp_exp03_plain/2/b",
+   "forma": [
+    45
+   ],
+   "n": 45
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim1/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim2/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/forward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    128
+   ],
+   "n": 282240
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Gates/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    128
+   ],
+   "n": 401408
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Gates/Bias",
+   "forma": [
+    128
+   ],
+   "n": 128
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterInp",
+   "forma": [
+    7,
+    7,
+    45,
+    64
+   ],
+   "n": 141120
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Candidate/ConvLinear/FilterStat",
+   "forma": [
+    7,
+    7,
+    64,
+    64
+   ],
+   "n": 200704
+  },
+  {
+   "nome": "atmp_exp03_plain/3/mdgru/dim3/backward/rnn/CGRUCell/Candidate/Bias",
+   "forma": [
+    64
+   ],
+   "n": 64
+  },
+  {
+   "nome": "atmp_exp03_plain/3/W",
+   "forma": [
+    1,
+    64,
+    4
+   ],
+   "n": 256
+  },
+  {
+   "nome": "atmp_exp03_plain/3/b",
+   "forma": [
+    4
+   ],
+   "n": 4
+  }
+ ],
+ "parametros_modelo": 8019802
+}

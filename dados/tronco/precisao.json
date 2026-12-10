@@ -1,0 +1,2307 @@
+{
+ "exames": {
+  "ds004856_sub-1225_w1": {
+   "voxel_mm3": 1.0,
+   "tempos": {
+    "preprocessamento_s": 0.7285654544830322,
+    "forma_preprocessada": [
+     1,
+     212,
+     203,
+     160
+    ],
+    "orientacao": "PSR",
+    "reorientado": true,
+    "centro_preprocessado": [
+     83.99310021851566,
+     86.0095338220134,
+     79.48719984281222
+    ],
+    "C128x96x64_fold0_tta_s": 16.99129343032837,
+    "C128x96x64_fold1_tta_s": 16.57418465614319,
+    "C128x96x64_fold2_tta_s": 16.88801097869873,
+    "C128x96x64_fold3_tta_s": 16.627899169921875,
+    "C128x96x64_fold4_tta_s": 16.879005908966064,
+    "C128x128x96_fold0_tta_s": 35.74868822097778,
+    "C128x128x96_fold1_tta_s": 34.628763914108276,
+    "C128x128x96_fold2_tta_s": 35.12712526321411,
+    "C128x128x96_fold3_tta_s": 34.619858264923096,
+    "C128x128x96_fold4_tta_s": 35.51162242889404,
+    "C160x128x128_fold0_tta_s": 59.713754177093506,
+    "C160x128x128_fold1_tta_s": 59.09564971923828,
+    "C160x128x128_fold2_tta_s": 61.680689334869385,
+    "C160x128x128_fold3_tta_s": 63.326740026474,
+    "C160x128x128_fold4_tta_s": 62.327757358551025,
+    "C192x192x160_fold0_tta_s": 132.91386198997498,
+    "C192x192x160_fold1_tta_s": 135.6833291053772,
+    "C192x192x160_fold2_tta_s": 140.73566794395447,
+    "C192x192x160_fold3_tta_s": 138.17466020584106,
+    "C192x192x160_fold4_tta_s": 139.15614318847656,
+    "C128x96x64_fold0_id_s": 2.183905839920044,
+    "C128x128x96_fold0_id_s": 4.708856582641602,
+    "C160x128x128_fold0_id_s": 8.026372194290161,
+    "C192x192x160_fold0_id_s": 17.449045658111572,
+    "fold0_tta_s": 412.6678659915924,
+    "janelas": 4,
+    "fold1_tta_s": 430.8123378753662,
+    "fold2_tta_s": 424.8276438713074,
+    "fold3_tta_s": 427.9638395309448,
+    "fold4_tta_s": 440.24786472320557
+   },
+   "variantes": {
+    "C128x128x96_1id": {
+     "dice": {
+      "mesencefalo": 0.91796,
+      "ponte": 0.96521,
+      "bulbo": 0.94999,
+      "tronco": 0.96484
+     },
+     "difVolumePct": {
+      "mesencefalo": -5.324,
+      "ponte": -5.016,
+      "bulbo": -5.528,
+      "tronco": -5.187
+     },
+     "voxelsDiferentes": 1910
+    },
+    "C128x128x96_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.91796,
+      "ponte": 0.96521,
+      "bulbo": 0.94999,
+      "tronco": 0.96484
+     },
+     "difVolumePct": {
+      "mesencefalo": -5.324,
+      "ponte": -5.016,
+      "bulbo": -5.528,
+      "tronco": -5.187
+     },
+     "voxelsDiferentes": 1910
+    },
+    "C128x128x96_1tta": {
+     "dice": {
+      "mesencefalo": 0.92591,
+      "ponte": 0.97071,
+      "bulbo": 0.96022,
+      "tronco": 0.96858
+     },
+     "difVolumePct": {
+      "mesencefalo": -4.891,
+      "ponte": -4.732,
+      "bulbo": -5.438,
+      "tronco": -4.904
+     },
+     "voxelsDiferentes": 1669
+    },
+    "C128x128x96_5id": {
+     "dice": {
+      "mesencefalo": 0.94099,
+      "ponte": 0.97277,
+      "bulbo": 0.96379,
+      "tronco": 0.97344
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.646,
+      "ponte": -4.792,
+      "bulbo": -4.986,
+      "tronco": -4.557
+     },
+     "voxelsDiferentes": 1438
+    },
+    "C128x128x96_5tta": {
+     "dice": {
+      "mesencefalo": 0.94518,
+      "ponte": 0.97436,
+      "bulbo": 0.96536,
+      "tronco": 0.97361
+     },
+     "difVolumePct": {
+      "mesencefalo": -4.133,
+      "ponte": -4.62,
+      "bulbo": -5.257,
+      "tronco": -4.625
+     },
+     "voxelsDiferentes": 1383
+    },
+    "C128x96x64_1id": {
+     "dice": {
+      "mesencefalo": 0.8934,
+      "ponte": 0.92725,
+      "bulbo": 0.89191,
+      "tronco": 0.92276
+     },
+     "difVolumePct": {
+      "mesencefalo": -13.265,
+      "ponte": -13.522,
+      "bulbo": -17.148,
+      "tronco": -14.15
+     },
+     "voxelsDiferentes": 3570
+    },
+    "C128x96x64_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.8934,
+      "ponte": 0.92716,
+      "bulbo": 0.89191,
+      "tronco": 0.92271
+     },
+     "difVolumePct": {
+      "mesencefalo": -13.265,
+      "ponte": -13.537,
+      "bulbo": -17.148,
+      "tronco": -14.158
+     },
+     "voxelsDiferentes": 3572
+    },
+    "C128x96x64_1tta": {
+     "dice": {
+      "mesencefalo": 0.8968,
+      "ponte": 0.93099,
+      "bulbo": 0.9011,
+      "tronco": 0.92658
+     },
+     "difVolumePct": {
+      "mesencefalo": -12.525,
+      "ponte": -12.856,
+      "bulbo": -16.81,
+      "tronco": -13.528
+     },
+     "voxelsDiferentes": 3397
+    },
+    "C128x96x64_5id": {
+     "dice": {
+      "mesencefalo": 0.90062,
+      "ponte": 0.92282,
+      "bulbo": 0.90206,
+      "tronco": 0.92277
+     },
+     "difVolumePct": {
+      "mesencefalo": -12.236,
+      "ponte": -14.316,
+      "bulbo": -16.155,
+      "tronco": -14.171
+     },
+     "voxelsDiferentes": 3547
+    },
+    "C128x96x64_5tta": {
+     "dice": {
+      "mesencefalo": 0.90078,
+      "ponte": 0.92863,
+      "bulbo": 0.90095,
+      "tronco": 0.92554
+     },
+     "difVolumePct": {
+      "mesencefalo": -12.471,
+      "ponte": -13.267,
+      "bulbo": -16.629,
+      "tronco": -13.717
+     },
+     "voxelsDiferentes": 3426
+    },
+    "C160x128x128_1id": {
+     "dice": {
+      "mesencefalo": 0.95643,
+      "ponte": 0.97637,
+      "bulbo": 0.97307,
+      "tronco": 0.97711
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.57,
+      "ponte": -2.875,
+      "bulbo": -2.256,
+      "tronco": -2.448
+     },
+     "voxelsDiferentes": 1196
+    },
+    "C160x128x128_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.95643,
+      "ponte": 0.97637,
+      "bulbo": 0.97307,
+      "tronco": 0.97711
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.57,
+      "ponte": -2.875,
+      "bulbo": -2.256,
+      "tronco": -2.448
+     },
+     "voxelsDiferentes": 1196
+    },
+    "C160x128x128_1tta": {
+     "dice": {
+      "mesencefalo": 0.95684,
+      "ponte": 0.98118,
+      "bulbo": 0.97707,
+      "tronco": 0.97998
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.805,
+      "ponte": -2.299,
+      "bulbo": -2.189,
+      "tronco": -2.16
+     },
+     "voxelsDiferentes": 1048
+    },
+    "C160x128x128_5id": {
+     "dice": {
+      "mesencefalo": 0.96395,
+      "ponte": 0.98345,
+      "bulbo": 0.97881,
+      "tronco": 0.98365
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.271,
+      "ponte": -1.902,
+      "bulbo": -1.94,
+      "tronco": -1.522
+     },
+     "voxelsDiferentes": 890
+    },
+    "C160x128x128_5tta": {
+     "dice": {
+      "mesencefalo": 0.97061,
+      "ponte": 0.98615,
+      "bulbo": 0.98062,
+      "tronco": 0.98597
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.451,
+      "ponte": -1.655,
+      "bulbo": -2.121,
+      "tronco": -1.457
+     },
+     "voxelsDiferentes": 756
+    },
+    "C192x192x160_1id": {
+     "dice": {
+      "mesencefalo": 0.97487,
+      "ponte": 0.98594,
+      "bulbo": 0.98134,
+      "tronco": 0.98607
+     },
+     "difVolumePct": {
+      "mesencefalo": 1.083,
+      "ponte": -0.247,
+      "bulbo": 0.722,
+      "tronco": 0.253
+     },
+     "voxelsDiferentes": 736
+    },
+    "C192x192x160_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.97487,
+      "ponte": 0.98594,
+      "bulbo": 0.98134,
+      "tronco": 0.98607
+     },
+     "difVolumePct": {
+      "mesencefalo": 1.083,
+      "ponte": -0.247,
+      "bulbo": 0.722,
+      "tronco": 0.253
+     },
+     "voxelsDiferentes": 736
+    },
+    "C192x192x160_1tta": {
+     "dice": {
+      "mesencefalo": 0.98476,
+      "ponte": 0.99118,
+      "bulbo": 0.98715,
+      "tronco": 0.99134
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.011,
+      "ponte": 0.299,
+      "bulbo": 0.135,
+      "tronco": -0.043
+     },
+     "voxelsDiferentes": 461
+    },
+    "C192x192x160_5id": {
+     "dice": {
+      "mesencefalo": 0.98696,
+      "ponte": 0.99374,
+      "bulbo": 0.99008,
+      "tronco": 0.99387
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.632,
+      "ponte": -0.187,
+      "bulbo": 0.181,
+      "tronco": 0.077
+     },
+     "voxelsDiferentes": 343
+    },
+    "C192x192x160_5tta": {
+     "dice": {
+      "mesencefalo": 0.99756,
+      "ponte": 0.9988,
+      "bulbo": 0.99887,
+      "tronco": 0.99891
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.018,
+      "ponte": 0.12,
+      "bulbo": -0.045,
+      "tronco": 0.064
+     },
+     "voxelsDiferentes": 60
+    },
+    "F1_id": {
+     "dice": {
+      "mesencefalo": 0.97655,
+      "ponte": 0.98608,
+      "bulbo": 0.98212,
+      "tronco": 0.98652
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.848,
+      "ponte": -0.442,
+      "bulbo": 0.609,
+      "tronco": 0.064
+     },
+     "voxelsDiferentes": 710
+    },
+    "F1_id_fp16": {
+     "dice": {
+      "mesencefalo": 0.97646,
+      "ponte": 0.98604,
+      "bulbo": 0.98212,
+      "tronco": 0.98648
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.83,
+      "ponte": -0.449,
+      "bulbo": 0.609,
+      "tronco": 0.056
+     },
+     "voxelsDiferentes": 712
+    },
+    "F1_tta": {
+     "dice": {
+      "mesencefalo": 0.98522,
+      "ponte": 0.99196,
+      "bulbo": 0.98704,
+      "tronco": 0.99162
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.957,
+      "ponte": 0.187,
+      "bulbo": 0.248,
+      "tronco": -0.073
+     },
+     "voxelsDiferentes": 442
+    },
+    "F5_id": {
+     "dice": {
+      "mesencefalo": 0.98759,
+      "ponte": 0.99393,
+      "bulbo": 0.99245,
+      "tronco": 0.99415
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.722,
+      "ponte": -0.299,
+      "bulbo": 0.248,
+      "tronco": 0.047
+     },
+     "voxelsDiferentes": 320
+    },
+    "fold1_id": {
+     "dice": {
+      "mesencefalo": 0.96544,
+      "ponte": 0.98804,
+      "bulbo": 0.97572,
+      "tronco": 0.98346
+     },
+     "difVolumePct": {
+      "mesencefalo": 2.112,
+      "ponte": 0.389,
+      "bulbo": 0.767,
+      "tronco": 0.87
+     },
+     "voxelsDiferentes": 849
+    },
+    "fold2_id": {
+     "dice": {
+      "mesencefalo": 0.96657,
+      "ponte": 0.98504,
+      "bulbo": 0.97364,
+      "tronco": 0.98215
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.812,
+      "ponte": -0.779,
+      "bulbo": -1.399,
+      "tronco": -0.904
+     },
+     "voxelsDiferentes": 914
+    },
+    "fold3_id": {
+     "dice": {
+      "mesencefalo": 0.96971,
+      "ponte": 0.98585,
+      "bulbo": 0.98014,
+      "tronco": 0.9852
+     },
+     "difVolumePct": {
+      "mesencefalo": 3.194,
+      "ponte": 0.577,
+      "bulbo": 1.106,
+      "tronco": 1.299
+     },
+     "voxelsDiferentes": 796
+    },
+    "fold4_id": {
+     "dice": {
+      "mesencefalo": 0.96214,
+      "ponte": 0.98206,
+      "bulbo": 0.97742,
+      "tronco": 0.98209
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.722,
+      "ponte": -1.303,
+      "bulbo": -2.121,
+      "tronco": -1.32
+     },
+     "voxelsDiferentes": 961
+    }
+   },
+   "volumes_R_mm3": {
+    "mesencefalo": 5541.0,
+    "ponte": 13356.0,
+    "bulbo": 4432.0,
+    "tronco": 23329.0
+   },
+   "componentes_R": {
+    "mesencefalo": 2,
+    "ponte": 1,
+    "bulbo": 1,
+    "tronco": 2
+   },
+   "caixa_R_ras": {
+    "min": [
+     -18.14,
+     -30.01,
+     -58.45
+    ],
+    "max": [
+     23.91,
+     -2.98,
+     4.66
+    ]
+   },
+   "caixa_synthseg_ras": {
+    "min": [
+     -12.09,
+     -30.03,
+     -56.42
+    ],
+    "max": [
+     18.91,
+     -2.03,
+     5.58
+    ]
+   },
+   "excesso_mm": {
+    "L(-x)": 6.05,
+    "R(+x)": 5.0,
+    "P(-y)": -0.02,
+    "A(+y)": -0.95,
+    "I(-z)": 2.03,
+    "S(+z)": -0.92
+   }
+  },
+  "ds005752_sub-ON85981": {
+   "voxel_mm3": 1.0,
+   "tempos": {
+    "preprocessamento_s": 1.0454261302947998,
+    "forma_preprocessada": [
+     1,
+     255,
+     251,
+     208
+    ],
+    "orientacao": "RAS",
+    "reorientado": false,
+    "centro_preprocessado": [
+     107.49599792480468,
+     111.99800415039063,
+     104.0
+    ],
+    "C128x96x64_fold0_tta_s": 14.152956008911133,
+    "C128x96x64_fold1_tta_s": 18.334049463272095,
+    "C128x96x64_fold2_tta_s": 15.475403070449829,
+    "C128x96x64_fold3_tta_s": 14.599813222885132,
+    "C128x96x64_fold4_tta_s": 13.201893329620361,
+    "C128x128x96_fold0_tta_s": 28.471266508102417,
+    "C128x128x96_fold1_tta_s": 27.58380913734436,
+    "C128x128x96_fold2_tta_s": 27.00961995124817,
+    "C128x128x96_fold3_tta_s": 27.434002161026,
+    "C128x128x96_fold4_tta_s": 27.085960388183594,
+    "C160x128x128_fold0_tta_s": 47.80432367324829,
+    "C160x128x128_fold1_tta_s": 45.67817544937134,
+    "C160x128x128_fold2_tta_s": 49.56016778945923,
+    "C160x128x128_fold3_tta_s": 46.221062421798706,
+    "C160x128x128_fold4_tta_s": 44.4408175945282,
+    "C192x192x160_fold0_tta_s": 95.96958780288696,
+    "C192x192x160_fold1_tta_s": 99.91861486434937,
+    "C192x192x160_fold2_tta_s": 101.92393565177917,
+    "C192x192x160_fold3_tta_s": 105.26659369468689,
+    "C192x192x160_fold4_tta_s": 99.14149761199951,
+    "C128x96x64_fold0_id_s": 1.8453781604766846,
+    "C128x128x96_fold0_id_s": 3.754176616668701,
+    "C160x128x128_fold0_id_s": 5.940665245056152,
+    "C192x192x160_fold0_id_s": 13.049192190170288,
+    "fold0_tta_s": 848.8062212467194,
+    "janelas": 8,
+    "fold1_tta_s": 793.9330248832703,
+    "fold2_tta_s": 808.9879484176636,
+    "fold3_tta_s": 821.8623931407928,
+    "fold4_tta_s": 778.5576915740967
+   },
+   "variantes": {
+    "C128x128x96_1id": {
+     "dice": {
+      "mesencefalo": 0.95826,
+      "ponte": 0.9688,
+      "bulbo": 0.96101,
+      "tronco": 0.96898
+     },
+     "difVolumePct": {
+      "mesencefalo": -5.794,
+      "ponte": -5.891,
+      "bulbo": -6.488,
+      "tronco": -5.977
+     },
+     "voxelsDiferentes": 1859
+    },
+    "C128x128x96_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.95841,
+      "ponte": 0.96883,
+      "bulbo": 0.96101,
+      "tronco": 0.969
+     },
+     "difVolumePct": {
+      "mesencefalo": -5.794,
+      "ponte": -5.885,
+      "bulbo": -6.488,
+      "tronco": -5.974
+     },
+     "voxelsDiferentes": 1857
+    },
+    "C128x128x96_1tta": {
+     "dice": {
+      "mesencefalo": 0.95267,
+      "ponte": 0.96999,
+      "bulbo": 0.96308,
+      "tronco": 0.96973
+     },
+     "difVolumePct": {
+      "mesencefalo": -6.189,
+      "ponte": -5.665,
+      "bulbo": -5.885,
+      "tronco": -5.829
+     },
+     "voxelsDiferentes": 1846
+    },
+    "C128x128x96_5id": {
+     "dice": {
+      "mesencefalo": 0.95506,
+      "ponte": 0.96821,
+      "bulbo": 0.96984,
+      "tronco": 0.97122
+     },
+     "difVolumePct": {
+      "mesencefalo": -4.989,
+      "ponte": -5.944,
+      "bulbo": -4.904,
+      "tronco": -5.529
+     },
+     "voxelsDiferentes": 1786
+    },
+    "C128x128x96_5tta": {
+     "dice": {
+      "mesencefalo": 0.95622,
+      "ponte": 0.97025,
+      "bulbo": 0.97131,
+      "tronco": 0.97234
+     },
+     "difVolumePct": {
+      "mesencefalo": -5.165,
+      "ponte": -5.606,
+      "bulbo": -4.772,
+      "tronco": -5.349
+     },
+     "voxelsDiferentes": 1707
+    },
+    "C128x96x64_1id": {
+     "dice": {
+      "mesencefalo": 0.90516,
+      "ponte": 0.90704,
+      "bulbo": 0.90995,
+      "tronco": 0.91264
+     },
+     "difVolumePct": {
+      "mesencefalo": -14.411,
+      "ponte": -16.924,
+      "bulbo": -15.485,
+      "tronco": -16.068
+     },
+     "voxelsDiferentes": 4803
+    },
+    "C128x96x64_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.90516,
+      "ponte": 0.90703,
+      "bulbo": 0.90983,
+      "tronco": 0.91258
+     },
+     "difVolumePct": {
+      "mesencefalo": -14.411,
+      "ponte": -16.936,
+      "bulbo": -15.504,
+      "tronco": -16.078
+     },
+     "voxelsDiferentes": 4805
+    },
+    "C128x96x64_1tta": {
+     "dice": {
+      "mesencefalo": 0.90179,
+      "ponte": 0.91327,
+      "bulbo": 0.91319,
+      "tronco": 0.91663
+     },
+     "difVolumePct": {
+      "mesencefalo": -14.528,
+      "ponte": -15.897,
+      "bulbo": -14.9,
+      "tronco": -15.392
+     },
+     "voxelsDiferentes": 4623
+    },
+    "C128x96x64_5id": {
+     "dice": {
+      "mesencefalo": 0.9061,
+      "ponte": 0.90592,
+      "bulbo": 0.92063,
+      "tronco": 0.91531
+     },
+     "difVolumePct": {
+      "mesencefalo": -13.343,
+      "ponte": -17.144,
+      "bulbo": -13.693,
+      "tronco": -15.616
+     },
+     "voxelsDiferentes": 4702
+    },
+    "C128x96x64_5tta": {
+     "dice": {
+      "mesencefalo": 0.90569,
+      "ponte": 0.91161,
+      "bulbo": 0.92064,
+      "tronco": 0.91788
+     },
+     "difVolumePct": {
+      "mesencefalo": -13.68,
+      "ponte": -16.188,
+      "bulbo": -13.9,
+      "tronco": -15.178
+     },
+     "voxelsDiferentes": 4559
+    },
+    "C160x128x128_1id": {
+     "dice": {
+      "mesencefalo": 0.98104,
+      "ponte": 0.98363,
+      "bulbo": 0.98153,
+      "tronco": 0.98515
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.653,
+      "ponte": -3.058,
+      "bulbo": -2.961,
+      "tronco": -2.709
+     },
+     "voxelsDiferentes": 921
+    },
+    "C160x128x128_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.98104,
+      "ponte": 0.98363,
+      "bulbo": 0.98153,
+      "tronco": 0.98515
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.653,
+      "ponte": -3.058,
+      "bulbo": -2.961,
+      "tronco": -2.709
+     },
+     "voxelsDiferentes": 921
+    },
+    "C160x128x128_1tta": {
+     "dice": {
+      "mesencefalo": 0.98051,
+      "ponte": 0.98591,
+      "bulbo": 0.98376,
+      "tronco": 0.98697
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.843,
+      "ponte": -2.72,
+      "bulbo": -2.527,
+      "tronco": -2.478
+     },
+     "voxelsDiferentes": 824
+    },
+    "C160x128x128_5id": {
+     "dice": {
+      "mesencefalo": 0.97925,
+      "ponte": 0.98368,
+      "bulbo": 0.98426,
+      "tronco": 0.98526
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.858,
+      "ponte": -3.118,
+      "bulbo": -2.32,
+      "tronco": -2.675
+     },
+     "voxelsDiferentes": 915
+    },
+    "C160x128x128_5tta": {
+     "dice": {
+      "mesencefalo": 0.97991,
+      "ponte": 0.98472,
+      "bulbo": 0.9856,
+      "tronco": 0.98661
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.873,
+      "ponte": -2.916,
+      "bulbo": -2.207,
+      "tronco": -2.54
+     },
+     "voxelsDiferentes": 848
+    },
+    "C192x192x160_1id": {
+     "dice": {
+      "mesencefalo": 0.98995,
+      "ponte": 0.99424,
+      "bulbo": 0.99027,
+      "tronco": 0.99374
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.995,
+      "ponte": 0.071,
+      "bulbo": -0.283,
+      "tronco": 0.224
+     },
+     "voxelsDiferentes": 399
+    },
+    "C192x192x160_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.99003,
+      "ponte": 0.99424,
+      "bulbo": 0.99027,
+      "tronco": 0.99376
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.98,
+      "ponte": 0.071,
+      "bulbo": -0.283,
+      "tronco": 0.221
+     },
+     "voxelsDiferentes": 398
+    },
+    "C192x192x160_1tta": {
+     "dice": {
+      "mesencefalo": 0.99199,
+      "ponte": 0.99552,
+      "bulbo": 0.9931,
+      "tronco": 0.99535
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.995,
+      "ponte": 0.089,
+      "bulbo": -0.472,
+      "tronco": 0.2
+     },
+     "voxelsDiferentes": 302
+    },
+    "C192x192x160_5id": {
+     "dice": {
+      "mesencefalo": 0.9932,
+      "ponte": 0.99572,
+      "bulbo": 0.99291,
+      "tronco": 0.99561
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.219,
+      "ponte": -0.261,
+      "bulbo": -0.358,
+      "tronco": -0.166
+     },
+     "voxelsDiferentes": 283
+    },
+    "C192x192x160_5tta": {
+     "dice": {
+      "mesencefalo": 0.99372,
+      "ponte": 0.99679,
+      "bulbo": 0.99461,
+      "tronco": 0.99636
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.322,
+      "ponte": -0.131,
+      "bulbo": -0.396,
+      "tronco": -0.072
+     },
+     "voxelsDiferentes": 231
+    },
+    "F1_id": {
+     "dice": {
+      "mesencefalo": 0.99065,
+      "ponte": 0.99386,
+      "bulbo": 0.99123,
+      "tronco": 0.99431
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.205,
+      "ponte": 0.172,
+      "bulbo": 0.094,
+      "tronco": 0.166
+     },
+     "voxelsDiferentes": 379
+    },
+    "F1_id_fp16": {
+     "dice": {
+      "mesencefalo": 0.99065,
+      "ponte": 0.99389,
+      "bulbo": 0.99114,
+      "tronco": 0.99431
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.205,
+      "ponte": 0.166,
+      "bulbo": 0.075,
+      "tronco": 0.159
+     },
+     "voxelsDiferentes": 379
+    },
+    "F1_tta": {
+     "dice": {
+      "mesencefalo": 0.99358,
+      "ponte": 0.99594,
+      "bulbo": 0.99462,
+      "tronco": 0.99628
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.41,
+      "ponte": 0.267,
+      "bulbo": -0.019,
+      "tronco": 0.248
+     },
+     "voxelsDiferentes": 249
+    },
+    "F5_id": {
+     "dice": {
+      "mesencefalo": 0.99612,
+      "ponte": 0.99744,
+      "bulbo": 0.99661,
+      "tronco": 0.99774
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.219,
+      "ponte": -0.131,
+      "bulbo": 0.264,
+      "tronco": -0.079
+     },
+     "voxelsDiferentes": 153
+    },
+    "fold1_id": {
+     "dice": {
+      "mesencefalo": 0.98011,
+      "ponte": 0.98977,
+      "bulbo": 0.98203,
+      "tronco": 0.98899
+     },
+     "difVolumePct": {
+      "mesencefalo": -2.092,
+      "ponte": -0.98,
+      "bulbo": 0.472,
+      "tronco": -0.977
+     },
+     "voxelsDiferentes": 719
+    },
+    "fold2_id": {
+     "dice": {
+      "mesencefalo": 0.98377,
+      "ponte": 0.99239,
+      "bulbo": 0.99182,
+      "tronco": 0.99159
+     },
+     "difVolumePct": {
+      "mesencefalo": 1.068,
+      "ponte": 0.445,
+      "bulbo": 0.509,
+      "tronco": 0.604
+     },
+     "voxelsDiferentes": 528
+    },
+    "fold3_id": {
+     "dice": {
+      "mesencefalo": 0.98683,
+      "ponte": 0.98711,
+      "bulbo": 0.96634,
+      "tronco": 0.98718
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.088,
+      "ponte": -1.01,
+      "bulbo": 1.697,
+      "tronco": -0.297
+     },
+     "voxelsDiferentes": 857
+    },
+    "fold4_id": {
+     "dice": {
+      "mesencefalo": 0.98999,
+      "ponte": 0.99409,
+      "bulbo": 0.99043,
+      "tronco": 0.99429
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.307,
+      "ponte": 0.101,
+      "bulbo": -1.037,
+      "tronco": -0.059
+     },
+     "voxelsDiferentes": 384
+    }
+   },
+   "volumes_R_mm3": {
+    "mesencefalo": 6835.0,
+    "ponte": 16840.0,
+    "bulbo": 5302.0,
+    "tronco": 28977.0
+   },
+   "componentes_R": {
+    "mesencefalo": 3,
+    "ponte": 1,
+    "bulbo": 1,
+    "tronco": 3
+   },
+   "caixa_R_ras": {
+    "min": [
+     -24.5,
+     1.95,
+     -72.23
+    ],
+    "max": [
+     22.5,
+     32.95,
+     -1.23
+    ]
+   },
+   "caixa_synthseg_ras": {
+    "min": [
+     -19.5,
+     1.95,
+     -69.23
+    ],
+    "max": [
+     16.5,
+     31.95,
+     -0.23
+    ]
+   },
+   "excesso_mm": {
+    "L(-x)": 5.0,
+    "R(+x)": 6.0,
+    "P(-y)": -0.0,
+    "A(+y)": 1.0,
+    "I(-z)": 3.0,
+    "S(+z)": -1.0
+   }
+  },
+  "ds007522_sub-HML1355": {
+   "voxel_mm3": 1.0,
+   "tempos": {
+    "preprocessamento_s": 1.3542404174804688,
+    "forma_preprocessada": [
+     1,
+     253,
+     239,
+     190
+    ],
+    "orientacao": "RAS",
+    "reorientado": false,
+    "centro_preprocessado": [
+     74.5030078125,
+     104.50499755859374,
+     96.49700347900391
+    ],
+    "C128x96x64_fold0_tta_s": 15.181823015213013,
+    "C128x96x64_fold1_tta_s": 18.27750015258789,
+    "C128x96x64_fold2_tta_s": 24.429466247558594,
+    "C128x96x64_fold3_tta_s": 29.155267000198364,
+    "C128x96x64_fold4_tta_s": 28.34594488143921,
+    "C128x128x96_fold0_tta_s": 56.03641963005066,
+    "C128x128x96_fold1_tta_s": 42.01824998855591,
+    "C128x128x96_fold2_tta_s": 30.687902450561523,
+    "C128x128x96_fold3_tta_s": 30.913734912872314,
+    "C128x128x96_fold4_tta_s": 30.165555238723755,
+    "C160x128x128_fold0_tta_s": 51.69530653953552,
+    "C160x128x128_fold1_tta_s": 52.08867430686951,
+    "C160x128x128_fold2_tta_s": 50.93879461288452,
+    "C160x128x128_fold3_tta_s": 45.12834692001343,
+    "C160x128x128_fold4_tta_s": 49.24128174781799,
+    "C192x192x160_fold0_tta_s": 100.40513896942139,
+    "C192x192x160_fold1_tta_s": 97.64237022399902,
+    "C192x192x160_fold2_tta_s": 106.91488528251648,
+    "C192x192x160_fold3_tta_s": 102.9112024307251,
+    "C192x192x160_fold4_tta_s": 103.06578254699707,
+    "C128x96x64_fold0_id_s": 1.9282662868499756,
+    "C128x128x96_fold0_id_s": 4.0633769035339355,
+    "C160x128x128_fold0_id_s": 6.393989562988281,
+    "C192x192x160_fold0_id_s": 12.598264217376709,
+    "fold0_tta_s": 823.0577218532562,
+    "janelas": 8,
+    "fold1_tta_s": 816.9766764640808,
+    "fold2_tta_s": 818.9491465091705,
+    "fold3_tta_s": 821.0066006183624,
+    "fold4_tta_s": 824.5000720024109
+   },
+   "variantes": {
+    "C128x128x96_1id": {
+     "dice": {
+      "mesencefalo": 0.96027,
+      "ponte": 0.9754,
+      "bulbo": 0.9681,
+      "tronco": 0.97676
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.544,
+      "ponte": -4.283,
+      "bulbo": -1.343,
+      "tronco": -3.523
+     },
+     "voxelsDiferentes": 1081
+    },
+    "C128x128x96_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.96015,
+      "ponte": 0.97536,
+      "bulbo": 0.9681,
+      "tronco": 0.97671
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.566,
+      "ponte": -4.291,
+      "bulbo": -1.343,
+      "tronco": -3.532
+     },
+     "voxelsDiferentes": 1083
+    },
+    "C128x128x96_1tta": {
+     "dice": {
+      "mesencefalo": 0.96349,
+      "ponte": 0.97328,
+      "bulbo": 0.97437,
+      "tronco": 0.9771
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.479,
+      "ponte": -4.656,
+      "bulbo": -3.298,
+      "tronco": -4.121
+     },
+     "voxelsDiferentes": 1055
+    },
+    "C128x128x96_5id": {
+     "dice": {
+      "mesencefalo": 0.96017,
+      "ponte": 0.9734,
+      "bulbo": 0.96682,
+      "tronco": 0.9755
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.479,
+      "ponte": -4.681,
+      "bulbo": -4.782,
+      "tronco": -4.437
+     },
+     "voxelsDiferentes": 1131
+    },
+    "C128x128x96_5tta": {
+     "dice": {
+      "mesencefalo": 0.96245,
+      "ponte": 0.9735,
+      "bulbo": 0.97404,
+      "tronco": 0.97694
+     },
+     "difVolumePct": {
+      "mesencefalo": -3.718,
+      "ponte": -4.565,
+      "bulbo": -3.958,
+      "tronco": -4.255
+     },
+     "voxelsDiferentes": 1061
+    },
+    "C128x96x64_1id": {
+     "dice": {
+      "mesencefalo": 0.93531,
+      "ponte": 0.94568,
+      "bulbo": 0.94843,
+      "tronco": 0.95106
+     },
+     "difVolumePct": {
+      "mesencefalo": -7.741,
+      "ponte": -10.1,
+      "bulbo": -7.703,
+      "tronco": -9.094
+     },
+     "voxelsDiferentes": 2094
+    },
+    "C128x96x64_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.93531,
+      "ponte": 0.94568,
+      "bulbo": 0.94817,
+      "tronco": 0.95101
+     },
+     "difVolumePct": {
+      "mesencefalo": -7.741,
+      "ponte": -10.1,
+      "bulbo": -7.75,
+      "tronco": -9.104
+     },
+     "voxelsDiferentes": 2096
+    },
+    "C128x96x64_1tta": {
+     "dice": {
+      "mesencefalo": 0.93826,
+      "ponte": 0.94924,
+      "bulbo": 0.94559,
+      "tronco": 0.95292
+     },
+     "difVolumePct": {
+      "mesencefalo": -7.002,
+      "ponte": -9.536,
+      "bulbo": -9.069,
+      "tronco": -8.883
+     },
+     "voxelsDiferentes": 2017
+    },
+    "C128x96x64_5id": {
+     "dice": {
+      "mesencefalo": 0.92939,
+      "ponte": 0.94471,
+      "bulbo": 0.93972,
+      "tronco": 0.94814
+     },
+     "difVolumePct": {
+      "mesencefalo": -8.154,
+      "ponte": -10.416,
+      "bulbo": -9.682,
+      "tronco": -9.769
+     },
+     "voxelsDiferentes": 2217
+    },
+    "C128x96x64_5tta": {
+     "dice": {
+      "mesencefalo": 0.93276,
+      "ponte": 0.94683,
+      "bulbo": 0.94443,
+      "tronco": 0.95025
+     },
+     "difVolumePct": {
+      "mesencefalo": -7.915,
+      "ponte": -10.034,
+      "bulbo": -9.234,
+      "tronco": -9.405
+     },
+     "voxelsDiferentes": 2121
+    },
+    "C160x128x128_1id": {
+     "dice": {
+      "mesencefalo": 0.96851,
+      "ponte": 0.98319,
+      "bulbo": 0.97219,
+      "tronco": 0.984
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.131,
+      "ponte": -2.506,
+      "bulbo": -2.615,
+      "tronco": -2.226
+     },
+     "voxelsDiferentes": 791
+    },
+    "C160x128x128_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.96851,
+      "ponte": 0.98315,
+      "bulbo": 0.97207,
+      "tronco": 0.98395
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.131,
+      "ponte": -2.515,
+      "bulbo": -2.638,
+      "tronco": -2.235
+     },
+     "voxelsDiferentes": 793
+    },
+    "C160x128x128_1tta": {
+     "dice": {
+      "mesencefalo": 0.96824,
+      "ponte": 0.98225,
+      "bulbo": 0.97287,
+      "tronco": 0.9834
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.435,
+      "ponte": -2.722,
+      "bulbo": -2.898,
+      "tronco": -2.475
+     },
+     "voxelsDiferentes": 812
+    },
+    "C160x128x128_5id": {
+     "dice": {
+      "mesencefalo": 0.9683,
+      "ponte": 0.98349,
+      "bulbo": 0.97891,
+      "tronco": 0.98526
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.761,
+      "ponte": -2.482,
+      "bulbo": -2.285,
+      "tronco": -2.283
+     },
+     "voxelsDiferentes": 734
+    },
+    "C160x128x128_5tta": {
+     "dice": {
+      "mesencefalo": 0.96977,
+      "ponte": 0.98315,
+      "bulbo": 0.98019,
+      "tronco": 0.98545
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.479,
+      "ponte": -2.482,
+      "bulbo": -2.591,
+      "tronco": -2.283
+     },
+     "voxelsDiferentes": 722
+    },
+    "C192x192x160_1id": {
+     "dice": {
+      "mesencefalo": 0.9815,
+      "ponte": 0.99132,
+      "bulbo": 0.98188,
+      "tronco": 0.99118
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.217,
+      "ponte": -0.191,
+      "bulbo": -1.107,
+      "tronco": -0.383
+     },
+     "voxelsDiferentes": 450
+    },
+    "C192x192x160_1id_fp16": {
+     "dice": {
+      "mesencefalo": 0.9815,
+      "ponte": 0.99128,
+      "bulbo": 0.98188,
+      "tronco": 0.99115
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.217,
+      "ponte": -0.199,
+      "bulbo": -1.107,
+      "tronco": -0.388
+     },
+     "voxelsDiferentes": 451
+    },
+    "C192x192x160_1tta": {
+     "dice": {
+      "mesencefalo": 0.9797,
+      "ponte": 0.99139,
+      "bulbo": 0.98093,
+      "tronco": 0.99086
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.283,
+      "ponte": -0.49,
+      "bulbo": -1.107,
+      "tronco": -0.445
+     },
+     "voxelsDiferentes": 468
+    },
+    "C192x192x160_5id": {
+     "dice": {
+      "mesencefalo": 0.99153,
+      "ponte": 0.99589,
+      "bulbo": 0.99234,
+      "tronco": 0.9956
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.217,
+      "ponte": -0.124,
+      "bulbo": -0.165,
+      "tronco": -0.057
+     },
+     "voxelsDiferentes": 213
+    },
+    "C192x192x160_5tta": {
+     "dice": {
+      "mesencefalo": 0.99328,
+      "ponte": 0.99784,
+      "bulbo": 0.99658,
+      "tronco": 0.99758
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.522,
+      "ponte": -0.116,
+      "bulbo": -0.495,
+      "tronco": -0.053
+     },
+     "voxelsDiferentes": 122
+    },
+    "F1_id": {
+     "dice": {
+      "mesencefalo": 0.97952,
+      "ponte": 0.99178,
+      "bulbo": 0.98642,
+      "tronco": 0.99131
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.457,
+      "ponte": -0.183,
+      "bulbo": -0.495,
+      "tronco": -0.526
+     },
+     "voxelsDiferentes": 431
+    },
+    "F1_id_fp16": {
+     "dice": {
+      "mesencefalo": 0.97952,
+      "ponte": 0.99173,
+      "bulbo": 0.98642,
+      "tronco": 0.99129
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.457,
+      "ponte": -0.191,
+      "bulbo": -0.495,
+      "tronco": -0.531
+     },
+     "voxelsDiferentes": 432
+    },
+    "F1_tta": {
+     "dice": {
+      "mesencefalo": 0.98181,
+      "ponte": 0.99206,
+      "bulbo": 0.98154,
+      "tronco": 0.9918
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.413,
+      "ponte": -0.39,
+      "bulbo": -0.895,
+      "tronco": -0.498
+     },
+     "voxelsDiferentes": 428
+    },
+    "F5_id": {
+     "dice": {
+      "mesencefalo": 0.9951,
+      "ponte": 0.99784,
+      "bulbo": 0.99471,
+      "tronco": 0.99746
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.239,
+      "ponte": -0.017,
+      "bulbo": 0.212,
+      "tronco": -0.019
+     },
+     "voxelsDiferentes": 124
+    },
+    "fold1_id": {
+     "dice": {
+      "mesencefalo": 0.98676,
+      "ponte": 0.99246,
+      "bulbo": 0.97079,
+      "tronco": 0.99027
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.348,
+      "ponte": 0.349,
+      "bulbo": -3.251,
+      "tronco": -0.383
+     },
+     "voxelsDiferentes": 477
+    },
+    "fold2_id": {
+     "dice": {
+      "mesencefalo": 0.98376,
+      "ponte": 0.9934,
+      "bulbo": 0.9874,
+      "tronco": 0.99245
+     },
+     "difVolumePct": {
+      "mesencefalo": 0.783,
+      "ponte": 0.075,
+      "bulbo": 0.118,
+      "tronco": 0.239
+     },
+     "voxelsDiferentes": 366
+    },
+    "fold3_id": {
+     "dice": {
+      "mesencefalo": 0.97819,
+      "ponte": 0.99374,
+      "bulbo": 0.98039,
+      "tronco": 0.99007
+     },
+     "difVolumePct": {
+      "mesencefalo": -1.587,
+      "ponte": 0.058,
+      "bulbo": -0.565,
+      "tronco": -0.431
+     },
+     "voxelsDiferentes": 465
+    },
+    "fold4_id": {
+     "dice": {
+      "mesencefalo": 0.98606,
+      "ponte": 0.99351,
+      "bulbo": 0.98956,
+      "tronco": 0.9938
+     },
+     "difVolumePct": {
+      "mesencefalo": -0.348,
+      "ponte": -0.548,
+      "bulbo": 0.872,
+      "tronco": -0.215
+     },
+     "voxelsDiferentes": 316
+    }
+   },
+   "volumes_R_mm3": {
+    "mesencefalo": 4599.0,
+    "ponte": 12049.0,
+    "bulbo": 4245.0,
+    "tronco": 20893.0
+   },
+   "componentes_R": {
+    "mesencefalo": 3,
+    "ponte": 1,
+    "bulbo": 1,
+    "tronco": 3
+   },
+   "caixa_R_ras": {
+    "min": [
+     -13.83,
+     -5.68,
+     -86.58
+    ],
+    "max": [
+     27.17,
+     22.32,
+     -24.58
+    ]
+   },
+   "caixa_synthseg_ras": {
+    "min": [
+     -9.83,
+     -6.68,
+     -85.58
+    ],
+    "max": [
+     21.17,
+     22.32,
+     -24.58
+    ]
+   },
+   "excesso_mm": {
+    "L(-x)": 4.0,
+    "R(+x)": 6.0,
+    "P(-y)": -1.0,
+    "A(+y)": -0.0,
+    "I(-z)": 1.0,
+    "S(+z)": -0.0
+   }
+  }
+ },
+ "resumo": {
+  "C128x128x96_1id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9583,
+    "diceMin": 0.918,
+    "absDifVolMedianaPct": 5.324,
+    "absDifVolMaxPct": 5.794
+   },
+   "ponte": {
+    "diceMediano": 0.9688,
+    "diceMin": 0.9652,
+    "absDifVolMedianaPct": 5.016,
+    "absDifVolMaxPct": 5.891
+   },
+   "bulbo": {
+    "diceMediano": 0.961,
+    "diceMin": 0.95,
+    "absDifVolMedianaPct": 5.528,
+    "absDifVolMaxPct": 6.488
+   },
+   "tronco": {
+    "diceMediano": 0.969,
+    "diceMin": 0.9648,
+    "absDifVolMedianaPct": 5.187,
+    "absDifVolMaxPct": 5.977
+   }
+  },
+  "C128x128x96_1id_fp16": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9584,
+    "diceMin": 0.918,
+    "absDifVolMedianaPct": 5.324,
+    "absDifVolMaxPct": 5.794
+   },
+   "ponte": {
+    "diceMediano": 0.9688,
+    "diceMin": 0.9652,
+    "absDifVolMedianaPct": 5.016,
+    "absDifVolMaxPct": 5.885
+   },
+   "bulbo": {
+    "diceMediano": 0.961,
+    "diceMin": 0.95,
+    "absDifVolMedianaPct": 5.528,
+    "absDifVolMaxPct": 6.488
+   },
+   "tronco": {
+    "diceMediano": 0.969,
+    "diceMin": 0.9648,
+    "absDifVolMedianaPct": 5.187,
+    "absDifVolMaxPct": 5.974
+   }
+  },
+  "C128x128x96_1tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9527,
+    "diceMin": 0.9259,
+    "absDifVolMedianaPct": 4.891,
+    "absDifVolMaxPct": 6.189
+   },
+   "ponte": {
+    "diceMediano": 0.9707,
+    "diceMin": 0.97,
+    "absDifVolMedianaPct": 4.732,
+    "absDifVolMaxPct": 5.665
+   },
+   "bulbo": {
+    "diceMediano": 0.9631,
+    "diceMin": 0.9602,
+    "absDifVolMedianaPct": 5.438,
+    "absDifVolMaxPct": 5.885
+   },
+   "tronco": {
+    "diceMediano": 0.9697,
+    "diceMin": 0.9686,
+    "absDifVolMedianaPct": 4.904,
+    "absDifVolMaxPct": 5.829
+   }
+  },
+  "C128x128x96_5id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9551,
+    "diceMin": 0.941,
+    "absDifVolMedianaPct": 3.646,
+    "absDifVolMaxPct": 4.989
+   },
+   "ponte": {
+    "diceMediano": 0.9728,
+    "diceMin": 0.9682,
+    "absDifVolMedianaPct": 4.792,
+    "absDifVolMaxPct": 5.944
+   },
+   "bulbo": {
+    "diceMediano": 0.9668,
+    "diceMin": 0.9638,
+    "absDifVolMedianaPct": 4.904,
+    "absDifVolMaxPct": 4.986
+   },
+   "tronco": {
+    "diceMediano": 0.9734,
+    "diceMin": 0.9712,
+    "absDifVolMedianaPct": 4.557,
+    "absDifVolMaxPct": 5.529
+   }
+  },
+  "C128x128x96_5tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9562,
+    "diceMin": 0.9452,
+    "absDifVolMedianaPct": 4.133,
+    "absDifVolMaxPct": 5.165
+   },
+   "ponte": {
+    "diceMediano": 0.9735,
+    "diceMin": 0.9702,
+    "absDifVolMedianaPct": 4.62,
+    "absDifVolMaxPct": 5.606
+   },
+   "bulbo": {
+    "diceMediano": 0.9713,
+    "diceMin": 0.9654,
+    "absDifVolMedianaPct": 4.772,
+    "absDifVolMaxPct": 5.257
+   },
+   "tronco": {
+    "diceMediano": 0.9736,
+    "diceMin": 0.9723,
+    "absDifVolMedianaPct": 4.625,
+    "absDifVolMaxPct": 5.349
+   }
+  },
+  "C128x96x64_1id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9052,
+    "diceMin": 0.8934,
+    "absDifVolMedianaPct": 13.265,
+    "absDifVolMaxPct": 14.411
+   },
+   "ponte": {
+    "diceMediano": 0.9273,
+    "diceMin": 0.907,
+    "absDifVolMedianaPct": 13.522,
+    "absDifVolMaxPct": 16.924
+   },
+   "bulbo": {
+    "diceMediano": 0.91,
+    "diceMin": 0.8919,
+    "absDifVolMedianaPct": 15.485,
+    "absDifVolMaxPct": 17.148
+   },
+   "tronco": {
+    "diceMediano": 0.9228,
+    "diceMin": 0.9126,
+    "absDifVolMedianaPct": 14.15,
+    "absDifVolMaxPct": 16.068
+   }
+  },
+  "C128x96x64_1id_fp16": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9052,
+    "diceMin": 0.8934,
+    "absDifVolMedianaPct": 13.265,
+    "absDifVolMaxPct": 14.411
+   },
+   "ponte": {
+    "diceMediano": 0.9272,
+    "diceMin": 0.907,
+    "absDifVolMedianaPct": 13.537,
+    "absDifVolMaxPct": 16.936
+   },
+   "bulbo": {
+    "diceMediano": 0.9098,
+    "diceMin": 0.8919,
+    "absDifVolMedianaPct": 15.504,
+    "absDifVolMaxPct": 17.148
+   },
+   "tronco": {
+    "diceMediano": 0.9227,
+    "diceMin": 0.9126,
+    "absDifVolMedianaPct": 14.158,
+    "absDifVolMaxPct": 16.078
+   }
+  },
+  "C128x96x64_1tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9018,
+    "diceMin": 0.8968,
+    "absDifVolMedianaPct": 12.525,
+    "absDifVolMaxPct": 14.528
+   },
+   "ponte": {
+    "diceMediano": 0.931,
+    "diceMin": 0.9133,
+    "absDifVolMedianaPct": 12.856,
+    "absDifVolMaxPct": 15.897
+   },
+   "bulbo": {
+    "diceMediano": 0.9132,
+    "diceMin": 0.9011,
+    "absDifVolMedianaPct": 14.9,
+    "absDifVolMaxPct": 16.81
+   },
+   "tronco": {
+    "diceMediano": 0.9266,
+    "diceMin": 0.9166,
+    "absDifVolMedianaPct": 13.528,
+    "absDifVolMaxPct": 15.392
+   }
+  },
+  "C128x96x64_5id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9061,
+    "diceMin": 0.9006,
+    "absDifVolMedianaPct": 12.236,
+    "absDifVolMaxPct": 13.343
+   },
+   "ponte": {
+    "diceMediano": 0.9228,
+    "diceMin": 0.9059,
+    "absDifVolMedianaPct": 14.316,
+    "absDifVolMaxPct": 17.144
+   },
+   "bulbo": {
+    "diceMediano": 0.9206,
+    "diceMin": 0.9021,
+    "absDifVolMedianaPct": 13.693,
+    "absDifVolMaxPct": 16.155
+   },
+   "tronco": {
+    "diceMediano": 0.9228,
+    "diceMin": 0.9153,
+    "absDifVolMedianaPct": 14.171,
+    "absDifVolMaxPct": 15.616
+   }
+  },
+  "C128x96x64_5tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9057,
+    "diceMin": 0.9008,
+    "absDifVolMedianaPct": 12.471,
+    "absDifVolMaxPct": 13.68
+   },
+   "ponte": {
+    "diceMediano": 0.9286,
+    "diceMin": 0.9116,
+    "absDifVolMedianaPct": 13.267,
+    "absDifVolMaxPct": 16.188
+   },
+   "bulbo": {
+    "diceMediano": 0.9206,
+    "diceMin": 0.901,
+    "absDifVolMedianaPct": 13.9,
+    "absDifVolMaxPct": 16.629
+   },
+   "tronco": {
+    "diceMediano": 0.9255,
+    "diceMin": 0.9179,
+    "absDifVolMedianaPct": 13.717,
+    "absDifVolMaxPct": 15.178
+   }
+  },
+  "C160x128x128_1id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9685,
+    "diceMin": 0.9564,
+    "absDifVolMedianaPct": 1.57,
+    "absDifVolMaxPct": 1.653
+   },
+   "ponte": {
+    "diceMediano": 0.9832,
+    "diceMin": 0.9764,
+    "absDifVolMedianaPct": 2.875,
+    "absDifVolMaxPct": 3.058
+   },
+   "bulbo": {
+    "diceMediano": 0.9731,
+    "diceMin": 0.9722,
+    "absDifVolMedianaPct": 2.615,
+    "absDifVolMaxPct": 2.961
+   },
+   "tronco": {
+    "diceMediano": 0.984,
+    "diceMin": 0.9771,
+    "absDifVolMedianaPct": 2.448,
+    "absDifVolMaxPct": 2.709
+   }
+  },
+  "C160x128x128_1id_fp16": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9685,
+    "diceMin": 0.9564,
+    "absDifVolMedianaPct": 1.57,
+    "absDifVolMaxPct": 1.653
+   },
+   "ponte": {
+    "diceMediano": 0.9831,
+    "diceMin": 0.9764,
+    "absDifVolMedianaPct": 2.875,
+    "absDifVolMaxPct": 3.058
+   },
+   "bulbo": {
+    "diceMediano": 0.9731,
+    "diceMin": 0.9721,
+    "absDifVolMedianaPct": 2.638,
+    "absDifVolMaxPct": 2.961
+   },
+   "tronco": {
+    "diceMediano": 0.9839,
+    "diceMin": 0.9771,
+    "absDifVolMedianaPct": 2.448,
+    "absDifVolMaxPct": 2.709
+   }
+  },
+  "C160x128x128_1tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9682,
+    "diceMin": 0.9568,
+    "absDifVolMedianaPct": 1.805,
+    "absDifVolMaxPct": 1.843
+   },
+   "ponte": {
+    "diceMediano": 0.9822,
+    "diceMin": 0.9812,
+    "absDifVolMedianaPct": 2.72,
+    "absDifVolMaxPct": 2.722
+   },
+   "bulbo": {
+    "diceMediano": 0.9771,
+    "diceMin": 0.9729,
+    "absDifVolMedianaPct": 2.527,
+    "absDifVolMaxPct": 2.898
+   },
+   "tronco": {
+    "diceMediano": 0.9834,
+    "diceMin": 0.98,
+    "absDifVolMedianaPct": 2.475,
+    "absDifVolMaxPct": 2.478
+   }
+  },
+  "C160x128x128_5id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9683,
+    "diceMin": 0.9639,
+    "absDifVolMedianaPct": 1.761,
+    "absDifVolMaxPct": 1.858
+   },
+   "ponte": {
+    "diceMediano": 0.9835,
+    "diceMin": 0.9835,
+    "absDifVolMedianaPct": 2.482,
+    "absDifVolMaxPct": 3.118
+   },
+   "bulbo": {
+    "diceMediano": 0.9789,
+    "diceMin": 0.9788,
+    "absDifVolMedianaPct": 2.285,
+    "absDifVolMaxPct": 2.32
+   },
+   "tronco": {
+    "diceMediano": 0.9853,
+    "diceMin": 0.9837,
+    "absDifVolMedianaPct": 2.283,
+    "absDifVolMaxPct": 2.675
+   }
+  },
+  "C160x128x128_5tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9706,
+    "diceMin": 0.9698,
+    "absDifVolMedianaPct": 1.479,
+    "absDifVolMaxPct": 1.873
+   },
+   "ponte": {
+    "diceMediano": 0.9847,
+    "diceMin": 0.9831,
+    "absDifVolMedianaPct": 2.482,
+    "absDifVolMaxPct": 2.916
+   },
+   "bulbo": {
+    "diceMediano": 0.9806,
+    "diceMin": 0.9802,
+    "absDifVolMedianaPct": 2.207,
+    "absDifVolMaxPct": 2.591
+   },
+   "tronco": {
+    "diceMediano": 0.986,
+    "diceMin": 0.9855,
+    "absDifVolMedianaPct": 2.283,
+    "absDifVolMaxPct": 2.54
+   }
+  },
+  "C192x192x160_1id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9815,
+    "diceMin": 0.9749,
+    "absDifVolMedianaPct": 0.995,
+    "absDifVolMaxPct": 1.083
+   },
+   "ponte": {
+    "diceMediano": 0.9913,
+    "diceMin": 0.9859,
+    "absDifVolMedianaPct": 0.191,
+    "absDifVolMaxPct": 0.247
+   },
+   "bulbo": {
+    "diceMediano": 0.9819,
+    "diceMin": 0.9813,
+    "absDifVolMedianaPct": 0.722,
+    "absDifVolMaxPct": 1.107
+   },
+   "tronco": {
+    "diceMediano": 0.9912,
+    "diceMin": 0.9861,
+    "absDifVolMedianaPct": 0.253,
+    "absDifVolMaxPct": 0.383
+   }
+  },
+  "C192x192x160_1id_fp16": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9815,
+    "diceMin": 0.9749,
+    "absDifVolMedianaPct": 0.98,
+    "absDifVolMaxPct": 1.083
+   },
+   "ponte": {
+    "diceMediano": 0.9913,
+    "diceMin": 0.9859,
+    "absDifVolMedianaPct": 0.199,
+    "absDifVolMaxPct": 0.247
+   },
+   "bulbo": {
+    "diceMediano": 0.9819,
+    "diceMin": 0.9813,
+    "absDifVolMedianaPct": 0.722,
+    "absDifVolMaxPct": 1.107
+   },
+   "tronco": {
+    "diceMediano": 0.9911,
+    "diceMin": 0.9861,
+    "absDifVolMedianaPct": 0.253,
+    "absDifVolMaxPct": 0.388
+   }
+  },
+  "C192x192x160_1tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9848,
+    "diceMin": 0.9797,
+    "absDifVolMedianaPct": 0.995,
+    "absDifVolMaxPct": 1.011
+   },
+   "ponte": {
+    "diceMediano": 0.9914,
+    "diceMin": 0.9912,
+    "absDifVolMedianaPct": 0.299,
+    "absDifVolMaxPct": 0.49
+   },
+   "bulbo": {
+    "diceMediano": 0.9871,
+    "diceMin": 0.9809,
+    "absDifVolMedianaPct": 0.472,
+    "absDifVolMaxPct": 1.107
+   },
+   "tronco": {
+    "diceMediano": 0.9913,
+    "diceMin": 0.9909,
+    "absDifVolMedianaPct": 0.2,
+    "absDifVolMaxPct": 0.445
+   }
+  },
+  "C192x192x160_5id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9915,
+    "diceMin": 0.987,
+    "absDifVolMedianaPct": 0.219,
+    "absDifVolMaxPct": 0.632
+   },
+   "ponte": {
+    "diceMediano": 0.9957,
+    "diceMin": 0.9937,
+    "absDifVolMedianaPct": 0.187,
+    "absDifVolMaxPct": 0.261
+   },
+   "bulbo": {
+    "diceMediano": 0.9923,
+    "diceMin": 0.9901,
+    "absDifVolMedianaPct": 0.181,
+    "absDifVolMaxPct": 0.358
+   },
+   "tronco": {
+    "diceMediano": 0.9956,
+    "diceMin": 0.9939,
+    "absDifVolMedianaPct": 0.077,
+    "absDifVolMaxPct": 0.166
+   }
+  },
+  "C192x192x160_5tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9937,
+    "diceMin": 0.9933,
+    "absDifVolMedianaPct": 0.322,
+    "absDifVolMaxPct": 0.522
+   },
+   "ponte": {
+    "diceMediano": 0.9978,
+    "diceMin": 0.9968,
+    "absDifVolMedianaPct": 0.12,
+    "absDifVolMaxPct": 0.131
+   },
+   "bulbo": {
+    "diceMediano": 0.9966,
+    "diceMin": 0.9946,
+    "absDifVolMedianaPct": 0.396,
+    "absDifVolMaxPct": 0.495
+   },
+   "tronco": {
+    "diceMediano": 0.9976,
+    "diceMin": 0.9964,
+    "absDifVolMedianaPct": 0.064,
+    "absDifVolMaxPct": 0.072
+   }
+  },
+  "F1_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9795,
+    "diceMin": 0.9766,
+    "absDifVolMedianaPct": 0.848,
+    "absDifVolMaxPct": 1.457
+   },
+   "ponte": {
+    "diceMediano": 0.9918,
+    "diceMin": 0.9861,
+    "absDifVolMedianaPct": 0.183,
+    "absDifVolMaxPct": 0.442
+   },
+   "bulbo": {
+    "diceMediano": 0.9864,
+    "diceMin": 0.9821,
+    "absDifVolMedianaPct": 0.495,
+    "absDifVolMaxPct": 0.609
+   },
+   "tronco": {
+    "diceMediano": 0.9913,
+    "diceMin": 0.9865,
+    "absDifVolMedianaPct": 0.166,
+    "absDifVolMaxPct": 0.526
+   }
+  },
+  "F1_id_fp16": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9795,
+    "diceMin": 0.9765,
+    "absDifVolMedianaPct": 0.83,
+    "absDifVolMaxPct": 1.457
+   },
+   "ponte": {
+    "diceMediano": 0.9917,
+    "diceMin": 0.986,
+    "absDifVolMedianaPct": 0.191,
+    "absDifVolMaxPct": 0.449
+   },
+   "bulbo": {
+    "diceMediano": 0.9864,
+    "diceMin": 0.9821,
+    "absDifVolMedianaPct": 0.495,
+    "absDifVolMaxPct": 0.609
+   },
+   "tronco": {
+    "diceMediano": 0.9913,
+    "diceMin": 0.9865,
+    "absDifVolMedianaPct": 0.159,
+    "absDifVolMaxPct": 0.531
+   }
+  },
+  "F1_tta": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9852,
+    "diceMin": 0.9818,
+    "absDifVolMedianaPct": 0.413,
+    "absDifVolMaxPct": 0.957
+   },
+   "ponte": {
+    "diceMediano": 0.9921,
+    "diceMin": 0.992,
+    "absDifVolMedianaPct": 0.267,
+    "absDifVolMaxPct": 0.39
+   },
+   "bulbo": {
+    "diceMediano": 0.987,
+    "diceMin": 0.9815,
+    "absDifVolMedianaPct": 0.248,
+    "absDifVolMaxPct": 0.895
+   },
+   "tronco": {
+    "diceMediano": 0.9918,
+    "diceMin": 0.9916,
+    "absDifVolMedianaPct": 0.248,
+    "absDifVolMaxPct": 0.498
+   }
+  },
+  "F5_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9951,
+    "diceMin": 0.9876,
+    "absDifVolMedianaPct": 0.239,
+    "absDifVolMaxPct": 0.722
+   },
+   "ponte": {
+    "diceMediano": 0.9974,
+    "diceMin": 0.9939,
+    "absDifVolMedianaPct": 0.131,
+    "absDifVolMaxPct": 0.299
+   },
+   "bulbo": {
+    "diceMediano": 0.9947,
+    "diceMin": 0.9925,
+    "absDifVolMedianaPct": 0.248,
+    "absDifVolMaxPct": 0.264
+   },
+   "tronco": {
+    "diceMediano": 0.9975,
+    "diceMin": 0.9941,
+    "absDifVolMedianaPct": 0.047,
+    "absDifVolMaxPct": 0.079
+   }
+  },
+  "fold1_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9801,
+    "diceMin": 0.9654,
+    "absDifVolMedianaPct": 2.092,
+    "absDifVolMaxPct": 2.112
+   },
+   "ponte": {
+    "diceMediano": 0.9898,
+    "diceMin": 0.988,
+    "absDifVolMedianaPct": 0.389,
+    "absDifVolMaxPct": 0.98
+   },
+   "bulbo": {
+    "diceMediano": 0.9757,
+    "diceMin": 0.9708,
+    "absDifVolMedianaPct": 0.767,
+    "absDifVolMaxPct": 3.251
+   },
+   "tronco": {
+    "diceMediano": 0.989,
+    "diceMin": 0.9835,
+    "absDifVolMedianaPct": 0.87,
+    "absDifVolMaxPct": 0.977
+   }
+  },
+  "fold2_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9838,
+    "diceMin": 0.9666,
+    "absDifVolMedianaPct": 0.812,
+    "absDifVolMaxPct": 1.068
+   },
+   "ponte": {
+    "diceMediano": 0.9924,
+    "diceMin": 0.985,
+    "absDifVolMedianaPct": 0.445,
+    "absDifVolMaxPct": 0.779
+   },
+   "bulbo": {
+    "diceMediano": 0.9874,
+    "diceMin": 0.9736,
+    "absDifVolMedianaPct": 0.509,
+    "absDifVolMaxPct": 1.399
+   },
+   "tronco": {
+    "diceMediano": 0.9916,
+    "diceMin": 0.9821,
+    "absDifVolMedianaPct": 0.604,
+    "absDifVolMaxPct": 0.904
+   }
+  },
+  "fold3_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9782,
+    "diceMin": 0.9697,
+    "absDifVolMedianaPct": 1.587,
+    "absDifVolMaxPct": 3.194
+   },
+   "ponte": {
+    "diceMediano": 0.9871,
+    "diceMin": 0.9859,
+    "absDifVolMedianaPct": 0.577,
+    "absDifVolMaxPct": 1.01
+   },
+   "bulbo": {
+    "diceMediano": 0.9801,
+    "diceMin": 0.9663,
+    "absDifVolMedianaPct": 1.106,
+    "absDifVolMaxPct": 1.697
+   },
+   "tronco": {
+    "diceMediano": 0.9872,
+    "diceMin": 0.9852,
+    "absDifVolMedianaPct": 0.431,
+    "absDifVolMaxPct": 1.299
+   }
+  },
+  "fold4_id": {
+   "n": 3,
+   "mesencefalo": {
+    "diceMediano": 0.9861,
+    "diceMin": 0.9621,
+    "absDifVolMedianaPct": 0.348,
+    "absDifVolMaxPct": 0.722
+   },
+   "ponte": {
+    "diceMediano": 0.9935,
+    "diceMin": 0.9821,
+    "absDifVolMedianaPct": 0.548,
+    "absDifVolMaxPct": 1.303
+   },
+   "bulbo": {
+    "diceMediano": 0.9896,
+    "diceMin": 0.9774,
+    "absDifVolMedianaPct": 1.037,
+    "absDifVolMaxPct": 2.121
+   },
+   "tronco": {
+    "diceMediano": 0.9938,
+    "diceMin": 0.9821,
+    "absDifVolMedianaPct": 0.215,
+    "absDifVolMaxPct": 1.32
+   }
+  }
+ }
+}
