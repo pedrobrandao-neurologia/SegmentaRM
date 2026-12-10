@@ -184,6 +184,11 @@ test('janelas: média só quando a janela inteira está coberta; cortes escolhid
   assert.equal(mediaNaJanela(cortes, 25, 20), null) // precisaria começar a 15 mm
   assert.equal(mediaNaJanela(cortes.filter(c => c.z !== 30), 40, 20), null) // um corte sem medida dentro da janela
   assert.equal(mediaNaJanela(cortes.map(c => ({ ...c, dist: null })), 40, 20), null)
+  // margem: a máscara tem de seguir além da borda de baixo da janela (aqui ela vai até 70 mm)
+  assert.equal(mediaNaJanela(cortes, 40, 20, 20).media, j.media) // 50 + 20 = 70 mm: no limite, a média é a mesma
+  assert.equal(mediaNaJanela(cortes, 40, 20, 20.5), null)
+  assert.equal(mediaNaJanela(cortes, 50, 20, 10).cortes, 20) // 60 + 10 = 70 mm
+  assert.equal(mediaNaJanela(cortes, 51, 20, 10), null)
   assert.deepEqual(JANELAS.map(x => [x.id, x.centro, x.extensao]), [['pmj40', 40, 20], ['pmj64', 64, 20], ['pmj84', 84, 20]])
 })
 
