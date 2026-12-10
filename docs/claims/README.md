@@ -1,6 +1,6 @@
 # Claims das medidas do CUCA
 
-> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.13.0, 2026-12-08). Não edite à mão.
+> Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.14.0, 2026-12-10). Não edite à mão.
 
 Registro das medidas exibidas pelo CUCA e da situação de cada uma frente aos cinco critérios de 'pronto' do roteiro (docs/roadmap/01_plano.md). Uma medida só é 'validada' quando cumpre os cinco; as demais são 'experimental'. Os documentos de docs/claims/ são gerados deste arquivo por tools/gerar_claims.mjs.
 
@@ -32,6 +32,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | [Volume dos lobos corticais (soma das parcelas DKT)](lobos-corticais.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Espessura cortical por parcela e por hemisfério (método volumétrico)](espessura-cortical.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Volume dos lóbulos do cerebelo, do vérmis e do corpo medular (CerebNet)](lobulos-cerebelares.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
+| [Área de seção transversa da medula cervical alta (Spinal Cord Toolbox portado)](medula-cervical.md) | experimental | cumprido | não cumprido | em parte | em parte | cumprido |
 | [Variação de volume entre dois exames da mesma pessoa](variacao-longitudinal.md) | experimental | cumprido | em parte | não cumprido | em parte | cumprido |
 
-Medidas validadas: 0 de 25.
+Medidas validadas: 0 de 26.

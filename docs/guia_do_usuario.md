@@ -12,6 +12,33 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.19.0
+
+- **Normas da medula cervical.** Com idade e sexo informados, a área da medula ganha percentil e z
+  nas janelas de 30–50 e de 54–74 mm abaixo da junção pontomedular. A referência são os mesmos
+  controles das outras normas do app, medidos com o passo da medula: 844 exames de 30 sítios na
+  primeira janela e 684 de 23 sítios na segunda (amostra ampliada), de 18 a 89 anos.
+- **Nem todo exame tem a janela.** O exame de crânio termina em alturas diferentes. Nos 1.026
+  controles, a janela de 30–50 mm existiu em 82% e a de 54–74 mm em 67%. Quando a janela não está
+  inteira dentro da máscara da medula, a tabela diz "fora da máscara".
+- **A janela de 74–94 mm não tem norma.** Só 19% dos controles chegam até ela, e a norma ajustada
+  com eles não se sustentou. A área aparece, sem percentil e sem z.
+- **O intervalo do z é largo.** @@RETESTE@@ A diferença entre serviços é
+  grande nesta medida: avaliando cada controle sem o próprio sítio, o z varia entre sítios com
+  desvio-padrão de 0,69. Não há calibração de sítio para a medula. Leia o z junto com o intervalo
+  de 90%, que soma essas duas fontes de erro.
+- **†.** Na amostra ampliada, o P5 e o P95 das duas janelas não estão calibrados em sítio não
+  visto; na amostra só CC0, estão. O z não calibrado leva † no relatório.
+- **Medidas marcadas.** As janelas com percentil e z entram no quadro "Medidas marcadas" do
+  relatório pelas mesmas regras das demais. Nos controles, 13,6% têm ao menos uma janela marcada e
+  4,8% ao menos uma no nível alterado.
+- **Onde aparece.** No painel da medula, no relatório (Tabela 7) e no JSON
+  (`medula_cervical.normativo`). O z só aparece no modo pesquisa.
+- **Limites.** Controles saudáveis de protocolos de pesquisa; nenhum paciente. A distorção da
+  imagem na borda de baixo do campo não foi medida. Em exames de campo curto a máscara às vezes
+  começa junto à junção, o que pode deslocar as janelas: confira a cruz no corte sagital
+  (`docs/validacao/medula.md`, `docs/validacao/normas_medula_ampliadas.md`).
+
 ## O que mudou na versão 2.18.0
 
 - **Medula cervical (experimental).** O botão "Medir a medula cervical" (passo 04c) procura a junção

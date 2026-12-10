@@ -33,7 +33,7 @@ test('arquivos das normas da medula: duas janelas com norma, a de 74–94 mm sem
     assert.ok(cob.exames > 0 && cob['med-pmj40'].exames >= np.fenotipos['med-pmj40'].n && cob['med-pmj64'].exames >= np.fenotipos['med-pmj64'].n, nome + ': a norma não tem mais exames que a cobertura')
     assert.ok(np.centisSitioNaoVisto && Array.isArray(np.centisSitioNaoVisto.naoCalibradas) && np.marcadosNosControles, nome)
     for (const f of Object.values(np.fenotipos)) { assert.ok(['NO', 'SHASHo'].includes(f.familia)); assert.ok(f.sigmaSitio > 0 && f.n >= 400 && f.nSitios >= 10) }
-    assert.ok(np.z && typeof np.z === 'object', nome + ': componentes de variância do z')
+    for (const f of Object.values(np.fenotipos)) assert.ok(f.calibracao && f.calibracao.tau2 >= 0 && f.calibracao.sigma2 > 0, nome + ': componentes de variância do z')
   }
   // a amostra ampliada cobre o lote inteiro; a CC0, só as bases CC0
   assert.equal(AMP.medida.cobertura.exames, MANIFESTO.length)

@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09",
+ "gerado": "2026-12-10",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -265,6 +265,26 @@
     }
    ]
   },
+  "normas_medula": {
+   "descricao": "Normas CUCA da medula cervical: área de seção transversa por janela de distância à junção pontomedular, pelo porte do app, bases abertas CC0",
+   "sha256": "ff7394c9f9918a9f56e8f53e3b190076ae30ed40bfa77c4ce723c3ae56aee137",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_medula.json",
+     "sha256": "de0ec8a0928d80fa2a179f00c314657ba7a209d3fe024f315e17fbb5fbc3b20c"
+    }
+   ]
+  },
+  "normas_medula_ampliadas": {
+   "descricao": "Normas CUCA da medula cervical, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
+   "sha256": "00229aaf68d3f8708848aadc64b726d1b622ac9bcf04ecf14e28b3e6f8410c5f",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_medula_ampliadas.json",
+     "sha256": "7ef9336185faa2c48717b9fa86c83d7d67391e070018747f5509819139dd702f"
+    }
+   ]
+  },
   "referencia_assimetria_parcelas": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
    "sha256": "46618ac0059e8794559429dd9cfd5066763de2aa78db687dd25b177464086111",
@@ -367,11 +387,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "a63128ad3e0fa9e43fccc009c0f9b36f1ad5ed53385848a83f08f7dc35f27490",
+   "sha256": "6a4cdf1c49be94715579e2e3f7a6e7a14a06579234804b45852b3e3646d8f472",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "a607091f08bc9e17114d3b9abe9becec84e5ae0465d85a1953984ff0e4897dac"
+     "sha256": "1bef643c565154610c851c510d1006954c2b2e9226d796b106b736b78c47875f"
     }
    ]
   },

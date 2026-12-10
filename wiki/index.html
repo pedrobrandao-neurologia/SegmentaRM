@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.18.0</span>
+  <span class="selo">Wiki · versão 2.19.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -177,7 +177,7 @@
     <tr><td><b>Segmentação</b></td><td>SynthSeg 1.0 em blocos de 128³. O volume de cada estrutura é a soma das probabilidades da rede (volume "suave"), como no programa oficial.</td><td>SynthSeg (refs. 1 e 2)</td></tr>
     <tr><td><b>VIC</b></td><td>Volume intracraniano estimado pela escala de um registro afim ao atlas MNI152.</td><td>Refs. 8 e 9</td></tr>
     <tr><td><b>Parcelação DKT</b> (opcional)</td><td>FastSurferCNN em três vistas, aplicada só à fita cortical: 31 parcelas e 5 lobos por hemisfério. O córtex do hemisfério é repartido entre as parcelas.</td><td>FastSurfer (ref. 4); atlas DKT (ref. 6)</td></tr>
-    <tr><td><b>Medula cervical</b> (opcional, experimental)</td><td>Junção pontomedular (descritor HOG e SVM), segmentação da medula por uma U-Net 3D no exame em grade original e área de seção transversa por corte, com correção de ângulo. Sem norma.</td><td>Spinal Cord Toolbox e modelo contraste-agnóstico (refs. 19 a 22)</td></tr>
+    <tr><td><b>Medula cervical</b> (opcional, experimental)</td><td>Junção pontomedular (descritor HOG e SVM), segmentação da medula por uma U-Net 3D no exame em grade original e área de seção transversa por corte, com correção de ângulo. Percentil e z nas janelas de 30–50 e 54–74 mm, pelas normas da medula.</td><td>Spinal Cord Toolbox e modelo contraste-agnóstico (refs. 19 a 22)</td></tr>
     <tr><td><b>Cerebelo</b> (opcional)</td><td>CerebNet num recorte de 128³ centrado no cerebelo: 27 estruturas, com correção de volume parcial.</td><td>CerebNet (ref. 5)</td></tr>
     <tr><td><b>Superfícies e espessura</b> (experimental)</td><td>Espessura cortical volumétrica por região e malhas 3D para visualização. A malha não entra nas exportações.</td><td>Em revisão</td></tr>
     <tr><td><b>Controle de qualidade</b></td><td>Índice de confiança interno por grupo de tecido, alertas por regras e inspeção visual guiada em oito cortes.</td><td>Regras do app, não validadas</td></tr>
@@ -214,7 +214,7 @@
     <tr><td><b>03 Segmentação</b></td><td><b>Segmentar</b> · <b>Cancelar etapa</b> · <b>Pipeline completo</b></td><td>Roda a segmentação; interrompe a etapa em curso; ou roda segmentação e parcelação DKT em sequência.</td></tr>
     <tr><td><b>04 Parcelação DKT</b></td><td><b>Aplicar DKT ao resultado</b></td><td>Parcela o córtex. Fonte recomendada: FastSurfer em 3 vistas. Em GPU leva alguns minutos; em CPU, horas.</td></tr>
     <tr><td><b>04b Cerebelo</b></td><td><b>Subsegmentar o cerebelo</b></td><td>Divide o cerebelo em 27 estruturas. Não altera a segmentação principal. Experimental.</td></tr>
-    <tr><td><b>04c Medula cervical</b></td><td><b>Medir a medula cervical</b></td><td>Mede a área da medula por distância à junção pontomedular. Usa o exame original; baixa 60 MB na primeira vez. Experimental, sem norma.</td></tr>
+    <tr><td><b>04c Medula cervical</b></td><td><b>Medir a medula cervical</b></td><td>Mede a área da medula por distância à junção pontomedular. Usa o exame original; baixa 60 MB na primeira vez. Experimental; percentil e z nas janelas de 30–50 e 54–74 mm, com idade e sexo informados.</td></tr>
     <tr><td><b>05 Superfícies</b></td><td><b>Reconstruir superfícies</b></td><td>Calcula a espessura cortical volumétrica e malhas 3D. Em revisão: a malha serve só para visualizar.</td></tr>
   </table></div>
 
@@ -289,6 +289,8 @@
     <tr><td>Parcelas DKT</td><td class="n">40 de 62</td></tr>
     <tr><td>Cerebelo (amostra ampliada)</td><td class="n">14 de 30</td></tr>
     <tr><td>Cerebelo (amostra só CC0)</td><td class="n">27 de 30</td></tr>
+    <tr><td>Medula cervical (amostra ampliada)</td><td class="n">0 de 2</td></tr>
+    <tr><td>Medula cervical (amostra só CC0)</td><td class="n">2 de 2</td></tr>
   </table></div>
   <figure>
     <img src="../docs/poster/figuras/calibracao_centis.svg" alt="Fração dos controles abaixo do P5 e acima do P95, por medida, com o sítio deixado de fora" loading="lazy">
@@ -336,6 +338,7 @@
     <tr><td>Lobos corticais</td><td class="n">10</td><td>Exigem o passo DKT</td></tr>
     <tr><td>Parcelas DKT</td><td class="n">62</td><td>Exigem o passo DKT</td></tr>
     <tr><td>Cerebelo</td><td class="n">30</td><td>Exigem o passo do cerebelo; 27 estruturas e 3 agregados</td></tr>
+    <tr><td>Medula cervical</td><td class="n">2</td><td>Exige o passo da medula. Área nas janelas de 30–50 e 54–74 mm abaixo da junção pontomedular; a de 74–94 mm não tem norma. Só os exames que alcançam a janela entram: 844 e 684 dos 1.026 controles</td></tr>
     <tr><td>Espessura cortical</td><td class="n">64</td><td>A norma existe, mas o app mostra a espessura só em mm, sem z</td></tr>
   </table></div>
   <h3>Como ler uma curva</h3>
@@ -350,6 +353,7 @@
     <li><b>Aparelho:</b> o campo é informado em 14 sítios, todos 3 T. Não há 1,5 T identificado.</li>
     <li><b>População:</b> voluntários de pesquisa; nenhum sítio da América Latina; etnia não informada pelas bases.</li>
     <li><b>Fora de 18 a 89 anos</b> a norma é extrapolada: o z aparece em cinza e não deve ser usado.</li>
+    <li><b>Medula cervical:</b> a diferença entre sítios é grande nesta medida (desvio do z entre sítios de 0,69 em sítio não visto), e não há calibração de sítio. O intervalo de 90% do z leva isso em conta e fica largo.</li>
     <li><b>Dados transversais:</b> as curvas comparam pessoas diferentes em cada idade; não descrevem a mudança de uma pessoa.</li>
   </ul>
 </section>
@@ -412,6 +416,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.19.0</b></td><td>10/12/2026</td><td>Normas da medula cervical: percentil e z da área nas janelas de 30–50 e 54–74 mm, com intervalo de 90% do z pelo teste-reteste da própria medula. A janela de 74–94 mm segue sem norma.</td></tr>
     <tr><td><b>2.18.0</b></td><td>09/12/2026</td><td>Medula cervical (experimental): passo opcional que mede a área de seção transversa da medula por distância à junção pontomedular, portado do Spinal Cord Toolbox. Sem norma.</td></tr>
     <tr><td><b>2.17.0</b></td><td>09/12/2026</td><td>Mapa topográfico: o subcortical passa a ser desenhado nas sete vistas clássicas do atlas aseg (quatro axiais, duas coronais, uma sagital), com o contorno do córtex; o relatório ganha quatro vistas 3D das estruturas subcorticais.</td></tr>
     <tr><td><b>2.16.0</b></td><td>09/12/2026</td><td>Mapa topográfico: os seis cortes subcorticais passam para planos próximos aos clássicos de Flechsig (axiais) e de Charcot (coronais).</td></tr>
@@ -611,7 +616,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.18.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.19.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

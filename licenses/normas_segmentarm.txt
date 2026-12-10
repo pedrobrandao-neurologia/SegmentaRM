@@ -36,3 +36,10 @@ amostra que estiver escolhida para as normas SegmentaRM.
 Se as normas forem reajustadas com o OASIS-3 (tools/normas_local.py), o uso fica sujeito ao
 OASIS Data Use Agreement aceito por quem baixou os dados, e o agradecimento exigido pelo OASIS
 vai junto no JSON (campo "bases").
+
+NORMAS DA MEDULA CERVICAL (models/normative/normas_medula.json e normas_medula_ampliadas.json)
+São os mesmos exames das duas amostras acima, medidos com o passo da medula do app (porte do
+Spinal Cord Toolbox). Valem as mesmas condições: normas_medula.json deriva só das bases CC0;
+normas_medula_ampliadas.json inclui o 1000 Functional Connectomes Project e deve ser usado
+apenas para fins não comerciais, com a citação de Biswal et al. 2010. O app usa o arquivo da
+amostra que estiver escolhida para as normas SegmentaRM.

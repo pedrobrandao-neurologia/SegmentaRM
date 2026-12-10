@@ -5,8 +5,9 @@ cervical a partir da ressonância de crânio, especialmente se ela tiver cortes 
 C4 […] a partir desse repositório [Spinal Cord Toolbox], e que segmente e produza os dados normativos, se
 houver esse tipo de corte extenso […], a partir das mesmas bases de dados" das outras normas.
 
-Este documento cobre o motor, a medida e a comparação com o programa original. **As normas não estão
-nesta versão**: dependem do lote nos 1.026 exames (seção 8). Escrito à mão a partir do código lido, dos
+Este documento cobre o motor, a medida e a comparação com o programa original (versão 2.18.0) e, desde a
+2.19.0, o lote nos 1.026 exames das normas (seção 8). As normas estão em `normas_medula.md` e
+`normas_medula_ampliadas.md`; o teste-reteste, em `desempenho_tecnico_medula.md`. Escrito à mão a partir do código lido, dos
 scripts e das saídas; os números vêm dos arquivos indicados.
 
 ## 1. O que foi portado, e de onde
@@ -287,7 +288,10 @@ A comparação com o SCT exige instalar o SCT 7.4 (com `sct_download_data -d bin
 - **Inferência no navegador com placa de vídeo.** No Chromium sem GPU deste ambiente o passo não terminou
   em 35 minutos. O núcleo é o mesmo do motor em Node, que foi o validado; o worker foi exercitado só com
   resposta simulada.
-- Teste-reteste da área; efeito da versão do aparelho e da sequência.
+- Efeito da versão do aparelho e da sequência na área (o teste-reteste está em
+  `desempenho_tecnico_medula.md`; a diferença entre sítios, em `normas_medula_ampliadas.md`).
+- Se, nos exames em que a máscara começa a menos de 10 mm da junção (seção 8), a junção foi localizada
+  abaixo do lugar (DEC-32).
 - **Distorção geométrica.** A medula fica na borda de baixo do campo, longe do isocentro. O efeito da
   correção de distorção do aparelho na área não foi medido.
 - Contrastes diferentes de T1 (o detector da junção portado é o de T1).
