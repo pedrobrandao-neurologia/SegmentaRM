@@ -18,8 +18,8 @@ export async function testeMedulaWebgl () {
   try {
     await p.goto(url + '/tests/browser/vazio.html')
     const r = await p.evaluate(async (real) => {
-      const tf = await import('/vendor/tf.fesm.min.js')
-      const { montarPesosDaMedula, redeDaMedula } = await import('/lib/medula-rede.js')
+      const tf = await import('../../vendor/tf.fesm.min.js')
+      const { montarPesosDaMedula, redeDaMedula } = await import('../../lib/medula-rede.js')
       const de64 = (s) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Float32Array(u.buffer) }
       const manifest = await (await fetch('/models/medula/manifest.json')).json()
       const fx = await (await fetch('/tests/fixtures/medula/rede.json')).json()
@@ -51,7 +51,8 @@ export async function testeMedulaWebgl () {
           const t1 = performance.now()
           const x2 = tf.tensor(new Float32Array(d2 * h2 * w2).map((_, i) => Math.sin(i * 0.001)), [1, d2, h2, w2, 1])
           const y2 = redeDaMedula(tf, P, x2); await y2.data(); x2.dispose(); y2.dispose()
-          res.real = { ms: Math.round(performance.now() - t1), bloco: manifest.plano.bloco }
+          const mem = tf.memory()
+          res.real = { ms: Math.round(performance.now() - t1), bloco: manifest.plano.bloco, mbAlocados: Math.round((mem.numBytesInGPUAllocated || 0) / 1048576), mbEmUso: Math.round((mem.numBytesInGPU || 0) / 1048576) }
         }
       } catch (e) {
         res.erro = String(e && e.message ? e.message : e)
@@ -63,7 +64,7 @@ export async function testeMedulaWebgl () {
       R.ok(r.maxDif < 0.05 && r.difClasse === 0 && r.classe1 === r.classe1Esperada, `WebGL contra o PyTorch oficial (fixture 64×32×16): diferença máxima de logit ${r.maxDif.toExponential(2)}, ${r.difClasse} de ${r.voxels} voxels com classe diferente, ${r.classe1} na medula (esperado ${r.classe1Esperada}); ${r.ms} ms; float32 na textura: ${r.float32}; textura máxima ${r.maxTextura}`)
       R.ok(r.vazou === 0, `sem tensores esquecidos na GPU (${r.vazou})`)
     }
-    if (r.real) R.ok(true, `bloco do app (${r.real.bloco.join('×')}) em WebGL: ${r.real.ms} ms`)
+    if (r.real) R.ok(true, `bloco do app (${r.real.bloco.join('×')}) em WebGL: ${r.real.ms} ms; memória de GPU alocada ao fim ${r.real.mbAlocados} MB (em uso ${r.real.mbEmUso} MB)`)
     R.ok(!errs.length, 'sem erros de página ' + errs.join(' | '))
   } catch (e) {
     R.ok(false, 'falhou: ' + e.message)
