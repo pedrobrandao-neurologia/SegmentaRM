@@ -5,6 +5,7 @@
 // (lida em /proc a cada 100 ms; inclui pesos em JS, texturas do WebGL por software e o próprio navegador).
 //
 //   node tools/tronco_navegador.mjs <pasta dos pesos convertidos> <saída.json> [<pasta do recorte de tools/tronco_dump_recorte.py>]
+//   REDE=medula usa lib/medula-rede.js (sem o tensor concatenado; ver o main) em vez de tools/tronco_rede.mjs.
 //   TAMANHOS="128,96,64;128,128,96" BACKENDS="webgl,cpu" LIMITE_S=1800 node tools/tronco_navegador.mjs ...
 import fs from 'node:fs'
 import http from 'node:http'
@@ -21,7 +22,8 @@ const LIMITE = Number(process.env.LIMITE_S || 1800) * 1000
 const PAGINA = `<!doctype html><meta charset="utf-8"><script type="module">
 import * as tf from '/vendor/tf.fesm.min.js'
 import { montarPesos, rede } from '/tools/tronco_rede.mjs'
-window.medir = async (backend, forma, comRecorte) => {
+import { montarPesosDaMedula, redeDaMedula } from '/lib/medula-rede.js'
+window.medir = async (backend, forma, comRecorte, variante) => {
   await tf.setBackend(backend); await tf.ready(); tf.enableProdMode()
   const info = { backend: tf.getBackend() }
   if (backend === 'webgl') {
@@ -32,15 +34,16 @@ window.medir = async (backend, forma, comRecorte) => {
   }
   const man = await (await fetch('/pesos/manifest.json')).json()
   const partes = []; for (const p of man.partes) partes.push(await (await fetch('/pesos/' + p.arquivo)).arrayBuffer())
-  const P = montarPesos(tf, man, partes)
+  const P = variante === 'medula' ? montarPesosDaMedula(tf, man, partes) : montarPesos(tf, man, partes)
   const [Z, Y, X] = forma; const N = Z * Y * X
   let x
   if (comRecorte) x = new Float32Array(await (await fetch('/recorte/x.f32')).arrayBuffer())
   else { x = new Float32Array(N); let s = 12345; for (let i = 0; i < N; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; x[i] = s / 0x7fffffff * 2 - 1 } }
-  const xt = tf.tensor4d(x, [Z, Y, X, 1])
+  const xt = variante === 'medula' ? tf.tensor5d(x, [1, Z, Y, X, 1]) : tf.tensor4d(x, [Z, Y, X, 1])
   let pico = tf.memory().numBytes; const base = pico
   const t0 = performance.now()
-  const y = rede(tf, P, xt, () => { const m = tf.memory().numBytes; if (m > pico) pico = m })
+  const y = variante === 'medula' ? redeDaMedula(tf, P, xt) : rede(tf, P, xt, () => { const m = tf.memory().numBytes; if (m > pico) pico = m })
+  info.rede = variante === 'medula' ? 'lib/medula-rede.js (main)' : 'tools/tronco_rede.mjs'
   const v = await y.data()
   info.s = (performance.now() - t0) / 1000
   info.picoTensoresMB = pico / 1e6; info.pesosEEntradaMB = base / 1e6
@@ -63,7 +66,7 @@ const servidor = http.createServer((req, res) => {
   if (u === '/') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(PAGINA) }
   if (u.startsWith('/pesos/')) arq = path.join(pesos, u.slice(7))
   else if (u.startsWith('/recorte/') && recorte) arq = path.join(recorte, u.slice(9))
-  else if (u === '/vendor/tf.fesm.min.js' || u === '/tools/tronco_rede.mjs') arq = path.join(RAIZ, u)
+  else if (u === '/vendor/tf.fesm.min.js' || u === '/tools/tronco_rede.mjs' || u === '/lib/medula-rede.js') arq = path.join(RAIZ, u)
   if (!arq || !fs.existsSync(arq)) { res.writeHead(404); return res.end() }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(arq)] || 'application/octet-stream' })
   fs.createReadStream(arq).pipe(res)
@@ -97,7 +100,7 @@ for (const backend of BACKENDS) {
     let r
     try {
       r = await Promise.race([
-        page.evaluate(([b, f, c]) => window.medir(b, f, c), [backend, forma, comRecorte]),
+        page.evaluate(([b, f, c, v]) => window.medir(b, f, c, v), [backend, forma, comRecorte, process.env.REDE || '']),
         new Promise((resolve, reject) => setTimeout(() => reject(new Error(`passou de ${LIMITE / 1000} s`)), LIMITE))
       ])
     } catch (e) { r = { backend, erro: String(e.message || e).slice(0, 300) } }

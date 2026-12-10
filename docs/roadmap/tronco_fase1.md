@@ -10,9 +10,11 @@ Os itens 1 e 2 foram feitos numa sessão sem acesso ao Zenodo; os itens 3 a 5, n
 **Resumo.** Os pesos são uma Generic_UNet 3D do nnU-Net 1.7.1 com 5 folds (31,2 M parâmetros por fold;
 62 MB em float16). A rede portada para TensorFlow.js reproduz o PyTorch, inclusive em WebGL. Mas **nenhuma
 forma de rodar a rede no navegador atingiu a precisão pedida para a Fase 2**: o modelo só reproduz o
-container com o recorte inteiro de treino (192×192×160) e 5 folds; esse recorte não cabe na textura do WebGL
-e leva horas por passada no CPU do TF.js. Recortes menores, que cabem, encolhem o volume de 2% a 16%. A
-recomendação é importar no app o mapa de rótulos gerado pelo container dos autores (seção 7). A licença dos
+container com o recorte inteiro de treino (192×192×160) e 5 folds; esse recorte não cabe na textura de
+8192×8192 do WebGL (medido), caberia na de 16384 com a rede atual do `main` (calculado; GPU real não
+verificada) e leva horas por passada no CPU do TF.js. Recortes menores encolhem o volume de 2% a 16%. A
+recomendação é importar no app o mapa de rótulos gerado pelo container dos autores e, à parte, medir a opção
+de 5 folds numa GPU real (seção 7). A licença dos
 pesos no Zenodo é CC BY-NC-ND 4.0 (seção 6).
 
 Marcação usada: **medido** (rodado nesta sessão, números em `dados/tronco/`), **estimado** (conta a partir
@@ -183,8 +185,11 @@ passada).
 
 ### 4.2 Equivalência da rede em TensorFlow.js
 
-`tools/tronco_rede.mjs` é o algoritmo de `lib/medula-rede.js` com os tensores sem a dimensão do lote
-(o `tf.pad` em 5 dimensões não compila no WebGL do TF.js 4.22). Comparação com os logits do PyTorch no
+Duas versões da rede foram medidas: `tools/tronco_rede.mjs` (o algoritmo de `lib/medula-rede.js` da
+2.19.0, com os tensores sem a dimensão do lote, porque o `tf.pad` em 5 dimensões não compila no WebGL do
+TF.js 4.22) e o próprio `lib/medula-rede.js` do `main` depois da 2.19.1, que aceita os pesos convertidos do
+tronco sem mudança (mesmo formato) e não cria o tensor concatenado do decodificador nem o preenchido nas
+convoluções de passo 1. Comparação com os logits do PyTorch no
 mesmo recorte real (`tools/tronco_dump_recorte.py`, `tools/tronco_equivalencia.mjs`,
 `tools/tronco_navegador.mjs`; `dados/tronco/equivalencia_tfjs_node.json` e `navegador.json`):
 
@@ -196,6 +201,8 @@ mesmo recorte real (`tools/tronco_dump_recorte.py`, `tools/tronco_equivalencia.m
 | Chromium, **WebGL** (SwiftShader) | float16 | 128×96×64 | 0,019 | 2 de 786.432 |
 | Chromium, CPU | float16 | 128×96×64 | 0,020 | 2 |
 | Chromium, CPU | float16 | 128×128×96 | 0,026 | 0 |
+| TF.js no Node, rede do `main` | float16 | 128×128×96 / 192×192×160 | 0,023 / 0,061 | 0 / 1 de 5.898.240 |
+| Chromium, **WebGL**, rede do `main` | float16 | 128×128×96 | 0,026 | 0 |
 
 A rede portada reproduz o PyTorch em WebGL de verdade (não só em CPU). Os poucos voxels diferentes vêm do
 arredondamento dos pesos para float16.
@@ -211,21 +218,27 @@ arredondamento dos pesos para float16.
 | Chromium, **WebGL** por software (SwiftShader, 1 núcleo) | 128×96×64 | 861 s | tensores 262 MB; PSS do Chromium 3,4 GB |
 | Chromium, WebGL por software | 128×128×96 | **falha** | "textura de 10295×10296 maior que o máximo de 8192×8192"; PSS 4,9 GB até falhar |
 | Chromium, **CPU** do TF.js (1 núcleo; o backend é de uma thread) | 128×96×64 / 128×128×96 | 986 s / **2.190 s** | PSS 1,5 / 2,6 GB |
+| Chromium, CPU do TF.js | 192×192×160 | {{CPU192LINHA}} |
+| TF.js no Node, **rede do `main`**, 4 fios | 128×128×96 / 192×192×160 | 3,7 / 12,9 s | pico de RSS: 1,7 / **4,9 GB** |
+| Chromium, **WebGL** por software, **rede do `main`** | 128×128×96 | 885 s (com outra medição rodando ao lado) | **roda** (antes falhava); PSS não aproveitável (somou a outra medição) |
+| Chromium, WebGL por software, rede do `main` | 192×192×160 | **falha** | "textura de 13738×13739 maior que 8192×8192" |
 
 Leituras:
 
 - **"Tensores" foi medido nas fronteiras dos estágios** (`tf.memory()`); o pico dentro de cada bloco
   (preenchimento, InstanceNorm) é maior. A PSS soma os processos do Chromium.
-- **Limite de textura do WebGL.** O maior tensor é a entrada acolchoada do último estágio do decodificador:
-  (z+2)(y+2)(x+2) × 64 canais, um valor por texel. Cabe numa textura de N×N se for ≤ N². Com N = 8192
-  (SwiftShader; muitas GPUs integradas e de celular), o recorte precisa ter até ~1,05 M voxels acolchoados
-  (128×96×64 cabe; 128×128×96 não). Com N = 16384 (comum em GPU de mesa; não verificado aqui), até ~4,2 M:
-  160×128×128 cabe; **192×192×160 (6,1 M acolchoados, 390 M valores) não cabe em nenhuma das duas**. Para
-  rodá-lo no WebGL seria preciso fatiar os estágios de resolução cheia (inclusive a InstanceNorm, que usa a
-  média do recorte inteiro). Não implementado, não medido.
-- **GPU física: não verificado.** O tempo do SwiftShader não diz nada sobre uma GPU real. O tempo em CPU do
-  TF.js diz: uma passada de 192×192×160 (3,8 vezes os voxels de 128×128×96) levaria, por extrapolação
-  linear, cerca de 2 h por fold nesta máquina (**estimado**, não medido).
+- **Limite de textura do WebGL** (um valor por texel; cabe numa textura N×N se tiver ≤ N² valores). Com
+  a rede da 2.19.0 o maior tensor era a entrada acolchoada do último estágio do decodificador,
+  (z+2)(y+2)(x+2) × 64 canais: com N = 8192, só 128×96×64 cabia. **Com a rede do `main`** o maior tensor
+  passa a ser o de resolução cheia com 32 canais, z·y·x·32 (e a saída da convolução transposta, do mesmo
+  tamanho): com N = 8192 cabem até ~2,1 M voxels (128×128×96 cabe e rodou; 160×128×128 não); com N = 16384
+  (comum em GPU de mesa; **não verificado aqui**), até ~8,4 M, e **192×192×160 (5,9 M) cabe**. A conta foi
+  confirmada pelo erro medido: 13738×13739 pedidos para 192×192×160.
+- **GPU física: não verificado.** O tempo do SwiftShader não diz nada sobre uma GPU real. Memória numa GPU
+  com o recorte 192×192×160: cada tensor de resolução cheia tem 755 MB em float32 e há vários vivos ao mesmo
+  tempo; o pico no TF.js nativo foi 4,9 GB de RSS do processo (medido), o que sugere alguns GB de memória de
+  vídeo (**estimado**). Placas integradas e de celular provavelmente não comportam (não verificado).
+- **CPU do TF.js** (o recuo do app quando não há WebGL): {{CPU192TEXTO}}
 - Os pesos em float16 não pesam na memória de execução: o app os expande para float32 ao montar a rede.
 
 ### 4.4 Custo de cada simplificação na precisão (contra a referência dos autores)
@@ -330,10 +343,10 @@ do container (reorientação, z-score da imagem inteira, volta à grade) e os vo
 | Opção | Passadas da rede | Precisão contra o container (3 exames) | No navegador | Licença |
 |---|---|---|---|---|
 | **A.** Igual ao container: janela deslizante, 5 folds, espelhamento | 160 a 320 de 192×192×160 | idêntica (é a referência) | **inviável**: cada passada não cabe na textura do WebGL e leva horas no CPU do TF.js | pesos convertidos: autorização dos autores, ou download do Zenodo no navegador |
-| **B.** Um recorte 192×192×160 no tronco do SynthSeg, 5 folds, sem espelhamento | 5 | **atende à meta**: Dice mín. 0,987 (mesencéfalo); \|Δvol\| ≤ 0,63% (medido) | **inviável hoje**: não cabe na textura (8192 nem 16384) sem fatiar a rede (não implementado); CPU do TF.js: {{CPU192}} por passada, ×5; memória de uma passada no TF.js nativo: 10,7 GB de RSS (medido) | idem A; 5 folds = 312 MB em float16 (ou 1,25 GB do Zenodo) |
+| **B.** Um recorte 192×192×160 no tronco do SynthSeg, 5 folds, sem espelhamento | 5 | **atende à meta**: Dice mín. 0,987 (mesencéfalo); \|Δvol\| ≤ 0,63% (medido) | **só em GPU com textura de 16384** com a rede do `main` (calculado; tempo e memória de vídeo não verificados, sem GPU aqui); em textura de 8192 falha (medido); no CPU do TF.js, {{CPU192}} por passada, ×5 | idem A; 5 folds = 312 MB em float16 (ou 1,25 GB do Zenodo) |
 | **C.** Igual a B com 1 fold | 1 | **não atende**: mesencéfalo Dice mediano 0,982 (mín. 0,975), \|Δvol\| até 1,1% (medido) | idem B, uma passada | 62 MB em float16 |
-| **D.** Recorte 160×128×128, 1 fold | 1 | **não atende**: volume do tronco 2,2–2,7% menor, sempre (medido) | cabe só em GPU com textura de 16384 (não verificado aqui); CPU do TF.js ~1 h por passada (estimado pela proporção de voxels) | 62 MB |
-| **E.** Recorte que cabe em textura de 8192 (≤ 128×96×64), 1 fold | 1 | **não atende**: volume 9–16% menor (medido) | roda: 861 s no WebGL por software e 986 s no CPU do TF.js (medidos); em GPU real, não verificado | 62 MB |
+| **D.** Recorte 160×128×128, 1 fold | 1 | **não atende**: volume do tronco 2,2–2,7% menor, sempre (medido) | só em textura de 16384 (calculado); CPU do TF.js ~1 h por passada (estimado pela proporção de voxels) | 62 MB |
+| **E.** Recorte que cabe em textura de 8192 (≤ 128×128×96 com a rede do `main`), 1 fold | 1 | **não atende**: volume 3,5–6,0% menor em 128×128×96 e 9–16% em 128×96×64 (medido) | roda: 885 s (128×128×96) no WebGL por software e 2.190 s no CPU do TF.js (medidos); em GPU real, não verificado | 62 MB |
 | **F.** Não portar a rede: o container dos autores roda fora do app (na máquina do usuário) e o CUCA importa o mapa de rótulos | 0 no app | **idêntica** (é a saída do container) | leve: ler um NIfTI de rótulos, calcular volumes, QC e relatório | nada dos autores é redistribuído; o app só lê a saída |
 
 O MD-GRU fica fora (seção 4.7).
@@ -356,35 +369,38 @@ de licença. Os autores pedem a citação de Gesierich et al., Hum Brain Mapp 20
 
 ## 7. Recomendação e perguntas para Pedro
 
-**Nenhuma opção que rode a rede dentro do navegador é viável hoje com a precisão pedida.** A única forma de
-chegar à meta da Fase 2 é usar o patch inteiro (192×192×160) com 5 folds (opção B), e uma passada desse
-tamanho não cabe na textura do WebGL e leva {{CPU192}} no CPU do TF.js nesta máquina. As versões que cabem
-(recortes menores, opções D e E) enviesam o volume de 2% a 16% para baixo, o que não serve para uma medida
-com norma.
+**Nenhuma opção que rode a rede dentro do navegador foi viável nesta máquina com a precisão pedida.** A
+única que atinge a meta da Fase 2 com a rede no app é a B (recorte 192×192×160, 5 folds). Ela não cabe na
+textura de 8192 (medido), caberia numa GPU com textura de 16384 usando a rede atual do `main`
+(calculado), e no recuo para CPU leva {{CPU192}} por passada, vezes 5. Tempo e memória numa GPU real
+**não foram verificados**: estas sessões não têm GPU. As versões que cabem em qualquer GPU (recortes
+menores, opções D e E) encolhem o volume de 2% a 16%, o que não serve para uma medida com norma.
 
 Recomendo:
 
 1. **Opção F para a Fase 2:** o módulo "Tronco cerebral" importa o mapa de rótulos produzido pelo container
-   dos autores (`miac-research/dl-brainstem`), confere a grade com o exame carregado, e faz no app o
-   que o pedido prevê: volumes pelo script dos autores, QC (bulbo cortado, componentes), cortes da inspeção,
-   tabela do relatório, exportações e hash. Equivalência com o container por construção; nenhum peso
+   dos autores (`miac-research/dl-brainstem`), confere a grade com o exame carregado e faz no app o que o
+   pedido prevê: volumes pelo script dos autores, QC (bulbo cortado, componentes), cortes da inspeção,
+   tabela do relatório, exportações e hash. Equivalência com o container por construção; nada dos autores
    redistribuído. O que muda em relação ao pedido: a segmentação não roda dentro do app; o usuário precisa
-   do Docker ou Apptainer e de rodar um comando fora do navegador. Os exames não saem da máquina dele.
-2. **Opção B só como experimento separado**, se Pedro quiser: fatiar os estágios de resolução cheia da rede
-   (incluindo a InstanceNorm em duas passadas) para caber no WebGL, e medir numa GPU real. Estas sessões não
-   têm GPU, então a medição dependeria de Pedro abrir uma página de teste no computador dele. Mesmo dando
-   certo, são 5 passadas e 312 MB de pesos (ou o download do Zenodo), e a licença (DEC-33) continua.
+   do Docker ou do Apptainer e de rodar um comando fora do navegador. Os exames não saem da máquina dele.
+2. **Opção B como etapa seguinte, só para quem tem GPU**, se a medição numa GPU real der tempo e memória
+   aceitáveis: com 5 folds (312 MB em float16, ou o download do Zenodo no navegador) e sem recuo para CPU
+   (horas). Depende de (a) Pedro abrir uma página de medição num computador com GPU, porque estas sessões
+   não têm GPU, e (b) da licença (DEC-33).
 
 Perguntas para Pedro:
 
 1. **(DEC-35)** Aceita a opção F (importar o mapa de rótulos do container dos autores, sem rodar a rede no
    app) para a Fase 2? Ou prefere parar o módulo do tronco aqui?
-2. **(DEC-35)** Quer o experimento da opção B (fatiar a rede e medir numa GPU sua)? Ele depende de você
-   rodar uma página de teste.
-3. **(DEC-33)** Se a rede for para o app algum dia: pedir autorização aos autores (MIAC) para distribuir os
-   pesos convertidos, ou seguir pelo download do Zenodo no navegador do usuário?
+2. **(DEC-35)** Quer medir a opção B numa GPU sua? Eu preparo uma página que roda uma passada de
+   192×192×160 com os pesos baixados do Zenodo no seu navegador e mostra tempo, memória e o tamanho máximo
+   de textura; você abre e me manda os números.
+3. **(DEC-33)** Se a rede for para o app: pedir autorização aos autores (MIAC) para distribuir os pesos
+   convertidos, ou baixar os originais do Zenodo no navegador do usuário (1,25 GB, ou 125 MB por fold
+   em faixas)?
 4. **(DEC-36)** A meta da Fase 2 (Dice mediano ≥ 0,98 e diferença de volume < 1%) vale por estrutura? O
-   mesencéfalo é a estrutura que decide.
+   mesencéfalo é a estrutura que decide entre 1 e 5 folds.
 5. **(DEC-36)** QC de componentes conexos: a referência deu 2 a 3 componentes no mesencéfalo nos 3
    controles. Sem base para um limiar, fica "a definir": quer que a Fase 2 meça isso num lote de controles
    antes de fixar?
@@ -394,8 +410,7 @@ Perguntas para Pedro:
 - O container dos autores em si (Docker indisponível aqui) e em GPU (precisão mista); as versões exatas
   dos pacotes dentro da imagem.
 - Tempo e memória em **GPU física** (só WebGL por software).
-- O recorte 192×192×160 em WebGL (não cabe na textura; fatiamento não implementado) e no TF.js no Node com
-  memória livre (o único teste foi morto por falta de memória).
+- O recorte 192×192×160 numa GPU com textura de 16384 (só calculado); no WebGL por software ele falha.
 - A latência e o limite de requisições do Zenodo fora deste ambiente.
 - Precisão em mais exames, em exames com o bulbo cortado pelo campo de visão e em exames com patologia: a
   amostra é de 3 exames de controles; a Fase 2 pede 20.

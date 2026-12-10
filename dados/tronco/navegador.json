@@ -71,5 +71,42 @@
   "pssPicoMB": 2600,
   "pesos": "f0_fp16",
   "cpus": 4
+ },
+ {
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "pedido": "webgl",
+  "backend": "webgl",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "maxTextura": 8192,
+  "float32": true,
+  "versaoWebGL": 2,
+  "rede": "lib/medula-rede.js (main)",
+  "s": 885.096700000003,
+  "picoTensoresMB": 131.06792,
+  "pesosEEntradaMB": 131.06792,
+  "maxAbsLogit": 0.0259706974029541,
+  "voxelsArgmaxDiferente": 0,
+  "pssBaseMB": 2045,
+  "pssPicoMB": 11280,
+  "pesos": "f0_fp16",
+  "cpus": 4
+ },
+ {
+  "forma": [
+   192,
+   192,
+   160
+  ],
+  "pedido": "webgl",
+  "backend": "webgl",
+  "erro": "page.evaluate: Error: Requested texture size [13738x13739] greater than WebGL maximum on this browser / GPU [8192x8192].\n    at RR (http://127.0.0.1:38721/vendor/tf.fesm.min.js:17:770371)\n    at G_ (http://127.0.0.1:38721/vendor/tf.fesm.min.js:17:828445)\n    at j_ (http://127.0.0.1:38721/vendor/tf.f",
+  "pssBaseMB": 1585,
+  "pssPicoMB": 2105,
+  "pesos": "f0_fp16",
+  "cpus": 4
  }
 ]
