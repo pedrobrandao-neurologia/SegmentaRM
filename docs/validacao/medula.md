@@ -265,6 +265,44 @@ sítio e a margem mediana dele é 0,28 na janela de 30–50 mm (30 sítios) e 0,
 A origem não foi medida; candidatas são a sequência, a resolução, a posição da cabeça e a distorção
 geométrica longe do isocentro (seção 10).
 
+### 8.4 Comparação com valores publicados em controles
+
+Feita em 10/12/2026, a pedido de Pedro, depois de a 2.19.0 sair. Os números do app são as medianas das
+normas (`models/normative/normas_medula_ampliadas.json` e `normas_medula.json`) nas idades e na proporção
+de sexos de cada estudo; o desvio-padrão é a metade da distância entre os percentis 16 e 84 da curva. Os
+estudos foram localizados no PubMed.
+
+| Estudo | Método | Amostra | Área publicada (mm²) | App, amostra ampliada | App, só CC0 |
+|---|---|---|---|---|---|
+| Bédard e Cohen-Adad 2022, doi:10.3389/fnimg.2022.1031253 | **O mesmo método do app**: T1 de crânio de 1 mm, SCT, área média de 20 mm centrada a 64 mm da junção, corrigida pelo ângulo; segmentação `sct_deepseg_sc`; distorção de gradiente corrigida | UK Biobank, 804 adultos de 48 a 80 anos (média 64), 56,3% mulheres, 3 T Siemens | 66,2 ± 6,69 (coeficiente de variação 10,1%) | janela de 54–74 mm: 66,1 (DP 5,8 a 6,4) | 69,3 (DP 6,1 a 6,6) |
+| Valošek et al. 2024, doi:10.1162/imag_a_00075 | T2 3D de 0,8 mm da coluna, SCT `sct_deepseg_sc` corrigida à mão, disco C2–C3 | spine-generic, 203 adultos de 19 a 52 anos (média 29), 48% mulheres | 72,67 ± 7,76 (homens 74,84; mulheres 70,34) | janela de 54–74 mm, 20 a 40 anos: 66,2 | 69,5 |
+| Papinutto et al. 2020, doi:10.1111/jon.12666 | PSIR 2D em C2–C3, segmentação semiautomática (Jim) | 129 adultos de 19 a 79 anos, 3 T Siemens | homens 83,44 ± 12,05; mulheres 78,32 ± 8,97 | 54–74 mm aos 45 anos: homens 68,6; mulheres 65,7 | homens 72,8; mulheres 68,9 |
+
+O que se pode dizer:
+
+- **Nível.** No único estudo com o mesmo método (T1 de crânio, mesma janela, mesmo programa), a média
+  publicada (66,2) está entre as duas amostras do app (66,1 e 69,3), e a dispersão é parecida. A
+  segmentação não é a mesma (`sct_deepseg_sc` lá, o modelo contraste-agnóstico aqui), e lá a distorção de
+  gradiente foi corrigida; aqui não.
+- **T2 da coluna.** O spine-generic mede cerca de 9% acima do app na mesma faixa etária. O artigo do
+  modelo contraste-agnóstico (Bédard et al. 2025, doi:10.1016/j.media.2025.103473) cita que a área em T2
+  fica cerca de 8% acima da área em T1 (Cohen-Adad et al. 2021; Kim et al. 2015). A diferença é da
+  ordem esperada pela troca de contraste; não foi medida aqui.
+- **PSIR.** Os valores de Papinutto et al. são 15 a 20% maiores; método, sequência e nível diferentes. Não
+  servem para conferir o nível absoluto do app.
+- **Sexo.** Homens/mulheres: 1,064 no spine-generic (C2–C3) e 1,065 em Papinutto et al.; no app, 1,067 na
+  janela de 30–50 mm e 1,043 (ampliada) ou 1,055 (CC0) na de 54–74 mm. A diferença entre sexos da janela de
+  54–74 mm na amostra ampliada fica um pouco abaixo da literatura; não investigado.
+- **Idade.** Papinutto et al. descrevem aumento até cerca de 45 anos e queda depois (ajuste quadrático);
+  Bédard e Cohen-Adad, queda entre 48 e 80 anos. Nas normas do app o pico fica entre 42 e 52 anos, e a
+  queda de 50 a 80 anos é de cerca de 4%.
+- Em 75 pacientes com esclerose múltipla, a área a 64 mm da junção teve mediana de 57,7 mm² (Masciullo et
+  al. 2025, doi:10.3389/fnimg.2025.1681669), abaixo das medianas dos controles. Não é validação do app
+  (outra segmentação, outra amostra); só mostra que valores dessa ordem aparecem em doença.
+
+Não verificado: comparação exame a exame com outro método nos mesmos controles; efeito da correção de
+distorção de gradiente na área do app.
+
 ## 9. Como refazer
 
 ```
@@ -288,9 +326,13 @@ A comparação com o SCT exige instalar o SCT 7.4 (com `sct_download_data -d bin
 
 ## 10. Não verificado
 
-- **Inferência no navegador com placa de vídeo.** No Chromium sem GPU deste ambiente o passo não terminou
-  em 35 minutos. O núcleo é o mesmo do motor em Node, que foi o validado; o worker foi exercitado só com
-  resposta simulada.
+- **Inferência no navegador com placa de vídeo física.** Até a 2.19.0 o passo falhava em qualquer navegador
+  com WebGL ("Failed to compile fragment shader": o `tf.pad` em tensor de 5 dimensões, corrigido na 2.19.1).
+  Desde a 2.19.1 a rede roda em WebGL por software (SwiftShader) e confere com o PyTorch no bloco da fixture
+  (`tests/browser/medula-webgl.mjs`, no CI). O passo inteiro, no app e com o worker real em WebGL por
+  software, deu no exame de exemplo o mesmo resultado do motor em Node: mesma junção, 1.137 voxels, 14
+  cortes, área média de 78,11 mm² (`tests/browser/medula-exame.mjs`; 58 minutos sem GPU). Não verificado
+  em GPU física: tempo, memória e comportamento no Metal (Mac) e nos drivers de Windows.
 - Efeito da versão do aparelho e da sequência na área (o teste-reteste está em
   `desempenho_tecnico_medula.md`; a diferença entre sítios, em `normas_medula_ampliadas.md`).
 - Se, nos exames em que a máscara começa a menos de 10 mm da junção (seção 8), a junção foi localizada

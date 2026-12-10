@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.19.0</span>
+  <span class="selo">Wiki · versão 2.19.1</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -418,6 +418,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.19.1</b></td><td>10/12/2026</td><td>Correção: o passo da medula falhava em todo navegador com placa de vídeo ("Failed to compile fragment shader"). Agora roda em WebGL, e um teste de navegador confere a rede contra o PyTorch.</td></tr>
     <tr><td><b>2.19.0</b></td><td>10/12/2026</td><td>Normas da medula cervical: percentil e z da área nas janelas de 30–50 e 54–74 mm, com intervalo de 90% do z pelo teste-reteste da própria medula. A janela de 74–94 mm segue sem norma.</td></tr>
     <tr><td><b>2.18.0</b></td><td>09/12/2026</td><td>Medula cervical (experimental): passo opcional que mede a área de seção transversa da medula por distância à junção pontomedular, portado do Spinal Cord Toolbox. Sem norma.</td></tr>
     <tr><td><b>2.17.0</b></td><td>09/12/2026</td><td>Mapa topográfico: o subcortical passa a ser desenhado nas sete vistas clássicas do atlas aseg (quatro axiais, duas coronais, uma sagital), com o contorno do córtex; o relatório ganha quatro vistas 3D das estruturas subcorticais.</td></tr>
@@ -618,7 +619,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.19.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.19.1 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

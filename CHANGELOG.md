@@ -4,6 +4,50 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.19.1] — 2026-12-10
+
+**Correção: o passo da medula cervical não rodava em navegador com placa de vídeo.** Relatado por Pedro
+(Chrome, Mac M2 Max): o passo parava sempre logo depois de "Localizando a medula…", com "Failed to compile
+fragment shader". Nenhuma norma, z, percentil, limiar ou conta de área muda: o exame de referência dá a mesma
+área de antes (78,11 mm² nos 14 cortes comuns).
+
+### Corrigido
+- **`tf.pad` em tensor de 5 dimensões** (`lib/medula-rede.js`): o backend WebGL do TF.js 4.22 gera para ele
+  um shader que não compila. As convoluções de passo 1 passam a usar o preenchimento 'same' do TF.js (igual
+  ao padding 1 do PyTorch nesse caso); as de passo 2 preenchem em 4 dimensões.
+- **Textura acima do limite da GPU**: no bloco do app (192 × 112 × 56), o tensor preenchido de 64 canais do
+  decodificador pedia uma textura de 9061 × 9061, acima do limite de 8192 de parte das GPUs. A concatenação
+  do decodificador deixou de ser criada: a convolução é feita em cada parte, com o núcleo dividido.
+- **Memória de GPU**: os intermediários de cada bloco da rede são descartados assim que o seguinte existe, e
+  a InstanceNorm é calculada como y·a + b. No bloco do app, em WebGL por software, a memória de GPU alocada
+  ao fim ficou em 2,9 GB (antes, 3,7 GB; as duas medidas não foram feitas nas mesmas condições). No Node a
+  rede ficou mais rápida (exame de referência: 17 s, antes 29 s).
+- **Contexto WebGL perdido**: o passo esperava a GPU para sempre; agora desiste com erro claro (o mesmo
+  cuidado que o SynthSeg já tinha).
+- **Mensagens**: a falha na GPU diz como tentar em CPU; o aviso do cão de guarda não sugere mais "Memória:
+  Baixa", que não muda este passo; sem P e z, a tela diz o motivo real (antes dizia sempre "informe idade e
+  sexo"); a linha do tempo mostra o backend que de fato rodou; P e z com idade na borda ou fora da faixa da
+  norma ficam em cinza, como no painel principal; a segunda segmentação (quando a junção estava longe da
+  primeira estimativa) informa o progresso; uma falha no download das normas da medula não fica guardada
+  para a sessão inteira.
+
+### Novo
+- **Teste de navegador com a rede real** (`tests/browser/medula-webgl.mjs`, no CI): roda a rede da medula
+  com os pesos reais no backend WebGL e compara com os logits do PyTorch oficial (fixture do teste de
+  unidade). Os testes anteriores usavam o tfjs-node ou workers simulados e não pegavam o erro.
+- **Comparação das normas com a literatura** (`docs/validacao/medula.md`, seção 8.4): na janela de 54–74 mm,
+  a mediana das normas na idade e na proporção de sexos do estudo de Bédard e Cohen-Adad (2022; T1 de
+  crânio, mesma janela, 804 adultos do UK Biobank) é 66,1 mm² na amostra ampliada e 69,3 mm² na CC0; a
+  publicada é 66,2 ± 6,69 mm².
+
+### Não verificado
+- A rede em GPU física (o teste roda em WebGL por software). Em WebGL por software cada bloco leva de 12 a
+  15 minutos e o cão de guarda do app (8 minutos sem progresso) encerra o passo; numa GPU física o tempo por
+  bloco não foi medido.
+- Conferido depois da publicação, sem mudança no app: o passo inteiro, no app e com o worker real em WebGL
+  por software (cão de guarda alongado por um gancho de teste), deu no exame de exemplo o mesmo resultado do
+  motor em Node (1.137 voxels, 14 cortes, 78,11 mm²; `tests/browser/medula-exame.mjs`).
+
 ## [2.19.0] — 2026-12-10
 
 **Normas da medula cervical: percentil e z da área, com intervalo de 90%.** Segunda parte do pedido

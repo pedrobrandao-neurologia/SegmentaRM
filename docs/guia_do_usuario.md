@@ -12,6 +12,18 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.19.1
+
+- **Medula cervical com placa de vídeo.** Até a 2.19.0 o passo "Medir a medula cervical" falhava em
+  qualquer navegador com WebGL, logo depois de "Localizando a medula…", com a mensagem "Failed to compile
+  fragment shader". Uma operação da rede não compilava no WebGL. Corrigido; os números não mudam.
+- **O que foi conferido.** A rede roda em WebGL por software e dá os mesmos resultados do programa
+  original no bloco de teste. Em placa de vídeo física (Mac, Windows) ainda não foi testada pelo projeto:
+  se aparecer outro erro, mande o log de erros.
+- **Comparação com a literatura.** A área mediana das normas na janela de 54–74 mm (66,1 mm² na idade e
+  na proporção de sexos do estudo) é próxima da publicada com o mesmo método em 804 adultos do UK Biobank
+  (66,2 mm²; Bédard e Cohen-Adad, 2022). Detalhes em `docs/validacao/medula.md`, seção 8.4.
+
 ## O que mudou na versão 2.19.0
 
 - **Normas da medula cervical.** Com idade e sexo informados, a área da medula ganha percentil e z
