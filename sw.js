@@ -2,7 +2,7 @@
 // entram no cache na primeira utilização (cache-first).
 
 // o nome do cache acompanha a versão do app (lib/versao.js); tests/unit/versao.test.mjs confere
-const CACHE = 'segmentarm-2.19.0'
+const CACHE = 'segmentarm-2.19.1'
 const SHELL = [
   './',
   './index.html', './index2.html', './landing/landing.css', './landing/landing.js',

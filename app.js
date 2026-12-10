@@ -1175,7 +1175,8 @@ function runWorker (url, message, pFrom, pTo) {
       clearTimeout(watchdog)
       watchdog = setTimeout(() => {
         end()
-        reject(new Error(`a GPU parou de responder (${Math.round(silentMs / 60000)} min sem progresso) — provável falta de memória de vídeo ou contexto WebGL perdido. Tente "Memória: Baixa" (blocos menores), feche outras abas que usam a GPU ou, em último caso, CPU.`))
+        const dica = /medula/.test(url) ? 'Feche outras abas que usam a GPU ou, em último caso, escolha Execução: CPU (bem mais lento; a opção "Memória" não muda este passo, cujo bloco é fixo).' : 'Tente "Memória: Baixa" (blocos menores), feche outras abas que usam a GPU ou, em último caso, CPU.'
+        reject(new Error(`a GPU parou de responder (${Math.round(silentMs / 60000)} min sem progresso) — provável falta de memória de vídeo ou contexto WebGL perdido. ${dica}`))
       }, silentMs)
     }
     const end0 = end
@@ -1183,7 +1184,8 @@ function runWorker (url, message, pFrom, pTo) {
     w.onmessage = (ev) => {
       const d = ev.data
       if (d.cmd === 'backend') {
-        silentMs = d.name === 'webgl' ? 8 * 60000 : 0; arm()
+        // window.__cucaSilencioGPU: gancho de teste (WebGL por software leva minutos por bloco)
+        silentMs = d.name === 'webgl' ? (window.__cucaSilencioGPU || 8 * 60000) : 0; arm()
         // motor efetivo desta etapa (proveniência): o worker informa backend, precisão e GPU
         state.execucao = { ...(state.execucao || {}), [etapaDoWorker(url)]: { ...(d.exec || { backend: d.name }) } }
         return
@@ -1572,8 +1574,8 @@ async function runMedulaStep () {
       await carregarNormasDaMedula()
       const nzm = zVisivel('medula') ? normativoDaMedula() : null
       const jan = m.janelas.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm: ${j.area == null ? 'fora da máscara' : br(j.area) + ' mm²'}`).join('; ')
-      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. ${nzm ? `P e z pelas ${nzm.proveniencia.norma}, ${Object.values(nzm.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}.` : 'Sem referência normativa para este exame (informe idade e sexo).'}`, 'ok')
-      tlNote('medula', `${m.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${m.voxels.toLocaleString('pt-BR')} voxels; alcance ${br(m.alcance.de, 0)}–${br(m.alcance.ate, 0)} mm`)
+      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. ${nzm ? `P e z pelas ${nzm.proveniencia.norma}, ${Object.values(nzm.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}.` : `Sem P e z: ${motivoSemNormaDaMedula() || 'sem referência normativa'}.`}`, 'ok')
+      tlNote('medula', `${m.modelo} — ${state.execucao && state.execucao.medula && state.execucao.medula.backend === 'webgl' ? 'GPU (WebGL)' : 'CPU'}; ${m.voxels.toLocaleString('pt-BR')} voxels; alcance ${br(m.alcance.de, 0)}–${br(m.alcance.ate, 0)} mm`)
       if (m.tocadas && m.tocadas.length) tlNote('medula', 'a máscara encosta numa face da caixa de recorte: a medula pode estar cortada pela caixa', 'warn')
       if (m.pmjInstavel) tlNote('medula', 'junção pontomedular: ' + m.pmjInstavel + '. Confira a cruz no corte sagital antes de usar as distâncias', 'warn')
       tlNote('medula', 'medida experimental: a área muda cerca de 1,5% com deslocamentos de 1 voxel na caixa de recorte (docs/validacao/medula.md)', 'warn')
@@ -1639,17 +1641,18 @@ function renderMedula () {
   const nz = zVisivel('medula') ? normativoDaMedula() : null
   const comIc = !!(nz && Object.values(nz.itens).some(it => it.ic90))
   const z2 = (z) => (z < 0 ? '−' : '+') + br(Math.abs(z), 2)
-  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). ${nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.` : 'Sem referência normativa: informe idade e sexo.'}`
+  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). ${nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.` : `Sem P e z: ${motivoSemNormaDaMedula() || 'sem referência normativa'}.`}`
   const semMargem = m.janelas.some(j => j.area != null && j.comMargem === false)
   const semNorma = nz ? m.janelas.filter(j => j.area != null && j.comMargem !== false && !nz.itens['med-' + j.id]) : []
   $('medula-tabela').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Distância à junção pontomedular</th><th>Área média (mm²)</th>${nz ? '<th>P</th><th>z</th>' + (comIc ? '<th>IC 90%</th>' : '') : ''}<th>Cortes</th></tr></thead><tbody>` +
     m.janelas.map(j => {
       const it = nz && nz.itens['med-' + j.id]
       return `<tr><td>${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm</td><td>${j.area == null ? 'fora da máscara' : br(j.area) + (j.comMargem === false ? ' ‡' : '')}</td>` +
-        (nz ? `<td>${it ? formatPercentil(it.percentile) : '—'}</td><td>${it ? z2(it.z) : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
+        (nz ? `<td${it && it.extrapolacao ? ' style="color:var(--muted)"' : ''}>${it ? formatPercentil(it.percentile) : '—'}</td><td${it && it.extrapolacao ? ' style="color:var(--muted)" title="idade na borda ou fora da faixa da norma, ou poucos controles nesta década: z instável"' : ''}>${it ? z2(it.z) + (it.extrapolacao ? ' ·' : '') : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
         `<td>${j.cortes || '—'}</td></tr>`
     }).join('') + '</tbody></table></div>' +
     (semMargem ? `<p class="note">‡ A máscara termina a menos de ${m.margem} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '') +
+    (nz && Object.values(nz.itens).some(it => it.extrapolacao) ? `<p class="note">· z em cinza: idade na borda ou fora da faixa da norma (${nz.proveniencia.faixa[0]} a ${nz.proveniencia.faixa[1]} anos) ou poucos controles nesta década; o z é instável.</p>` : '') +
     (semNorma.length ? `<p class="note">Sem P e z na janela de ${semNorma.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm`).join(' e na de ')}: não há norma para ela.</p>` : '')
   $('medula-perfil').innerHTML = perfilDaMedulaSVG(m)
   if (!m.sagital) m.sagital = sagitalDaMedula(m)
@@ -2740,7 +2743,11 @@ function carregarNormasDaMedula () {
   if (!normasMedulaP) {
     const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
     normasMedulaP = Promise.all([ler('normas_medula.json'), ler('normas_medula_ampliadas.json'), ler('erro_medida_medula.json')])
-      .then(([cc0, ampliada, erro]) => { state.normasMedula = { cc0, ampliada, erro }; return state.normasMedula })
+      .then(([cc0, ampliada, erro]) => {
+        state.normasMedula = cc0 || ampliada ? { cc0, ampliada, erro } : null
+        if (!state.normasMedula) normasMedulaP = null // falhou o download: tenta de novo na próxima vez
+        return state.normasMedula
+      })
   }
   return normasMedulaP
 }
@@ -2752,6 +2759,18 @@ function normativoDaMedula () {
   const age = parseFloat($('age').value); const sex = $('sex').value
   if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
   return compararMedula(m, { age, sex }, nm[amostraDasNormas()] || nm.cc0 || null, nm.erro || null)
+}
+// por que a medula ficou sem P e z (para a tela e o registro); null quando há P e z
+function motivoSemNormaDaMedula () {
+  const m = state.medula
+  if (!m || m.estado !== 'ok') return null
+  if (!zVisivel('medula')) return inspecaoReprova(state.inspecao) ? 'a inspeção visual reprovou o exame' : 'no modo clínico só aparecem P e z de medidas validadas'
+  if (state.normasPropriasPreferidas === false) return 'as normas CUCA estão desligadas no painel normativo'
+  if (!state.normasMedula) return 'os arquivos das normas da medula não carregaram'
+  const age = parseFloat($('age').value); const sex = $('sex').value
+  if (!(age > 0) || !(sex === 'F' || sex === 'M')) return 'informe idade e sexo'
+  if (!normativoDaMedula()) return 'nenhuma janela com norma (30–50 ou 54–74 mm) está inteira na máscara deste exame'
+  return null
 }
 // z dos lóbulos do cerebelo, quando as normas do mesmo método estão em uso e há idade e sexo
 function normativoDoCerebelo () {

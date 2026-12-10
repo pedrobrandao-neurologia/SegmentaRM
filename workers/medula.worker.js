@@ -8,6 +8,7 @@
 import * as tf from '../vendor/tf.fesm.min.js'
 import { montarPesosDaMedula } from '../lib/medula-rede.js'
 import { medirMedulaCervical } from '../lib/medula.js'
+import { definirVerificacaoDeContexto } from '../lib/medula-core.js'
 import { descreverExecucao } from '../lib/execucao.js'
 
 function ui (message, progressFrac = -1, modalMessage = '') {
@@ -27,6 +28,7 @@ self.onmessage = async (ev) => {
     await tf.enableProdMode()
     await tf.ready()
     const backend = tf.getBackend()
+    if (backend === 'webgl') { const gl = tf.backend().gpgpu && tf.backend().gpgpu.gl; if (gl && gl.isContextLost) definirVerificacaoDeContexto(() => gl.isContextLost()) }
     self.postMessage({ cmd: 'backend', name: backend, exec: descreverExecucao(tf) })
     ui(`Medula: backend ${backend === 'webgl' ? 'WebGL (GPU)' : 'CPU'}` + (fellBack ? ' — a GPU/WebGL não inicializou neste navegador; em CPU leva bem mais tempo' : '') + ', baixando a rede (60 MB na primeira vez)…', 0.01)
     const get = async (p) => {
@@ -56,6 +58,10 @@ self.onmessage = async (ev) => {
       self.postMessage({ cmd: 'img', img: new Uint8Array(0), medula })
     }
   } catch (e) {
-    ui('', -1, 'Medula: ' + (e && e.message ? e.message : String(e)))
+    const msg = e && e.message ? e.message : String(e)
+    // falha na GPU (shader, textura acima do limite, contexto perdido): o passo não cai sozinho para CPU,
+    // que no navegador leva dezenas de minutos por exame; diz como tentar
+    const naGPU = tf.getBackend() === 'webgl'
+    ui('', -1, 'Medula: ' + msg + (naGPU ? ' — falha na GPU (WebGL). Para tentar sem ela, escolha Execução: CPU e rode de novo (bem mais lento: dezenas de minutos por exame).' : ''))
   }
 }
