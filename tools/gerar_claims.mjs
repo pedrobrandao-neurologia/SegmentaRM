@@ -123,10 +123,10 @@ function populacao (m) {
     return [
       `Normas CUCA da medula cervical v${npm.versao}: ${npm.n} adultos saudáveis de ${npm.nSitios} sítios, ${npm.faixa[0]} a ${npm.faixa[1]} anos, de bases públicas (os controles das normas CUCA com ao menos uma janela), medidos com o passo da medula do app; licença dos dados: ${npm.licenca}.`,
       jan ? `Por janela de distância à junção pontomedular: ${jan}.` : null,
-      cob ? `Cobertura: dos ${md.cobertura.exames} exames do lote, a janela existiu (inteira na máscara e com ${md.margem_mm} mm de margem além dela) de ${cob}. O exame de crânio nem sempre alcança a medula cervical: sem a janela com margem, a medida não tem P nem z.` : null,
+      cob ? `Cobertura: dos ${md.cobertura.exames} exames do lote, a janela existiu (inteira na máscara${md.margem_mm ? ` e com ${md.margem_mm} mm de margem além dela` : ''}) de ${cob}. O exame de crânio nem sempre alcança a medula cervical: sem a janela, a medida não tem P nem z.` : null,
       textoCamposDosSitios(camposDosSitios(npm)) + ' Nenhum sítio brasileiro.',
       cv ? `Em sítio não visto (${cv.controles} controles de ${cv.sitios} sítios, \`${cv.validacao}\`): ${cv.calibradas} das ${cv.medidas} janelas com os centis P5 e P95 calibrados pela regra.${cv.naoCalibradas.length ? ' Fora da regra: ' + cv.naoCalibradas.map(k => '`' + k + '`').join(', ') + '.' : ''}` : null,
-      mc ? `Nos ${mc.n} controles com z em todas as ${mc.medidas} janelas com norma, cada um avaliado sem o próprio sítio, ${v(100 * mc.comAlgumaMarca, 1)}% têm ao menos uma abaixo dos limites do relatório (P < 10 ou z < −1,5) e ${v(100 * mc.comAlgumaAlterada, 1)}% ao menos uma no nível alterado (P < 1 ou z < −2,0).` : null,
+      mc ? `Nos ${mc.n} controles com z em ao menos uma janela com norma, cada um avaliado sem o próprio sítio, ${v(100 * mc.comAlgumaMarca, 1)}% têm ao menos uma abaixo dos limites do relatório (P < 10 ou z < −1,5) e ${v(100 * mc.comAlgumaAlterada, 1)}% ao menos uma no nível alterado (P < 1 ou z < −2,0).` : null,
       'A norma vale só para o método com que foi medida (modelo contraste-agnóstico v4.0 do Spinal Cord Toolbox portado, área por corte com correção de ângulo, distância à junção pontomedular). Não há calibração de sítio para estas medidas.',
       'Aquisições: T1 estrutural de crânio de voluntários saudáveis em protocolos de pesquisa. A amostra não contém pacientes nem exames clínicos de rotina; o comportamento nesses casos não foi medido.'
     ].filter(Boolean)

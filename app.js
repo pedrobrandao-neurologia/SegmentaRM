@@ -1572,7 +1572,7 @@ async function runMedulaStep () {
       await carregarNormasDaMedula()
       const nzm = zVisivel('medula') ? normativoDaMedula() : null
       const jan = m.janelas.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm: ${j.area == null ? 'fora da máscara' : br(j.area) + ' mm²'}`).join('; ')
-      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. ${nzm ? `P e z pelas ${nzm.proveniencia.norma}, ${Object.values(nzm.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}.` : 'Sem referência normativa para este exame (informe idade e sexo; só a janela com margem tem norma).'}`, 'ok')
+      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. ${nzm ? `P e z pelas ${nzm.proveniencia.norma}, ${Object.values(nzm.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}.` : 'Sem referência normativa para este exame (informe idade e sexo).'}`, 'ok')
       tlNote('medula', `${m.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${m.voxels.toLocaleString('pt-BR')} voxels; alcance ${br(m.alcance.de, 0)}–${br(m.alcance.ate, 0)} mm`)
       if (m.tocadas && m.tocadas.length) tlNote('medula', 'a máscara encosta numa face da caixa de recorte: a medula pode estar cortada pela caixa', 'warn')
       if (m.pmjInstavel) tlNote('medula', 'junção pontomedular: ' + m.pmjInstavel + '. Confira a cruz no corte sagital antes de usar as distâncias', 'warn')
@@ -1639,8 +1639,9 @@ function renderMedula () {
   const nz = zVisivel('medula') ? normativoDaMedula() : null
   const comIc = !!(nz && Object.values(nz.itens).some(it => it.ic90))
   const z2 = (z) => (z < 0 ? '−' : '+') + br(Math.abs(z), 2)
-  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). ${nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.` : 'Sem referência normativa: informe idade e sexo; só a janela com margem tem norma.'}`
+  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). ${nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.` : 'Sem referência normativa: informe idade e sexo.'}`
   const semMargem = m.janelas.some(j => j.area != null && j.comMargem === false)
+  const semNorma = nz ? m.janelas.filter(j => j.area != null && j.comMargem !== false && !nz.itens['med-' + j.id]) : []
   $('medula-tabela').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Distância à junção pontomedular</th><th>Área média (mm²)</th>${nz ? '<th>P</th><th>z</th>' + (comIc ? '<th>IC 90%</th>' : '') : ''}<th>Cortes</th></tr></thead><tbody>` +
     m.janelas.map(j => {
       const it = nz && nz.itens['med-' + j.id]
@@ -1648,7 +1649,8 @@ function renderMedula () {
         (nz ? `<td>${it ? formatPercentil(it.percentile) : '—'}</td><td>${it ? z2(it.z) : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
         `<td>${j.cortes || '—'}</td></tr>`
     }).join('') + '</tbody></table></div>' +
-    (semMargem ? `<p class="note">‡ A máscara termina a menos de ${m.margem} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '')
+    (semMargem ? `<p class="note">‡ A máscara termina a menos de ${m.margem} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '') +
+    (semNorma.length ? `<p class="note">Sem P e z na janela de ${semNorma.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm`).join(' e na de ')}: não há norma para ela.</p>` : '')
   $('medula-perfil').innerHTML = perfilDaMedulaSVG(m)
   if (!m.sagital) m.sagital = sagitalDaMedula(m)
   $('medula-sagital').innerHTML = m.sagital ? `<img src="${m.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula em laranja e a junção marcada por uma cruz" style="aspect-ratio:${m.sagital.w} / ${(m.sagital.w * m.sagital.razao).toFixed(1)}">` : ''

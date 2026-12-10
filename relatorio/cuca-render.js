@@ -113,6 +113,7 @@ function cucaMontar (D) {
     const M = D.medula;
     const comZ = M.janelas.some(j => j.pz), comIc = M.janelas.some(j => j.pz && j.pz.ic);
     const semMargem = M.janelas.some(j => j.sem_margem);
+    const semNorma = M.janelas.filter(j => j.sem_norma);
     const linhas = M.janelas.map(j => {
       const m = j.pz || null, lv = level(m);
       note(lv, `Área da medula cervical, ${j.de_mm} a ${j.ate_mm} mm da junção pontomedular`, m);
@@ -121,7 +122,8 @@ function cucaMontar (D) {
         `<td>${j.cortes || '—'}</td></tr>`;
     }).join('');
     return `<table class="data"><thead><tr><th class="l">Distância à junção pontomedular</th><th>Área média (mm²)</th>${comZ ? '<th>P</th><th>z</th>' + (comIc ? '<th>IC 90%</th>' : '') : ''}<th>Cortes</th></tr></thead><tbody>${linhas}</tbody></table>` +
-      (semMargem ? `<p class="note">‡ A máscara da medula termina a menos de ${M.margem_mm} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '');
+      (semMargem ? `<p class="note">‡ A máscara da medula termina a menos de ${M.margem_mm} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '') +
+      (semNorma.length ? `<p class="note">Sem P e z na janela de ${semNorma.map(j => `${j.de_mm}–${j.ate_mm} mm`).join(' e na de ')}: não há norma para ela.</p>` : '');
   }
 
   /* ---------- cerebelo (CerebNet): P e z quando há norma, com as marcações do relatório ---------- */

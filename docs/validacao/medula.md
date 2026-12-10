@@ -184,15 +184,85 @@ exames de crânio o campo termina antes.
 Em 18 dos 34 sítios os dois exames da amostra chegam a 74 mm; em 11, nenhum chega a 64 mm. As normas da
 janela de 54–74 mm virão de parte dos sítios. São 2 exames por sítio: a tabela orienta, não estima.
 
-## 8. O que falta para as normas
+## 8. O lote nos 1.026 exames das normas
 
-1. Rodar `tools/medula_lote.mjs` nos 1.026 exames do manifesto das normas (cerca de 15 a 25 s por exame em
-   CPU, mais o download). O lote grava o perfil inteiro por corte; as janelas podem mudar depois sem medir
-   de novo.
-2. Decidir as janelas (DEC-28).
-3. Ajustar as curvas por idade e sexo com `tools/normas_ajuste.R`, como nas outras medidas, e validar em
-   sítio não visto.
-4. Medir o erro de teste-reteste nas bases de reteste do projeto.
+`tools/medula_lote.mjs` mediu os 1.026 exames de `dados/normas/manifesto.json` com o núcleo do app em Node
+(mediana de 15 s por exame em CPU). O registro, com o perfil por corte de cada exame, está em
+`dados/medula/medula_f0de1.jsonl`; as normas ajustadas com ele estão em `normas_medula.md` e
+`normas_medula_ampliadas.md`.
+
+**Estado da medida.** 1.012 exames com medula medida; 14 sem medula (6 em fcon_orangeburg, 3 em
+fcon_annarbor_b, 2 em pan_miami, 2 em fcon_milwaukee_b, 1 em fcon_oulu); nenhum sem junção pontomedular.
+Em 3 dos 14 a rede marcou voxels em um corte só, o que não dá medida; o app passou a tratar esse caso
+como medula não encontrada (antes o lote parava com erro). A detecção final da junção divergiu da primeira
+em 1 exame; a máscara encostou na caixa de recorte em 2.
+
+**Alcance.** A máscara termina, em mediana, 79,9 mm abaixo da junção (P5 27,4; P95 116,0). Chega a 50 mm
+em 83% dos 1.026 exames, a 64 mm em 75%, a 74 mm em 67%, a 84 mm em 36% e a 94 mm em 19%.
+
+| Janela | Exames com a janela inteira na máscara | % dos 1.026 | Sítios |
+|---|---|---|---|
+| 30–50 mm | 844 | 82 | 30 |
+| 54–74 mm | 684 | 67 | 23 |
+| 74–94 mm | 193 | 19 | 17 |
+
+**Início da máscara.** Em mediana a máscara começa 19,4 mm abaixo da junção (P95 23,2). Em 87 exames ela
+começa a menos de 10 mm, quase todos em seis sítios de campo de visão curto (fcon_milwaukee_b 34,
+fcon_annarbor_b 17, fcon_oulu 10, fcon_bangor 8, fcon_newark 6, fcon_orangeburg 4); o SCT original mostra o
+mesmo nesses sítios (seção 7). Não foi verificado, exame a exame, se nesses casos a junção foi localizada
+abaixo do lugar. Seis desses exames têm a janela de 30–50 mm e entram na norma dela (6 de 844); nenhum tem
+a de 54–74 mm.
+
+### 8.1 A área cai nos últimos milímetros da máscara
+
+Por corte, a razão entre a área e a média de 30–50 mm do mesmo exame foi dividida pela razão esperada no
+mesmo nível (mediana dos exames com pelo menos 30 mm de máscara além daquele nível). Fração de cortes
+abaixo de 90% do esperado, por distância ao fim da máscara (`tools/medula_borda_corte.py`):
+
+| Distância ao fim da máscara | Cortes | Mediana da razão | P5 | Abaixo de 90% do esperado |
+|---|---|---|---|---|
+| 0–2 mm | 1.367 | 0,96 | 0,15 | 38% |
+| 2–4 mm | 1.375 | 1,02 | 0,72 | 18% |
+| 4–6 mm | 1.394 | 1,03 | 0,79 | 13% |
+| 6–8 mm | 1.425 | 1,05 | 0,83 | 10% |
+| 8–10 mm | 1.442 | 1,05 | 0,84 | 9% |
+| 10–20 mm | 7.586 | 1,03 a 1,05 | 0,85 a 0,89 | 6% a 8% |
+| 30–40 mm | 7.526 | 1,00 a 1,01 | 0,91 a 0,92 | 4% |
+
+A queda se concentra nos últimos 4 a 6 mm.
+
+### 8.2 A média da janela de 20 mm não muda com a margem
+
+Pergunta: num nível fixo, a média da janela depende de quanto a máscara segue além dela? Janela de 54–74 mm
+dividida pela de 30–50 mm do mesmo exame, por margem (fim da máscara menos 74 mm), bruta e como diferença
+para a mediana do sítio (19 sítios com 8 exames ou mais; `tools/medula_borda_janela.py`):
+
+| Margem além da janela | Exames | Mediana da razão | Diferença para o sítio: mediana | P10 | Mais de 0,10 abaixo do sítio |
+|---|---|---|---|---|---|
+| 0–2 mm | 48 | 0,988 | +0,004 | −0,081 | 4,3% (2 de 46) |
+| 2–5 mm | 97 | 0,990 | 0,000 | −0,052 | 2,1% |
+| 5–10 mm | 175 | 0,989 | 0,000 | −0,064 | 3,5% |
+| 10–15 mm | 104 | 0,973 | −0,001 | −0,064 | 1,0% |
+| 15–20 mm | 69 | 0,962 | −0,008 | −0,049 | 1,6% |
+| 20–30 mm | 66 | 0,953 | −0,001 | −0,056 | 1,6% |
+| 30 mm ou mais | 124 | 0,931 | +0,004 | −0,065 | 4,9% |
+
+A mediana não muda com a margem, nem bruta nem centrada no sítio. A cauda de baixo é um pouco mais pesada
+com 0–2 mm de margem (P10 de −0,081 contra −0,05 a −0,065), mas são 2 exames em 46. A razão bruta cai com
+a margem porque os sítios de campo longo têm razão menor; é diferença entre sítios, não efeito da borda.
+
+**Regra adotada: sem margem.** A janela tem área, P e z quando está inteira dentro da máscara, como na
+2.18.0. Uma margem de 10 mm, cogitada com o lote pela metade, não se sustentou na amostra completa: tiraria
+a janela de 54–74 mm de 320 dos 684 exames sem ganho medido. O parâmetro existe (`MARGEM_DA_JANELA` em
+`lib/medula.js`) e a decisão está registrada como DEC-30.
+
+### 8.3 Diferença entre sítios
+
+O efeito de sítio das normas é grande nesta medida, e maior nas janelas mais baixas (números em
+`normas_medula_ampliadas.md`). Ele não acompanha a margem do sítio: a correlação entre o efeito estimado do
+sítio e a margem mediana dele é 0,28 na janela de 30–50 mm (30 sítios) e 0,16 na de 54–74 mm (23 sítios).
+A origem não foi medida; candidatas são a sequência, a resolução, a posição da cabeça e a distorção
+geométrica longe do isocentro (seção 10).
 
 ## 9. Como refazer
 
