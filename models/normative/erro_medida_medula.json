@@ -1,0 +1,78 @@
+{
+ "versao": "1.0",
+ "gerado": "2026-12-10",
+ "descricao": "Erro de medida da área de seção transversa da medula cervical do CUCA (média por janela de distância à junção pontomedular), medido em exames repetidos de bases abertas (docs/validacao/desempenho_tecnico_medula.md; protocolo em docs/validacao/protocolo_desempenho_tecnico.md). intraPct = coeficiente de variação intrassujeito (%) entre exames do mesmo scanner em dias diferentes; entrePct = entre scanners diferentes. Combinação entre bases pela variância intrassujeito agrupada, ponderada pelos graus de liberdade. IC de 95% por bootstrap de sujeitos.",
+ "fontes": {
+  "medido": "Teste-reteste do CUCA com o passo da medula em bases abertas (678 exames de 222 pessoas na análise); tools/medula_lote.mjs → tools/medula_preparar.mjs --manifesto → tools/reteste_analise.R → tools/erro_medida_gerar.mjs --medula"
+ },
+ "semMedida": [],
+ "estruturas": {
+  "med-pmj40": {
+   "intraPct": 1.95,
+   "intraIc95": [
+    1.43,
+    2.47
+   ],
+   "intraN": {
+    "pessoas": 24,
+    "exames": 165,
+    "bases": [
+     "ds000206",
+     "ds000224",
+     "ds000239",
+     "ds003011",
+     "ds005664"
+    ]
+   },
+   "entrePct": 3.38,
+   "entreIc95": [
+    3.04,
+    3.7
+   ],
+   "entreN": {
+    "pessoas": 18,
+    "exames": 75,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  },
+  "med-pmj64": {
+   "intraPct": 2.51,
+   "intraIc95": [
+    2.13,
+    2.9
+   ],
+   "intraN": {
+    "pessoas": 15,
+    "exames": 142,
+    "bases": [
+     "ds000206",
+     "ds000239",
+     "ds003011",
+     "ds005664"
+    ]
+   },
+   "entrePct": 6.05,
+   "entreIc95": [
+    4.97,
+    7.01
+   ],
+   "entreN": {
+    "pessoas": 16,
+    "exames": 55,
+    "bases": [
+     "ds000206",
+     "ds003011",
+     "ds005664"
+    ]
+   },
+   "fonte": "medido",
+   "aproximado": false
+  }
+ }
+}

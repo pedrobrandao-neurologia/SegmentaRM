@@ -2,7 +2,7 @@
 
 > Gerado por `tools/gerar_claims.mjs` a partir de `models/claims.json` (versão 1.14.0, 2026-12-10). Não edite à mão.
 
-**Situação: experimental.** Falta: Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2); Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
+**Situação: experimental.** Falta: Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md); Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência.
 
 ## (a) Definição operacional
 
@@ -28,7 +28,14 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): doenças com atrofia
 
 ## (d) Desempenho técnico medido
 
-**Não medido.** O teste-reteste da área da medula com o método do app não foi feito; o z não tem intervalo.
+**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_medula.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) da medida, usado no intervalo de 90% do z (`models/normative/erro_medida_medula.json`, versão 1.0):
+
+| Chave | Mesmo scanner, outro dia | Entre scanners |
+|---|---|---|
+| med-pmj40 | 1,95% (IC 95% 1,43 a 2,47); 24 pessoas, 165 exames | 3,38% (IC 95% 3,04 a 3,70); 18 pessoas, 75 exames |
+| med-pmj64 | 2,51% (IC 95% 2,13 a 2,90); 15 pessoas, 142 exames | 6,05% (IC 95% 4,97 a 7,01); 16 pessoas, 55 exames |
+
+RC = 2,77 × wCV. O ICC de cada base está em `docs/validacao/desempenho_tecnico_medula.md`. Não medido: exames clínicos de rotina, com lesões ou com atrofia acentuada.
 
 ## (e) Fase do roteiro
 
@@ -37,12 +44,12 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | Critério | Situação |
 |---|---|
 | Claim documentada em docs/claims/. | cumprido |
-| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | não cumprido |
+| Repetibilidade e reprodutibilidade (RC, ICC) medidas com o próprio método (WP2). | cumprido |
 | Norma pelo mesmo método, com os centis externos calibrados em sítio não visto (docs/validacao/normas_centis.md). | em parte |
 | Gate de QC ativo: medida reprovada no QC fica sem z (WP5). Em parte desde a versão 1.6.0 do app: a inspeção visual reprovada pelo avaliador retira o z e os percentis; o QC automático avisa e não bloqueia, porque seus cortes não foram validados contra uma referência. | em parte |
 | Resultado rastreável a versão e hashes (WP1). | cumprido |
 
-Norma pelo mesmo método: normas CUCA da medula cervical v1.0, nos controles das normas CUCA medidos com o passo da medula do app. Só as janelas de 30–50 e 54–74 mm têm norma; a de 74–94 mm não tem (existe em 19% dos exames do lote, 59 deles nas bases CC0). O exame de crânio nem sempre alcança a medula: a janela de 30–50 mm existiu em 82% dos 1026 exames do lote e a de 54–74 mm em 67%. Em sítio não visto, 0 das 2 janelas têm os centis P5 e P95 calibrados pela regra na amostra ampliada (docs/validacao/normas_medula_centis.md) e 2 das 2 na amostra CC0; as não calibradas levam † no relatório. A diferença entre sítios é grande nesta medida: o desvio-padrão do z entre sítios, em sítio não visto, é 0,69 na janela de 30–50 mm e 0,69 na de 54–74 mm (docs/validacao/normas_medula_ampliadas.md); não há calibração de sítio. As janelas com P e z entram em "Medidas marcadas" do relatório pelas mesmas regras das demais (a confirmar: DEC-31); não geram alerta de QC nem bandeira na tela. Nos 821 controles avaliados sem o próprio sítio, 13,6% têm ao menos uma janela marcada e 4,8% ao menos uma no nível alterado. O porte foi comparado com o Spinal Cord Toolbox 7.4 em exames públicos (docs/validacao/medula.md). A medula fica na borda de baixo do campo de visão do exame de crânio; a distorção geométrica nessa região não foi medida. A correspondência entre a distância à junção pontomedular e o nível vertebral não é medida em cada pessoa.
+Norma pelo mesmo método: normas CUCA da medula cervical v1.0, nos controles das normas CUCA medidos com o passo da medula do app. Só as janelas de 30–50 e 54–74 mm têm norma; a de 74–94 mm não tem (existe em 19% dos exames do lote, 59 deles nas bases CC0). O exame de crânio nem sempre alcança a medula: a janela de 30–50 mm existiu em 82% dos 1026 exames do lote e a de 54–74 mm em 67%. Em sítio não visto, 0 das 2 janelas têm os centis P5 e P95 calibrados pela regra na amostra ampliada (docs/validacao/normas_medula_centis.md) e 2 das 2 na amostra CC0; as não calibradas levam † no relatório. A diferença entre sítios é grande nesta medida: o desvio-padrão do z entre sítios, em sítio não visto, é 0,69 na janela de 30–50 mm e 0,69 na de 54–74 mm (docs/validacao/normas_medula_ampliadas.md); não há calibração de sítio. O z tem IC 90%, com o erro de medida da medula medido no teste-reteste (docs/validacao/desempenho_tecnico_medula.md) somado à variância entre sítios e ao erro-padrão da curva. As janelas com P e z entram em "Medidas marcadas" do relatório pelas mesmas regras das demais (a confirmar: DEC-31); não geram alerta de QC nem bandeira na tela. Nos 821 controles avaliados sem o próprio sítio, 13,6% têm ao menos uma janela marcada e 4,8% ao menos uma no nível alterado. O porte foi comparado com o Spinal Cord Toolbox 7.4 em exames públicos (docs/validacao/medula.md). A medula fica na borda de baixo do campo de visão do exame de crânio; a distorção geométrica nessa região não foi medida. A correspondência entre a distância à junção pontomedular e o nível vertebral não é medida em cada pessoa.
 
 ## (f) Evidência da literatura
 

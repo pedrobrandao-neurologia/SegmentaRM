@@ -19,7 +19,9 @@ de dados"). Nenhuma norma, z, percentil, limiar ou conta de volume das outras me
   ampliada; 610 de 14 na CC0) e de 54–74 mm (684 de 23; 488 de 11). Validação com sítio deixado
   de fora em `docs/validacao/normas_medula.md` e `normas_medula_ampliadas.md`.
 - **Teste-reteste da área** nas bases abertas de reteste do projeto
-  (`docs/validacao/desempenho_tecnico_medula.md`): @@RETESTE_CL@@ O z ganha IC 90% com esse erro, a
+  (`docs/validacao/desempenho_tecnico_medula.md`): 678 exames sem movimento deliberado, de 222 pessoas;
+  wCV no mesmo scanner em outro dia de 1,95% (30–50 mm) e 2,51% (54–74 mm); entre scanners, 3,38%
+  e 6,05%. O z ganha IC 90% com esse erro, a
   variância entre sítios e o erro-padrão da curva (`models/normative/erro_medida_medula.json`).
 - **No app e no relatório**: colunas P, z e IC 90% na tabela da medula (painel e Tabela 7), † nos
   centis não calibrados, P e z no JSON (`medula_cervical.normativo`, `referencia_normativa`). As
@@ -54,7 +56,9 @@ de dados"). Nenhuma norma, z, percentil, limiar ou conta de volume das outras me
 - Inferência no navegador com placa de vídeo; efeito da distorção geométrica na borda do campo;
   origem da diferença entre sítios; se a junção foi localizada abaixo do lugar nos 87 exames em que
   a máscara começa a menos de 10 mm dela (DEC-32); exames clínicos e pacientes; contraste diferente
-  de T1; licença do modelo do detector da junção (DEC-27).@@RETESTE_NV@@
+  de T1; licença do modelo do detector da junção (DEC-27).
+- Efeito do movimento deliberado na área: os 464 exames com movimento das bases de reteste não
+  foram analisados.
 
 ## [2.18.0] — 2026-12-09
 

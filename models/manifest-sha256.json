@@ -285,6 +285,16 @@
     }
    ]
   },
+  "erro_medida_medula": {
+   "descricao": "Erro de medida teste-reteste da área da medula cervical por janela (intervalo de 90% do z)",
+   "sha256": "7977777b0c7a3343c2ba99befab2b49fc6d8d6165b7a23baa3d3809f67d57ff8",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/erro_medida_medula.json",
+     "sha256": "e266f0f4c17bf12d8c343c1423bd2c98394ccf9ee05c40c4217ca74a3d3f49d6"
+    }
+   ]
+  },
   "referencia_assimetria_parcelas": {
    "descricao": "Referência do índice de assimetria dos lobos e das parcelas corticais DKT, medida com o passo DKT do app, bases abertas CC0",
    "sha256": "46618ac0059e8794559429dd9cfd5066763de2aa78db687dd25b177464086111",
@@ -387,11 +397,11 @@
   },
   "claims": {
    "descricao": "Registro de claims: situação de cada medida (validada ou experimental)",
-   "sha256": "6a4cdf1c49be94715579e2e3f7a6e7a14a06579234804b45852b3e3646d8f472",
+   "sha256": "a4591483f742c8472acfb62711431b18d02582c7c9b4ea8801aee4d17867c92a",
    "arquivos": [
     {
      "arquivo": "models/claims.json",
-     "sha256": "1bef643c565154610c851c510d1006954c2b2e9226d796b106b736b78c47875f"
+     "sha256": "63e7bca29526c7ccabf951ebca7d0beada0c0b8342c04b5d2b5f9440c4f2b5c9"
     }
    ]
   },

@@ -32,7 +32,7 @@ Fase 1 (validade analítica) em andamento. Nenhuma medida tem validade clínica 
 | [Volume dos lobos corticais (soma das parcelas DKT)](lobos-corticais.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Espessura cortical por parcela e por hemisfério (método volumétrico)](espessura-cortical.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Volume dos lóbulos do cerebelo, do vérmis e do corpo medular (CerebNet)](lobulos-cerebelares.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
-| [Área de seção transversa da medula cervical alta (Spinal Cord Toolbox portado)](medula-cervical.md) | experimental | cumprido | não cumprido | em parte | em parte | cumprido |
+| [Área de seção transversa da medula cervical alta (Spinal Cord Toolbox portado)](medula-cervical.md) | experimental | cumprido | cumprido | em parte | em parte | cumprido |
 | [Variação de volume entre dois exames da mesma pessoa](variacao-longitudinal.md) | experimental | cumprido | em parte | não cumprido | em parte | cumprido |
 
 Medidas validadas: 0 de 26.

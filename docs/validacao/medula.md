@@ -275,8 +275,11 @@ python tools/medula_fixture_rede.py <model_contrast_agnostic_20260628>
 python tools/medula_fixture_numerica.py <t1_model.yml>
 # um exame, no motor em Node
 NODE_PATH=<tfjs-node> node tools/medula_node.mjs exame.nii.gz
+# lote nos exames das normas, normas e teste-reteste (passos em dados/medula/README.md)
+NODE_PATH=<tfjs-node> node tools/medula_lote.mjs dados/normas/manifesto.json <saída> --jsonl <pasta>
+bash tools/medula_normas.sh dados/medula <pasta de trabalho>
 # testes
-NODE_PATH=<tfjs-node> node --test tests/unit/medula.test.mjs
+NODE_PATH=<tfjs-node> node --test tests/unit/medula.test.mjs tests/unit/normas_medula.test.mjs
 NODE_PATH=<tfjs-node> node tests/golden/medula.mjs
 ```
 

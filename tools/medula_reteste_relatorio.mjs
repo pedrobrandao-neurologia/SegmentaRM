@@ -42,11 +42,11 @@ w('> Protocolo de análise: o do teste-reteste dos volumes (`protocolo_desempenh
 if (PARCIAL) { w(); w('**RESULTADO PARCIAL: o lote ainda não terminou. Os números abaixo mudam até ele fechar e não devem ser citados.**') }
 w()
 const semMov = tab.filter(r => r.condicao !== 'movimento')
-w(`Exames medidos: ${tab.length} (${semMov.length} sem movimento deliberado), de ${resumo.pessoas} pessoas, das mesmas bases abertas do teste-reteste dos volumes (\`dados/reteste/manifesto.json\`). Medida: área média de seção transversa da medula, em mm², por janela de distância à junção pontomedular, medida pelo motor do app em Node (\`tools/medula_lote.mjs\`). Só entram as janelas em que a máscara segue ao menos ${MARGEM_DA_JANELA} mm além da borda inferior (a mesma regra das normas; \`medula.md\`, seção 7). A análise é na escala logarítmica: wCV em % da área.`)
+w(`Exames medidos: ${tab.length} (${semMov.length} sem movimento deliberado), de ${resumo.pessoas} pessoas, das mesmas bases abertas do teste-reteste dos volumes (\`dados/reteste/manifesto.json\`). Medida: área média de seção transversa da medula, em mm², por janela de distância à junção pontomedular, medida pelo motor do app em Node (\`tools/medula_lote.mjs\`). A janela entra quando está inteira dentro da máscara da medula${MARGEM_DA_JANELA ? ` e a máscara segue ao menos ${MARGEM_DA_JANELA} mm além da borda inferior dela` : ''} (a mesma regra das normas; \`medula.md\`, seção 8). A análise é na escala logarítmica: wCV em % da área.`)
 w()
 w('## 1. Cobertura')
 w()
-w('Exames sem movimento deliberado em que cada janela existe com a margem.')
+w('Exames sem movimento deliberado em que cada janela existe pela regra acima.')
 w()
 w('| Janela | Exames com a janela | % dos exames sem movimento |')
 w('|---|---|---|')

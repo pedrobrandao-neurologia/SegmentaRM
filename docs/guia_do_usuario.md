@@ -23,7 +23,11 @@ clínica avaliada: todas aparecem como **experimentais**.
   inteira dentro da máscara da medula, a tabela diz "fora da máscara".
 - **A janela de 74–94 mm não tem norma.** Só 19% dos controles chegam até ela, e a norma ajustada
   com eles não se sustentou. A área aparece, sem percentil e sem z.
-- **O intervalo do z é largo.** @@RETESTE@@ A diferença entre serviços é
+- **O intervalo do z é largo.** No teste-reteste, a área muda 2,0% (janela de 30–50 mm) e
+  2,5% (54–74 mm) entre exames da mesma pessoa no mesmo aparelho em dias diferentes, e 3,4% e 6,1%
+  entre aparelhos (`docs/validacao/desempenho_tecnico_medula.md`). Num exame com z = −1 na janela
+  de 30–50 mm, o intervalo de 90% vai de cerca de −2,2 a +0,2 na amostra ampliada e de −1,7 a −0,3
+  na amostra só CC0. A diferença entre serviços é
   grande nesta medida: avaliando cada controle sem o próprio sítio, o z varia entre sítios com
   desvio-padrão de 0,69. Não há calibração de sítio para a medula. Leia o z junto com o intervalo
   de 90%, que soma essas duas fontes de erro.
