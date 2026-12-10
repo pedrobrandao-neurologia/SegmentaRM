@@ -87,6 +87,8 @@ test('relatório: P e z na janela com norma, aviso na janela sem norma, "fora da
   assert.ok(j84.sem_norma && !j84.pz && j84.area_mm2 === 62)
   assert.match(D.notas.medula, /A janela de 74 a 94 mm não tem norma/)
   assert.match(D.notas.medula, /entram em "Medidas marcadas"/)
+  assert.match(D.notas.medula, new RegExp(`${AMP.centisSitioNaoVisto.calibradas} das ${AMP.centisSitioNaoVisto.medidas} janelas têm os centis P5 e P95 calibrados`))
+  assert.equal(/levam † ao lado do z/.test(D.notas.medula), AMP.centisSitioNaoVisto.calibradas < AMP.centisSitioNaoVisto.medidas)
   assert.ok(!/margem|segue pelo menos/.test(D.notas.medula) || MARGEM_DA_JANELA > 0, 'sem margem, a nota não fala em margem')
   const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
   const html = ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html

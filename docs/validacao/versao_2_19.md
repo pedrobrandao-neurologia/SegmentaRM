@@ -16,15 +16,15 @@ de volume das outras medidas muda; os hashes dos modelos e das normas anteriores
 
 ## O que foi verificado nesta versão
 
-- Testes de unidade: @@UNIT@@.
-- Testes de navegador (`tests/browser/layout.mjs`, com o passo da medula simulado): @@LAYOUT@@.
-- Teste golden da medula (`tests/golden/medula.mjs`): @@GOLDEN@@.
+- Testes de unidade: 261 testes, 261 passam (`node --test "tests/unit/*.test.mjs"`, com o `@tensorflow/tfjs-node` disponível).
+- Testes de navegador (`tests/browser/layout.mjs`, com o passo da medula simulado): 103 verificações, todas passam; as da medula conferem o painel (uma janela fora da máscara, uma com P e z, uma sem norma), o JSON e a seção do relatório.
+- Teste golden da medula (`tests/golden/medula.mjs`): igual à referência (área média dos 14 cortes comuns do exame de exemplo: 78,11 mm²).
 
 ## O que não foi verificado
 
 - O passo da medula com inferência real no navegador (o núcleo é o do motor em Node, que mediu os lotes).
-- A aparência da tabela com P e z num exame real: os testes de navegador conferem o conteúdo, com
-  resposta simulada do passo.
+- A tabela com P e z num exame real, no navegador: os testes de navegador e a conferência visual do
+  painel e da seção do relatório foram feitos com resposta simulada do passo.
 - O que está em "Não verificado" de `medula.md` (seção 10) e das normas (seção 5 de cada relatório).
 
 ## Decisões que dependem de Pedro
