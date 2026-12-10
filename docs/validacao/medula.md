@@ -329,7 +329,10 @@ A comparação com o SCT exige instalar o SCT 7.4 (com `sct_download_data -d bin
 - **Inferência no navegador com placa de vídeo física.** Até a 2.19.0 o passo falhava em qualquer navegador
   com WebGL ("Failed to compile fragment shader": o `tf.pad` em tensor de 5 dimensões, corrigido na 2.19.1).
   Desde a 2.19.1 a rede roda em WebGL por software (SwiftShader) e confere com o PyTorch no bloco da fixture
-  (`tests/browser/medula-webgl.mjs`, no CI). Não verificado em GPU física, nem o exame inteiro no navegador.
+  (`tests/browser/medula-webgl.mjs`, no CI). O passo inteiro, no app e com o worker real em WebGL por
+  software, deu no exame de exemplo o mesmo resultado do motor em Node: mesma junção, 1.137 voxels, 14
+  cortes, área média de 78,11 mm² (`tests/browser/medula-exame.mjs`; 58 minutos sem GPU). Não verificado
+  em GPU física: tempo, memória e comportamento no Metal (Mac) e nos drivers de Windows.
 - Efeito da versão do aparelho e da sequência na área (o teste-reteste está em
   `desempenho_tecnico_medula.md`; a diferença entre sítios, em `normas_medula_ampliadas.md`).
 - Se, nos exames em que a máscara começa a menos de 10 mm da junção (seção 8), a junção foi localizada
