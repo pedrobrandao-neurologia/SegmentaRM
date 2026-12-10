@@ -218,7 +218,7 @@ arredondamento dos pesos para float16.
 | Chromium, **WebGL** por software (SwiftShader, 1 núcleo) | 128×96×64 | 861 s | tensores 262 MB; PSS do Chromium 3,4 GB |
 | Chromium, WebGL por software | 128×128×96 | **falha** | "textura de 10295×10296 maior que o máximo de 8192×8192"; PSS 4,9 GB até falhar |
 | Chromium, **CPU** do TF.js (1 núcleo; o backend é de uma thread) | 128×96×64 / 128×128×96 | 986 s / **2.190 s** | PSS 1,5 / 2,6 GB |
-| Chromium, CPU do TF.js | 192×192×160 | {{CPU192LINHA}} |
+| Chromium, CPU do TF.js | 192×192×160 | **não concluída**: rodou ~50 min sem terminar até o contêiner da sessão reiniciar | processo de renderização com ~1,5 GB de RSS aos 15 min |
 | TF.js no Node, **rede do `main`**, 4 fios | 128×128×96 / 192×192×160 | 3,7 / 12,9 s | pico de RSS: 1,7 / **4,9 GB** |
 | Chromium, **WebGL** por software, **rede do `main`** | 128×128×96 | 885 s (com outra medição rodando ao lado) | **roda** (antes falhava); PSS não aproveitável (somou a outra medição) |
 | Chromium, WebGL por software, rede do `main` | 192×192×160 | **falha** | "textura de 13738×13739 maior que 8192×8192" |
@@ -238,7 +238,7 @@ Leituras:
   com o recorte 192×192×160: cada tensor de resolução cheia tem 755 MB em float32 e há vários vivos ao mesmo
   tempo; o pico no TF.js nativo foi 4,9 GB de RSS do processo (medido), o que sugere alguns GB de memória de
   vídeo (**estimado**). Placas integradas e de celular provavelmente não comportam (não verificado).
-- **CPU do TF.js** (o recuo do app quando não há WebGL): {{CPU192TEXTO}}
+- **CPU do TF.js** (o recuo do app quando não há WebGL): a passada de 192×192×160 não terminou em ~50 min (a medição foi interrompida pelo reinício do contêiner). Por extrapolação linear a partir de 128×128×96 (2.190 s; 192×192×160 tem 3,75 vezes mais voxels), cerca de 2,3 h por passada e fold nesta máquina (**estimado**).
 - Os pesos em float16 não pesam na memória de execução: o app os expande para float32 ao montar a rede.
 
 ### 4.4 Custo de cada simplificação na precisão (contra a referência dos autores)
@@ -252,20 +252,20 @@ completo em `dados/tronco/precisao.json`.
 
 | Variante | Dice mediano (mín.): mesencéfalo · ponte · bulbo · tronco | \|Δ volume\| mediana (máx.), %: mesencéfalo · ponte · bulbo · tronco |
 |---|---|---|
-| 5 folds, sem espelhamento, janela deslizante | 0.995 (0.988) · 0.997 (0.994) · 0.995 (0.993) · 0.998 (0.994) | 0.24 (0.72) · 0.13 (0.30) · 0.25 (0.26) · 0.05 (0.08) |
-| fold 0, com espelhamento, janela deslizante | 0.985 (0.982) · 0.992 (0.992) · 0.987 (0.982) · 0.992 (0.992) | 0.41 (0.96) · 0.27 (0.39) · 0.25 (0.90) · 0.25 (0.50) |
-| fold 0, sem espelhamento, janela deslizante | 0.980 (0.977) · 0.992 (0.986) · 0.986 (0.982) · 0.991 (0.987) | 0.85 (1.46) · 0.18 (0.44) · 0.49 (0.61) · 0.17 (0.53) |
-| idem, pesos float16 | 0.980 (0.977) · 0.992 (0.986) · 0.986 (0.982) · 0.991 (0.987) | 0.83 (1.46) · 0.19 (0.45) · 0.49 (0.61) · 0.16 (0.53) |
-| C 192×192×160, 5 folds, com espelhamento (40 passadas) | 0.994 (0.993) · 0.998 (0.997) · 0.997 (0.995) · 0.998 (0.996) | 0.32 (0.52) · 0.12 (0.13) · 0.40 (0.49) · 0.06 (0.07) |
-| C 192×192×160, 5 folds, sem espelhamento (5 passadas) | 0.992 (0.987) · 0.996 (0.994) · 0.992 (0.990) · 0.996 (0.994) | 0.22 (0.63) · 0.19 (0.26) · 0.18 (0.36) · 0.08 (0.17) |
-| C 192×192×160, fold 0, com espelhamento (8 passadas) | 0.985 (0.980) · 0.991 (0.991) · 0.987 (0.981) · 0.991 (0.991) | 0.99 (1.01) · 0.30 (0.49) · 0.47 (1.11) · 0.20 (0.45) |
-| C 192×192×160, fold 0, sem espelhamento (1 passada) | 0.982 (0.975) · 0.991 (0.986) · 0.982 (0.981) · 0.991 (0.986) | 0.99 (1.08) · 0.19 (0.25) · 0.72 (1.11) · 0.25 (0.38) |
-| idem, pesos float16 | 0.982 (0.975) · 0.991 (0.986) · 0.982 (0.981) · 0.991 (0.986) | 0.98 (1.08) · 0.20 (0.25) · 0.72 (1.11) · 0.25 (0.39) |
-| C 160×128×128, 5 folds, sem espelhamento | 0.968 (0.964) · 0.984 (0.984) · 0.979 (0.979) · 0.985 (0.984) | 1.76 (1.86) · 2.48 (3.12) · 2.29 (2.32) · 2.28 (2.67) |
-| C 160×128×128, fold 0, sem espelhamento | 0.969 (0.956) · 0.983 (0.976) · 0.973 (0.972) · 0.984 (0.977) | 1.57 (1.65) · 2.88 (3.06) · 2.62 (2.96) · 2.45 (2.71) |
-| C 128×128×96, 5 folds, sem espelhamento | 0.955 (0.941) · 0.973 (0.968) · 0.967 (0.964) · 0.973 (0.971) | 3.65 (4.99) · 4.79 (5.94) · 4.90 (4.99) · 4.56 (5.53) |
-| C 128×128×96, fold 0, sem espelhamento | 0.958 (0.918) · 0.969 (0.965) · 0.961 (0.950) · 0.969 (0.965) | 5.32 (5.79) · 5.02 (5.89) · 5.53 (6.49) · 5.19 (5.98) |
-| C 128×96×64, fold 0, sem espelhamento | 0.905 (0.893) · 0.927 (0.907) · 0.910 (0.892) · 0.923 (0.913) | 13.27 (14.41) · 13.52 (16.92) · 15.48 (17.15) · 14.15 (16.07) |
+| 5 folds, sem espelhamento, janela deslizante | 0,995 (0,988) · 0,997 (0,994) · 0,995 (0,993) · 0,998 (0,994) | 0,24 (0,72) · 0,13 (0,30) · 0,25 (0,26) · 0,05 (0,08) |
+| fold 0, com espelhamento, janela deslizante | 0,985 (0,982) · 0,992 (0,992) · 0,987 (0,982) · 0,992 (0,992) | 0,41 (0,96) · 0,27 (0,39) · 0,25 (0,90) · 0,25 (0,50) |
+| fold 0, sem espelhamento, janela deslizante | 0,980 (0,977) · 0,992 (0,986) · 0,986 (0,982) · 0,991 (0,987) | 0,85 (1,46) · 0,18 (0,44) · 0,49 (0,61) · 0,17 (0,53) |
+| idem, pesos float16 | 0,980 (0,977) · 0,992 (0,986) · 0,986 (0,982) · 0,991 (0,987) | 0,83 (1,46) · 0,19 (0,45) · 0,49 (0,61) · 0,16 (0,53) |
+| C 192×192×160, 5 folds, com espelhamento (40 passadas) | 0,994 (0,993) · 0,998 (0,997) · 0,997 (0,995) · 0,998 (0,996) | 0,32 (0,52) · 0,12 (0,13) · 0,40 (0,49) · 0,06 (0,07) |
+| C 192×192×160, 5 folds, sem espelhamento (5 passadas) | 0,992 (0,987) · 0,996 (0,994) · 0,992 (0,990) · 0,996 (0,994) | 0,22 (0,63) · 0,19 (0,26) · 0,18 (0,36) · 0,08 (0,17) |
+| C 192×192×160, fold 0, com espelhamento (8 passadas) | 0,985 (0,980) · 0,991 (0,991) · 0,987 (0,981) · 0,991 (0,991) | 0,99 (1,01) · 0,30 (0,49) · 0,47 (1,11) · 0,20 (0,45) |
+| C 192×192×160, fold 0, sem espelhamento (1 passada) | 0,982 (0,975) · 0,991 (0,986) · 0,982 (0,981) · 0,991 (0,986) | 0,99 (1,08) · 0,19 (0,25) · 0,72 (1,11) · 0,25 (0,38) |
+| idem, pesos float16 | 0,982 (0,975) · 0,991 (0,986) · 0,982 (0,981) · 0,991 (0,986) | 0,98 (1,08) · 0,20 (0,25) · 0,72 (1,11) · 0,25 (0,39) |
+| C 160×128×128, 5 folds, sem espelhamento | 0,968 (0,964) · 0,984 (0,984) · 0,979 (0,979) · 0,985 (0,984) | 1,76 (1,86) · 2,48 (3,12) · 2,29 (2,32) · 2,28 (2,67) |
+| C 160×128×128, fold 0, sem espelhamento | 0,969 (0,956) · 0,983 (0,976) · 0,973 (0,972) · 0,984 (0,977) | 1,57 (1,65) · 2,88 (3,06) · 2,62 (2,96) · 2,45 (2,71) |
+| C 128×128×96, 5 folds, sem espelhamento | 0,955 (0,941) · 0,973 (0,968) · 0,967 (0,964) · 0,973 (0,971) | 3,65 (4,99) · 4,79 (5,94) · 4,90 (4,99) · 4,56 (5,53) |
+| C 128×128×96, fold 0, sem espelhamento | 0,958 (0,918) · 0,969 (0,965) · 0,961 (0,950) · 0,969 (0,965) | 5,32 (5,79) · 5,02 (5,89) · 5,53 (6,49) · 5,19 (5,98) |
+| C 128×96×64, fold 0, sem espelhamento | 0,905 (0,893) · 0,927 (0,907) · 0,910 (0,892) · 0,923 (0,913) | 13,27 (14,41) · 13,52 (16,92) · 15,48 (17,15) · 14,15 (16,07) |
 
 Leituras:
 
@@ -293,7 +293,7 @@ Leituras:
 ### 4.5 Margem do recorte
 
 O SynthSeg do app (rótulo Brain-Stem; `tools/tronco_synthseg_caixa.mjs`, `dados/tronco/synthseg_caixas.json`)
-deu, nos 8 exames baixados, caixas de 28–37 mm (lateral) × 28–33 mm (ântero-posterior) × 61–69 mm
+deu, nos 8 exames baixados, caixas de 29–38 mm (lateral) × 29–34 mm (ântero-posterior) × 62–73 mm
 (crânio-caudal). Quanto a segmentação de referência passa dessa caixa, em mm (positivo = passa):
 
 | Exame | Esquerda | Direita | Trás | Frente | Baixo | Cima |
@@ -305,8 +305,8 @@ deu, nos 8 exames baixados, caixas de 28–37 mm (lateral) × 28–33 mm (ânter
 A segmentação dos autores passa 4 a 6 mm da caixa do SynthSeg para os lados e 1 a 3 mm para baixo; não
 passa para cima nem para trás, e para frente só 1 mm num exame (por quê, não verificado; provavelmente os pedúnculos cerebrais,
 que o SynthSeg conta no diencéfalo ventral). Como o recorte precisa ter o tamanho do patch de qualquer
-forma (seção 4.4), a margem sobra: a caixa do SynthSeg mede no máximo 37×33×69 mm, e o recorte de
-192×192×160 centrado nela deixa pelo menos 60 mm de cada lado. Para um recorte menor, a margem mínima
+forma (seção 4.4), a margem sobra: a caixa do SynthSeg mede no máximo 38×34×73 mm, e o recorte de
+192×192×160 centrado nela deixa pelo menos 59 mm de cada lado. Para um recorte menor, a margem mínima
 medida seria de 6 mm lateral e 3 mm caudal, mas recortes menores enviesam o volume.
 
 ### 4.6 Baixar do Zenodo no navegador (sem redistribuir nada)
@@ -343,7 +343,7 @@ do container (reorientação, z-score da imagem inteira, volta à grade) e os vo
 | Opção | Passadas da rede | Precisão contra o container (3 exames) | No navegador | Licença |
 |---|---|---|---|---|
 | **A.** Igual ao container: janela deslizante, 5 folds, espelhamento | 160 a 320 de 192×192×160 | idêntica (é a referência) | **inviável**: cada passada não cabe na textura do WebGL e leva horas no CPU do TF.js | pesos convertidos: autorização dos autores, ou download do Zenodo no navegador |
-| **B.** Um recorte 192×192×160 no tronco do SynthSeg, 5 folds, sem espelhamento | 5 | **atende à meta**: Dice mín. 0,987 (mesencéfalo); \|Δvol\| ≤ 0,63% (medido) | **só em GPU com textura de 16384** com a rede do `main` (calculado; tempo e memória de vídeo não verificados, sem GPU aqui); em textura de 8192 falha (medido); no CPU do TF.js, {{CPU192}} por passada, ×5 | idem A; 5 folds = 312 MB em float16 (ou 1,25 GB do Zenodo) |
+| **B.** Um recorte 192×192×160 no tronco do SynthSeg, 5 folds, sem espelhamento | 5 | **atende à meta**: Dice mín. 0,987 (mesencéfalo); \|Δvol\| ≤ 0,63% (medido) | **só em GPU com textura de 16384** com a rede do `main` (calculado; tempo e memória de vídeo não verificados, sem GPU aqui); em textura de 8192 falha (medido); no CPU do TF.js, horas (~2,3 h estimadas; a medição passou de 50 min sem terminar) por passada, ×5 | idem A; 5 folds = 312 MB em float16 (ou 1,25 GB do Zenodo) |
 | **C.** Igual a B com 1 fold | 1 | **não atende**: mesencéfalo Dice mediano 0,982 (mín. 0,975), \|Δvol\| até 1,1% (medido) | idem B, uma passada | 62 MB em float16 |
 | **D.** Recorte 160×128×128, 1 fold | 1 | **não atende**: volume do tronco 2,2–2,7% menor, sempre (medido) | só em textura de 16384 (calculado); CPU do TF.js ~1 h por passada (estimado pela proporção de voxels) | 62 MB |
 | **E.** Recorte que cabe em textura de 8192 (≤ 128×128×96 com a rede do `main`), 1 fold | 1 | **não atende**: volume 3,5–6,0% menor em 128×128×96 e 9–16% em 128×96×64 (medido) | roda: 885 s (128×128×96) no WebGL por software e 2.190 s no CPU do TF.js (medidos); em GPU real, não verificado | 62 MB |
@@ -372,7 +372,7 @@ de licença. Os autores pedem a citação de Gesierich et al., Hum Brain Mapp 20
 **Nenhuma opção que rode a rede dentro do navegador foi viável nesta máquina com a precisão pedida.** A
 única que atinge a meta da Fase 2 com a rede no app é a B (recorte 192×192×160, 5 folds). Ela não cabe na
 textura de 8192 (medido), caberia numa GPU com textura de 16384 usando a rede atual do `main`
-(calculado), e no recuo para CPU leva {{CPU192}} por passada, vezes 5. Tempo e memória numa GPU real
+(calculado), e no recuo para CPU leva horas (~2,3 h estimadas; a medição passou de 50 min sem terminar) por passada, vezes 5. Tempo e memória numa GPU real
 **não foram verificados**: estas sessões não têm GPU. As versões que cabem em qualquer GPU (recortes
 menores, opções D e E) encolhem o volume de 2% a 16%, o que não serve para uma medida com norma.
 

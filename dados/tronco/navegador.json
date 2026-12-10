@@ -93,7 +93,8 @@
   "pssBaseMB": 2045,
   "pssPicoMB": 11280,
   "pesos": "f0_fp16",
-  "cpus": 4
+  "cpus": 4,
+  "nota": "PSS somou a medição em CPU de 192x192x160 que rodava ao mesmo tempo; não aproveitável"
  },
  {
   "forma": [
@@ -106,6 +107,19 @@
   "erro": "page.evaluate: Error: Requested texture size [13738x13739] greater than WebGL maximum on this browser / GPU [8192x8192].\n    at RR (http://127.0.0.1:38721/vendor/tf.fesm.min.js:17:770371)\n    at G_ (http://127.0.0.1:38721/vendor/tf.fesm.min.js:17:828445)\n    at j_ (http://127.0.0.1:38721/vendor/tf.f",
   "pssBaseMB": 1585,
   "pssPicoMB": 2105,
+  "pesos": "f0_fp16",
+  "cpus": 4,
+  "rede": "lib/medula-rede.js (main)"
+ },
+ {
+  "forma": [
+   192,
+   192,
+   160
+  ],
+  "pedido": "cpu",
+  "rede": "tools/tronco_rede.mjs",
+  "erro": "não concluída: rodou ~50 min (17h55 a ~18h45) sem terminar e o contêiner da sessão reiniciou; RSS do processo de renderização em ~1,5 GB aos 15 min",
   "pesos": "f0_fp16",
   "cpus": 4
  }
