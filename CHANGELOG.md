@@ -41,9 +41,12 @@ fragment shader". Nenhuma norma, z, percentil, limiar ou conta de área muda: o 
   publicada é 66,2 ± 6,69 mm².
 
 ### Não verificado
-- A rede em GPU física (o teste roda em WebGL por software). O passo inteiro no navegador: em WebGL por
-  software cada bloco leva cerca de 15 minutos e o cão de guarda do app (8 minutos sem progresso) encerra o
-  passo; numa GPU física o tempo por bloco não foi medido.
+- A rede em GPU física (o teste roda em WebGL por software). Em WebGL por software cada bloco leva de 12 a
+  15 minutos e o cão de guarda do app (8 minutos sem progresso) encerra o passo; numa GPU física o tempo por
+  bloco não foi medido.
+- Conferido depois da publicação, sem mudança no app: o passo inteiro, no app e com o worker real em WebGL
+  por software (cão de guarda alongado por um gancho de teste), deu no exame de exemplo o mesmo resultado do
+  motor em Node (1.137 voxels, 14 cortes, 78,11 mm²; `tests/browser/medula-exame.mjs`).
 
 ## [2.19.0] — 2026-12-10
 
