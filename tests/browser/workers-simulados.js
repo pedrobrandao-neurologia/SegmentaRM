@@ -16,15 +16,16 @@
         emit({ cmd: 'ui', message: 'fake ' + this.url.split('/').pop(), progressFrac: 0.5 })
         if (window.__fakeFail && window.__fakeFail.test(this.url)) { emit({ cmd: 'ui', message: '', progressFrac: -1, modalMessage: 'falha simulada: out of memory' }); return }
         if (/medula/.test(this.url)) {
-          // medula simulada: uma coluna de 5 × 5 voxels nos 60 cortes de baixo, no meio do exame; junção 25 voxels acima
+          // medula simulada: uma coluna de 5 × 5 voxels nos 60 cortes de baixo, no meio do exame; junção 20 voxels acima.
+          // Alcance de 21 a 80 mm: a janela de 30–50 mm tem margem, a de 54–74 mm não (6 mm) e a de 74–94 mm não cabe
           const [nx, ny, nz] = msg.dims; const mask = new Uint8Array(nx * ny * nz); const cx = nx >> 1; const cy = ny >> 1; const topo = Math.min(nz - 30, 60)
           for (let k = 0; k < topo; k++) for (let j = cy - 2; j <= cy + 2; j++) for (let i = cx - 2; i <= cx + 2; i++) mask[i + nx * (j + ny * k)] = 1
-          const pmj = [cx, cy + 8, topo + 25]
-          const cortes = Array.from({ length: topo }, (_, k) => ({ z: k, voxels: 25, area: 60 + 0.1 * k, anguloAP: 0, anguloRL: 0, dist: topo + 25 - k }))
+          const pmj = [cx, cy + 8, topo + 20]
+          const cortes = Array.from({ length: topo }, (_, k) => ({ z: k, voxels: 25, area: 60 + 0.1 * k, anguloAP: 0, anguloRL: 0, dist: topo + 20 - k }))
           const media = (a, b) => { const c = cortes.filter(x => x.dist > a && x.dist <= b); return c.length >= b - a ? c.reduce((t, x) => t + x.area, 0) / c.length : null }
-          const janelas = [['pmj40', 40], ['pmj64', 64], ['pmj84', 84]].map(([id, centro]) => ({ id, centro, extensao: 20, area: media(centro - 10, centro + 10), cortes: media(centro - 10, centro + 10) == null ? 0 : 20 }))
+          const janelas = [['pmj40', 40], ['pmj64', 64], ['pmj84', 84]].map(([id, centro]) => ({ id, centro, extensao: 20, area: media(centro - 10, centro + 10), cortes: media(centro - 10, centro + 10) == null ? 0 : 20, comMargem: media(centro - 10, centro + 10) != null && topo + 20 >= centro + 10 + 10 }))
           emit({ cmd: 'backend', name: 'cpu', exec: { backend: 'cpu' } })
-          emit({ cmd: 'img', img: mask, medula: { estado: window.__fakeMedulaEstado || 'ok', pmj: { voxel: pmj, mundo: [0, 0, 0], valor: 1.2 }, pmjInicial: pmj, pmjInstavel: null, caixas: null, voxels: 25 * topo, componentes: 1, tocadas: [], cortes, mm: [1, 1, 1], janelas, alcance: { de: 26, ate: topo + 25 }, modelo: 'medula simulada', origem: { modelo: 'simulado' }, origemPMJ: {}, dims: msg.dims, affine: msg.affine } })
+          emit({ cmd: 'img', img: mask, medula: { estado: window.__fakeMedulaEstado || 'ok', pmj: { voxel: pmj, mundo: [0, 0, 0], valor: 1.2 }, pmjInicial: pmj, pmjInstavel: null, caixas: null, voxels: 25 * topo, componentes: 1, tocadas: [], cortes, mm: [1, 1, 1], janelas, margem: 10, alcance: { de: 21, ate: topo + 20 }, modelo: 'medula simulada', origem: { modelo: 'simulado' }, origemPMJ: {}, dims: msg.dims, affine: msg.affine } })
           return
         }
         const img = msg.img || msg.niftiImage

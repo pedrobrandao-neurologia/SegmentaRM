@@ -26,7 +26,7 @@ Contextos candidatos, ainda sem validação (roteiro, WP6): ataxias e degeneraç
 
 ## (d) Desempenho técnico medido
 
-**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_cerebelo.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) da medida, usado no intervalo de 90% do z (`models/normative/erro_medida.json`, versão 1.0):
+**Medido pelo projeto** em exames repetidos de voluntários saudáveis de bases abertas (`docs/validacao/desempenho_tecnico_cerebelo.md`; protocolo em `docs/validacao/protocolo_desempenho_tecnico.md`). Coeficiente de variação intrassujeito (wCV) da medida, usado no intervalo de 90% do z (`models/normative/erro_medida_cerebelo.json`, versão 1.0):
 
 | Chave | Mesmo scanner, outro dia | Entre scanners |
 |---|---|---|

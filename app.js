@@ -19,7 +19,7 @@ import { desenharDiagrama2d, notasDoMapa, Z_MAX } from './lib/brainDiagram2d.js'
 import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
-import { loadNorms, compareToNorms, compararCerebelo, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas, fraseCentisParcelas } from './lib/normative.js'
+import { loadNorms, compareToNorms, compararCerebelo, compararMedula, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas, fraseCentisParcelas } from './lib/normative.js'
 import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
@@ -1569,12 +1569,14 @@ async function runMedulaStep () {
     state.medulaRetorno = null
     const m = state.medula; const br = (x, k = 1) => x.toFixed(k).replace('.', ',')
     if (m.estado === 'ok') {
-      const jan = m.janelas.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm: ${j.area == null ? 'fora do campo' : br(j.area) + ' mm²'}`).join('; ')
-      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. Sem referência normativa.`, 'ok')
+      await carregarNormasDaMedula()
+      const nzm = zVisivel('medula') ? normativoDaMedula() : null
+      const jan = m.janelas.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm: ${j.area == null ? 'fora da máscara' : br(j.area) + ' mm²'}`).join('; ')
+      log(`Medula: visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular. Área média por janela — ${jan}. ${nzm ? `P e z pelas ${nzm.proveniencia.norma}, ${Object.values(nzm.itens).some(it => it.ic90) ? 'com IC 90% do z' : 'sem intervalo'}.` : 'Sem referência normativa para este exame (informe idade e sexo; só a janela com margem tem norma).'}`, 'ok')
       tlNote('medula', `${m.modelo} — ${isGPU ? 'GPU (WebGL)' : 'CPU'}; ${m.voxels.toLocaleString('pt-BR')} voxels; alcance ${br(m.alcance.de, 0)}–${br(m.alcance.ate, 0)} mm`)
       if (m.tocadas && m.tocadas.length) tlNote('medula', 'a máscara encosta numa face da caixa de recorte: a medula pode estar cortada pela caixa', 'warn')
       if (m.pmjInstavel) tlNote('medula', 'junção pontomedular: ' + m.pmjInstavel + '. Confira a cruz no corte sagital antes de usar as distâncias', 'warn')
-      tlNote('medula', 'medida experimental, sem norma: a área muda cerca de 1,5% com deslocamentos de 1 voxel na caixa de recorte (docs/validacao/medula.md)', 'warn')
+      tlNote('medula', 'medida experimental: a área muda cerca de 1,5% com deslocamentos de 1 voxel na caixa de recorte (docs/validacao/medula.md)', 'warn')
       tlDone('medula', [], 'ok')
     } else {
       const txt = m.estado === 'sem-pmj' ? 'a junção pontomedular não foi encontrada; a medula não foi medida' : 'nenhuma medula encontrada abaixo da junção pontomedular'
@@ -1634,9 +1636,19 @@ function renderMedula () {
     $('medula-tabela').innerHTML = ''; $('medula-perfil').innerHTML = ''; $('medula-sagital').innerHTML = ''
     return
   }
-  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). Sem referência normativa.`
-  $('medula-tabela').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Distância à junção pontomedular</th><th>Área média (mm²)</th><th>Cortes</th></tr></thead><tbody>' +
-    m.janelas.map(j => `<tr><td>${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm</td><td>${j.area == null ? 'fora do campo de visão' : br(j.area)}</td><td>${j.cortes || '—'}</td></tr>`).join('') + '</tbody></table></div>'
+  const nz = zVisivel('medula') ? normativoDaMedula() : null
+  const comIc = !!(nz && Object.values(nz.itens).some(it => it.ic90))
+  const z2 = (z) => (z < 0 ? '−' : '+') + br(Math.abs(z), 2)
+  $('medula-resumo').textContent = `Medula visível de ${br(m.alcance.de, 0)} a ${br(m.alcance.ate, 0)} mm abaixo da junção pontomedular (${m.cortes.length} cortes). ${nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.` : 'Sem referência normativa: informe idade e sexo; só a janela com margem tem norma.'}`
+  const semMargem = m.janelas.some(j => j.area != null && j.comMargem === false)
+  $('medula-tabela').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Distância à junção pontomedular</th><th>Área média (mm²)</th>${nz ? '<th>P</th><th>z</th>' + (comIc ? '<th>IC 90%</th>' : '') : ''}<th>Cortes</th></tr></thead><tbody>` +
+    m.janelas.map(j => {
+      const it = nz && nz.itens['med-' + j.id]
+      return `<tr><td>${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm</td><td>${j.area == null ? 'fora da máscara' : br(j.area) + (j.comMargem === false ? ' ‡' : '')}</td>` +
+        (nz ? `<td>${it ? formatPercentil(it.percentile) : '—'}</td><td>${it ? z2(it.z) : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
+        `<td>${j.cortes || '—'}</td></tr>`
+    }).join('') + '</tbody></table></div>' +
+    (semMargem ? `<p class="note">‡ A máscara termina a menos de ${m.margem} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '')
   $('medula-perfil').innerHTML = perfilDaMedulaSVG(m)
   if (!m.sagital) m.sagital = sagitalDaMedula(m)
   $('medula-sagital').innerHTML = m.sagital ? `<img src="${m.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula em laranja e a junção marcada por uma cruz" style="aspect-ratio:${m.sagital.w} / ${(m.sagital.w * m.sagital.razao).toFixed(1)}">` : ''
@@ -2566,6 +2578,7 @@ async function abrirExameAnterior (arquivo) {
 async function updateNorms () {
   const age = parseFloat($('age').value)
   const sex = $('sex').value
+  renderMedula() // o z da medula só depende de idade, sexo e da amostra das normas
   if (!state.stats || !(age > 0) || !(sex === 'F' || sex === 'M')) {
     state.norms = null
     $('norm-panel').hidden = true
@@ -2717,6 +2730,26 @@ function carregarNormasDoCerebelo () {
       .then(([cc0, ampliada, erro]) => { state.normasCerebelo = { cc0, ampliada, erro }; return state.normasCerebelo })
   }
   return normasCerebeloP
+}
+// normas da medula cervical (models/normative/normas_medula*.json): a mesma amostra das normas CUCA em
+// uso; carregadas na primeira vez em que o passo da medula é rodado
+let normasMedulaP = null
+function carregarNormasDaMedula () {
+  if (!normasMedulaP) {
+    const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
+    normasMedulaP = Promise.all([ler('normas_medula.json'), ler('normas_medula_ampliadas.json'), ler('erro_medida_medula.json')])
+      .then(([cc0, ampliada, erro]) => { state.normasMedula = { cc0, ampliada, erro }; return state.normasMedula })
+  }
+  return normasMedulaP
+}
+// z das janelas da medula, quando as normas CUCA estão ligadas e há idade e sexo. Não depende da
+// segmentação do encéfalo: a norma é da área medida pelo passo da medula
+function normativoDaMedula () {
+  const nm = state.normasMedula; const m = state.medula
+  if (!m || m.estado !== 'ok' || !nm || state.normasPropriasPreferidas === false) return null
+  const age = parseFloat($('age').value); const sex = $('sex').value
+  if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
+  return compararMedula(m, { age, sex }, nm[amostraDasNormas()] || nm.cc0 || null, nm.erro || null)
 }
 // z dos lóbulos do cerebelo, quando as normas do mesmo método estão em uso e há idade e sexo
 function normativoDoCerebelo () {
@@ -2922,6 +2955,12 @@ function reprodutibilidadeMeta () {
   if (/FastSurfer/i.test(modelo)) add('fastsurfer')
   if (state.cereb) add('cerebnet')
   if (state.medula) add('medula')
+  // normas da medula, quando o z das janelas é mostrado
+  if (state.medula && zVisivel('medula')) {
+    const nzm = normativoDaMedula()
+    if (nzm) add(amostraDasNormas() === 'ampliada' && state.normasMedula.ampliada ? 'normas_medula_ampliadas' : 'normas_medula')
+    if (nzm && Object.values(nzm.itens).some(it => it.ic90)) add('erro_medida_medula')
+  }
   // normas do cerebelo, quando o z dos lóbulos é mostrado
   if (state.cereb && zVisivel('cerebnet')) {
     const nzc = normativoDoCerebelo()
@@ -3016,7 +3055,7 @@ function metaNow () {
     controle: !!($('coorte-controle') && $('coorte-controle').checked),
     alertasQC: state.alertasQC || [],
     hoc: state.hoc || null,
-    medula: state.medula ? { estado: state.medula.estado, modelo: state.medula.modelo, origem: state.medula.origem, origem_pmj: state.medula.origemPMJ, pmj: state.medula.pmj, pmj_instavel: state.medula.pmjInstavel || null, alcance_mm: state.medula.alcance, janelas: state.medula.janelas, cortes: state.medula.cortes, voxels: state.medula.voxels, componentes: state.medula.componentes, faces_tocadas: state.medula.tocadas, voxel_mm: state.medula.mm } : null,
+    medula: state.medula ? { estado: state.medula.estado, modelo: state.medula.modelo, origem: state.medula.origem, origem_pmj: state.medula.origemPMJ, pmj: state.medula.pmj, pmj_instavel: state.medula.pmjInstavel || null, alcance_mm: state.medula.alcance, margem_mm: state.medula.margem ?? null, normativo: zVisivel('medula') ? normativoDaMedula() : null, janelas: state.medula.janelas, cortes: state.medula.cortes, voxels: state.medula.voxels, componentes: state.medula.componentes, faces_tocadas: state.medula.tocadas, voxel_mm: state.medula.mm } : null,
     cerebelo: state.cereb ? { modelo: state.cereb.modelo, origem: state.cereb.origem, metodo: state.cereb.volumes.metodo, estruturas: state.cereb.volumes.estruturas, agregados: state.cereb.volumes.agregados, contagens: state.cereb.stats, recorte: { canto: state.cereb.canto, lado: 128 }, voxel_nativo_mm: state.cereb.voxelNativoMm || null, aviso_resolucao: state.cereb.avisoResolucao || null, normativo: zVisivel('cerebnet') ? normativoDoCerebelo() : null } : null,
     assimetria: state.assimetria || null,
     refAssimetria: referenciaAssimetriaMeta(),
