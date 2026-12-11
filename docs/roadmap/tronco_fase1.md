@@ -417,3 +417,146 @@ Perguntas para Pedro:
 - O artigo (Gesierich et al., 2025) não foi lido; tudo o que está aqui vem do repositório, dos pesos e das
   medições.
 - O MD-GRU não foi rodado nem convertido.
+
+## 9. Decisões de 11/12/2026 e medições feitas depois
+
+Decisões de Pedro:
+- **DEC-35:** o CUCA deve rodar o modelo, de preferência numa versão mais simples.
+- **DEC-33:** pedir autorização aos autores. O rascunho está na seção 9.4.
+- **DEC-36:** a meta vale para cada estrutura (o mesencéfalo é o que mais importa no diagnóstico), e os
+  componentes conexos devem ser medidos num grupo maior de controles.
+
+### 9.1 Versão mais simples: combinações de folds e espelhamentos
+
+Ferramentas:
+- `tools/tronco_combinacoes.py` rodou o seguinte em 5 controles (ds004856, ds000030, ds003097, ds007522 e ds005752):
+  - a referência dos autores (5 folds, 8 espelhamentos, janela deslizante);
+  - as 40 saídas de um recorte de 192×192×160 centrado na caixa do SynthSeg (5 folds × 8 espelhamentos).
+- `tools/tronco_combinacoes_analise.py` avaliou todas as combinações: 31 subconjuntos de folds × espelhamento em
+  1, 2 (em x, y ou z), 4 ou 8 orientações.
+- Resultado: `dados/tronco/combinacoes.json`.
+- Meta por estrutura (mesencéfalo, ponte e bulbo): Dice mediano ≥ 0,98 e |dif. de volume| < 1% em todos os exames.
+
+| Configuração | Passadas | Mesencéfalo: Dice mín.; \|Δvol\| máx. | Ponte | Bulbo | Meta |
+|---|---|---|---|---|---|
+| 1 fold (cada um dos 5), sem espelhamento | 1 | 0,959 a 0,968; 1,6% a 3,3% | 0,979 a 0,988; até 1,7% | 0,966 a 0,981; até 3,9% | não |
+| fold 0, 8 espelhamentos | 8 | 0,963; 2,8% | 0,990; 1,0% | 0,981; 1,1% | não |
+| **5 folds, sem espelhamento** | **5** | **0,984; 0,80%** | **0,994; 0,26%** | **0,986; 0,39%** | **sim** |
+| 5 folds, 4 espelhamentos | 20 | 0,991; 1,06% | 0,995; 0,27% | 0,988; 0,41% | não (por 0,06 p.p.) |
+| 5 folds, 8 espelhamentos (no recorte) | 40 | 0,993; 0,82% | 0,995; 0,14% | 0,987; 0,49% | sim |
+
+Leitura:
+- **Nenhuma configuração com 1 fold atinge a meta.** O mesencéfalo falha em todas.
+- **A configuração mais barata que atinge a meta com folga em todas as estruturas é 5 folds sem espelhamento:
+  5 passadas, contra 40 do container.** Por isso ela é a recomendada.
+- Uma combinação de 3 folds também passou: os folds 0, 1 e 4, com mesencéfalo em 0,980 e 0,78%.
+  - Foi 1 dos 10 trios possíveis, escolhido depois de ver 5 exames. É provável que seja acaso.
+  - Não recomendo usá-la sem confirmação em outros exames.
+- **A margem é estreita.** Mesmo com os 40 passos, o recorte sozinho já fica a 0,82% do container no
+  volume do mesencéfalo. Por isso, 5 folds com 4 espelhamentos ficou fora da meta por pouco.
+  - Com 5 exames, a diferença entre 0,80% e 1,06% está dentro do ruído.
+  - A confirmação com 20 exames continua pendente (Fase 2).
+- **Uma rede menor treinada para imitar a original (destilação) não foi tentada.**
+  - Ela exige treinar com exames rotulados.
+  - Gera um modelo derivado, que a licença ND só permite com autorização dos autores.
+  - Fica como possibilidade se a autorização vier.
+
+### 9.2 Página de teste em GPU (para os Macs de Pedro)
+
+`tools/tronco_teste_gpu.html` é uma página isolada. É gerada por `tools/tronco_teste_gpu_montar.py` e conferida em
+`dados/tronco/teste_gpu_conferencia.json`.
+
+Uso:
+1. Baixar o arquivo e abri-lo direto do disco (file://), no Safari ou no Chrome.
+2. Marcar **"5 folds no 192×192×160"**, que é a configuração recomendada em 9.1.
+3. Clicar em "Iniciar".
+4. No fim, "Baixar resultado" e mandar o JSON.
+
+O que a página faz:
+- Baixa os pesos originais direto do Zenodo, por faixas do arquivo, e confere o SHA-256 de cada fold.
+  - Não usa nada redistribuído por nós.
+  - São 250 MB por fold, ou 1,25 GB com os 5.
+- Converte no navegador.
+- Mede o tamanho máximo de textura, o tempo da 1ª e da 2ª passada e a memória da GPU.
+- Compara os rótulos com os valores esperados do PyTorch, gerados com entrada sintética determinística.
+- Não lê nenhum exame.
+
+Sem número de Pedro, tempo e memória em GPU física continuam **não verificados**.
+
+### 9.3 Componentes conexos em 35 controles (DEC-36)
+
+`tools/tronco_componentes.py` rodou a configuração recomendada em 9.1 (recorte de 192×192×160, 5 folds, sem
+espelhamento):
+- 35 controles, um por sítio de `dados/normas/manifesto.json`, sorteados com semente 36, excluindo os 5 de 9.1;
+- 35 sítios, aparelhos GE, Philips e Siemens (os 21 do FCON sem fabricante registrado), idades de 18 a 77 anos;
+  14 exames reamostrados pelo nnU-Net para 1 mm.
+
+Diferença em relação ao app: o centro do recorte veio de uma passada do fold 0 em janela deslizante, não do
+SynthSeg, porque o SynthSeg não roda aqui para dezenas de exames. Os 35 rodaram sem erro e em nenhum o tronco
+encostou na borda do recorte.
+
+Resultado em `dados/tronco/componentes_controles.json`:
+
+| Estrutura | Componentes (mín. a máx.) | Exames com 1 componente | Maior componente extra | Soma dos extras (máx.) |
+|---|---|---|---|---|
+| Mesencéfalo | 1 a 7 | 8/35 | 4 voxels | 7 voxels |
+| Ponte | 1 a 2 | 30/35 | 1 voxel | 1 voxel |
+| Bulbo | 1 a 2 | 31/35 | 4 voxels | 4 voxels |
+| Tronco (1 a 3) | 1 a 7 | 8/35 | 4 voxels | 7 voxels |
+
+Comparação com o container nos 5 exames de 9.1 (`dados/tronco/componentes_5exames.json`):
+- a referência dos autores também tem extras de 1 a 2 voxels no mesencéfalo;
+- a configuração simplificada tem de 0 a 2 extras a mais, todos de 1 ou 2 voxels.
+
+Leitura:
+- **Contar componentes não serve como QC.** Em controles, o mesencéfalo tem mais de um componente em 27 de 35
+  exames, mas os extras são fragmentos de até 4 voxels (4 mm³).
+- Um critério que separa isso de uma falha real olha o **tamanho do maior componente extra**, não o número de
+  componentes.
+- O limiar fica **a definir** por Pedro. O dado disponível é este: o máximo em 40 controles foi de 4 voxels
+  (35 aqui e 5 de 9.1).
+- Ainda não foi medido nenhum exame com patologia, nem com o bulbo cortado.
+
+Observação não verificada: três exames antigos do FCON têm bulbo pequeno (2266, 3166 e 3648 mm³, contra cerca de
+4000 a 5800 nos demais):
+- AnnArbor_b sub-33437;
+- AnnArbor_a sub-47191;
+- Newark sub-59397.
+
+Isso é compatível com um campo de visão que corta o bulbo, o caso que o QC de "bulbo cortado" deve pegar. As
+imagens não foram inspecionadas, então a causa não está confirmada.
+
+### 9.4 Rascunho do pedido de autorização (DEC-33)
+
+Destinatário: o autor correspondente de Gesierich et al., Hum Brain Mapp 2025;46:e70141. O `LICENSE` do
+repositório manda contatá-lo; o endereço não foi verificado aqui. Pedro preenche os campos entre colchetes.
+
+> Subject: Permission request: browser port of the MARS-brainstem nnU-Net weights (non-commercial research tool)
+>
+> Dear Dr. [name],
+>
+> I am a neurologist and cognitive neuroscience researcher at [institution]. I develop CUCA
+> (github.com/pedrobrandao-neurologia/SegmentaRM), a free, open-source research tool for T1 MRI volumetry that runs
+> entirely in the web browser: no server, and no image ever leaves the user's computer. It already includes browser
+> ports of SynthSeg, FastSurferCNN, CerebNet and the Spinal Cord Toolbox contrast-agnostic model, with age- and
+> sex-specific norms.
+>
+> We would like to add brainstem subregion volumetry with your nnU-Net model (Zenodo 10.5281/zenodo.13323293),
+> citing your 2025 Human Brain Mapping paper and stating that it is not a medical device and is for research use only.
+> To run in the browser, the weights must be converted to another format (TensorFlow.js tensor layout, float16), which
+> the NoDerivatives clause of CC BY-NC-ND 4.0 does not allow us to redistribute without your permission.
+>
+> Before writing to you, we checked the port carefully against your container pipeline (nnU-Net 1.7.1, same pre- and
+> post-processing): the converted network reproduces the PyTorch outputs, and we measured the accuracy cost of each
+> simplification against the full 5-fold, test-time-augmented output. The details are public in our repository
+> (docs/roadmap/tronco_fase1.md).
+>
+> Would you allow us to redistribute the converted weights (all five folds) within CUCA, for non-commercial research
+> and teaching use only, with full attribution and a link to your repository? We would of course share our
+> validation results with you, and we are happy to follow any conditions you set.
+>
+> Kind regards,
+> [name]
+
+Enquanto a autorização não vem, a página de 9.2 mostra o caminho que não depende dela: baixar os pesos originais
+do Zenodo no navegador do usuário.

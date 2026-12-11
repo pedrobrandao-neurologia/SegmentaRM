@@ -1,0 +1,1760 @@
+{
+ "descricao": "Componentes 6-conexos da configuração simplificada (recorte 192x192x160, 5 folds, sem espelhamento) em 35 controles, um por sítio de dados/normas/manifesto.json (sorteio com semente 36). Centro do recorte pela passada do fold 0 em janela deslizante, não pelo SynthSeg. Voxels de 1 mm (espaço do nnU-Net). Ferramenta: tools/tronco_componentes.py.",
+ "resumo": {
+  "mesencefalo": {
+   "componentes_min": 1,
+   "componentes_max": 7,
+   "exames_com_1_componente": 8,
+   "maior_componente_extra_max_voxels": 4,
+   "soma_extras_max_voxels": 7
+  },
+  "ponte": {
+   "componentes_min": 1,
+   "componentes_max": 2,
+   "exames_com_1_componente": 30,
+   "maior_componente_extra_max_voxels": 1,
+   "soma_extras_max_voxels": 1
+  },
+  "bulbo": {
+   "componentes_min": 1,
+   "componentes_max": 2,
+   "exames_com_1_componente": 31,
+   "maior_componente_extra_max_voxels": 4,
+   "soma_extras_max_voxels": 4
+  },
+  "tronco": {
+   "componentes_min": 1,
+   "componentes_max": 7,
+   "exames_com_1_componente": 8,
+   "maior_componente_extra_max_voxels": 4,
+   "soma_extras_max_voxels": 7
+  }
+ },
+ "exames": [
+  {
+   "exame": "ds000030_sub-10228",
+   "orientacao": "RAS",
+   "forma": [
+    255,
+    255,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 163.7,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 5,
+    "tamanhos": [
+     5506,
+     2,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 5511.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13140
+    ],
+    "volume_mm3": 13140.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4288
+    ],
+    "volume_mm3": 4288.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     22935,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 22939.0
+   },
+   "sitio": "la5c",
+   "idade": 40.0,
+   "sexo": "F",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds002785_sub-0052",
+   "orientacao": "LAS",
+   "forma": [
+    220,
+    240,
+    184
+   ],
+   "reamostrado": false,
+   "tempo_s": 154.7,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 3,
+    "tamanhos": [
+     7368,
+     1,
+     1
+    ],
+    "volume_mm3": 7370.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     17086
+    ],
+    "volume_mm3": 17086.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5765
+    ],
+    "volume_mm3": 5765.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     30219,
+     1,
+     1
+    ],
+    "volume_mm3": 30221.0
+   },
+   "sitio": "aomic_piop1",
+   "idade": 23.25,
+   "sexo": "M",
+   "fabricante": "Philips",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds002790_sub-0001",
+   "orientacao": "LAS",
+   "forma": [
+    220,
+    234,
+    187
+   ],
+   "reamostrado": false,
+   "tempo_s": 152.4,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     6494,
+     1
+    ],
+    "volume_mm3": 6495.0
+   },
+   "ponte": {
+    "n": 2,
+    "tamanhos": [
+     16143,
+     1
+    ],
+    "volume_mm3": 16144.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5347
+    ],
+    "volume_mm3": 5347.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     27984,
+     1,
+     1
+    ],
+    "volume_mm3": 27986.0
+   },
+   "sitio": "aomic_piop2",
+   "idade": 25.5,
+   "sexo": "M",
+   "fabricante": "Philips",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds003097_sub-0547",
+   "orientacao": "LAS",
+   "forma": [
+    232,
+    249,
+    160
+   ],
+   "reamostrado": false,
+   "tempo_s": 97.2,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     5909,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 5912.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13758
+    ],
+    "volume_mm3": 13758.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4834
+    ],
+    "volume_mm3": 4834.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     24501,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 24504.0
+   },
+   "sitio": "aomic_id1000",
+   "idade": 25.75,
+   "sexo": "F",
+   "fabricante": "Philips",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds003592_sub-115",
+   "orientacao": "PIR",
+   "forma": [
+    215,
+    245,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 146.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     6501,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 6504.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     17939
+    ],
+    "volume_mm3": 17939.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4636
+    ],
+    "volume_mm3": 4636.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     29077,
+     1,
+     1
+    ],
+    "volume_mm3": 29079.0
+   },
+   "sitio": "ds3592_s1",
+   "idade": 62.0,
+   "sexo": "M",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds003592_sub-240",
+   "orientacao": "RAS",
+   "forma": [
+    255,
+    253,
+    192
+   ],
+   "reamostrado": false,
+   "tempo_s": 160.5,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 7,
+    "tamanhos": [
+     5897,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 5904.0
+   },
+   "ponte": {
+    "n": 2,
+    "tamanhos": [
+     13976,
+     1
+    ],
+    "volume_mm3": 13977.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4423
+    ],
+    "volume_mm3": 4423.0
+   },
+   "tronco": {
+    "n": 7,
+    "tamanhos": [
+     24297,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 24304.0
+   },
+   "sitio": "ds3592_s2",
+   "idade": 20.0,
+   "sexo": "M",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds004173_sub-890465",
+   "orientacao": "RAS",
+   "forma": [
+    218,
+    239,
+    181
+   ],
+   "reamostrado": false,
+   "tempo_s": 157.5,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 5,
+    "tamanhos": [
+     5869,
+     2,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 5874.0
+   },
+   "ponte": {
+    "n": 2,
+    "tamanhos": [
+     13573,
+     1
+    ],
+    "volume_mm3": 13574.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4718
+    ],
+    "volume_mm3": 4718.0
+   },
+   "tronco": {
+    "n": 5,
+    "tamanhos": [
+     24161,
+     2,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 24166.0
+   },
+   "sitio": "mrart",
+   "idade": 25.17,
+   "sexo": "F",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds004856_sub-2095_w1",
+   "orientacao": "PSR",
+   "forma": [
+    256,
+    204,
+    160
+   ],
+   "reamostrado": false,
+   "tempo_s": 94.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     6758,
+     2
+    ],
+    "volume_mm3": 6760.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     15632
+    ],
+    "volume_mm3": 15632.0
+   },
+   "bulbo": {
+    "n": 2,
+    "tamanhos": [
+     5585,
+     1
+    ],
+    "volume_mm3": 5586.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     27976,
+     2
+    ],
+    "volume_mm3": 27978.0
+   },
+   "sitio": "dlbs",
+   "idade": 53.0,
+   "sexo": "M",
+   "fabricante": "Philips",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds005752_sub-ON52733",
+   "orientacao": "RAS",
+   "forma": [
+    256,
+    253,
+    208
+   ],
+   "reamostrado": false,
+   "tempo_s": 129.3,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     7132,
+     3,
+     1,
+     1
+    ],
+    "volume_mm3": 7137.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     15899
+    ],
+    "volume_mm3": 15899.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5261
+    ],
+    "volume_mm3": 5261.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     28292,
+     3,
+     1,
+     1
+    ],
+    "volume_mm3": 28297.0
+   },
+   "sitio": "nimh_mprage",
+   "idade": 24.0,
+   "sexo": "M",
+   "fabricante": "GE",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds005752_sub-ON72409",
+   "orientacao": "RAS",
+   "forma": [
+    263,
+    253,
+    235
+   ],
+   "reamostrado": true,
+   "tempo_s": 135.0,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     5428,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 5432.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14057
+    ],
+    "volume_mm3": 14057.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4675
+    ],
+    "volume_mm3": 4675.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     24160,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 24164.0
+   },
+   "sitio": "nimh_fspgr",
+   "idade": 21.0,
+   "sexo": "F",
+   "fabricante": "GE",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds007522_sub-HML0485",
+   "orientacao": "RAS",
+   "forma": [
+    243,
+    239,
+    207
+   ],
+   "reamostrado": false,
+   "tempo_s": 138.2,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 6,
+    "tamanhos": [
+     5993,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 5999.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14684
+    ],
+    "volume_mm3": 14684.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4683
+    ],
+    "volume_mm3": 4683.0
+   },
+   "tronco": {
+    "n": 6,
+    "tamanhos": [
+     25360,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 25366.0
+   },
+   "sitio": "pan_miami",
+   "idade": 77.0,
+   "sexo": "M",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds007522_sub-HML0602",
+   "orientacao": "RAS",
+   "forma": [
+    253,
+    239,
+    208
+   ],
+   "reamostrado": false,
+   "tempo_s": 172.8,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 5,
+    "tamanhos": [
+     6367,
+     2,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 6372.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14846
+    ],
+    "volume_mm3": 14846.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5311
+    ],
+    "volume_mm3": 5311.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     26525,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 26529.0
+   },
+   "sitio": "pan_tucson",
+   "idade": 61.0,
+   "sexo": "M",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds007522_sub-HML0647",
+   "orientacao": "RAS",
+   "forma": [
+    246,
+    244,
+    197
+   ],
+   "reamostrado": false,
+   "tempo_s": 162.8,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5307,
+     1
+    ],
+    "volume_mm3": 5308.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14679
+    ],
+    "volume_mm3": 14679.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5069
+    ],
+    "volume_mm3": 5069.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     25055,
+     1
+    ],
+    "volume_mm3": 25056.0
+   },
+   "sitio": "pan_baltimore",
+   "idade": 71.0,
+   "sexo": "M",
+   "fabricante": "Philips",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "ds007522_sub-HML0972",
+   "orientacao": "RAS",
+   "forma": [
+    255,
+    239,
+    200
+   ],
+   "reamostrado": false,
+   "tempo_s": 166.5,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 6,
+    "tamanhos": [
+     6225,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 6231.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     16206
+    ],
+    "volume_mm3": 16206.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4863
+    ],
+    "volume_mm3": 4863.0
+   },
+   "tronco": {
+    "n": 6,
+    "tamanhos": [
+     27294,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 27300.0
+   },
+   "sitio": "pan_atlanta",
+   "idade": 62.0,
+   "sexo": "F",
+   "fabricante": "Siemens",
+   "licenca": "CC0"
+  },
+  {
+   "exame": "fcon1000_AnnArbor_a_sub-47191",
+   "orientacao": "LAS",
+   "forma": [
+    154,
+    256,
+    256
+   ],
+   "reamostrado": true,
+   "tempo_s": 150.4,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     6263
+    ],
+    "volume_mm3": 6263.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14420
+    ],
+    "volume_mm3": 14420.0
+   },
+   "bulbo": {
+    "n": 2,
+    "tamanhos": [
+     3165,
+     1
+    ],
+    "volume_mm3": 3166.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     23849
+    ],
+    "volume_mm3": 23849.0
+   },
+   "sitio": "fcon_annarbor_a",
+   "idade": 27.75,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_AnnArbor_b_sub-33437",
+   "orientacao": "LAS",
+   "forma": [
+    149,
+    256,
+    256
+   ],
+   "reamostrado": true,
+   "tempo_s": 141.6,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5429,
+     1
+    ],
+    "volume_mm3": 5430.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13209
+    ],
+    "volume_mm3": 13209.0
+   },
+   "bulbo": {
+    "n": 2,
+    "tamanhos": [
+     2262,
+     4
+    ],
+    "volume_mm3": 2266.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     20901,
+     4
+    ],
+    "volume_mm3": 20905.0
+   },
+   "sitio": "fcon_annarbor_b",
+   "idade": 19.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Atlanta_sub-52783",
+   "orientacao": "LAS",
+   "forma": [
+    255,
+    223,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 134.9,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     4978,
+     1
+    ],
+    "volume_mm3": 4979.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     11969
+    ],
+    "volume_mm3": 11969.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4051
+    ],
+    "volume_mm3": 4051.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     20998,
+     1
+    ],
+    "volume_mm3": 20999.0
+   },
+   "sitio": "fcon_atlanta",
+   "idade": 22.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Baltimore_sub-90893",
+   "orientacao": "LAS",
+   "forma": [
+    256,
+    200,
+    200
+   ],
+   "reamostrado": false,
+   "tempo_s": 133.7,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     5606
+    ],
+    "volume_mm3": 5606.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13100
+    ],
+    "volume_mm3": 13100.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4854
+    ],
+    "volume_mm3": 4854.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     23560
+    ],
+    "volume_mm3": 23560.0
+   },
+   "sitio": "fcon_baltimore",
+   "idade": 39.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Bangor_sub-73082",
+   "orientacao": "LAS",
+   "forma": [
+    174,
+    206,
+    155
+   ],
+   "reamostrado": false,
+   "tempo_s": 74.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5989,
+     1
+    ],
+    "volume_mm3": 5990.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14792
+    ],
+    "volume_mm3": 14792.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5205
+    ],
+    "volume_mm3": 5205.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     25986,
+     1
+    ],
+    "volume_mm3": 25987.0
+   },
+   "sitio": "fcon_bangor",
+   "idade": 19.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Beijing_Zang_sub-42555",
+   "orientacao": "LAS",
+   "forma": [
+    167,
+    180,
+    170
+   ],
+   "reamostrado": true,
+   "tempo_s": 69.8,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     5582
+    ],
+    "volume_mm3": 5582.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     11930
+    ],
+    "volume_mm3": 11930.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4289
+    ],
+    "volume_mm3": 4289.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     21801
+    ],
+    "volume_mm3": 21801.0
+   },
+   "sitio": "fcon_beijing_zang",
+   "idade": 18.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Berlin_Margulies_sub-85681",
+   "orientacao": "LAS",
+   "forma": [
+    255,
+    255,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 133.0,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     5193,
+     3,
+     1,
+     1
+    ],
+    "volume_mm3": 5198.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     12685
+    ],
+    "volume_mm3": 12685.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4276
+    ],
+    "volume_mm3": 4276.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     22154,
+     3,
+     1,
+     1
+    ],
+    "volume_mm3": 22159.0
+   },
+   "sitio": "fcon_berlin_margulies",
+   "idade": 26.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Cambridge_Buckner_sub-13216",
+   "orientacao": "LAS",
+   "forma": [
+    229,
+    229,
+    173
+   ],
+   "reamostrado": true,
+   "tempo_s": 137.6,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     7024
+    ],
+    "volume_mm3": 7024.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     16532
+    ],
+    "volume_mm3": 16532.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5574
+    ],
+    "volume_mm3": 5574.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     29130
+    ],
+    "volume_mm3": 29130.0
+   },
+   "sitio": "fcon_cambridge_buckner",
+   "idade": 18.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_ICBM_sub-85442",
+   "orientacao": "LAS",
+   "forma": [
+    255,
+    255,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 130.5,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 6,
+    "tamanhos": [
+     6507,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 6514.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14976
+    ],
+    "volume_mm3": 14976.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5124
+    ],
+    "volume_mm3": 5124.0
+   },
+   "tronco": {
+    "n": 6,
+    "tamanhos": [
+     26607,
+     3,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 26614.0
+   },
+   "sitio": "fcon_icbm",
+   "idade": 43.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Leiden_2180_sub-01553",
+   "orientacao": "LAS",
+   "forma": [
+    168,
+    224,
+    179
+   ],
+   "reamostrado": true,
+   "tempo_s": 89.8,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     6182,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 6186.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     15925
+    ],
+    "volume_mm3": 15925.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5077
+    ],
+    "volume_mm3": 5077.0
+   },
+   "tronco": {
+    "n": 4,
+    "tamanhos": [
+     27184,
+     2,
+     1,
+     1
+    ],
+    "volume_mm3": 27188.0
+   },
+   "sitio": "fcon_leiden_2180",
+   "idade": 20.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Leiden_2200_sub-72247",
+   "orientacao": "LAS",
+   "forma": [
+    168,
+    224,
+    179
+   ],
+   "reamostrado": true,
+   "tempo_s": 88.4,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     5660
+    ],
+    "volume_mm3": 5660.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13215
+    ],
+    "volume_mm3": 13215.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4527
+    ],
+    "volume_mm3": 4527.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     23402
+    ],
+    "volume_mm3": 23402.0
+   },
+   "sitio": "fcon_leiden_2200",
+   "idade": 20.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Milwaukee_b_sub-56582",
+   "orientacao": "LAS",
+   "forma": [
+    144,
+    240,
+    240
+   ],
+   "reamostrado": true,
+   "tempo_s": 90.3,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 3,
+    "tamanhos": [
+     5013,
+     1,
+     1
+    ],
+    "volume_mm3": 5015.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     12073
+    ],
+    "volume_mm3": 12073.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     3898
+    ],
+    "volume_mm3": 3898.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     20984,
+     1,
+     1
+    ],
+    "volume_mm3": 20986.0
+   },
+   "sitio": "fcon_milwaukee_b",
+   "idade": 57.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Munchen_sub-96752",
+   "orientacao": "LAS",
+   "forma": [
+    255,
+    255,
+    160
+   ],
+   "reamostrado": false,
+   "tempo_s": 98.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 4,
+    "tamanhos": [
+     6497,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 6500.0
+   },
+   "ponte": {
+    "n": 2,
+    "tamanhos": [
+     17630,
+     1
+    ],
+    "volume_mm3": 17631.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4823
+    ],
+    "volume_mm3": 4823.0
+   },
+   "tronco": {
+    "n": 5,
+    "tamanhos": [
+     28950,
+     1,
+     1,
+     1,
+     1
+    ],
+    "volume_mm3": 28954.0
+   },
+   "sitio": "fcon_munchen",
+   "idade": 63.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_NewYork_b_sub-32574",
+   "orientacao": "LAS",
+   "forma": [
+    255,
+    255,
+    170
+   ],
+   "reamostrado": true,
+   "tempo_s": 134.9,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     6168
+    ],
+    "volume_mm3": 6168.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     16250
+    ],
+    "volume_mm3": 16250.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     5252
+    ],
+    "volume_mm3": 5252.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     27670
+    ],
+    "volume_mm3": 27670.0
+   },
+   "sitio": "fcon_newyork_b",
+   "idade": 32.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Newark_sub-59397",
+   "orientacao": "LAS",
+   "forma": [
+    160,
+    219,
+    219
+   ],
+   "reamostrado": true,
+   "tempo_s": 87.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     6244
+    ],
+    "volume_mm3": 6244.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14449
+    ],
+    "volume_mm3": 14449.0
+   },
+   "bulbo": {
+    "n": 2,
+    "tamanhos": [
+     3647,
+     1
+    ],
+    "volume_mm3": 3648.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     24340,
+     1
+    ],
+    "volume_mm3": 24341.0
+   },
+   "sitio": "fcon_newark",
+   "idade": 24.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Orangeburg_sub-87309",
+   "orientacao": "LAS",
+   "forma": [
+    131,
+    176,
+    131
+   ],
+   "reamostrado": true,
+   "tempo_s": 57.2,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5518,
+     1
+    ],
+    "volume_mm3": 5519.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     16855
+    ],
+    "volume_mm3": 16855.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4574
+    ],
+    "volume_mm3": 4574.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     26948
+    ],
+    "volume_mm3": 26948.0
+   },
+   "sitio": "fcon_orangeburg",
+   "idade": 43.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Oulu_sub-91222",
+   "orientacao": "LAS",
+   "forma": [
+    166,
+    236,
+    240
+   ],
+   "reamostrado": true,
+   "tempo_s": 86.4,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5921,
+     3
+    ],
+    "volume_mm3": 5924.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14696
+    ],
+    "volume_mm3": 14696.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4353
+    ],
+    "volume_mm3": 4353.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     24970,
+     3
+    ],
+    "volume_mm3": 24973.0
+   },
+   "sitio": "fcon_oulu",
+   "idade": 22.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Oxford_sub-47141",
+   "orientacao": "LAS",
+   "forma": [
+    192,
+    192,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 67.7,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 3,
+    "tamanhos": [
+     5881,
+     4,
+     1
+    ],
+    "volume_mm3": 5886.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13541
+    ],
+    "volume_mm3": 13541.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4081
+    ],
+    "volume_mm3": 4081.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     23503,
+     4,
+     1
+    ],
+    "volume_mm3": 23508.0
+   },
+   "sitio": "fcon_oxford",
+   "idade": 29.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_PaloAlto_sub-29935",
+   "orientacao": "LAS",
+   "forma": [
+    220,
+    186,
+    198
+   ],
+   "reamostrado": true,
+   "tempo_s": 95.4,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 1,
+    "tamanhos": [
+     5603
+    ],
+    "volume_mm3": 5603.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     14557
+    ],
+    "volume_mm3": 14557.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4799
+    ],
+    "volume_mm3": 4799.0
+   },
+   "tronco": {
+    "n": 1,
+    "tamanhos": [
+     24959
+    ],
+    "volume_mm3": 24959.0
+   },
+   "sitio": "fcon_paloalto",
+   "idade": 33.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_Queensland_sub-56353",
+   "orientacao": "LAS",
+   "forma": [
+    239,
+    230,
+    239
+   ],
+   "reamostrado": true,
+   "tempo_s": 150.8,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 3,
+    "tamanhos": [
+     5962,
+     1,
+     1
+    ],
+    "volume_mm3": 5964.0
+   },
+   "ponte": {
+    "n": 2,
+    "tamanhos": [
+     13374,
+     1
+    ],
+    "volume_mm3": 13375.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4248
+    ],
+    "volume_mm3": 4248.0
+   },
+   "tronco": {
+    "n": 3,
+    "tamanhos": [
+     23585,
+     1,
+     1
+    ],
+    "volume_mm3": 23587.0
+   },
+   "sitio": "fcon_queensland",
+   "idade": 32.0,
+   "sexo": "M",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  },
+  {
+   "exame": "fcon1000_SaintLouis_sub-26678",
+   "orientacao": "LAS",
+   "forma": [
+    161,
+    203,
+    176
+   ],
+   "reamostrado": false,
+   "tempo_s": 113.1,
+   "tronco_na_borda_do_recorte": false,
+   "mesencefalo": {
+    "n": 2,
+    "tamanhos": [
+     5368,
+     1
+    ],
+    "volume_mm3": 5369.0
+   },
+   "ponte": {
+    "n": 1,
+    "tamanhos": [
+     13557
+    ],
+    "volume_mm3": 13557.0
+   },
+   "bulbo": {
+    "n": 1,
+    "tamanhos": [
+     4220
+    ],
+    "volume_mm3": 4220.0
+   },
+   "tronco": {
+    "n": 2,
+    "tamanhos": [
+     23145,
+     1
+    ],
+    "volume_mm3": 23146.0
+   },
+   "sitio": "fcon_saintlouis",
+   "idade": 24.0,
+   "sexo": "F",
+   "fabricante": null,
+   "licenca": "CC BY-NC (1000 Functional Connectomes / INDI)"
+  }
+ ]
+}
