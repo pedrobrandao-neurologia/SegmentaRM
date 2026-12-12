@@ -1,0 +1,31 @@
+{
+ "url": "https://zenodo.org/api/records/13323293/files/nnUNet_brainstem.tar.gz/content",
+ "origemDaPagina": "http://127.0.0.1 (outra origem)",
+ "navegador": "158.0.8127.88",
+ "testes": [
+  {
+   "faixa": [
+    272304320,
+    1280
+   ],
+   "status": 206,
+   "bytes": 1280,
+   "sha256": "4fbf1e92f03a6cd42212a17dfb1cfa40f87e52011a2b80e1430f1e893babce1a",
+   "contentRange": null,
+   "ms": 13554.600000000093,
+   "confere": true
+  },
+  {
+   "faixa": [
+    250185856,
+    65536
+   ],
+   "status": 206,
+   "bytes": 65536,
+   "sha256": "b77569fa15f6cd956ac52f5eb2d5244e906358110401744bbcae039570c6fcdc",
+   "contentRange": null,
+   "ms": 13988.69999999972,
+   "confere": true
+  }
+ ]
+}

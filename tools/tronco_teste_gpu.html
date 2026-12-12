@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de GPU do tronco cerebral</title>
+<style>
+:root { --fundo: #fafaf8; --texto: #1d1d1b; --suave: #5f5f5a; --borda: #d9d8d2; --destaque: #2f5d8a; --ok: #2e7d32; --erro: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --fundo: #1b1b1a; --texto: #ecebe6; --suave: #a8a79f; --borda: #3a3a37; --destaque: #8db6e0; --ok: #81c784; --erro: #f28b82; } }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.4em; margin: 0 0 4px; }
+p.sub { color: var(--suave); margin-top: 0; }
+fieldset { border: 1px solid var(--borda); border-radius: 8px; margin: 16px 0; padding: 12px 16px; }
+legend { color: var(--suave); padding: 0 6px; }
+label { display: block; margin: 4px 0; }
+button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--destaque); background: var(--destaque); color: var(--fundo); cursor: pointer; margin-right: 8px; }
+button.sec { background: transparent; color: var(--destaque); }
+button:disabled { opacity: .5; cursor: default; }
+#log { white-space: pre-wrap; font: 13px/1.45 ui-monospace, Menlo, monospace; border: 1px solid var(--borda); border-radius: 8px; padding: 12px; min-height: 6em; overflow-x: auto; }
+.ok { color: var(--ok); } .erro { color: var(--erro); }
+progress { width: 100%; }
+small { color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+<h1>Teste de GPU do tronco cerebral</h1>
+<p class="sub">CUCA · modelo de Gesierich et al., Hum Brain Mapp 2025 (nnU-Net), só para medir tempo e memória neste computador.</p>
+<p>A página baixa do Zenodo os pesos originais de um fold (cerca de 250 MB cada) e roda a rede uma vez numa entrada sintética. Não usa
+exame nenhum e não envia nada a lugar nenhum: o único acesso à rede é o download dos pesos (zenodo.org) e da biblioteca TF.js (cdn.jsdelivr.net).
+Feche as outras abas antes. No fim, copie ou baixe o resultado e mande para a sessão do Claude.</p>
+<fieldset><legend>Recortes</legend>
+<label><input type="checkbox" class="tam" value="192,192,160" checked> 192×192×160 (o do modelo; o que importa)</label>
+<label><input type="checkbox" class="tam" value="160,128,128" checked> 160×128×128</label>
+<label><input type="checkbox" class="tam" value="128,128,96" checked> 128×128×96</label>
+<label id="peq" hidden><input type="checkbox" class="tam" value="64,64,64"> 64×64×64 (só para testar a página)</label>
+</fieldset>
+<fieldset><legend>Folds</legend>
+<label><input type="radio" name="folds" value="1" checked> 1 fold (baixa 250 MB)</label>
+<label><input type="radio" name="folds" value="5"> 5 folds no 192×192×160 (baixa 1,25 GB; mede o conjunto que atinge a meta)</label>
+</fieldset>
+<fieldset><legend>Processador</legend>
+<label><input type="checkbox" id="cpu"> também no CPU, só o 128×128×96 (pode levar mais de meia hora)</label>
+</fieldset>
+<p><button id="ir">Iniciar</button><button id="copiar" class="sec" disabled>Copiar resultado</button><button id="baixar" class="sec" disabled>Baixar resultado</button></p>
+<progress id="prog" max="1" value="0"></progress>
+<div id="log"></div>
+<p><small>Pesos: Zenodo 13323293, licença CC BY-NC-ND 4.0, usados aqui sem redistribuição. Pesquisa; não é dispositivo médico.</small></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" integrity="sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre" crossorigin="anonymous"></script>
+<script>
+// ---- lib/medula-rede.js do CUCA, sem alteração além dos "export" removidos ----
+// Rede do modelo contraste-agnóstico de segmentação da medula espinhal (Bédard, Karthik et al.,
+// Med Image Anal 2025; sct-pipeline/contrast-agnostic-softseg-spinalcord v4.0, MIT), o modelo padrão
+// da tarefa `spinalcord` do `sct_deepseg` (Spinal Cord Toolbox 7.4). Os pesos publicados são
+// convertidos por tools/convert_medula_tfjs.py.
+//
+// É a PlainConvUNet 3D do nnU-Net v2 (dynamic_network_architectures 0.4.4, plain_conv_encoder.py,
+// unet_decoder.py e simple_conv_blocks.py), lida do plans.json do modelo:
+//   codificador   6 estágios de 2 × [convolução 3×3×3 → InstanceNorm (com escala e deslocamento,
+//                 eps 1e-5) → LeakyReLU(0,01)]; o passo do estágio fica na primeira convolução;
+//   decodificador 5 estágios de [convolução transposta com núcleo = passo → concatena com o
+//                 atalho (transposta primeiro) → 2 × bloco de convolução];
+//   saída         convolução 1×1×1 para 2 classes, só no último estágio (as outras camadas de
+//                 segmentação são de supervisão profunda e não entram na inferência).
+// Detalhes que mudam o resultado e por isso estão explícitos:
+//   - o PyTorch preenche 1 voxel de cada lado (padding=1) também nas convoluções com passo 2; o
+//     'same' do TensorFlow preencheria só no fim. Nessas o preenchimento é feito à mão (conv());
+//   - a InstanceNorm usa a variância populacional (divisor N) do bloco inteiro;
+//   - a convolução transposta com núcleo igual ao passo não sobrepõe saídas: é uma convolução
+//     1×1×1 para (kz·ky·kx·saída) canais seguida do rearranjo dos canais no espaço. Assim ela roda
+//     em qualquer backend do TF.js, sem depender do conv3dTranspose.
+//
+// Tensores: [1, z, y, x, canais], com (z, y, x) = (I→S, P→A, R→L), a ordem do nnU-Net para a
+// imagem em RPI.
+
+// float16 (IEEE 754) → Float32Array
+function meiaPrecisao (u16) {
+  const out = new Float32Array(u16.length)
+  for (let i = 0; i < u16.length; i++) {
+    const h = u16[i]; const s = (h & 0x8000) ? -1 : 1; const e = (h >> 10) & 0x1f; const f = h & 0x3ff
+    out[i] = e === 0 ? s * f * 5.960464477539063e-8 : e === 31 ? (f ? NaN : s * Infinity) : s * (1 + f / 1024) * Math.pow(2, e - 15)
+  }
+  return out
+}
+
+/**
+ * Monta os tensores a partir do manifesto e das partes do arquivo de pesos (ArrayBuffer, na ordem).
+ * @returns {{ t: Object<string, tf.Tensor>, arq, dispose() }}
+ */
+function montarPesosDaMedula (tf, manifest, partes) {
+  if (manifest.format !== 'segmentarm-nnunet-plainconv3d-v1' || manifest.dtype !== 'float16') throw new Error('Pesos da medula: formato desconhecido (' + manifest.format + ', ' + manifest.dtype + ').')
+  const total = partes.reduce((s, b) => s + b.byteLength, 0)
+  if (total !== manifest.elementos * 2) throw new Error(`Pesos da medula: ${total} bytes, esperados ${manifest.elementos * 2}.`)
+  const tudo = new Uint8Array(total); let pos = 0
+  for (const b of partes) { tudo.set(new Uint8Array(b), pos); pos += b.byteLength }
+  const u16 = new Uint16Array(tudo.buffer)
+  const t = {}
+  for (const e of manifest.tensors) {
+    let dados = meiaPrecisao(u16.subarray(e.offset, e.offset + e.length)); let forma = e.shape
+    if (/\/t\/w$/.test(e.name)) { // transposta (kz,ky,kx,entrada,saída) → 1×1×1 para (kz·ky·kx·saída) canais
+      const [kz, ky, kx, ci, co] = e.shape; const r = new Float32Array(dados.length); const k = kz * ky * kx
+      for (let p = 0; p < k; p++) for (let i = 0; i < ci; i++) for (let o = 0; o < co; o++) r[i * k * co + p * co + o] = dados[(p * ci + i) * co + o]
+      dados = r; forma = [1, 1, 1, ci, k * co]
+    }
+    t[e.name] = tf.tensor(dados, forma, 'float32')
+  }
+  // primeiro bloco de cada estágio do decodificador: o núcleo dividido nos canais de entrada entre a
+  // subida (os primeiros, tantos quantos a saída da transposta) e o atalho (ver blocoDuplo)
+  for (const nome of Object.keys(t).filter(k => /^dec\d+\/c0\/w$/.test(k))) {
+    const w = t[nome]; const ca = t[nome.replace(/c0\/w$/, 't/b')].shape[0]
+    t[nome + ':a'] = tf.slice(w, [0, 0, 0, 0, 0], [-1, -1, -1, ca, -1])
+    t[nome + ':b'] = tf.slice(w, [0, 0, 0, ca, 0], [-1, -1, -1, -1, -1])
+    w.dispose(); delete t[nome]
+  }
+  return { t, arq: manifest.arquitetura, dispose () { for (const k in t) t[k].dispose() } }
+}
+
+// Convolução 3×3×3 com o padding 1 do PyTorch. Com passo 1, o 'same' do TF.js preenche 1 voxel de
+// cada lado, igual ao PyTorch, sem criar o tensor preenchido. Com passo 2 o 'same' preencheria só no
+// fim; aí o preenchimento é explícito, no tensor de 4 dimensões (o lote é sempre 1), porque o tf.pad de
+// 5 dimensões gera um shader que o backend WebGL do TF.js 4.22 não compila ("Failed to compile fragment
+// shader"; tests/browser/medula-webgl.mjs).
+function conv (tf, x, w, passo) {
+  if (passo === 1 || passo.every(s => s === 1)) return tf.conv3d(x, w, 1, 'same')
+  return tf.tidy(() => {
+    const [, D, H, W, C] = x.shape
+    const xp = tf.reshape(tf.pad(tf.reshape(x, [D, H, W, C]), [[1, 1], [1, 1], [1, 1], [0, 0]]), [1, D + 2, H + 2, W + 2, C])
+    return tf.conv3d(xp, w, passo, 'valid')
+  })
+}
+
+// Os tensores de resolução cheia têm 154 MB cada (192 × 112 × 56 × 32 canais em float32). Dentro de um
+// tf.tidy todos os intermediários ficam vivos até o fim; por isso aqui cada um é descartado assim que o
+// seguinte existe. Medido no WebGL: com um tidy por bloco, a GPU chegava a 3,7 GB por bloco da rede.
+function solta (t, ...outros) { for (const o of outros) o.dispose(); return t }
+
+// InstanceNorm (com escala g e deslocamento d) → LeakyReLU, escrita como y·a + b com a = g/√(var+eps) e
+// b = d − média·a por canal: dois tensores grandes por vez em vez de cinco. Descarta y.
+function normaliza (tf, P, nome, y) {
+  const [a, b] = tf.tidy(() => {
+    const { mean, variance } = tf.moments(y, [1, 2, 3], true)
+    const esc = tf.div(P.t[nome + '/g'], tf.sqrt(tf.add(variance, P.arq.normEps)))
+    return [esc, tf.sub(P.t[nome + '/d'], tf.mul(mean, esc))]
+  })
+  const m = solta(tf.mul(y, a), y, a)
+  const s = solta(tf.add(m, b), m, b)
+  return solta(tf.leakyRelu(s, P.arq.leakyAlfa), s)
+}
+
+// convolução 3×3×3 (padding 1 do PyTorch) → InstanceNorm → LeakyReLU
+function bloco (tf, P, nome, x, passo) {
+  const c = conv(tf, x, P.t[nome + '/w'], passo)
+  return normaliza(tf, P, nome, solta(tf.add(c, P.t[nome + '/b']), c))
+}
+
+// O primeiro bloco de cada estágio do decodificador recebe [subida, atalho] concatenados nos canais.
+// A convolução de uma concatenação é a soma das convoluções de cada parte com a fatia correspondente
+// do núcleo (dividido em montarPesosDaMedula); assim o tensor concatenado não é criado. No estágio de
+// resolução cheia ele teria 64 canais e pediria uma textura maior que 8192 × 8192 no WebGL (o limite de
+// parte das GPUs).
+function blocoDuplo (tf, P, nome, a, b) {
+  const ca = conv(tf, a, P.t[nome + '/w:a'], 1); const cb = conv(tf, b, P.t[nome + '/w:b'], 1)
+  const soma = solta(tf.add(ca, cb), ca, cb)
+  return normaliza(tf, P, nome, solta(tf.add(soma, P.t[nome + '/b']), soma))
+}
+
+// convolução transposta com núcleo = passo: 1×1×1 e rearranjo dos canais em z, y e x (cada passo
+// descarta o anterior; os reshapes compartilham os dados)
+function transposta (tf, P, nome, x, passo) {
+  const [kz, ky, kx] = passo; const [, D, H, W] = x.shape
+  const co = P.t[nome + '/b'].shape[0]
+  const c = tf.conv3d(x, P.t[nome + '/w'], 1, 'valid') // [1, D, H, W, kz·ky·kx·co]
+  let y = solta(tf.reshape(c, [D, H, W, kz, ky * kx * co]), c)
+  let t = solta(tf.transpose(y, [0, 3, 1, 2, 4]), y)
+  y = solta(tf.reshape(t, [D * kz, H, W, ky, kx * co]), t)
+  t = solta(tf.transpose(y, [0, 1, 3, 2, 4]), y)
+  y = solta(tf.reshape(t, [1, D * kz, H * ky, W * kx, co]), t)
+  return solta(tf.add(y, P.t[nome + '/b']), y)
+}
+
+/**
+ * Passa um bloco pela rede. x: [1, z, y, x, 1], já normalizado; z, y e x divisíveis pelo produto
+ * dos passos de cada eixo (32, 16 e 8 no modelo v4.0). Devolve os logits [1, z, y, x, 2].
+ */
+function redeDaMedula (tf, P, x) {
+  const a = P.arq; const n = a.estagios
+  const produto = [0, 1, 2].map(e => a.passos.reduce((p, s) => p * s[e], 1))
+  for (let e = 0; e < 3; e++) if (x.shape[e + 1] % produto[e]) throw new Error(`Rede da medula: o eixo ${e} do bloco (${x.shape[e + 1]}) não é múltiplo de ${produto[e]}.`)
+  const atalhos = []
+  let y = x
+  for (let s = 0; s < n; s++) {
+    for (let c = 0; c < a.convsPorEstagio[s]; c++) {
+      const z = bloco(tf, P, `enc${s}/c${c}`, y, c === 0 ? a.passos[s] : 1)
+      if (y !== x && !atalhos.includes(y)) y.dispose()
+      y = z
+    }
+    if (s < n - 1) atalhos.push(y)
+  }
+  for (let d = 0; d < n - 1; d++) {
+    const sobe = transposta(tf, P, `dec${d}/t`, y, a.passos[n - 1 - d]); y.dispose()
+    const atalho = atalhos[n - 2 - d]
+    y = blocoDuplo(tf, P, `dec${d}/c0`, sobe, atalho); sobe.dispose(); atalho.dispose()
+    for (let c = 1; c < a.convsPorEstagioDec[d]; c++) { const z = bloco(tf, P, `dec${d}/c${c}`, y, 1); y.dispose(); y = z }
+  }
+  const logits = tf.tidy(() => tf.add(tf.conv3d(y, P.t['seg/w'], 1, 'valid'), P.t['seg/b'])); y.dispose()
+  return logits
+}
+
+// ---- fim de lib/medula-rede.js ----
+const MAN = {"url":"https://zenodo.org/api/records/13323293/files/nnUNet_brainstem.tar.gz/content","arquitetura":{"estagios":6,"filtros":[32,64,128,256,320,320],"passos":[[1,1,1],[2,2,2],[2,2,2],[2,2,2],[2,2,2],[2,2,2]],"nucleos":[[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3]],"convsPorEstagio":[2,2,2,2,2,2],"convsPorEstagioDec":[2,2,2,2,2],"normEps":1e-05,"leakyAlfa":0.01,"classes":4},"esperado":{"entrada":"LCG s=(s*1103515245+12345) mod 2^31, s0=12345, reiniciado a cada caso; x=s/(2^31-1)*2-1; (z,y,x) em ordem C","casos":[{"forma":[192,192,160],"float32":{"rotulos":[5869784,9723,12948,5785],"somaLogits":[71376763.74771395,-24455946.622461468,-19965004.070325553,-26059426.644211978]},"float16":{"rotulos":[5869811,9718,12928,5783],"somaLogits":[71381498.66255307,-24456591.30911679,-19966360.750717737,-26060481.74937489]}},{"forma":[64,64,64],"float32":{"rotulos":[261881,103,160,0],"somaLogits":[3157061.7394367186,-1085004.154504367,-875438.8822947177,-1156595.8790568672]},"float16":{"rotulos":[261882,103,159,0],"somaLogits":[3157281.1742430804,-1085037.4823208305,-875497.198653947,-1156644.754486682]}}],"conferenciaNnunetMaxAbs":0.0},"folds":{"fold_0":{"inicio":249967616,"bytes":249820795,"sha256":"c217684a1d7d3b20bfa4bb4f5572492432c7528830c05cfed629c0cb02b4fad3","t":[["dec0/c0/w",[320,640,3,3,3],218240,5529600],["dec0/c0/b",[320],22336704,320],["dec0/c0/g",[320],135635712,320],["dec0/c0/d",[320],138737472,320],["dec0/c1/w",[320,320,3,3,3],139073152,2764800],["dec0/c1/b",[320],150469952,320],["dec0/c1/g",[320],151802496,320],["dec0/c1/d",[320],164197056,320],["dec1/c0/w",[256,512,3,3,3],184115968,3538944],["dec1/c0/b",[256],226297408,256],["dec1/c0/g",[256],22338112,256],["dec1/c0/d",[256],47564992,256],["dec1/c1/w",[256,256,3,3,3],59958848,1769472],["dec1/c1/b",[256],68367808,256],["dec1/c1/g",[256],68706368,256],["dec1/c1/d",[256],69041984,256],["dec2/c0/w",[128,256,3,3,3],72143808,884736],["dec2/c0/b",[128],86308160,128],["dec2/c0/g",[128],117284800,128],["dec2/c0/d",[128],135561280,128],["dec2/c1/w",[128,128,3,3,3],135637120,442368],["dec2/c1/b",[128],137406720,128],["dec2/c1/g",[128],137407360,128],["dec2/c1/d",[128],137408000,128],["dec3/c0/w",[64,128,3,3,3],137408640,221184],["dec3/c0/b",[64],138293504,64],["dec3/c0/g",[64],138293888,64],["dec3/c0/d",[64],138294272,64],["dec3/c1/w",[64,64,3,3,3],138294656,110592],["dec3/c1/b",[64],138737152,64],["dec3/c1/g",[64],138738880,64],["dec3/c1/d",[64],138739264,64],["dec4/c0/w",[32,64,3,3,3],138739648,55296],["dec4/c0/b",[32],138960960,32],["dec4/c0/g",[32],138961216,32],["dec4/c0/d",[32],138961472,32],["dec4/c1/w",[32,32,3,3,3],138961728,27648],["dec4/c1/b",[32],139072448,32],["dec4/c1/g",[32],139072704,32],["dec4/c1/d",[32],139072960,32],["enc0/c0/w",[32,1,3,3,3],150132480,864],["enc0/c0/b",[32],150136064,32],["enc0/c0/g",[32],150136320,32],["enc0/c0/d",[32],150136576,32],["enc0/c1/w",[32,32,3,3,3],150136832,27648],["enc0/c1/b",[32],150247552,32],["enc0/c1/g",[32],150247808,32],["enc0/c1/d",[32],150248064,32],["enc1/c0/w",[64,32,3,3,3],150248320,55296],["enc1/c0/b",[64],150469632,64],["enc1/c0/g",[64],150471360,64],["enc1/c0/d",[64],150471744,64],["enc1/c1/w",[64,64,3,3,3],150472128,110592],["enc1/c1/b",[64],150914624,64],["enc1/c1/g",[64],150915008,64],["enc1/c1/d",[64],150915392,64],["enc2/c0/w",[128,64,3,3,3],150915776,221184],["enc2/c0/b",[128],151800640,128],["enc2/c0/g",[128],151801280,128],["enc2/c0/d",[128],151801920,128],["enc2/c1/w",[128,128,3,3,3],151803904,442368],["enc2/c1/b",[128],153573504,128],["enc2/c1/g",[128],153574144,128],["enc2/c1/d",[128],153574784,128],["enc3/c0/w",[256,128,3,3,3],153575424,884736],["enc3/c0/b",[256],157114496,256],["enc3/c0/g",[256],157115648,256],["enc3/c0/d",[256],157116800,256],["enc3/c1/w",[256,256,3,3,3],157117952,1769472],["enc3/c1/b",[256],164195968,256],["enc3/c1/g",[256],164198464,256],["enc3/c1/d",[256],164199616,256],["enc4/c0/w",[320,256,3,3,3],164200768,2211840],["enc4/c0/b",[320],173048256,320],["enc4/c0/g",[320],173049664,320],["enc4/c0/d",[320],173051072,320],["enc4/c1/w",[320,320,3,3,3],173052480,2764800],["enc4/c1/b",[320],184111808,320],["enc4/c1/g",[320],184113216,320],["enc4/c1/d",[320],184114624,320],["enc5/c0/w",[320,320,3,3,3],198271872,2764800],["enc5/c0/b",[320],209331200,320],["enc5/c0/g",[320],209332608,320],["enc5/c0/d",[320],209334016,320],["enc5/c1/w",[320,320,3,3,3],209335424,2764800],["enc5/c1/b",[320],220394752,320],["enc5/c1/g",[320],220396160,320],["enc5/c1/d",[320],220397568,320],["dec0/t/w",[320,320,2,2,2],220398976,819200],["dec1/t/w",[320,256,2,2,2],223675904,655360],["dec2/t/w",[256,128,2,2,2],226298560,262144],["dec3/t/w",[128,64,2,2,2],227347264,65536],["dec4/t/w",[64,32,2,2,2],227609536,16384],["seg/w",[4,32,1,1,1],227688000,128]]},"fold_1":{"inicio":97792,"bytes":249820987,"sha256":"05f01e593fa86d90bd3fe95a0699d3aa67e721eb61c1fe733662d932dfcc28ec","t":[["dec0/c0/w",[320,640,3,3,3],218432,5529600],["dec0/c0/b",[320],22336896,320],["dec0/c0/g",[320],135635904,320],["dec0/c0/d",[320],138737664,320],["dec0/c1/w",[320,320,3,3,3],139073344,2764800],["dec0/c1/b",[320],150470144,320],["dec0/c1/g",[320],151802688,320],["dec0/c1/d",[320],164197248,320],["dec1/c0/w",[256,512,3,3,3],184116160,3538944],["dec1/c0/b",[256],226297600,256],["dec1/c0/g",[256],22338304,256],["dec1/c0/d",[256],47565184,256],["dec1/c1/w",[256,256,3,3,3],59959040,1769472],["dec1/c1/b",[256],68368000,256],["dec1/c1/g",[256],68706560,256],["dec1/c1/d",[256],69042176,256],["dec2/c0/w",[128,256,3,3,3],72144000,884736],["dec2/c0/b",[128],86308352,128],["dec2/c0/g",[128],117284992,128],["dec2/c0/d",[128],135561472,128],["dec2/c1/w",[128,128,3,3,3],135637312,442368],["dec2/c1/b",[128],137406912,128],["dec2/c1/g",[128],137407552,128],["dec2/c1/d",[128],137408192,128],["dec3/c0/w",[64,128,3,3,3],137408832,221184],["dec3/c0/b",[64],138293696,64],["dec3/c0/g",[64],138294080,64],["dec3/c0/d",[64],138294464,64],["dec3/c1/w",[64,64,3,3,3],138294848,110592],["dec3/c1/b",[64],138737344,64],["dec3/c1/g",[64],138739072,64],["dec3/c1/d",[64],138739456,64],["dec4/c0/w",[32,64,3,3,3],138739840,55296],["dec4/c0/b",[32],138961152,32],["dec4/c0/g",[32],138961408,32],["dec4/c0/d",[32],138961664,32],["dec4/c1/w",[32,32,3,3,3],138961920,27648],["dec4/c1/b",[32],139072640,32],["dec4/c1/g",[32],139072896,32],["dec4/c1/d",[32],139073152,32],["enc0/c0/w",[32,1,3,3,3],150132672,864],["enc0/c0/b",[32],150136256,32],["enc0/c0/g",[32],150136512,32],["enc0/c0/d",[32],150136768,32],["enc0/c1/w",[32,32,3,3,3],150137024,27648],["enc0/c1/b",[32],150247744,32],["enc0/c1/g",[32],150248000,32],["enc0/c1/d",[32],150248256,32],["enc1/c0/w",[64,32,3,3,3],150248512,55296],["enc1/c0/b",[64],150469824,64],["enc1/c0/g",[64],150471552,64],["enc1/c0/d",[64],150471936,64],["enc1/c1/w",[64,64,3,3,3],150472320,110592],["enc1/c1/b",[64],150914816,64],["enc1/c1/g",[64],150915200,64],["enc1/c1/d",[64],150915584,64],["enc2/c0/w",[128,64,3,3,3],150915968,221184],["enc2/c0/b",[128],151800832,128],["enc2/c0/g",[128],151801472,128],["enc2/c0/d",[128],151802112,128],["enc2/c1/w",[128,128,3,3,3],151804096,442368],["enc2/c1/b",[128],153573696,128],["enc2/c1/g",[128],153574336,128],["enc2/c1/d",[128],153574976,128],["enc3/c0/w",[256,128,3,3,3],153575616,884736],["enc3/c0/b",[256],157114688,256],["enc3/c0/g",[256],157115840,256],["enc3/c0/d",[256],157116992,256],["enc3/c1/w",[256,256,3,3,3],157118144,1769472],["enc3/c1/b",[256],164196160,256],["enc3/c1/g",[256],164198656,256],["enc3/c1/d",[256],164199808,256],["enc4/c0/w",[320,256,3,3,3],164200960,2211840],["enc4/c0/b",[320],173048448,320],["enc4/c0/g",[320],173049856,320],["enc4/c0/d",[320],173051264,320],["enc4/c1/w",[320,320,3,3,3],173052672,2764800],["enc4/c1/b",[320],184112000,320],["enc4/c1/g",[320],184113408,320],["enc4/c1/d",[320],184114816,320],["enc5/c0/w",[320,320,3,3,3],198272064,2764800],["enc5/c0/b",[320],209331392,320],["enc5/c0/g",[320],209332800,320],["enc5/c0/d",[320],209334208,320],["enc5/c1/w",[320,320,3,3,3],209335616,2764800],["enc5/c1/b",[320],220394944,320],["enc5/c1/g",[320],220396352,320],["enc5/c1/d",[320],220397760,320],["dec0/t/w",[320,320,2,2,2],220399168,819200],["dec1/t/w",[320,256,2,2,2],223676096,655360],["dec2/t/w",[256,128,2,2,2],226298752,262144],["dec3/t/w",[128,64,2,2,2],227347456,65536],["dec4/t/w",[64,32,2,2,2],227609728,16384],["seg/w",[4,32,1,1,1],227688192,128]]},"fold_2":{"inicio":499837440,"bytes":249820923,"sha256":"33964eaa249377b12d95b40adbff483e24d90aeab18e0f777ee1f20d11e1c6a4","t":[["dec0/c0/w",[320,640,3,3,3],218368,5529600],["dec0/c0/b",[320],22336832,320],["dec0/c0/g",[320],135635840,320],["dec0/c0/d",[320],138737600,320],["dec0/c1/w",[320,320,3,3,3],139073280,2764800],["dec0/c1/b",[320],150470080,320],["dec0/c1/g",[320],151802624,320],["dec0/c1/d",[320],164197184,320],["dec1/c0/w",[256,512,3,3,3],184116096,3538944],["dec1/c0/b",[256],226297536,256],["dec1/c0/g",[256],22338240,256],["dec1/c0/d",[256],47565120,256],["dec1/c1/w",[256,256,3,3,3],59958976,1769472],["dec1/c1/b",[256],68367936,256],["dec1/c1/g",[256],68706496,256],["dec1/c1/d",[256],69042112,256],["dec2/c0/w",[128,256,3,3,3],72143936,884736],["dec2/c0/b",[128],86308288,128],["dec2/c0/g",[128],117284928,128],["dec2/c0/d",[128],135561408,128],["dec2/c1/w",[128,128,3,3,3],135637248,442368],["dec2/c1/b",[128],137406848,128],["dec2/c1/g",[128],137407488,128],["dec2/c1/d",[128],137408128,128],["dec3/c0/w",[64,128,3,3,3],137408768,221184],["dec3/c0/b",[64],138293632,64],["dec3/c0/g",[64],138294016,64],["dec3/c0/d",[64],138294400,64],["dec3/c1/w",[64,64,3,3,3],138294784,110592],["dec3/c1/b",[64],138737280,64],["dec3/c1/g",[64],138739008,64],["dec3/c1/d",[64],138739392,64],["dec4/c0/w",[32,64,3,3,3],138739776,55296],["dec4/c0/b",[32],138961088,32],["dec4/c0/g",[32],138961344,32],["dec4/c0/d",[32],138961600,32],["dec4/c1/w",[32,32,3,3,3],138961856,27648],["dec4/c1/b",[32],139072576,32],["dec4/c1/g",[32],139072832,32],["dec4/c1/d",[32],139073088,32],["enc0/c0/w",[32,1,3,3,3],150132608,864],["enc0/c0/b",[32],150136192,32],["enc0/c0/g",[32],150136448,32],["enc0/c0/d",[32],150136704,32],["enc0/c1/w",[32,32,3,3,3],150136960,27648],["enc0/c1/b",[32],150247680,32],["enc0/c1/g",[32],150247936,32],["enc0/c1/d",[32],150248192,32],["enc1/c0/w",[64,32,3,3,3],150248448,55296],["enc1/c0/b",[64],150469760,64],["enc1/c0/g",[64],150471488,64],["enc1/c0/d",[64],150471872,64],["enc1/c1/w",[64,64,3,3,3],150472256,110592],["enc1/c1/b",[64],150914752,64],["enc1/c1/g",[64],150915136,64],["enc1/c1/d",[64],150915520,64],["enc2/c0/w",[128,64,3,3,3],150915904,221184],["enc2/c0/b",[128],151800768,128],["enc2/c0/g",[128],151801408,128],["enc2/c0/d",[128],151802048,128],["enc2/c1/w",[128,128,3,3,3],151804032,442368],["enc2/c1/b",[128],153573632,128],["enc2/c1/g",[128],153574272,128],["enc2/c1/d",[128],153574912,128],["enc3/c0/w",[256,128,3,3,3],153575552,884736],["enc3/c0/b",[256],157114624,256],["enc3/c0/g",[256],157115776,256],["enc3/c0/d",[256],157116928,256],["enc3/c1/w",[256,256,3,3,3],157118080,1769472],["enc3/c1/b",[256],164196096,256],["enc3/c1/g",[256],164198592,256],["enc3/c1/d",[256],164199744,256],["enc4/c0/w",[320,256,3,3,3],164200896,2211840],["enc4/c0/b",[320],173048384,320],["enc4/c0/g",[320],173049792,320],["enc4/c0/d",[320],173051200,320],["enc4/c1/w",[320,320,3,3,3],173052608,2764800],["enc4/c1/b",[320],184111936,320],["enc4/c1/g",[320],184113344,320],["enc4/c1/d",[320],184114752,320],["enc5/c0/w",[320,320,3,3,3],198272000,2764800],["enc5/c0/b",[320],209331328,320],["enc5/c0/g",[320],209332736,320],["enc5/c0/d",[320],209334144,320],["enc5/c1/w",[320,320,3,3,3],209335552,2764800],["enc5/c1/b",[320],220394880,320],["enc5/c1/g",[320],220396288,320],["enc5/c1/d",[320],220397696,320],["dec0/t/w",[320,320,2,2,2],220399104,819200],["dec1/t/w",[320,256,2,2,2],223676032,655360],["dec2/t/w",[256,128,2,2,2],226298688,262144],["dec3/t/w",[128,64,2,2,2],227347392,65536],["dec4/t/w",[64,32,2,2,2],227609664,16384],["seg/w",[4,32,1,1,1],227688128,128]]},"fold_3":{"inicio":749707264,"bytes":249820987,"sha256":"08f14d4cf01a6349d96ea8fc0b4fcc5543cd0cb3d9c4b93ccdc08450a7636631","t":[["dec0/c0/w",[320,640,3,3,3],218432,5529600],["dec0/c0/b",[320],22336896,320],["dec0/c0/g",[320],135635904,320],["dec0/c0/d",[320],138737664,320],["dec0/c1/w",[320,320,3,3,3],139073344,2764800],["dec0/c1/b",[320],150470144,320],["dec0/c1/g",[320],151802688,320],["dec0/c1/d",[320],164197248,320],["dec1/c0/w",[256,512,3,3,3],184116160,3538944],["dec1/c0/b",[256],226297600,256],["dec1/c0/g",[256],22338304,256],["dec1/c0/d",[256],47565184,256],["dec1/c1/w",[256,256,3,3,3],59959040,1769472],["dec1/c1/b",[256],68368000,256],["dec1/c1/g",[256],68706560,256],["dec1/c1/d",[256],69042176,256],["dec2/c0/w",[128,256,3,3,3],72144000,884736],["dec2/c0/b",[128],86308352,128],["dec2/c0/g",[128],117284992,128],["dec2/c0/d",[128],135561472,128],["dec2/c1/w",[128,128,3,3,3],135637312,442368],["dec2/c1/b",[128],137406912,128],["dec2/c1/g",[128],137407552,128],["dec2/c1/d",[128],137408192,128],["dec3/c0/w",[64,128,3,3,3],137408832,221184],["dec3/c0/b",[64],138293696,64],["dec3/c0/g",[64],138294080,64],["dec3/c0/d",[64],138294464,64],["dec3/c1/w",[64,64,3,3,3],138294848,110592],["dec3/c1/b",[64],138737344,64],["dec3/c1/g",[64],138739072,64],["dec3/c1/d",[64],138739456,64],["dec4/c0/w",[32,64,3,3,3],138739840,55296],["dec4/c0/b",[32],138961152,32],["dec4/c0/g",[32],138961408,32],["dec4/c0/d",[32],138961664,32],["dec4/c1/w",[32,32,3,3,3],138961920,27648],["dec4/c1/b",[32],139072640,32],["dec4/c1/g",[32],139072896,32],["dec4/c1/d",[32],139073152,32],["enc0/c0/w",[32,1,3,3,3],150132672,864],["enc0/c0/b",[32],150136256,32],["enc0/c0/g",[32],150136512,32],["enc0/c0/d",[32],150136768,32],["enc0/c1/w",[32,32,3,3,3],150137024,27648],["enc0/c1/b",[32],150247744,32],["enc0/c1/g",[32],150248000,32],["enc0/c1/d",[32],150248256,32],["enc1/c0/w",[64,32,3,3,3],150248512,55296],["enc1/c0/b",[64],150469824,64],["enc1/c0/g",[64],150471552,64],["enc1/c0/d",[64],150471936,64],["enc1/c1/w",[64,64,3,3,3],150472320,110592],["enc1/c1/b",[64],150914816,64],["enc1/c1/g",[64],150915200,64],["enc1/c1/d",[64],150915584,64],["enc2/c0/w",[128,64,3,3,3],150915968,221184],["enc2/c0/b",[128],151800832,128],["enc2/c0/g",[128],151801472,128],["enc2/c0/d",[128],151802112,128],["enc2/c1/w",[128,128,3,3,3],151804096,442368],["enc2/c1/b",[128],153573696,128],["enc2/c1/g",[128],153574336,128],["enc2/c1/d",[128],153574976,128],["enc3/c0/w",[256,128,3,3,3],153575616,884736],["enc3/c0/b",[256],157114688,256],["enc3/c0/g",[256],157115840,256],["enc3/c0/d",[256],157116992,256],["enc3/c1/w",[256,256,3,3,3],157118144,1769472],["enc3/c1/b",[256],164196160,256],["enc3/c1/g",[256],164198656,256],["enc3/c1/d",[256],164199808,256],["enc4/c0/w",[320,256,3,3,3],164200960,2211840],["enc4/c0/b",[320],173048448,320],["enc4/c0/g",[320],173049856,320],["enc4/c0/d",[320],173051264,320],["enc4/c1/w",[320,320,3,3,3],173052672,2764800],["enc4/c1/b",[320],184112000,320],["enc4/c1/g",[320],184113408,320],["enc4/c1/d",[320],184114816,320],["enc5/c0/w",[320,320,3,3,3],198272064,2764800],["enc5/c0/b",[320],209331392,320],["enc5/c0/g",[320],209332800,320],["enc5/c0/d",[320],209334208,320],["enc5/c1/w",[320,320,3,3,3],209335616,2764800],["enc5/c1/b",[320],220394944,320],["enc5/c1/g",[320],220396352,320],["enc5/c1/d",[320],220397760,320],["dec0/t/w",[320,320,2,2,2],220399168,819200],["dec1/t/w",[320,256,2,2,2],223676096,655360],["dec2/t/w",[256,128,2,2,2],226298752,262144],["dec3/t/w",[128,64,2,2,2],227347456,65536],["dec4/t/w",[64,32,2,2,2],227609728,16384],["seg/w",[4,32,1,1,1],227688192,128]]},"fold_4":{"inicio":999577088,"bytes":249820987,"sha256":"74b5fbc1c919990cae984a606bc9cc6bf727463090f0b65fe5fe0a3650a03665","t":[["dec0/c0/w",[320,640,3,3,3],218432,5529600],["dec0/c0/b",[320],22336896,320],["dec0/c0/g",[320],135635904,320],["dec0/c0/d",[320],138737664,320],["dec0/c1/w",[320,320,3,3,3],139073344,2764800],["dec0/c1/b",[320],150470144,320],["dec0/c1/g",[320],151802688,320],["dec0/c1/d",[320],164197248,320],["dec1/c0/w",[256,512,3,3,3],184116160,3538944],["dec1/c0/b",[256],226297600,256],["dec1/c0/g",[256],22338304,256],["dec1/c0/d",[256],47565184,256],["dec1/c1/w",[256,256,3,3,3],59959040,1769472],["dec1/c1/b",[256],68368000,256],["dec1/c1/g",[256],68706560,256],["dec1/c1/d",[256],69042176,256],["dec2/c0/w",[128,256,3,3,3],72144000,884736],["dec2/c0/b",[128],86308352,128],["dec2/c0/g",[128],117284992,128],["dec2/c0/d",[128],135561472,128],["dec2/c1/w",[128,128,3,3,3],135637312,442368],["dec2/c1/b",[128],137406912,128],["dec2/c1/g",[128],137407552,128],["dec2/c1/d",[128],137408192,128],["dec3/c0/w",[64,128,3,3,3],137408832,221184],["dec3/c0/b",[64],138293696,64],["dec3/c0/g",[64],138294080,64],["dec3/c0/d",[64],138294464,64],["dec3/c1/w",[64,64,3,3,3],138294848,110592],["dec3/c1/b",[64],138737344,64],["dec3/c1/g",[64],138739072,64],["dec3/c1/d",[64],138739456,64],["dec4/c0/w",[32,64,3,3,3],138739840,55296],["dec4/c0/b",[32],138961152,32],["dec4/c0/g",[32],138961408,32],["dec4/c0/d",[32],138961664,32],["dec4/c1/w",[32,32,3,3,3],138961920,27648],["dec4/c1/b",[32],139072640,32],["dec4/c1/g",[32],139072896,32],["dec4/c1/d",[32],139073152,32],["enc0/c0/w",[32,1,3,3,3],150132672,864],["enc0/c0/b",[32],150136256,32],["enc0/c0/g",[32],150136512,32],["enc0/c0/d",[32],150136768,32],["enc0/c1/w",[32,32,3,3,3],150137024,27648],["enc0/c1/b",[32],150247744,32],["enc0/c1/g",[32],150248000,32],["enc0/c1/d",[32],150248256,32],["enc1/c0/w",[64,32,3,3,3],150248512,55296],["enc1/c0/b",[64],150469824,64],["enc1/c0/g",[64],150471552,64],["enc1/c0/d",[64],150471936,64],["enc1/c1/w",[64,64,3,3,3],150472320,110592],["enc1/c1/b",[64],150914816,64],["enc1/c1/g",[64],150915200,64],["enc1/c1/d",[64],150915584,64],["enc2/c0/w",[128,64,3,3,3],150915968,221184],["enc2/c0/b",[128],151800832,128],["enc2/c0/g",[128],151801472,128],["enc2/c0/d",[128],151802112,128],["enc2/c1/w",[128,128,3,3,3],151804096,442368],["enc2/c1/b",[128],153573696,128],["enc2/c1/g",[128],153574336,128],["enc2/c1/d",[128],153574976,128],["enc3/c0/w",[256,128,3,3,3],153575616,884736],["enc3/c0/b",[256],157114688,256],["enc3/c0/g",[256],157115840,256],["enc3/c0/d",[256],157116992,256],["enc3/c1/w",[256,256,3,3,3],157118144,1769472],["enc3/c1/b",[256],164196160,256],["enc3/c1/g",[256],164198656,256],["enc3/c1/d",[256],164199808,256],["enc4/c0/w",[320,256,3,3,3],164200960,2211840],["enc4/c0/b",[320],173048448,320],["enc4/c0/g",[320],173049856,320],["enc4/c0/d",[320],173051264,320],["enc4/c1/w",[320,320,3,3,3],173052672,2764800],["enc4/c1/b",[320],184112000,320],["enc4/c1/g",[320],184113408,320],["enc4/c1/d",[320],184114816,320],["enc5/c0/w",[320,320,3,3,3],198272064,2764800],["enc5/c0/b",[320],209331392,320],["enc5/c0/g",[320],209332800,320],["enc5/c0/d",[320],209334208,320],["enc5/c1/w",[320,320,3,3,3],209335616,2764800],["enc5/c1/b",[320],220394944,320],["enc5/c1/g",[320],220396352,320],["enc5/c1/d",[320],220397760,320],["dec0/t/w",[320,320,2,2,2],220399168,819200],["dec1/t/w",[320,256,2,2,2],223676096,655360],["dec2/t/w",[256,128,2,2,2],226298752,262144],["dec3/t/w",[128,64,2,2,2],227347456,65536],["dec4/t/w",[64,32,2,2,2],227609728,16384],["seg/w",[4,32,1,1,1],227688192,128]]}}};
+const $ = s => document.querySelector(s);
+const res = { pagina: 'tronco_teste_gpu v1', quando: new Date().toISOString(), medidas: [] };
+function log (t, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; $('#log').appendChild(d) }
+function prog (v) { $('#prog').value = v }
+
+function meiaParaBits (f32) { // float32 → float16 (arredondamento ao par mais próximo)
+  const out = new Uint16Array(f32.length); const b = new Float32Array(1); const u = new Uint32Array(b.buffer)
+  for (let i = 0; i < f32.length; i++) {
+    b[0] = f32[i]; const x = u[0]; const s = (x >>> 16) & 0x8000; let e = ((x >>> 23) & 0xff) - 127 + 15; let m = x & 0x7fffff
+    if (e >= 31) { out[i] = s | 0x7c00 | (((x >>> 23) & 0xff) === 255 && m ? 0x200 : 0); continue }
+    if (e <= 0) { if (e < -10) { out[i] = s; continue } m |= 0x800000; const sh = 14 - e; let h = m >> sh; const r = m & ((1 << sh) - 1); const meio = 1 << (sh - 1); if (r > meio || (r === meio && (h & 1))) h++; out[i] = s | h; continue }
+    let h = (e << 10) | (m >> 13); const r = m & 0x1fff; if (r > 0x1000 || (r === 0x1000 && (h & 1))) h++; out[i] = s | h
+  }
+  return out
+}
+
+async function infoAmbiente () {
+  const i = { userAgent: navigator.userAgent, nucleos: navigator.hardwareConcurrency || null, memoriaGB: navigator.deviceMemory || null, tfjs: tf.version.tfjs }
+  try {
+    await tf.setBackend('webgl'); await tf.ready()
+    const gl = tf.backend().gpgpu.gl; const ext = gl.getExtension('WEBGL_debug_renderer_info')
+    i.webgl = { renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), fabricante: ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : null,
+      maxTextura: gl.getParameter(gl.MAX_TEXTURE_SIZE), versao: tf.env().getNumber('WEBGL_VERSION'), float32: tf.env().getBool('WEBGL_RENDER_FLOAT32_ENABLED') }
+  } catch (e) { i.webgl = { erro: String(e && e.message || e) } }
+  return i
+}
+
+async function baixarFold (nome) {
+  const f = MAN.folds[nome]; const chave = 'https://cache.local/tronco/' + nome + '/' + f.sha256
+  let buf = null
+  try { const c = await caches.open('tronco-teste'); const r = await c.match(chave); if (r) { buf = await r.arrayBuffer(); log(nome + ': usando a cópia já baixada') } } catch (e) {}
+  if (!buf) {
+    const t0 = performance.now()
+    const r = await fetch(MAN.url, { headers: { Range: 'bytes=' + f.inicio + '-' + (f.inicio + f.bytes - 1) } })
+    if (r.status !== 206 && r.status !== 200) throw new Error('Zenodo respondeu ' + r.status)
+    const leitor = r.body.getReader(); const partes = []; let n = 0
+    for (;;) { const { done, value } = await leitor.read(); if (done) break; partes.push(value); n += value.length; prog(n / f.bytes) }
+    if (n !== f.bytes) throw new Error('download incompleto: ' + n + ' de ' + f.bytes + ' bytes')
+    const u = new Uint8Array(n); let p = 0; for (const v of partes) { u.set(v, p); p += v.length }
+    buf = u.buffer
+    const s = (performance.now() - t0) / 1000
+    res.downloads = res.downloads || []; res.downloads.push({ fold: nome, s: +s.toFixed(1), MBs: +(n / 1e6 / s).toFixed(2) })
+    log(nome + ': ' + (n / 1e6).toFixed(0) + ' MB em ' + s.toFixed(0) + ' s')
+    try { const c = await caches.open('tronco-teste'); await c.put(chave, new Response(buf.slice(0))) } catch (e) {}
+  }
+  try {
+    const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf))).map(b => b.toString(16).padStart(2, '0')).join('')
+    if (h !== f.sha256) throw new Error('SHA-256 do checkpoint não confere')
+    log(nome + ': SHA-256 confere', 'ok')
+  } catch (e) { if (/não confere/.test(e.message)) throw e; log(nome + ': SHA-256 não conferido neste navegador (' + e.message + ')') }
+  return buf
+}
+
+function montar (buf, nome) {
+  // tensores na disposição do TF.js e em float16, como no formato do app (segmentarm-nnunet-plainconv3d-v1)
+  const lista = []; const blocos = []; let pos = 0
+  const add = (nm, forma, f32) => { lista.push({ name: nm, shape: forma, offset: pos, length: f32.length }); blocos.push(meiaParaBits(f32)); pos += f32.length }
+  for (const [nm, forma, p, n] of MAN.folds[nome].t) {
+    const v = new Float32Array(buf.slice(p, p + 4 * n))
+    if (forma.length === 1) { add(nm, forma, v); continue }
+    const [a, b, kz, ky, kx] = forma; const k = kz * ky * kx; const r = new Float32Array(n)
+    // convolução (saída, entrada, kz, ky, kx) → (kz, ky, kx, entrada, saída); transposta (entrada, saída, ...) → (kz, ky, kx, entrada, saída)
+    const transp = /\/t\/w$/.test(nm)
+    for (let o = 0; o < a; o++) for (let i = 0; i < b; i++) for (let q = 0; q < k; q++) {
+      const src = (o * b + i) * k + q
+      r[transp ? (q * a + o) * b + i : (q * b + i) * a + o] = v[src]
+    }
+    add(nm, [kz, ky, kx, transp ? a : b, transp ? b : a], r)
+    if (transp) add(nm.replace('/w', '/b'), [b], new Float32Array(b))
+    if (nm === 'seg/w') add('seg/b', [a], new Float32Array(a))
+  }
+  const tudo = new Uint16Array(pos); let o = 0; for (const b of blocos) { tudo.set(b, o); o += b.length }
+  const manifest = { format: 'segmentarm-nnunet-plainconv3d-v1', dtype: 'float16', elementos: pos, arquitetura: MAN.arquitetura, tensors: lista }
+  return montarPesosDaMedula(tf, manifest, [tudo.buffer])
+}
+
+function entrada (forma) {
+  const n = forma[0] * forma[1] * forma[2]; const x = new Float32Array(n); let s = 12345
+  for (let i = 0; i < n; i++) { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; x[i] = s / 0x7fffffff * 2 - 1 }
+  return x
+}
+
+async function passada (P, forma, conferir) {
+  const x = tf.tensor5d(entrada(forma), [1, ...forma, 1])
+  const t0 = performance.now()
+  const y = redeDaMedula(tf, P, x)
+  const v = await y.data()
+  const s = (performance.now() - t0) / 1000
+  const m = tf.memory()
+  const r = { s: +s.toFixed(2), memoriaGPU_MB: m.numBytesInGPUAllocated != null ? +(m.numBytesInGPUAllocated / 1e6).toFixed(0) : null, tensoresMB: +(m.numBytes / 1e6).toFixed(0) }
+  if (conferir) {
+    const e = MAN.esperado.casos.find(c => c.forma.join() === forma.join()).float16; const cont = [0, 0, 0, 0]; const soma = [0, 0, 0, 0]
+    for (let i = 0; i < v.length; i += 4) { let a = 0; for (let c = 0; c < 4; c++) { soma[c] += v[i + c]; if (v[i + c] > v[i + a]) a = c } cont[a]++ }
+    const dif = cont.reduce((t, c, i) => t + Math.abs(c - e.rotulos[i]), 0)
+    r.rotulos = cont; r.rotulosPyTorch = e.rotulos; r.difRotulosVoxels = dif
+    r.difSomaLogitsRel = +Math.max(...soma.map((sv, c) => Math.abs(sv - e.somaLogits[c]) / Math.max(1, Math.abs(e.somaLogits[c])))).toExponential(2)
+  }
+  y.dispose(); x.dispose()
+  return r
+}
+
+async function medir (backend, forma, P, folds) {
+  const nome = forma.join('×') + ' · ' + backend + (folds > 1 ? ' · ' + folds + ' folds' : '')
+  log('— ' + nome)
+  const reg = { recorte: forma, backend, folds }
+  try {
+    const conf = MAN.esperado.casos.some(c => c.forma.join() === forma.join())
+    if (folds === 1) {
+      const a = await passada(P, forma, conf); log('  1ª passada (inclui compilação): ' + a.s + ' s')
+      const b = await passada(P, forma, conf); log('  2ª passada: ' + b.s + ' s · memória da GPU alocada: ' + (b.memoriaGPU_MB ?? '?') + ' MB')
+      reg.primeira = a; reg.segunda = b
+      if (conf) log('  comparação com o PyTorch (mesmos pesos em float16): diferença de ' + b.difRotulosVoxels + ' voxels nas contagens de rótulos de ' + b.rotulos.reduce((t, c) => t + c, 0) + '; diferença relativa máxima das somas de logits ' + b.difSomaLogitsRel)
+    }
+  } catch (e) { reg.erro = String(e && e.message || e).slice(0, 400); log('  falhou: ' + reg.erro, 'erro') }
+  res.medidas.push(reg)
+}
+
+async function iniciar () {
+  $('#ir').disabled = true
+  try {
+    res.ambiente = await infoAmbiente()
+    log('Navegador: ' + res.ambiente.userAgent)
+    log('GPU (WebGL): ' + (res.ambiente.webgl.renderer || res.ambiente.webgl.erro) + ' · textura máxima ' + (res.ambiente.webgl.maxTextura || '?'))
+    const tams = [...document.querySelectorAll('.tam:checked')].map(c => c.value.split(',').map(Number))
+    const cinco = document.querySelector('input[name=folds]:checked').value === '5'
+    await tf.setBackend('webgl'); await tf.ready(); tf.enableProdMode()
+    const buf0 = await baixarFold('fold_0'); let P = montar(buf0, 'fold_0')
+    for (const forma of tams) await medir('webgl', forma, P, 1)
+    if (cinco) {
+      log('— 192×192×160 · webgl · 5 folds (download, montagem e uma passada por fold; a média das 5 saídas é o que o app faria)')
+      const reg = { recorte: [192, 192, 160], backend: 'webgl', folds: 5, porFold: [] }
+      let total = 0
+      for (let k = 0; k < 5; k++) {
+        try {
+          const nome = 'fold_' + k
+          if (k > 0) { P.dispose(); P = montar(await baixarFold(nome), nome) }
+          const r = await passada(P, [192, 192, 160], false); total += r.s; reg.porFold.push(r); log('  ' + nome + ': ' + r.s + ' s')
+        } catch (e) { reg.erro = String(e && e.message || e).slice(0, 400); log('  falhou: ' + reg.erro, 'erro'); break }
+      }
+      reg.somaPassadas_s = +total.toFixed(1); log('  soma das 5 passadas: ' + reg.somaPassadas_s + ' s'); res.medidas.push(reg)
+    }
+    if ($('#cpu').checked) {
+      P.dispose(); await tf.setBackend('cpu'); await tf.ready()
+      P = montar(await baixarFold('fold_0'), 'fold_0')
+      await medir('cpu', [128, 128, 96], P, 1)
+    }
+    P.dispose()
+    log('Pronto. Copie ou baixe o resultado.', 'ok')
+  } catch (e) { res.erro = String(e && e.message || e); log('Erro: ' + res.erro, 'erro') }
+  prog(1); $('#copiar').disabled = false; $('#baixar').disabled = false
+}
+
+if (/[?&]pequeno/.test(location.search)) $('#peq').hidden = false
+$('#ir').onclick = iniciar
+$('#copiar').onclick = async () => { const t = JSON.stringify(res, null, 1); try { await navigator.clipboard.writeText(t); log('Resultado copiado.', 'ok') } catch (e) { log(t) } }
+$('#baixar').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(res, null, 1)], { type: 'application/json' })); a.download = 'tronco_teste_gpu_' + Date.now() + '.json'; a.click() }
+if (typeof tf === 'undefined') log('A biblioteca TF.js não carregou (sem internet, ou a verificação de integridade falhou).', 'erro')
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+[
+ {
+  "pesos": "float32",
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "tfjs_node_s": 6.108,
+  "torch_s": 6.790302515029907,
+  "maxAbsLogit": 0.00428009033203125,
+  "voxelsArgmaxDiferente": 0,
+  "rotulosTfjs": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ],
+  "rotulosTorch": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ]
+ },
+ {
+  "pesos": "float16",
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "tfjs_node_s": 5.69,
+  "torch_s": 6.790302515029907,
+  "maxAbsLogit": 0.023096799850463867,
+  "voxelsArgmaxDiferente": 0,
+  "rotulosTfjs": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ],
+  "rotulosTorch": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ]
+ },
+ {
+  "pesos": "float16",
+  "forma": [
+   128,
+   96,
+   64
+  ],
+  "tfjs_node_s": 2.028,
+  "picoTensoresMB": 261.9,
+  "pesosMB": 124.8,
+  "torch_s": 4.589837312698364,
+  "maxAbsLogit": 0.018793582916259766,
+  "voxelsArgmaxDiferente": 1,
+  "rotulosTfjs": [
+   766428,
+   4765,
+   11379,
+   3860
+  ],
+  "rotulosTorch": [
+   766427,
+   4766,
+   11379,
+   3860
+  ]
+ },
+ {
+  "pesos": "float16",
+  "forma": [
+   192,
+   192,
+   160
+  ],
+  "tfjs_node_s": 10.995,
+  "maxRssMB": 10660,
+  "picoTensoresMB": 1153.1,
+  "pesosMB": 124.8,
+  "torch_s": 41.08599829673767,
+  "maxAbsLogit": 0.061490535736083984,
+  "voxelsArgmaxDiferente": 1,
+  "rotulosTfjs": [
+   5875958,
+   5334,
+   12617,
+   4331
+  ],
+  "rotulosTorch": [
+   5875959,
+   5334,
+   12617,
+   4330
+  ]
+ },
+ {
+  "rede": "lib/medula-rede.js",
+  "pesos": "float16",
+  "forma": [
+   128,
+   128,
+   96
+  ],
+  "tfjs_node_s": 3.683,
+  "maxRssMB": 1716,
+  "picoTensoresMB": null,
+  "pesosMB": 124.8,
+  "torch_s": 6.790302515029907,
+  "maxAbsLogit": 0.023066043853759766,
+  "voxelsArgmaxDiferente": 0,
+  "rotulosTfjs": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ],
+  "rotulosTorch": [
+   1551418,
+   5195,
+   12138,
+   4113
+  ],
+  "nota": "pico de tensores não medido com esta rede (sem gancho por estágio)"
+ },
+ {
+  "rede": "lib/medula-rede.js",
+  "pesos": "float16",
+  "forma": [
+   192,
+   192,
+   160
+  ],
+  "tfjs_node_s": 12.911,
+  "maxRssMB": 4903,
+  "picoTensoresMB": null,
+  "pesosMB": 124.8,
+  "torch_s": 41.08599829673767,
+  "maxAbsLogit": 0.0614471435546875,
+  "voxelsArgmaxDiferente": 1,
+  "rotulosTfjs": [
+   5875958,
+   5334,
+   12617,
+   4331
+  ],
+  "rotulosTorch": [
+   5875959,
+   5334,
+   12617,
+   4330
+  ],
+  "nota": "pico de tensores não medido com esta rede (sem gancho por estágio)"
+ }
+]

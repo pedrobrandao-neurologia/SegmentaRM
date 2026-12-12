@@ -1,0 +1,1406 @@
+{
+ "arquivos": {
+  "fold_0/model_final_checkpoint.model": {
+   "bytes": 249820795,
+   "sha256": "c217684a1d7d3b20bfa4bb4f5572492432c7528830c05cfed629c0cb02b4fad3"
+  },
+  "fold_0/model_final_checkpoint.model.pkl": {
+   "bytes": 47286,
+   "sha256": "25425d7ac2db6be075b9f38925d63b93556e73e376dd505cac571a2e71a510aa"
+  },
+  "fold_1/model_final_checkpoint.model": {
+   "bytes": 249820987,
+   "sha256": "05f01e593fa86d90bd3fe95a0699d3aa67e721eb61c1fe733662d932dfcc28ec"
+  },
+  "fold_1/model_final_checkpoint.model.pkl": {
+   "bytes": 47286,
+   "sha256": "eda8fc7a90a59f122dba90eccb5510e8f4fa0c4b27aae05e1ef17a9925b17e6c"
+  },
+  "fold_2/model_final_checkpoint.model": {
+   "bytes": 249820923,
+   "sha256": "33964eaa249377b12d95b40adbff483e24d90aeab18e0f777ee1f20d11e1c6a4"
+  },
+  "fold_2/model_final_checkpoint.model.pkl": {
+   "bytes": 47286,
+   "sha256": "df94b81372056ecb252a8a47855b9fc7e95bf310652775fa6567e83d60757ed0"
+  },
+  "fold_3/model_final_checkpoint.model": {
+   "bytes": 249820987,
+   "sha256": "08f14d4cf01a6349d96ea8fc0b4fcc5543cd0cb3d9c4b93ccdc08450a7636631"
+  },
+  "fold_3/model_final_checkpoint.model.pkl": {
+   "bytes": 47286,
+   "sha256": "2fc62ad332104e0e79da662586d43e40453fd796389b1f39bb02804ccfb10f0d"
+  },
+  "fold_4/model_final_checkpoint.model": {
+   "bytes": 249820987,
+   "sha256": "74b5fbc1c919990cae984a606bc9cc6bf727463090f0b65fe5fe0a3650a03665"
+  },
+  "fold_4/model_final_checkpoint.model.pkl": {
+   "bytes": 47286,
+   "sha256": "5f2e9dd1695841cc0cea8d4d0c67b2109a554a648609b2f88b3f0112f2a4c009"
+  },
+  "plans.pkl": {
+   "bytes": 45565,
+   "sha256": "45016145811d6b85904347989d2b6cd58f0b76f2ba11f32109e08d307e50d4f2"
+  }
+ },
+ "plans_chaves": [
+  "all_classes",
+  "base_num_features",
+  "conv_per_stage",
+  "data_identifier",
+  "dataset_properties",
+  "keep_only_largest_region",
+  "list_of_npz_files",
+  "min_region_size_per_class",
+  "min_size_per_class",
+  "modalities",
+  "normalization_schemes",
+  "num_classes",
+  "num_modalities",
+  "num_stages",
+  "original_sizes",
+  "original_spacings",
+  "plans_per_stage",
+  "preprocessed_data_folder",
+  "preprocessor_name",
+  "transpose_backward",
+  "transpose_forward",
+  "use_mask_for_norm"
+ ],
+ "plans": {
+  "num_stages": 1,
+  "num_modalities": 1,
+  "modalities": {
+   "0": "T1"
+  },
+  "normalization_schemes": {
+   "0": "nonCT"
+  },
+  "preprocessed_data_folder": "/preprocessed/Task600_Brainstem",
+  "num_classes": 3,
+  "all_classes": [
+   1,
+   2,
+   3
+  ],
+  "base_num_features": 32,
+  "use_mask_for_norm": {
+   "0": false
+  },
+  "keep_only_largest_region": null,
+  "min_region_size_per_class": null,
+  "min_size_per_class": null,
+  "transpose_forward": [
+   0,
+   1,
+   2
+  ],
+  "transpose_backward": [
+   0,
+   1,
+   2
+  ],
+  "data_identifier": "nnUNetData_plans_v2.1_24GB",
+  "plans_per_stage": {
+   "0": {
+    "batch_size": 2,
+    "num_pool_per_axis": [
+     5,
+     5,
+     5
+    ],
+    "patch_size": [
+     192,
+     192,
+     160
+    ],
+    "median_patient_size_in_voxels": [
+     255,
+     254,
+     192
+    ],
+    "current_spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "original_spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "do_dummy_2D_data_aug": "False",
+    "pool_op_kernel_sizes": [
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ]
+    ],
+    "conv_kernel_sizes": [
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3
+     ]
+    ]
+   }
+  },
+  "preprocessor_name": "GenericPreprocessor",
+  "conv_per_stage": 2
+ },
+ "dataset_properties": {
+  "all_classes": [
+   1,
+   2,
+   3
+  ],
+  "modalities": {
+   "0": "T1"
+  },
+  "intensityproperties": null
+ },
+ "n_casos_treino": 218,
+ "estagios": {
+  "0": {
+   "batch_size": 2,
+   "num_pool_per_axis": [
+    5,
+    5,
+    5
+   ],
+   "patch_size": [
+    192,
+    192,
+    160
+   ],
+   "median_patient_size_in_voxels": [
+    255,
+    254,
+    192
+   ],
+   "current_spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "original_spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "do_dummy_2D_data_aug": "False",
+   "pool_op_kernel_sizes": [
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2
+    ]
+   ],
+   "conv_kernel_sizes": [
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ]
+   ]
+  }
+ },
+ "folds": {
+  "fold_0": {
+   "model_pkl_chaves": [
+    "class",
+    "init",
+    "name",
+    "plans"
+   ],
+   "model_pkl_name": "nnUNetTrainerV2",
+   "model_pkl_init": [
+    "/preprocessed/Task600_Brainstem/nnUNetPlansv2.1_24GB_plans_3D.pkl",
+    0,
+    "/results/nnUNet/3d_fullres/Task600_Brainstem/nnUNetTrainerV2__nnUNetPlansv2.1_24GB",
+    "/preprocessed/Task600_Brainstem",
+    false,
+    0,
+    true,
+    false,
+    true
+   ],
+   "checkpoint_chaves": [
+    "amp_grad_scaler",
+    "best_stuff",
+    "epoch",
+    "lr_scheduler_state_dict",
+    "optimizer_state_dict",
+    "plot_stuff",
+    "state_dict"
+   ],
+   "epoch": 1000,
+   "tensores": [
+    {
+     "nome": "conv_blocks_localization.0.0.blocks.0.conv.weight",
+     "forma": [
+      320,
+      640,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 5529600
+    },
+    {
+     "nome": "conv_blocks_localization.0.0.blocks.0.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.0.0.blocks.0.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.0.0.blocks.0.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.0.1.blocks.0.conv.weight",
+     "forma": [
+      320,
+      320,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 2764800
+    },
+    {
+     "nome": "conv_blocks_localization.0.1.blocks.0.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.0.1.blocks.0.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.0.1.blocks.0.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_localization.1.0.blocks.0.conv.weight",
+     "forma": [
+      256,
+      512,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 3538944
+    },
+    {
+     "nome": "conv_blocks_localization.1.0.blocks.0.conv.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.1.0.blocks.0.instnorm.weight",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.1.0.blocks.0.instnorm.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.1.1.blocks.0.conv.weight",
+     "forma": [
+      256,
+      256,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 1769472
+    },
+    {
+     "nome": "conv_blocks_localization.1.1.blocks.0.conv.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.1.1.blocks.0.instnorm.weight",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.1.1.blocks.0.instnorm.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_localization.2.0.blocks.0.conv.weight",
+     "forma": [
+      128,
+      256,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 884736
+    },
+    {
+     "nome": "conv_blocks_localization.2.0.blocks.0.conv.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.2.0.blocks.0.instnorm.weight",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.2.0.blocks.0.instnorm.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.2.1.blocks.0.conv.weight",
+     "forma": [
+      128,
+      128,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 442368
+    },
+    {
+     "nome": "conv_blocks_localization.2.1.blocks.0.conv.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.2.1.blocks.0.instnorm.weight",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.2.1.blocks.0.instnorm.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_localization.3.0.blocks.0.conv.weight",
+     "forma": [
+      64,
+      128,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 221184
+    },
+    {
+     "nome": "conv_blocks_localization.3.0.blocks.0.conv.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.3.0.blocks.0.instnorm.weight",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.3.0.blocks.0.instnorm.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.3.1.blocks.0.conv.weight",
+     "forma": [
+      64,
+      64,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 110592
+    },
+    {
+     "nome": "conv_blocks_localization.3.1.blocks.0.conv.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.3.1.blocks.0.instnorm.weight",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.3.1.blocks.0.instnorm.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_localization.4.0.blocks.0.conv.weight",
+     "forma": [
+      32,
+      64,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 55296
+    },
+    {
+     "nome": "conv_blocks_localization.4.0.blocks.0.conv.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_localization.4.0.blocks.0.instnorm.weight",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_localization.4.0.blocks.0.instnorm.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_localization.4.1.blocks.0.conv.weight",
+     "forma": [
+      32,
+      32,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 27648
+    },
+    {
+     "nome": "conv_blocks_localization.4.1.blocks.0.conv.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_localization.4.1.blocks.0.instnorm.weight",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_localization.4.1.blocks.0.instnorm.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.0.conv.weight",
+     "forma": [
+      32,
+      1,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 864
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.0.conv.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.0.instnorm.weight",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.0.instnorm.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.1.conv.weight",
+     "forma": [
+      32,
+      32,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 27648
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.1.conv.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.1.instnorm.weight",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.0.blocks.1.instnorm.bias",
+     "forma": [
+      32
+     ],
+     "tipo": "FloatStorage",
+     "n": 32
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.0.conv.weight",
+     "forma": [
+      64,
+      32,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 55296
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.0.conv.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.0.instnorm.weight",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.0.instnorm.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.1.conv.weight",
+     "forma": [
+      64,
+      64,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 110592
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.1.conv.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.1.instnorm.weight",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.1.blocks.1.instnorm.bias",
+     "forma": [
+      64
+     ],
+     "tipo": "FloatStorage",
+     "n": 64
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.0.conv.weight",
+     "forma": [
+      128,
+      64,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 221184
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.0.conv.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.0.instnorm.weight",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.0.instnorm.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.1.conv.weight",
+     "forma": [
+      128,
+      128,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 442368
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.1.conv.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.1.instnorm.weight",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.2.blocks.1.instnorm.bias",
+     "forma": [
+      128
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.0.conv.weight",
+     "forma": [
+      256,
+      128,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 884736
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.0.conv.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.0.instnorm.weight",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.0.instnorm.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.1.conv.weight",
+     "forma": [
+      256,
+      256,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 1769472
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.1.conv.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.1.instnorm.weight",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.3.blocks.1.instnorm.bias",
+     "forma": [
+      256
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.0.conv.weight",
+     "forma": [
+      320,
+      256,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 2211840
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.0.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.0.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.0.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.1.conv.weight",
+     "forma": [
+      320,
+      320,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 2764800
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.1.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.1.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.4.blocks.1.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.0.blocks.0.conv.weight",
+     "forma": [
+      320,
+      320,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 2764800
+    },
+    {
+     "nome": "conv_blocks_context.5.0.blocks.0.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.0.blocks.0.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.0.blocks.0.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.1.blocks.0.conv.weight",
+     "forma": [
+      320,
+      320,
+      3,
+      3,
+      3
+     ],
+     "tipo": "FloatStorage",
+     "n": 2764800
+    },
+    {
+     "nome": "conv_blocks_context.5.1.blocks.0.conv.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.1.blocks.0.instnorm.weight",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "conv_blocks_context.5.1.blocks.0.instnorm.bias",
+     "forma": [
+      320
+     ],
+     "tipo": "FloatStorage",
+     "n": 320
+    },
+    {
+     "nome": "tu.0.weight",
+     "forma": [
+      320,
+      320,
+      2,
+      2,
+      2
+     ],
+     "tipo": "FloatStorage",
+     "n": 819200
+    },
+    {
+     "nome": "tu.1.weight",
+     "forma": [
+      320,
+      256,
+      2,
+      2,
+      2
+     ],
+     "tipo": "FloatStorage",
+     "n": 655360
+    },
+    {
+     "nome": "tu.2.weight",
+     "forma": [
+      256,
+      128,
+      2,
+      2,
+      2
+     ],
+     "tipo": "FloatStorage",
+     "n": 262144
+    },
+    {
+     "nome": "tu.3.weight",
+     "forma": [
+      128,
+      64,
+      2,
+      2,
+      2
+     ],
+     "tipo": "FloatStorage",
+     "n": 65536
+    },
+    {
+     "nome": "tu.4.weight",
+     "forma": [
+      64,
+      32,
+      2,
+      2,
+      2
+     ],
+     "tipo": "FloatStorage",
+     "n": 16384
+    },
+    {
+     "nome": "seg_outputs.0.weight",
+     "forma": [
+      4,
+      320,
+      1,
+      1,
+      1
+     ],
+     "tipo": "FloatStorage",
+     "n": 1280
+    },
+    {
+     "nome": "seg_outputs.1.weight",
+     "forma": [
+      4,
+      256,
+      1,
+      1,
+      1
+     ],
+     "tipo": "FloatStorage",
+     "n": 1024
+    },
+    {
+     "nome": "seg_outputs.2.weight",
+     "forma": [
+      4,
+      128,
+      1,
+      1,
+      1
+     ],
+     "tipo": "FloatStorage",
+     "n": 512
+    },
+    {
+     "nome": "seg_outputs.3.weight",
+     "forma": [
+      4,
+      64,
+      1,
+      1,
+      1
+     ],
+     "tipo": "FloatStorage",
+     "n": 256
+    },
+    {
+     "nome": "seg_outputs.4.weight",
+     "forma": [
+      4,
+      32,
+      1,
+      1,
+      1
+     ],
+     "tipo": "FloatStorage",
+     "n": 128
+    }
+   ],
+   "parametros": 31196384,
+   "bytes_fp32": 124785536,
+   "bytes_fp16": 62392768,
+   "tem_estado_do_otimizador": true,
+   "tem_amp_grad_scaler": true,
+   "tem_plot_stuff": true,
+   "tem_best_stuff": true
+  },
+  "fold_1": {
+   "model_pkl_chaves": [
+    "class",
+    "init",
+    "name",
+    "plans"
+   ],
+   "model_pkl_name": "nnUNetTrainerV2",
+   "model_pkl_init": [
+    "/preprocessed/Task600_Brainstem/nnUNetPlansv2.1_24GB_plans_3D.pkl",
+    1,
+    "/results/nnUNet/3d_fullres/Task600_Brainstem/nnUNetTrainerV2__nnUNetPlansv2.1_24GB",
+    "/preprocessed/Task600_Brainstem",
+    false,
+    0,
+    true,
+    false,
+    true
+   ],
+   "checkpoint_chaves": [
+    "amp_grad_scaler",
+    "best_stuff",
+    "epoch",
+    "lr_scheduler_state_dict",
+    "optimizer_state_dict",
+    "plot_stuff",
+    "state_dict"
+   ],
+   "epoch": 1000,
+   "tensores": "idênticos ao fold_0 em nome e forma (conferido)",
+   "parametros": 31196384,
+   "bytes_fp32": 124785536,
+   "bytes_fp16": 62392768,
+   "tem_estado_do_otimizador": true,
+   "tem_amp_grad_scaler": true,
+   "tem_plot_stuff": true,
+   "tem_best_stuff": true
+  },
+  "fold_2": {
+   "model_pkl_chaves": [
+    "class",
+    "init",
+    "name",
+    "plans"
+   ],
+   "model_pkl_name": "nnUNetTrainerV2",
+   "model_pkl_init": [
+    "/preprocessed/Task600_Brainstem/nnUNetPlansv2.1_24GB_plans_3D.pkl",
+    2,
+    "/results/nnUNet/3d_fullres/Task600_Brainstem/nnUNetTrainerV2__nnUNetPlansv2.1_24GB",
+    "/preprocessed/Task600_Brainstem",
+    false,
+    0,
+    true,
+    false,
+    true
+   ],
+   "checkpoint_chaves": [
+    "amp_grad_scaler",
+    "best_stuff",
+    "epoch",
+    "lr_scheduler_state_dict",
+    "optimizer_state_dict",
+    "plot_stuff",
+    "state_dict"
+   ],
+   "epoch": 1000,
+   "tensores": "idênticos ao fold_0 em nome e forma (conferido)",
+   "parametros": 31196384,
+   "bytes_fp32": 124785536,
+   "bytes_fp16": 62392768,
+   "tem_estado_do_otimizador": true,
+   "tem_amp_grad_scaler": true,
+   "tem_plot_stuff": true,
+   "tem_best_stuff": true
+  },
+  "fold_3": {
+   "model_pkl_chaves": [
+    "class",
+    "init",
+    "name",
+    "plans"
+   ],
+   "model_pkl_name": "nnUNetTrainerV2",
+   "model_pkl_init": [
+    "/preprocessed/Task600_Brainstem/nnUNetPlansv2.1_24GB_plans_3D.pkl",
+    3,
+    "/results/nnUNet/3d_fullres/Task600_Brainstem/nnUNetTrainerV2__nnUNetPlansv2.1_24GB",
+    "/preprocessed/Task600_Brainstem",
+    false,
+    0,
+    true,
+    false,
+    true
+   ],
+   "checkpoint_chaves": [
+    "amp_grad_scaler",
+    "best_stuff",
+    "epoch",
+    "lr_scheduler_state_dict",
+    "optimizer_state_dict",
+    "plot_stuff",
+    "state_dict"
+   ],
+   "epoch": 1000,
+   "tensores": "idênticos ao fold_0 em nome e forma (conferido)",
+   "parametros": 31196384,
+   "bytes_fp32": 124785536,
+   "bytes_fp16": 62392768,
+   "tem_estado_do_otimizador": true,
+   "tem_amp_grad_scaler": true,
+   "tem_plot_stuff": true,
+   "tem_best_stuff": true
+  },
+  "fold_4": {
+   "model_pkl_chaves": [
+    "class",
+    "init",
+    "name",
+    "plans"
+   ],
+   "model_pkl_name": "nnUNetTrainerV2",
+   "model_pkl_init": [
+    "/preprocessed/Task600_Brainstem/nnUNetPlansv2.1_24GB_plans_3D.pkl",
+    4,
+    "/results/nnUNet/3d_fullres/Task600_Brainstem/nnUNetTrainerV2__nnUNetPlansv2.1_24GB",
+    "/preprocessed/Task600_Brainstem",
+    false,
+    0,
+    true,
+    false,
+    true
+   ],
+   "checkpoint_chaves": [
+    "amp_grad_scaler",
+    "best_stuff",
+    "epoch",
+    "lr_scheduler_state_dict",
+    "optimizer_state_dict",
+    "plot_stuff",
+    "state_dict"
+   ],
+   "epoch": 1000,
+   "tensores": "idênticos ao fold_0 em nome e forma (conferido)",
+   "parametros": 31196384,
+   "bytes_fp32": 124785536,
+   "bytes_fp16": 62392768,
+   "tem_estado_do_otimizador": true,
+   "tem_amp_grad_scaler": true,
+   "tem_plot_stuff": true,
+   "tem_best_stuff": true
+  }
+ }
+}
