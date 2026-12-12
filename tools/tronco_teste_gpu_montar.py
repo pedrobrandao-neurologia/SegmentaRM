@@ -68,13 +68,20 @@ exame nenhum e não envia nada a lugar nenhum: o único acesso à rede é o down
 Feche as outras abas antes. No fim, copie ou baixe o resultado e mande para a sessão do Claude.</p>
 <fieldset><legend>Recortes</legend>
 <label><input type="checkbox" class="tam" value="192,192,160" checked> 192×192×160 (o do modelo; o que importa)</label>
-<label><input type="checkbox" class="tam" value="160,128,128" checked> 160×128×128</label>
-<label><input type="checkbox" class="tam" value="128,128,96" checked> 128×128×96</label>
+<label><input type="checkbox" class="tam" value="160,128,128"> 160×128×128</label>
+<label><input type="checkbox" class="tam" value="128,128,96"> 128×128×96</label>
 <label id="peq" hidden><input type="checkbox" class="tam" value="64,64,64"> 64×64×64 (só para testar a página)</label>
 </fieldset>
 <fieldset><legend>Folds</legend>
 <label><input type="radio" name="folds" value="1" checked> 1 fold (baixa 250 MB)</label>
 <label><input type="radio" name="folds" value="5"> 5 folds no 192×192×160 (baixa 1,25 GB; mede o conjunto que atinge a meta)</label>
+</fieldset>
+<fieldset><legend>Pesos (opcional)</legend>
+<label>Arquivo <code>nnUNet_brainstem.tar.gz</code> já baixado do Zenodo (1,25 GB): <input type="file" id="pesosLocais" accept=".gz,.tar"></label>
+<small>Com ele a página não baixa nada do Zenodo: lê de cada fold só o trecho do checkpoint e confere o SHA-256. Baixe uma vez em zenodo.org/records/13323293 e guarde.</small>
+</fieldset>
+<fieldset><legend>Memória</legend>
+<label><input type="checkbox" id="liberar"> liberar as texturas da GPU assim que deixam de ser usadas (mede se a memória alocada cai; pode ficar mais lento)</label>
 </fieldset>
 <fieldset><legend>Processador</legend>
 <label><input type="checkbox" id="cpu"> também no CPU, só o 128×128×96 (pode levar mais de meia hora)</label>
@@ -91,7 +98,7 @@ Feche as outras abas antes. No fim, copie ou baixe o resultado e mande para a se
 // ---- fim de lib/medula-rede.js ----
 const MAN = @@MANIFESTO@@;
 const $ = s => document.querySelector(s);
-const res = { pagina: 'tronco_teste_gpu v1', quando: new Date().toISOString(), medidas: [] };
+const res = { pagina: 'tronco_teste_gpu v2', quando: new Date().toISOString(), medidas: [] };
 function log (t, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; $('#log').appendChild(d) }
 function prog (v) { $('#prog').value = v }
 
@@ -117,10 +124,20 @@ async function infoAmbiente () {
   return i
 }
 
+// aba em segundo plano: o navegador pode frear a GPU; marcado em cada passada
+let abaOculta = false
+document.addEventListener('visibilitychange', () => { if (document.hidden) abaOculta = true })
+
 async function baixarFold (nome) {
   const f = MAN.folds[nome]; const chave = 'https://cache.local/tronco/' + nome + '/' + f.sha256
   let buf = null
-  try { const c = await caches.open('tronco-teste'); const r = await c.match(chave); if (r) { buf = await r.arrayBuffer(); log(nome + ': usando a cópia já baixada') } } catch (e) {}
+  const local = document.querySelector('#pesosLocais')?.files?.[0]
+  if (local) {
+    if (local.size < f.inicio + f.bytes) throw new Error('o arquivo de pesos escolhido é menor que o nnUNet_brainstem.tar.gz do Zenodo (' + local.size + ' bytes)')
+    buf = await local.slice(f.inicio, f.inicio + f.bytes).arrayBuffer(); res.pesosLocais = true
+    log(nome + ': lido do arquivo local')
+  }
+  if (!buf) try { const c = await caches.open('tronco-teste'); const r = await c.match(chave); if (r) { buf = await r.arrayBuffer(); log(nome + ': usando a cópia já baixada') } } catch (e) {}
   if (!buf) {
     const t0 = performance.now()
     const r = await fetch(MAN.url, { headers: { Range: 'bytes=' + f.inicio + '-' + (f.inicio + f.bytes - 1) } })
@@ -174,12 +191,14 @@ function entrada (forma) {
 
 async function passada (P, forma, conferir) {
   const x = tf.tensor5d(entrada(forma), [1, ...forma, 1])
-  const t0 = performance.now()
+  abaOculta = document.hidden; const t0 = performance.now()
   const y = redeDaMedula(tf, P, x)
   const v = await y.data()
   const s = (performance.now() - t0) / 1000
   const m = tf.memory()
   const r = { s: +s.toFixed(2), memoriaGPU_MB: m.numBytesInGPUAllocated != null ? +(m.numBytesInGPUAllocated / 1e6).toFixed(0) : null, tensoresMB: +(m.numBytes / 1e6).toFixed(0) }
+  if (m.numBytesInGPUFree != null) r.livreNoPoolGPU_MB = +(m.numBytesInGPUFree / 1e6).toFixed(0)
+  if (abaOculta) r.abaEmSegundoPlano = true
   if (conferir) {
     const e = MAN.esperado.casos.find(c => c.forma.join() === forma.join()).float16; const cont = [0, 0, 0, 0]; const soma = [0, 0, 0, 0]
     for (let i = 0; i < v.length; i += 4) { let a = 0; for (let c = 0; c < 4; c++) { soma[c] += v[i + c]; if (v[i + c] > v[i + a]) a = c } cont[a]++ }
@@ -216,6 +235,7 @@ async function iniciar () {
     const tams = [...document.querySelectorAll('.tam:checked')].map(c => c.value.split(',').map(Number))
     const cinco = document.querySelector('input[name=folds]:checked').value === '5'
     await tf.setBackend('webgl'); await tf.ready(); tf.enableProdMode()
+    if ($('#liberar').checked) { tf.env().set('WEBGL_DELETE_TEXTURE_THRESHOLD', 0); res.liberarTexturas = true; log('Texturas da GPU liberadas assim que deixam de ser usadas.') }
     const buf0 = await baixarFold('fold_0'); let P = montar(buf0, 'fold_0')
     for (const forma of tams) await medir('webgl', forma, P, 1)
     if (cinco) {
