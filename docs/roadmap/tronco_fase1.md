@@ -560,3 +560,36 @@ repositório manda contatá-lo; o endereço não foi verificado aqui. Pedro pree
 
 Enquanto a autorização não vem, a página de 9.2 mostra o caminho que não depende dela: baixar os pesos originais
 do Zenodo no navegador do usuário.
+
+### 9.5 Página de teste com um exame (`tools/tronco_exame.html`)
+
+Página isolada, gerada por `tools/tronco_exame_montar.py` a partir da página de 9.2 (mesmo download do Zenodo com
+SHA-256 e mesma conversão no navegador), de `lib/medula-rede.js` (camadas da rede) e da reamostragem cúbica de
+`lib/medula-core.js`. Serve para Pedro ver o modelo num T1 dele antes da Fase 2. Não é o módulo do app.
+
+Uso: abrir do disco (file://) no Chrome ou no Safari, escolher um T1 em NIfTI (.nii ou .nii.gz), "5 folds"
+(padrão, 1,25 GB de download) ou "1 fold" (mais rápido, abaixo da meta em 9.1), "Iniciar". O exame é lido só pelo
+navegador; o JSON de resultado não guarda o nome do arquivo.
+
+O que a página faz, seguindo o contêiner (seção 3):
+- afim de qform (se `qform_code` > 0), senão sform; reorienta para RAS como `as_closest_canonical`;
+- recorta o não zero, reamostra para 1 mm (cúbica) só se o voxel não for 1 mm, z-score do volume recortado;
+- localização: uma passada do fold 0 num recorte 192×192×160 no centro do exame; se o tronco não aparecer, tenta
+  40 e 70 mm abaixo; recentra no maior componente rotulado e roda os 5 folds (soma das probabilidades, sem
+  espelhamento);
+- volumes por estrutura (contagem de voxels × volume do voxel), componentes conexos (conectividade 6) e o tamanho
+  do maior componente extra; avisos quando o bulbo encosta na borda inferior do exame ou o tronco na borda do
+  recorte;
+- cortes sagital, coronal e axial com os rótulos; "Baixar rótulos (NIfTI)" grava os rótulos no espaço do mundo do
+  exame (grade de 1 mm).
+
+Conferido aqui (sessão sem GPU e sem acesso ao Zenodo):
+- pré-processamento contra nibabel + scikit-image em 3 versões do T1 de exemplo (LIA original, SAR trocado,
+  0,9 × 0,9 × 1,2 mm): mesma orientação, forma e origem; diferença relativa da soma dos quadrados ~1e-7;
+- fluxo completo com a rede simulada (recorte reduzido 128×128×96): recentragem, volumes, componentes, cortes e
+  JSON, sem erro de página; a nova tentativa mais abaixo e a escolha do maior componente, com a rede simulada só
+  "vendo" o tronco no 2º recorte;
+- NIfTI de rótulos: centro do rótulo no espaço do mundo igual ao calculado em Python nos 3 casos (erro 0,0 mm).
+
+**Não verificado:** pesos reais e passadas reais na página, o recorte 192×192×160 numa GPU com textura máxima de
+16384, tempo e memória nos Macs de Pedro, exames com patologia, bulbo cortado pelo campo de visão.
