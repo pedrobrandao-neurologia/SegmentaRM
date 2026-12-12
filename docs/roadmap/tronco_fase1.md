@@ -481,7 +481,40 @@ O que a página faz:
 - Compara os rótulos com os valores esperados do PyTorch, gerados com entrada sintética determinística.
 - Não lê nenhum exame.
 
-Sem número de Pedro, tempo e memória em GPU física continuam **não verificados**.
+#### Primeira medida em GPU física (12/12/2026)
+
+Pedro rodou a v1 da página no Chrome 158 de um Mac com Apple M2 Max (WebGL 2, float32, textura máxima 16384;
+o navegador informa 12 núcleos e 32 GB). Dados em `dados/tronco/gpu_m2max_2026-12-12.json`. Só 1 fold; a
+opção "5 folds" não foi marcada.
+
+| Recorte | 1ª passada (com compilação) | 2ª passada | GPU alocada ao fim | Rótulos vs PyTorch |
+|---|---|---|---|---|
+| 192×192×160 | 23,4 s | 39,7 s | 12.482 MB | iguais (0 de 5.898.240 voxels); somas de logits a 4,2e-8 |
+| 160×128×128 | 1.244,8 s | 6,2 s | 18.149 MB | (sem referência) |
+| 128×128×96 | 12,7 s | 3,9 s | 21.583 MB | (sem referência) |
+| 64×64×64 | 10,2 s | 0,6 s | 22.200 MB | iguais (0 de 262.144) |
+
+- **Verificado:** a rede convertida dá, na GPU, os mesmos rótulos do PyTorch com os mesmos pesos em float16, e
+  o recorte do modelo (192×192×160) roda numa GPU com textura de 16384.
+- **Tempo:** 23 a 40 s por passada no recorte do modelo. Com localização + 5 folds (6 passadas), a estimativa
+  é de 2,5 a 4 min; **não medido**.
+- **Não explicado:** a 1ª passada do 160×128×128 levou 21 min e a 2ª passada do 192×192×160 foi mais lenta
+  que a 1ª. Uma causa possível é a aba ter ido para segundo plano ou a tela ter bloqueado; a v1 não
+  registrava isso. A v2 registra.
+- **Memória:** a memória "alocada" do TF.js inclui as texturas já liberadas que ele guarda para reusar; cresceu
+  a cada recorte diferente (22 GB ao fim). Quanto disso estava em uso não foi medido. A v2 registra a parte
+  livre e tem a opção de liberar as texturas logo (`WEBGL_DELETE_TEXTURE_THRESHOLD` = 0). Em Mac com 16 GB
+  ou menos, o recorte do modelo pode não caber; **não verificado**.
+- **Download:** o fold 0 (250 MB) levou 1.265 s, 0,2 MB/s. Nesse ritmo os 5 folds levam cerca de 1 h 45 min.
+  Para o uso no app, o download do Zenodo no navegador fica impraticável; isso pesa a favor do pedido de
+  autorização (DEC-33).
+
+Mudanças da v2 (e da página de 9.5):
+- aceita o `nnUNet_brainstem.tar.gz` já baixado (escolhido no disco), lê só o trecho de cada fold e confere o
+  SHA-256; assim o download do Zenodo acontece uma vez só;
+- marca a passada em que a aba esteve em segundo plano;
+- registra a memória livre no reservatório de texturas e tem a opção de liberar as texturas;
+- só o 192×192×160 vem marcado.
 
 ### 9.3 Componentes conexos em 35 controles (DEC-36)
 
@@ -569,7 +602,8 @@ SHA-256 e mesma conversão no navegador), de `lib/medula-rede.js` (camadas da re
 
 Uso: abrir do disco (file://) no Chrome ou no Safari, escolher um T1 em NIfTI (.nii ou .nii.gz), "5 folds"
 (padrão, 1,25 GB de download) ou "1 fold" (mais rápido, abaixo da meta em 9.1), "Iniciar". O exame é lido só pelo
-navegador; o JSON de resultado não guarda o nome do arquivo.
+navegador; o JSON de resultado não guarda o nome do arquivo. Em "Pesos (opcional)", o `nnUNet_brainstem.tar.gz` já
+baixado evita o download do Zenodo a cada teste.
 
 O que a página faz, seguindo o contêiner (seção 3):
 - afim de qform (se `qform_code` > 0), senão sform; reorienta para RAS como `as_closest_canonical`;

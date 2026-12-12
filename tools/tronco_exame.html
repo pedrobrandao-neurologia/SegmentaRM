@@ -41,6 +41,10 @@ th:first-child, td:first-child { text-align: left; }
 <fieldset><legend>Exame</legend>
 <label>T1 3D sem contraste, em NIfTI (.nii ou .nii.gz): <input type="file" id="arquivo" accept=".nii,.gz"></label>
 </fieldset>
+<fieldset><legend>Pesos (opcional)</legend>
+<label>Arquivo <code>nnUNet_brainstem.tar.gz</code> já baixado do Zenodo (1,25 GB): <input type="file" id="pesosLocais" accept=".gz,.tar"></label>
+<small>Com ele a página não baixa nada do Zenodo: lê de cada fold só o trecho do checkpoint e confere o SHA-256. Baixe uma vez em zenodo.org/records/13323293 e guarde.</small>
+</fieldset>
 <fieldset><legend>Folds</legend>
 <label><input type="radio" name="folds" value="5" checked> 5 folds (a configuração que atingiu a meta em 5 controles; 5 passadas e 1,25 GB de download)</label>
 <label><input type="radio" name="folds" value="1"> 1 fold (mais rápido; não atingiu a meta no mesencéfalo)</label>
@@ -317,10 +321,20 @@ async function infoAmbiente () {
   return i
 }
 
+// aba em segundo plano: o navegador pode frear a GPU; marcado em cada passada
+let abaOculta = false
+document.addEventListener('visibilitychange', () => { if (document.hidden) abaOculta = true })
+
 async function baixarFold (nome) {
   const f = MAN.folds[nome]; const chave = 'https://cache.local/tronco/' + nome + '/' + f.sha256
   let buf = null
-  try { const c = await caches.open('tronco-teste'); const r = await c.match(chave); if (r) { buf = await r.arrayBuffer(); log(nome + ': usando a cópia já baixada') } } catch (e) {}
+  const local = document.querySelector('#pesosLocais')?.files?.[0]
+  if (local) {
+    if (local.size < f.inicio + f.bytes) throw new Error('o arquivo de pesos escolhido é menor que o nnUNet_brainstem.tar.gz do Zenodo (' + local.size + ' bytes)')
+    buf = await local.slice(f.inicio, f.inicio + f.bytes).arrayBuffer(); res.pesosLocais = true
+    log(nome + ': lido do arquivo local')
+  }
+  if (!buf) try { const c = await caches.open('tronco-teste'); const r = await c.match(chave); if (r) { buf = await r.arrayBuffer(); log(nome + ': usando a cópia já baixada') } } catch (e) {}
   if (!buf) {
     const t0 = performance.now()
     const r = await fetch(MAN.url, { headers: { Range: 'bytes=' + f.inicio + '-' + (f.inicio + f.bytes - 1) } })
@@ -476,9 +490,10 @@ function recorta (pp, ini, tam) {
 }
 
 async function passada (P, x, tam) {
-  const t = tf.tensor5d(x, [1, ...tam, 1]); const t0 = performance.now()
+  const t = tf.tensor5d(x, [1, ...tam, 1]); abaOculta = document.hidden; const t0 = performance.now()
   const y = redeDaMedula(tf, P, t); const pr = tf.softmax(y); y.dispose(); t.dispose()
   const v = await pr.data(); pr.dispose()
+  if (abaOculta) res.abaEmSegundoPlano = true
   return { prob: v, s: (performance.now() - t0) / 1000 }
 }
 const argmax = (prob) => { const n = prob.length / 4; const r = new Uint8Array(n); for (let i = 0; i < n; i++) { let a = 0; for (let c = 1; c < 4; c++) if (prob[4 * i + c] > prob[4 * i + a]) a = c; r[i] = a } return r }

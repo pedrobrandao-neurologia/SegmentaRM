@@ -1,0 +1,158 @@
+{
+ "pagina": "tronco_teste_gpu v1",
+ "quando": "2026-12-12T16:26:21.465Z",
+ "medidas": [
+  {
+   "recorte": [
+    192,
+    192,
+    160
+   ],
+   "backend": "webgl",
+   "folds": 1,
+   "primeira": {
+    "s": 23.38,
+    "memoriaGPU_MB": 12482,
+    "tensoresMB": 243,
+    "rotulos": [
+     5869811,
+     9718,
+     12928,
+     5783
+    ],
+    "rotulosPyTorch": [
+     5869811,
+     9718,
+     12928,
+     5783
+    ],
+    "difRotulosVoxels": 0,
+    "difSomaLogitsRel": 4.22e-8
+   },
+   "segunda": {
+    "s": 39.67,
+    "memoriaGPU_MB": 12482,
+    "tensoresMB": 243,
+    "rotulos": [
+     5869811,
+     9718,
+     12928,
+     5783
+    ],
+    "rotulosPyTorch": [
+     5869811,
+     9718,
+     12928,
+     5783
+    ],
+    "difRotulosVoxels": 0,
+    "difSomaLogitsRel": 4.22e-8
+   }
+  },
+  {
+   "recorte": [
+    160,
+    128,
+    128
+   ],
+   "backend": "webgl",
+   "folds": 1,
+   "primeira": {
+    "s": 1244.76,
+    "memoriaGPU_MB": 18149,
+    "tensoresMB": 177
+   },
+   "segunda": {
+    "s": 6.23,
+    "memoriaGPU_MB": 18149,
+    "tensoresMB": 177
+   }
+  },
+  {
+   "recorte": [
+    128,
+    128,
+    96
+   ],
+   "backend": "webgl",
+   "folds": 1,
+   "primeira": {
+    "s": 12.67,
+    "memoriaGPU_MB": 21583,
+    "tensoresMB": 156
+   },
+   "segunda": {
+    "s": 3.91,
+    "memoriaGPU_MB": 21583,
+    "tensoresMB": 156
+   }
+  },
+  {
+   "recorte": [
+    64,
+    64,
+    64
+   ],
+   "backend": "webgl",
+   "folds": 1,
+   "primeira": {
+    "s": 10.24,
+    "memoriaGPU_MB": 22200,
+    "tensoresMB": 130,
+    "rotulos": [
+     261882,
+     103,
+     159,
+     0
+    ],
+    "rotulosPyTorch": [
+     261882,
+     103,
+     159,
+     0
+    ],
+    "difRotulosVoxels": 0,
+    "difSomaLogitsRel": 1.31e-8
+   },
+   "segunda": {
+    "s": 0.57,
+    "memoriaGPU_MB": 22200,
+    "tensoresMB": 130,
+    "rotulos": [
+     261882,
+     103,
+     159,
+     0
+    ],
+    "rotulosPyTorch": [
+     261882,
+     103,
+     159,
+     0
+    ],
+    "difRotulosVoxels": 0,
+    "difSomaLogitsRel": 1.31e-8
+   }
+  }
+ ],
+ "ambiente": {
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "nucleos": 12,
+  "memoriaGB": 32,
+  "tfjs": "4.22.0",
+  "webgl": {
+   "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)",
+   "fabricante": "Google Inc. (Apple)",
+   "maxTextura": 16384,
+   "versao": 2,
+   "float32": true
+  }
+ },
+ "downloads": [
+  {
+   "fold": "fold_0",
+   "s": 1265.5,
+   "MBs": 0.2
+  }
+ ]
+}

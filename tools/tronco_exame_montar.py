@@ -85,6 +85,10 @@ th:first-child, td:first-child { text-align: left; }
 <fieldset><legend>Exame</legend>
 <label>T1 3D sem contraste, em NIfTI (.nii ou .nii.gz): <input type="file" id="arquivo" accept=".nii,.gz"></label>
 </fieldset>
+<fieldset><legend>Pesos (opcional)</legend>
+<label>Arquivo <code>nnUNet_brainstem.tar.gz</code> já baixado do Zenodo (1,25 GB): <input type="file" id="pesosLocais" accept=".gz,.tar"></label>
+<small>Com ele a página não baixa nada do Zenodo: lê de cada fold só o trecho do checkpoint e confere o SHA-256. Baixe uma vez em zenodo.org/records/13323293 e guarde.</small>
+</fieldset>
 <fieldset><legend>Folds</legend>
 <label><input type="radio" name="folds" value="5" checked> 5 folds (a configuração que atingiu a meta em 5 controles; 5 passadas e 1,25 GB de download)</label>
 <label><input type="radio" name="folds" value="1"> 1 fold (mais rápido; não atingiu a meta no mesencéfalo)</label>
@@ -223,9 +227,10 @@ function recorta (pp, ini, tam) {
 }
 
 async function passada (P, x, tam) {
-  const t = tf.tensor5d(x, [1, ...tam, 1]); const t0 = performance.now()
+  const t = tf.tensor5d(x, [1, ...tam, 1]); abaOculta = document.hidden; const t0 = performance.now()
   const y = redeDaMedula(tf, P, t); const pr = tf.softmax(y); y.dispose(); t.dispose()
   const v = await pr.data(); pr.dispose()
+  if (abaOculta) res.abaEmSegundoPlano = true
   return { prob: v, s: (performance.now() - t0) / 1000 }
 }
 const argmax = (prob) => { const n = prob.length / 4; const r = new Uint8Array(n); for (let i = 0; i < n; i++) { let a = 0; for (let c = 1; c < 4; c++) if (prob[4 * i + c] > prob[4 * i + a]) a = c; r[i] = a } return r }
