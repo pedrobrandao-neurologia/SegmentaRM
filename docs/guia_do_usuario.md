@@ -12,6 +12,18 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.20.0
+
+- **Duas figuras 3D novas no relatório.** Logo abaixo do desenho plano do mapa topográfico entram o córtex
+  e as estruturas subcorticais desenhados pelo yabplot, com as mesmas cores de z e os mesmos contornos das
+  medidas marcadas. Os números não mudam: as figuras mostram os z das tabelas.
+- **O que elas não mostram.** O córtex é desenhado com as parcelas do atlas Desikan-Killiany; as medidas do
+  CUCA seguem o DKT. Três parcelas que o DKT não tem saem hachuradas. A figura subcortical traz sete
+  estruturas por lado; tronco, cerebelo e diencéfalo ventral continuam só no desenho plano e nas vistas 3D
+  antigas.
+- **Origem da superfície.** A superfície do cérebro é a média de grupo do Human Connectome Project, a que o
+  yabplot usa. Os termos de uso desses dados ainda não foram conferidos pelo projeto.
+
 ## O que mudou na versão 2.19.1
 
 - **Medula cervical com placa de vídeo.** Até a 2.19.0 o passo "Medir a medula cervical" falhava em

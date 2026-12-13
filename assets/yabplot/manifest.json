@@ -1,0 +1,496 @@
+{
+ "gerado_em": "2026-12-13",
+ "gerador": "tools/yabplot_camadas.py",
+ "pacotes": {
+  "yabplot": "0.6.0",
+  "pyvista": "0.49.3",
+  "vtk": "9.7.2",
+  "numpy": "2.4.6"
+ },
+ "yabplot_commit": "876248bde7b384fd9262ef8988ea509b8c3922be",
+ "dados": {
+  "bmesh-midthickness.zip": {
+   "sha256": "ef8209853e1dac8804a60b5cde0b653ef2f6c77b6c7536f7acaa69a46dbb06c0",
+   "url": "https://github.com/teanijarv/yabplot-data/releases/download/v1/bmesh-midthickness.zip"
+  },
+  "cortical-aparc.zip": {
+   "sha256": "9e3e4853c580b6ed7c70a2b398b8ddacfc30e05600f04f722d3b5e8ee28ba119",
+   "url": "https://github.com/teanijarv/yabplot-data/releases/download/v1/cortical-aparc.zip"
+  },
+  "subcortical-aseg.zip": {
+   "sha256": "6130a0a101c6e1b58807c9ddae8909a04c7b256ca3752785f94ff6acc8b28a19",
+   "url": "https://github.com/teanijarv/yabplot-data/releases/download/v1/subcortical-aseg.zip"
+  }
+ },
+ "estilo": {
+  "style": "default",
+  "bmesh": "midthickness",
+  "bmesh_alpha": 0.15,
+  "bmesh_color": "lightgray",
+  "proc_vertices": "sharp"
+ },
+ "escala": {
+  "px_por_mm": 2.6,
+  "subpixels_por_pixel": 2,
+  "sombra_unidade": 200
+ },
+ "cortical": {
+  "arquivos": {
+   "id": {
+    "arquivo": "cortical_id.png",
+    "bytes": 44487,
+    "sha256": "bcf2f75bb272083ece4f320003255fde6c4ace7047d1cd6b20b9285a90271554",
+    "largura": 3568,
+    "altura": 648
+   },
+   "sombra": {
+    "arquivo": "cortical_sombra.png",
+    "bytes": 355971,
+    "sha256": "49e5aa9728cd74660817416d14e8ad2e45d1859c4a943938fb3b16bf8eb10264",
+    "largura": 1784,
+    "altura": 324
+   }
+  },
+  "vistas": [
+   {
+    "vista": "right_lateral",
+    "rotulo": "D · lateral",
+    "x": 0,
+    "largura": 444,
+    "altura": 324,
+    "regioes_visiveis": [
+     36,
+     38,
+     42,
+     43,
+     44,
+     46,
+     47,
+     48,
+     49,
+     50,
+     53,
+     54,
+     55,
+     57,
+     59,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ]
+   },
+   {
+    "vista": "right_medial",
+    "rotulo": "D · medial",
+    "x": 444,
+    "largura": 444,
+    "altura": 324,
+    "regioes_visiveis": [
+     37,
+     39,
+     40,
+     41,
+     42,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     63,
+     64,
+     65,
+     67,
+     68,
+     70,
+     255
+    ]
+   },
+   {
+    "vista": "left_medial",
+    "rotulo": "E · medial",
+    "x": 888,
+    "largura": 448,
+    "altura": 320,
+    "regioes_visiveis": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     32,
+     33,
+     35,
+     255
+    ]
+   },
+   {
+    "vista": "left_lateral",
+    "rotulo": "E · lateral",
+    "x": 1336,
+    "largura": 448,
+    "altura": 320,
+    "regioes_visiveis": [
+     1,
+     3,
+     7,
+     8,
+     9,
+     11,
+     12,
+     14,
+     15,
+     18,
+     19,
+     20,
+     22,
+     24,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  ],
+  "conferencia": [
+   {
+    "vista": "right_lateral",
+    "media_rgb_recomposta": [
+     158.649,
+     171.458,
+     163.062
+    ],
+    "media": 0.254,
+    "p99": 3.0,
+    "maximo": 88,
+    "pixels_acima_de_8": 0.00806
+   },
+   {
+    "vista": "right_medial",
+    "media_rgb_recomposta": [
+     166.265,
+     175.867,
+     197.984
+    ],
+    "media": 0.347,
+    "p99": 6.0,
+    "maximo": 100,
+    "pixels_acima_de_8": 0.01351
+   },
+   {
+    "vista": "left_medial",
+    "media_rgb_recomposta": [
+     157.644,
+     163.533,
+     167.636
+    ],
+    "media": 0.356,
+    "p99": 8.0,
+    "maximo": 103,
+    "pixels_acima_de_8": 0.01579
+   },
+   {
+    "vista": "left_lateral",
+    "media_rgb_recomposta": [
+     148.64,
+     156.625,
+     171.545
+    ],
+    "media": 0.244,
+    "p99": 3.0,
+    "maximo": 78,
+    "pixels_acima_de_8": 0.00799
+   }
+  ],
+  "maior_valor_com_tabela_preta": 0,
+  "regioes": [
+   null,
+   "lh_bankssts",
+   "lh_caudalanteriorcingulate",
+   "lh_caudalmiddlefrontal",
+   "lh_corpuscallosum",
+   "lh_cuneus",
+   "lh_entorhinal",
+   "lh_fusiform",
+   "lh_inferiorparietal",
+   "lh_inferiortemporal",
+   "lh_isthmuscingulate",
+   "lh_lateraloccipital",
+   "lh_lateralorbitofrontal",
+   "lh_lingual",
+   "lh_medialorbitofrontal",
+   "lh_middletemporal",
+   "lh_parahippocampal",
+   "lh_paracentral",
+   "lh_parsopercularis",
+   "lh_parsorbitalis",
+   "lh_parstriangularis",
+   "lh_pericalcarine",
+   "lh_postcentral",
+   "lh_posteriorcingulate",
+   "lh_precentral",
+   "lh_precuneus",
+   "lh_rostralanteriorcingulate",
+   "lh_rostralmiddlefrontal",
+   "lh_superiorfrontal",
+   "lh_superiorparietal",
+   "lh_superiortemporal",
+   "lh_supramarginal",
+   "lh_frontalpole",
+   "lh_temporalpole",
+   "lh_transversetemporal",
+   "lh_insula",
+   "rh_bankssts",
+   "rh_caudalanteriorcingulate",
+   "rh_caudalmiddlefrontal",
+   "rh_corpuscallosum",
+   "rh_cuneus",
+   "rh_entorhinal",
+   "rh_fusiform",
+   "rh_inferiorparietal",
+   "rh_inferiortemporal",
+   "rh_isthmuscingulate",
+   "rh_lateraloccipital",
+   "rh_lateralorbitofrontal",
+   "rh_lingual",
+   "rh_medialorbitofrontal",
+   "rh_middletemporal",
+   "rh_parahippocampal",
+   "rh_paracentral",
+   "rh_parsopercularis",
+   "rh_parsorbitalis",
+   "rh_parstriangularis",
+   "rh_pericalcarine",
+   "rh_postcentral",
+   "rh_posteriorcingulate",
+   "rh_precentral",
+   "rh_precuneus",
+   "rh_rostralanteriorcingulate",
+   "rh_rostralmiddlefrontal",
+   "rh_superiorfrontal",
+   "rh_superiorparietal",
+   "rh_superiortemporal",
+   "rh_supramarginal",
+   "rh_frontalpole",
+   "rh_temporalpole",
+   "rh_transversetemporal",
+   "rh_insula"
+  ],
+  "sem_rotulo": 255
+ },
+ "subcortical": {
+  "arquivos": {
+   "id": {
+    "arquivo": "subcortical_id.png",
+    "bytes": 14681,
+    "sha256": "bfaa0588694f8edccf46c37b5db293b40850ac0f0410d875cced722411de3491",
+    "largura": 3200,
+    "altura": 896
+   },
+   "sombra": {
+    "arquivo": "subcortical_sombra.png",
+    "bytes": 97808,
+    "sha256": "9b0181bc806142576ea422b5bc075f976f6fd2f707239e0df80d3cc43f220801",
+    "largura": 1600,
+    "altura": 448
+   },
+   "vidro": {
+    "arquivo": "subcortical_vidro.png",
+    "bytes": 294525,
+    "sha256": "bc40a604158d4ef7fc19c3c35cda534ed61ee29dc829541cf2d3bfc609c87656",
+    "largura": 1600,
+    "altura": 448
+   },
+   "vidro_alfa": {
+    "arquivo": "subcortical_vidro_alfa.png",
+    "bytes": 67795,
+    "sha256": "c4550af2b970ca88d95cddf15787a67222952cd4f9b63341098d60bed3bd177b",
+    "largura": 1600,
+    "altura": 448
+   }
+  },
+  "vistas": [
+   {
+    "vista": "right_lateral",
+    "rotulo": "lateral D",
+    "x": 0,
+    "largura": 444,
+    "altura": 324,
+    "regioes_visiveis": [
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "vista": "anterior",
+    "rotulo": "anterior",
+    "x": 444,
+    "largura": 354,
+    "altura": 324,
+    "regioes_visiveis": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "vista": "inferior",
+    "rotulo": "inferior",
+    "x": 798,
+    "largura": 354,
+    "altura": 448,
+    "regioes_visiveis": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "vista": "left_lateral",
+    "rotulo": "lateral E",
+    "x": 1152,
+    "largura": 448,
+    "altura": 320,
+    "regioes_visiveis": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  "conferencia": [
+   {
+    "vista": "right_lateral",
+    "media_rgb_recomposta": [
+     229.748,
+     230.465,
+     229.113
+    ],
+    "media": 0.072,
+    "p99": 1.0,
+    "maximo": 15,
+    "pixels_acima_de_8": 0.00025
+   },
+   {
+    "vista": "anterior",
+    "media_rgb_recomposta": [
+     217.77,
+     220.671,
+     216.286
+    ],
+    "media": 0.143,
+    "p99": 1.0,
+    "maximo": 34,
+    "pixels_acima_de_8": 0.00187
+   },
+   {
+    "vista": "inferior",
+    "media_rgb_recomposta": [
+     216.007,
+     218.586,
+     216.918
+    ],
+    "media": 0.141,
+    "p99": 1.0,
+    "maximo": 50,
+    "pixels_acima_de_8": 0.00226
+   },
+   {
+    "vista": "left_lateral",
+    "media_rgb_recomposta": [
+     229.48,
+     233.282,
+     230.348
+    ],
+    "media": 0.071,
+    "p99": 1.0,
+    "maximo": 21,
+    "pixels_acima_de_8": 0.00012
+   }
+  ],
+  "maior_valor_com_tabela_preta": 0,
+  "maior_diferenca_entre_canais_do_alfa": 0.0,
+  "regioes": [
+   null,
+   "Left-Thalamus",
+   "Left-Caudate",
+   "Left-Putamen",
+   "Left-Pallidum",
+   "Left-Hippocampus",
+   "Left-Amygdala",
+   "Left-Accumbens-area",
+   "Right-Thalamus",
+   "Right-Caudate",
+   "Right-Putamen",
+   "Right-Pallidum",
+   "Right-Hippocampus",
+   "Right-Amygdala",
+   "Right-Accumbens-area"
+  ]
+ }
+}

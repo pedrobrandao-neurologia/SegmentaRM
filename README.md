@@ -863,6 +863,9 @@ lib/atlas-mapa.js                      correspondência das medidas com as regi�
 lib/brainDiagram2d.js · brainDiagram3d.js  mapa topográfico do z: desenho 2D (SVG) e 3D (Three.js)
 assets/atlas/                          geometria dos atlas DKT e aseg (ggseg), com README e manifesto
 tools/export_ggseg_atlases.R           exporta os atlas do ggseg para assets/atlas/
+lib/yabplot-figura.js                  figuras 3D do yabplot no relatório: aplica a cor do z às camadas prontas
+assets/yabplot/                        camadas das figuras do yabplot (render offline), com README e manifesto
+tools/yabplot_camadas.py               roda o yabplot offline e gera assets/yabplot/
 lib/quality.js                         régua de qualidade A–D
 lib/dicom-scan.js                      triagem DICOM por série + leitura direta (do LUME)
 lib/fsl-prep.js                        reorientação RAS, robustfov, morfologia, normalização

@@ -3192,6 +3192,12 @@ async function figuraDoMapa (dados) {
     mapa.notas = notasDoMapa(mapa).map(n => n.texto)
     mapa.rodape = rodapeDoMapa(atlas.manifesto)
   } catch (e) { mapa.erro = e.message; return }
+  // figuras do yabplot (córtex e subcortical), logo abaixo do desenho plano: camadas prontas, coloridas aqui (sem WebGL)
+  try {
+    const y = await import('./lib/yabplot-figura.js')
+    const figs = await y.figurasYabplot(mapa)
+    if (figs) mapa.yabplot = figs
+  } catch (e) { log('Figuras do yabplot fora do relatório: ' + e.message) }
   // vistas 3D do subcortical: só quando há estrutura do aseg com z; sem WebGL, o relatório sai só com o desenho plano
   if (!Object.values(mapa.valores).some(v => v.atlas === 'aseg' && v.z != null)) return
   try {

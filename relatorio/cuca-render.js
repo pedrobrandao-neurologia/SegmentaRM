@@ -63,6 +63,15 @@ function cucaMontar (D) {
 
   /* ---------- blocos ---------- */
   const kick = (n, t, d) => `<div class="kick"><span class="no">${String(n).padStart(2, '0')}</span><h2>${esc(t)}</h2>${d ? `<span class="ds">${esc(d)}</span>` : ''}</div>`;
+  // figuras do yabplot (córtex e subcortical em 3D), logo abaixo do desenho plano; as imagens vêm prontas do app
+  const yabplot = (Y) => {
+    if (!Y) return '';
+    const fileira = (titulo, alt, vistas, classe) => vistas && vistas.length
+      ? `<div class="mapa3d-tit">${titulo}</div><div class="mapa3d mapayab ${classe}">${vistas.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="${alt}, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div>` : '';
+    return fileira('Córtex em 3D · yabplot, atlas Desikan-Killiany', 'Córtex em 3D (yabplot)', Y.cortical, 'yab-cortex') +
+      fileira('Subcortical em 3D · yabplot, atlas aseg', 'Subcortical em 3D (yabplot)', Y.subcortical, 'yab-sub') +
+      (Y.legenda ? `<p class="mapa3d-leg">${esc(Y.legenda)}</p>` : '');
+  };
   const cap = (lbl, t, sub) => `<div class="tcap"><b>${lbl}</b><b>${esc(t)}</b>${sub ? ` <span class="fsub">${esc(sub)}</span>` : ''}</div>`;
   const G = Object.fromEntries(D.globais.map(g => [g.id, g]));
 
@@ -267,7 +276,7 @@ function cucaMontar (D) {
   ${cards()}
   ${fig && fig.imagens && fig.imagens.length ? `<figure class="segfig nb">${cap('Figura ' + (++nFig), 'Segmentação', 'rótulos sobrepostos ao volume conformado')}<div class="imgs">${fig.imagens.map(i => `<figure><img src="${i.src}" alt="${esc(i.legenda || i.plano)}"><figcaption>${esc(i.legenda || i.plano)}</figcaption></figure>`).join('')}</div>${N.segmentacao ? `<p class="note">${N.segmentacao}</p>` : ''}</figure>` : ''}
   <aside class="boxed nb" style="margin-top:1.6mm"><div class="dlab" style="margin-bottom:.4mm">Medidas marcadas*</div>${flagSummary()}</aside>
-  ${D.mapa && D.mapa.svg ? `<figure class="mapafig nb">${cap('Figura ' + (++nFig), 'Mapa topográfico do z', 'cada região colorida pelo z da sua medida, por idade e sexo')}<div class="mapa2d">${D.mapa.svg}</div>${D.mapa.vistas3d && D.mapa.vistas3d.length ? `<div class="mapa3d-tit">Subcortical em 3D · malhas do atlas aseg</div><div class="mapa3d">${D.mapa.vistas3d.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="Subcortical em 3D, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div><p class="mapa3d-leg">Mesmas cores e contornos do desenho plano. Translúcidas: estruturas sem z ou que o CUCA não mede. Nas vistas anterior e inferior, a direita do cérebro fica à esquerda da figura; nas laterais, só as estruturas do lado indicado ficam à frente.</p>` : ''}<figcaption class="note">${(D.mapa.notas || []).map(esc).join(' ')}${D.mapa.rodape ? ' ' + esc(D.mapa.rodape) : ''}</figcaption></figure>` : D.mapa && D.mapa.erro ? `<p class="note">Mapa topográfico não desenhado: ${esc(D.mapa.erro)}</p>` : ''}
+  ${D.mapa && D.mapa.svg ? `<figure class="mapafig nb">${cap('Figura ' + (++nFig), 'Mapa topográfico do z', 'cada região colorida pelo z da sua medida, por idade e sexo')}<div class="mapa2d">${D.mapa.svg}</div>${yabplot(D.mapa.yabplot)}${D.mapa.vistas3d && D.mapa.vistas3d.length ? `<div class="mapa3d-tit">Subcortical em 3D · malhas do atlas aseg</div><div class="mapa3d">${D.mapa.vistas3d.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="Subcortical em 3D, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div><p class="mapa3d-leg">Mesmas cores e contornos do desenho plano. Translúcidas: estruturas sem z ou que o CUCA não mede. Nas vistas anterior e inferior, a direita do cérebro fica à esquerda da figura; nas laterais, só as estruturas do lado indicado ficam à frente.</p>` : ''}<figcaption class="note">${(D.mapa.notas || []).map(esc).join(' ')}${D.mapa.rodape ? ' ' + esc(D.mapa.rodape) : ''}</figcaption></figure>` : D.mapa && D.mapa.erro ? `<p class="note">Mapa topográfico não desenhado: ${esc(D.mapa.erro)}</p>` : ''}
 
   ${kick(++nSec, 'Controle de qualidade', 'Segmentação, nitidez e inspeção guiada')}
   <aside class="boxed destaque"><div class="dlab">Destaques do QC</div><div class="dtxt">${D.destaques.map(t => `<p>${t}</p>`).join('')}</div></aside>
