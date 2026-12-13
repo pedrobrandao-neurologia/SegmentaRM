@@ -157,6 +157,9 @@ table.cereb th.l, table.cereb td.l { white-space:normal; min-width:62mm; }
 .mapafig .mapa3d figure { margin:0; min-width:0; }
 .mapafig .mapa3d img { width:100%; display:block; }
 .mapafig .mapa3d figcaption { padding-top:.4mm; text-align:center; font-size:6.4pt; color:var(--mute); }
+/* figuras do yabplot: mais largas que as vistas do aseg (o córtex ocupa a vista inteira) */
+.mapafig .mapayab { align-items:center; gap:2mm; padding:0 8mm; }
+.mapafig .mapayab.yab-sub { padding:0 22mm; } /* a vista inferior é mais alta: fileira mais estreita, para a figura caber na página */
 .mapafig .mapa3d-leg { font-size:6.6pt; color:var(--mute); margin:.8mm 0 0; }
 
 /* medula cervical: corte sagital com a máscara, tabela das janelas e perfil da área por distância */

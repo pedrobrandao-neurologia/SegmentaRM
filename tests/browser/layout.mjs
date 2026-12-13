@@ -341,13 +341,41 @@ export async function testeLayout () {
       const M = D.mapa || {}
       const fig = await p.evaluate(async () => {
         const doc = document.getElementById('cuca-quadro').contentDocument; const f = doc.querySelector('.mapafig')
-        const imgs = f ? [...f.querySelectorAll('.mapa3d img')] : []
-        await Promise.all(imgs.map(i => i.decode().catch(() => {})))
-        return { tem: !!f, svg: !!(f && f.querySelector('.mapa2d svg')), regioes: f ? f.querySelectorAll('path[data-regiao]').length : 0, comZ: f ? f.querySelectorAll('path[data-z]').length : 0, vistas: imgs.length, vistasOk: imgs.filter(i => i.naturalWidth > 100).length, legenda: f ? f.querySelector(':scope > figcaption').textContent : '', antesDoQC: f ? !!(f.compareDocumentPosition(doc.querySelector('.destaque')) & 4) : false }
+        const imgs = f ? [...f.querySelectorAll('.mapa3d:not(.mapayab) img')] : []
+        const yab = f ? [...f.querySelectorAll('.mapayab')] : []; const iy = yab.flatMap(d => [...d.querySelectorAll('img')])
+        await Promise.all([...imgs, ...iy].map(i => i.decode().catch(() => {})))
+        const leg = f && f.querySelector('.mapayab ~ .mapa3d-leg')
+        return { yab: yab.map(d => ({ classe: d.className, n: d.querySelectorAll('img').length, ok: [...d.querySelectorAll('img')].filter(i => i.naturalWidth > 300 && /^data:image\/png/.test(i.src)).length, rotulos: [...d.querySelectorAll('figcaption')].map(c => c.textContent).join('|') })),
+          yabDepoisDoPlano: !!(yab[0] && yab[0].previousElementSibling && yab[0].previousElementSibling.previousElementSibling === f.querySelector('.mapa2d')), yabLegenda: leg ? leg.textContent : '', tem: !!f, svg: !!(f && f.querySelector('.mapa2d svg')), regioes: f ? f.querySelectorAll('path[data-regiao]').length : 0, comZ: f ? f.querySelectorAll('path[data-z]').length : 0, vistas: imgs.length, vistasOk: imgs.filter(i => i.naturalWidth > 100).length, legenda: f ? f.querySelector(':scope > figcaption').textContent : '', antesDoQC: f ? !!(f.compareDocumentPosition(doc.querySelector('.destaque')) & 4) : false }
       })
       R.ok(M.valores && !M.erro && Object.values(M.valores).filter(v => v.atlas === 'dkt' && v.z != null).length >= 30 && /^<svg class="cuca-mapa"/.test(M.svg || '') && M.semRegiao.some(v => /Lateral-Ventricle/.test(v.chave)), `mapa topográfico: ${Object.keys(M.valores || {}).length} regiões com medida, ${(M.semRegiao || []).length} medidas sem região no atlas ${M.erro || ''}`)
       R.ok(fig.tem && fig.svg && fig.regioes >= 60 && fig.comZ >= 40 && fig.antesDoQC && /Mapa topográfico do z/.test(txt) && /ggsegDKT \d/.test(fig.legenda) && /Mowinckel e Vidal-Piñeiro, 2020 \(ref\. \d+\)/.test(fig.legenda) && /Convenção radiológica/.test(fig.legenda) && /sem região nos atlas/.test(fig.legenda), `relatório CUCA: figura do mapa topográfico em destaque, antes do QC (${fig.regioes} polígonos, ${fig.comZ} com z)`)
       R.ok(!('vistas3d' in M) && fig.vistas === 0 && /paleta de z do CUCA/.test(fig.legenda) && /cinza entre −1 e \+1/.test(fig.legenda), 'relatório CUCA: sem estrutura subcortical com z (exame simulado), a figura do mapa traz só o desenho plano, e descreve a paleta')
+      { // figuras do yabplot: logo abaixo do desenho plano; no exame simulado só o córtex tem z
+        const Y = M.yabplot || {}
+        R.ok(Y.cortical && Y.cortical.length === 4 && Y.subcortical === null && fig.yab.length === 1 && /yab-cortex/.test(fig.yab[0].classe) && fig.yab[0].n === 4 && fig.yab[0].ok === 4 && fig.yab[0].rotulos === 'D · lateral|D · medial|E · medial|E · lateral' && fig.yabDepoisDoPlano && /Córtex em 3D · yabplot, atlas Desikan-Killiany/.test(txt) && !/Subcortical em 3D · yabplot/.test(txt),
+          `relatório CUCA: figura cortical do yabplot logo abaixo do desenho do ggseg (${fig.yab.map(y => y.n + ' vistas').join(', ')}); sem z subcortical, a figura subcortical não entra`)
+        R.ok(/yabplot 0\.6\.0 \(Anijärv, 2026\)/.test(fig.yabLegenda) && /Human Connectome Project/.test(fig.yabLegenda) && /hachuradas/.test(fig.yabLegenda) && /não acrescentam medida/.test(fig.yabLegenda) && !/Subcortical:/.test(fig.yabLegenda) && /Anijärv TE\. yabplot/.test(txt), 'relatório CUCA: legenda das figuras do yabplot com a origem dos dados, e a referência na lista')
+        // lado certo, com as camadas reais: uma parcela e uma estrutura só do lado esquerdo, alteradas
+        const yb = await p.evaluate(async () => {
+          const y = await import(new URL('./lib/yabplot-figura.js', location.href).href)
+          const f = await y.figurasYabplot({ valores: { lh_precentral: { z: -2.5, nivel: 2, atlas: 'dkt' }, 'Left-Hippocampus': { z: -2.5, nivel: 2, atlas: 'aseg' } } })
+          const medir = async (v) => {
+            const img = new Image(); img.src = v.src; await img.decode()
+            const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight
+            const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data
+            let n = 0; let sx = 0; let visiveis = 0
+            for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 10) visiveis++; if (d[i + 3] > 200 && d[i] - d[i + 2] > 50 && d[i] - d[i + 1] > 35) { n++; sx += (i / 4) % c.width } }
+            return { rotulo: v.rotulo, igual: c.width === v.w && c.height === v.h, w: c.width, visiveis, n, x: n ? sx / n / c.width : null }
+          }
+          return { cortical: await Promise.all(f.cortical.map(medir)), subcortical: await Promise.all(f.subcortical.map(medir)), legenda: f.legenda }
+        })
+        const yc = (r) => yb.cortical.find(v => v.rotulo === r) || {}; const ys = (r) => yb.subcortical.find(v => v.rotulo === r) || {}
+        R.ok(yb.cortical.every(v => v.igual && v.w > 400 && v.visiveis > 50000) && yc('E · lateral').n > 1500 && yc('E · medial').n > 100 && yc('D · lateral').n === 0 && yc('D · medial').n === 0,
+          `yabplot, córtex: giro pré-central esquerdo colorido só nas vistas do hemisfério esquerdo (E lateral ${yc('E · lateral').n} px, E medial ${yc('E · medial').n}, D ${yc('D · lateral').n + yc('D · medial').n})`)
+        R.ok(yb.subcortical.map(v => v.rotulo).join('|') === 'lateral D|anterior|inferior|lateral E' && yb.subcortical.every(v => v.igual && v.visiveis > 50000) && ys('lateral D').n === 0 && ys('lateral E').n > 300 && ys('anterior').n > 100 && ys('anterior').x > 0.5 && ys('inferior').n > 300 && ys('inferior').x > 0.5 && /Subcortical:/.test(yb.legenda),
+          `yabplot, subcortical: hipocampo esquerdo à direita da figura nas vistas anterior (x ${(ys('anterior').x || 0).toFixed(2)}) e inferior (x ${(ys('inferior').x || 0).toFixed(2)}), presente na lateral E e ausente da lateral D`)
+      }
       { // vistas 3D do subcortical que vão ao relatório quando há z subcortical: caso sintético do hipocampo esquerdo
         const v3 = await p.evaluate(async () => {
           const m3 = await import(new URL('./lib/brainDiagram3d.js', location.href).href)

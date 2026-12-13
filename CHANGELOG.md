@@ -4,6 +4,43 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.20.0] — 2026-12-13
+
+**Relatório: figuras 3D do yabplot (córtex e subcortical) logo abaixo do desenho do ggseg.** Pedido de Pedro
+(13/12/2026). Nenhuma medida, norma, z, percentil ou limiar muda: as figuras só mostram os mesmos z das tabelas.
+
+### Adicionado
+- **Duas fileiras novas na figura "Mapa topográfico do z"**, entre o desenho plano e as vistas 3D do aseg:
+  "Córtex em 3D · yabplot" (lateral e medial de cada hemisfério) e "Subcortical em 3D · yabplot" (lateral D,
+  anterior, inferior, lateral E, com o cérebro translúcido). A subcortical só entra quando alguma das 14
+  estruturas dela tem z.
+- **Como é feito.** O yabplot (Anijärv, 2026; MIT) desenha em Python e não roda no navegador. As figuras foram
+  renderizadas uma vez, offline, pelo próprio yabplot 0.6.0 (`tools/yabplot_camadas.py`) e gravadas em camadas
+  que não dependem da cor das regiões (`assets/yabplot/`, 875 KB): região de cada subpixel, sombra e, no
+  subcortical, o cérebro translúcido. O app (`lib/yabplot-figura.js`) aplica a cor do z de cada região, sem WebGL.
+- **Cores e marcas do CUCA.** Mesma paleta de z do desenho plano; contorno escuro nas medidas alteradas e
+  cinza fino nas limítrofes; branco para medida sem z.
+- **Referência** do yabplot na lista do relatório (ref. 23) e na wiki.
+
+### Limites declarados na legenda da figura
+- **Dados do próprio yabplot**, por decisão de Pedro (DEC-37): superfície média de grupo do Human Connectome
+  Project, atlas Desikan-Killiany (aparc) e 14 malhas do aseg. Os termos de uso do HCP **não foram verificados**
+  nesta versão (o site não abriu no ambiente de desenvolvimento) e o repositório de dados do yabplot não declara
+  licença; ver `docs/licencas.md`.
+- **Parcelas.** As medidas do CUCA seguem o DKT; a figura usa os limites do Desikan-Killiany. As três parcelas
+  que só o Desikan-Killiany tem (bankssts, polo frontal, polo temporal) saem hachuradas.
+- **Subcortical.** Só tálamo, caudado, putâmen, pálido, hipocampo, amígdala e accumbens; tronco, cerebelo e
+  diencéfalo ventral não têm malha no atlas do yabplot (continuam no desenho plano e nas vistas 3D do aseg).
+
+### Conferido
+- O render do yabplot é proporcional à cor da região (com a tabela de cores toda preta, a imagem sai preta).
+- Figura recomposta contra o render direto do yabplot, com cores de teste, em níveis de 0 a 255: diferença
+  média de 0,24 a 0,36 no córtex e de 0,07 a 0,14 no subcortical; a diferença se concentra nas bordas entre
+  regiões (0,8% a 1,6% dos pixels do córtex com mais de 8 níveis), onde o yabplot mistura as cores e o app
+  usa borda nítida. Detalhes em `docs/validacao/versao_2_20.md`.
+- A conta em JavaScript dá a mesma figura que a do gerador em Python nas camadas reais; no navegador de teste,
+  uma parcela e uma estrutura só do lado esquerdo aparecem do lado certo em todas as vistas.
+
 ## [2.19.1] — 2026-12-10
 
 **Correção: o passo da medula cervical não rodava em navegador com placa de vídeo.** Relatado por Pedro
