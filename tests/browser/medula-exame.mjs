@@ -5,7 +5,7 @@
 //   node tests/browser/medula-exame.mjs
 import path from 'node:path'
 import fs from 'node:fs'
-import { servidor, navegador, RAIZ } from './comum.mjs'
+import { servidor, navegador, RAIZ, clicar } from './comum.mjs'
 const ref = JSON.parse(fs.readFileSync(path.join(RAIZ, 'tests/golden/referencia/exemplo_medula.node.json'), 'utf8'))
 const { srv, url } = await servidor()
 const b = await navegador() // no runner do GitHub, ver o lançamento com ANGLE no SwiftShader em medula-webgl.mjs
@@ -20,7 +20,7 @@ await p.goto(url + '/index2.html')
 await p.waitForFunction(() => /pronto/.test(document.getElementById('console').textContent), null, { timeout: 120000 })
 await p.click('#load-example')
 await p.waitForFunction(() => window.__segrm.rawVol && !window.__segrm.running, null, { timeout: 120000 })
-await p.click('#run-medula')
+await clicar(p, '#run-medula')
 await p.waitForFunction(() => (window.__segrm.medula && !window.__segrm.running) || /Erro na medula/.test(document.getElementById('console').textContent), null, { timeout: 7000000, polling: 5000 })
 const r = await p.evaluate(() => { const m = window.__segrm.medula; return m ? { estado: m.estado, pmj: m.pmj && m.pmj.voxel, voxels: m.voxels, cortes: m.cortes.map(c => [c.z, c.dist, c.area]), exec: window.__segrm.execucao && window.__segrm.execucao.medula, alcance: m.alcance } : { erro: document.getElementById('console').textContent.slice(-800) } })
 console.log('tempo total', Math.round((Date.now() - t0) / 1000), 's')

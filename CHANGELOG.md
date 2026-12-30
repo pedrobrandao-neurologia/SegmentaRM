@@ -4,6 +4,34 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.21.0] — 2026-12-30
+
+**Interface do app refeita em três etapas, com o relatório em destaque.** Pedido de Pedro (30/12/2026): manter a
+identidade visual, dar prioridade ao pipeline completo, seguido do cerebelo e da medula, no esquema do leadloc.
+Nenhuma medida, norma, z, percentil ou limiar muda; o relatório e a geração dele não foram tocados.
+
+### Mudado
+- **Três etapas** sempre à vista: 1 Pipeline completo (SynthSeg → FastSurfer), 2 Cerebelo, 3 Medula cervical, com a
+  situação escrita. O painel mostra só a etapa aberta; o rodapé, o próximo passo ou o que está rodando. Ao concluir
+  uma etapa, o app abre a seguinte; com erro ou cancelamento, fica onde está. Antes, os passos 01 a 05 ficavam
+  empilhados numa coluna, e os opcionais apareciam antes de haver exame.
+- **Segmentação sem parcelação** deixa a etapa 1 em aviso, com o botão para fazer só o que falta.
+- **"Gerar relatório em PDF"** é o botão principal dos resultados, com a lista do que falta para ele sair completo.
+- **Resultados em abas:** Resumo, Medidas, Qualidade, Exportar, Andamento. Exportações agrupadas em tabelas,
+  pacotes e imagens.
+- **Leitura:** nenhum texto da tela abaixo de 13 px (antes, 60% ficavam abaixo de 12), botões de 32 a 48 px (48 em
+  toque), textos de método recolhidos. Gráfico de assimetria redesenhado para a largura do painel.
+- **Celular:** abrir o exame vem primeiro; depois, etapa, imagem e resultados.
+- Mensagens e tutoriais de erro deixam de citar "passo 02" a "passo 05".
+
+### Adicionado
+- **Tabela do cerebelo na tela** (agregados, lóbulos e vérmis, com P, z e IC 90%), pela mesma comparação do relatório.
+- `lib/etapas.js` (situação das etapas, pendências, abas), `design/tokens.css` e `DESIGN.md`.
+
+### Corrigido
+- A medula medida antes da segmentação não aparecia na tela (o painel ficava dentro dos resultados da
+  segmentação).
+
 ## [2.20.0] — 2026-12-13
 
 **Relatório: figuras 3D do yabplot (córtex e subcortical) logo abaixo do desenho do ggseg.** Pedido de Pedro

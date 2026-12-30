@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.20.0</span>
+  <span class="selo">Wiki · versão 2.21.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -74,20 +74,19 @@
 
 <section id="inicio-rapido">
   <h2>Início rápido</h2>
-  <p>Para treinar sem um exame próprio, use o botão <b>Exemplo</b>, que carrega um T1 público.</p>
+  <p>Para treinar sem um exame próprio, clique em <b>Usar o exemplo</b>, que carrega um T1 público.</p>
   <ol class="passos">
-    <li><b>Abra o exame</b>Na barra superior, clique em <b>Pasta DICOM</b>, <b>Arquivo NIfTI</b> (<code>.nii</code> ou <code>.nii.gz</code>) ou <b>Exemplo</b>. Também dá para arrastar a pasta ou o arquivo para o visualizador. Use um T1 volumétrico.</li>
-    <li><b>Informe idade e sexo</b>Em <b>01 Exame</b>. Sem eles o app mede os volumes, mas não calcula percentil nem z.</li>
-    <li><b>Confira a qualidade</b>Em <b>02 Qualidade</b>, a régua vai de A (volumétrico) a D. O nível decide o pré-processamento automático.</li>
-    <li><b>Segmente</b>Em <b>03 Segmentação</b>, clique em <b>Segmentar</b>, ou em <b>Pipeline completo</b> para fazer também a parcelação cortical (DKT). Na primeira vez o app baixa a rede; depois funciona sem internet.</li>
-    <li><b>Inspecione</b>No painel da direita, abra <b>Inspeção visual da segmentação</b>, percorra os oito cortes e registre a nota. Uma inspeção reprovada retira o z e os percentis.</li>
-    <li><b>Leia e exporte</b>Veja os resultados no painel da direita e, em <b>Exportar</b>, clique em <b>PDF</b> para o relatório (na janela de impressão, escolha "Salvar como PDF"). Guarde o <b>JSON</b> se pretender comparar com um exame futuro.</li>
+    <li><b>Abra o exame</b>No centro da tela, clique em <b>Abrir pasta DICOM</b>, <b>Abrir NIfTI</b> (<code>.nii</code> ou <code>.nii.gz</code>) ou <b>Usar o exemplo</b>, ou arraste a pasta ou o arquivo para lá. Use um T1 volumétrico.</li>
+    <li><b>Informe idade e sexo</b>Em <b>Dados do exame</b>, à esquerda. Sem eles o app mede os volumes, mas não calcula percentil nem z.</li>
+    <li><b>Etapa 1: rode o pipeline completo</b>Um botão faz a segmentação (SynthSeg) e a parcelação do córtex (FastSurfer). É o que o relatório usa. Na primeira vez o app baixa as redes; depois funciona sem internet.</li>
+    <li><b>Etapas 2 e 3, se quiser</b>Ao terminar a etapa 1, o app abre <b>Cerebelo</b> e, depois dele, <b>Medula cervical</b>. As duas são opcionais e experimentais, e entram no relatório quando medidas.</li>
+    <li><b>Inspecione</b>À direita, clique em <b>Inspecionar</b> (ou abra a aba <b>Qualidade</b>), percorra os oito cortes e registre a nota. Uma inspeção reprovada retira o z e os percentis.</li>
+    <li><b>Gere o relatório</b>Clique em <b>Gerar relatório em PDF</b>, no alto dos resultados; na janela de impressão, escolha "Salvar como PDF". Logo abaixo do botão, o app diz o que falta para ele sair completo. Guarde o <b>JSON</b> (aba <b>Exportar</b>) se pretender comparar com um exame futuro.</li>
   </ol>
   <figure>
-    <img src="./img/tela_exame.png" alt="Tela do CUCA com o exame de exemplo carregado: etapas à esquerda, visualizador no centro e painel de resultados à direita" loading="lazy">
-    <figcaption>Tela com o exame de exemplo carregado. À esquerda, as etapas numeradas; no centro, o visualizador; à direita, o painel de resultados, que vai sendo preenchido a cada etapa.</figcaption>
+    <img src="./img/tela_exame.png" alt="Tela do CUCA com o exame de exemplo carregado: barra das três etapas no alto, etapa aberta à esquerda, exame no centro e resultados à direita" loading="lazy">
+    <figcaption>Tela com o exame de exemplo carregado. No alto, as três etapas e a situação de cada uma; à esquerda, a etapa aberta; no centro, o exame; à direita, o relatório e os resultados.</figcaption>
   </figure>
-  <div class="nota"><p><b>Opcional:</b> depois da segmentação, <b>04 Parcelação DKT</b> mede lobos e parcelas corticais e <b>04b Cerebelo</b> mede os lóbulos do cerebelo. Os dois entram no relatório. <b>04c Medula cervical</b> (experimental) mede a área da medula que aparece na parte de baixo do exame; não depende da segmentação.</p></div>
 </section>
 
 <section id="introducao">
@@ -140,21 +139,21 @@
   <h3>O que é preciso</h3>
   <ul>
     <li><b>Navegador:</b> um navegador de base Chromium (Chrome, Edge) atualizado. Os testes automáticos rodam só no Chromium; outros navegadores não foram verificados.</li>
-    <li><b>Placa de vídeo:</b> o app usa a GPU pelo WebGL. O selo no canto superior direito mostra o dispositivo detectado. Sem GPU, dá para escolher <b>CPU</b> em <b>03 Segmentação</b>, bem mais lento.</li>
+    <li><b>Placa de vídeo:</b> o app usa a GPU pelo WebGL. O selo no canto superior direito diz se há placa de vídeo ativa. Sem ela, dá para escolher <b>CPU</b> em <b>Opções de processamento</b>, bem mais lento.</li>
     <li><b>Exame:</b> T1 volumétrico (idealmente 1 mm isotrópico), em pasta DICOM ou arquivo NIfTI.</li>
     <li><b>Internet:</b> só para abrir o app e baixar cada rede na primeira vez que ela é usada (o SynthSeg tem 27 MB; o CerebNet, 21 MB). Depois disso o app funciona offline.</li>
   </ul>
   <h3>Primeiro acesso, passo a passo</h3>
   <ol class="passos">
     <li><b>Abra o site e clique em "Abrir o app"</b>A página inicial apresenta o programa; o app abre em <code>index2.html</code>, que você pode guardar nos favoritos. Espere a linha de estado, na base da tela, mostrar que está pronto. O navegador pode oferecer "instalar" o app; instalar é opcional e só cria um atalho.</li>
-    <li><b>Carregue o exame de exemplo</b>Clique em <b>Exemplo</b>. O volume aparece nos três planos e em 3D.</li>
+    <li><b>Carregue o exame de exemplo</b>Clique em <b>Usar o exemplo</b>. O volume aparece nos três planos e em 3D.</li>
     <li><b>Preencha idade e sexo</b>Qualquer valor serve para treinar; a comparação normativa depende deles.</li>
-    <li><b>Rode a segmentação</b>Clique em <b>Segmentar</b> e acompanhe o progresso no painel <b>Processamento</b>. A primeira execução inclui o download da rede.</li>
-    <li><b>Explore o resultado</b>Use os botões que aparecem em cada etapa do painel <b>Processamento</b> ("ver segmentação", "mapa de confiança") para trocar o que o visualizador mostra.</li>
+    <li><b>Rode o pipeline completo</b>Na etapa 1, clique em <b>Rodar o pipeline completo</b> e acompanhe o progresso no rodapé das etapas ou na aba <b>Andamento</b>. A primeira execução inclui o download das redes.</li>
+    <li><b>Explore o resultado</b>Use os botões que aparecem em cada item da aba <b>Andamento</b> ("ver segmentação", "mapa de confiança") para trocar o que o visualizador mostra.</li>
   </ol>
   <figure>
     <img src="./img/tela_inicial.png" alt="Tela inicial do CUCA, antes de abrir um exame" loading="lazy">
-    <figcaption>Tela inicial. Os três botões de abertura ficam na barra superior.</figcaption>
+    <figcaption>Tela inicial. Os botões de abrir ficam no centro; depois do primeiro exame, passam para a barra superior.</figcaption>
   </figure>
   <h3>Privacidade</h3>
   <ul>
@@ -167,7 +166,7 @@
 
 <section id="metodos">
   <h2>Descrição dos métodos de processamento</h2>
-  <p>O processamento segue etapas fixas. O painel <b>Processamento</b> registra cada uma, com as decisões tomadas e os avisos.</p>
+  <p>O processamento segue etapas fixas. A aba <b>Andamento</b> registra cada uma, com as decisões tomadas e os avisos.</p>
   <div class="tabela"><table>
     <tr><th>Etapa</th><th>O que acontece</th><th>Origem do método</th></tr>
     <tr><td><b>Entrada</b></td><td>Leitura de DICOM (conversão no navegador, com escolha da série) ou NIfTI.</td><td>dcm2niix (ref. 7)</td></tr>
@@ -201,49 +200,48 @@
   <h3 id="f-barra">Barra superior e etapas</h3>
   <div class="tabela"><table>
     <tr><th>Onde</th><th>Função</th><th>O que faz</th></tr>
-    <tr><td>Barra superior</td><td><b>Pasta DICOM</b></td><td>Abre uma pasta de exame. Se houver mais de uma série, o app pede para escolher quais abrir.</td></tr>
-    <tr><td>Barra superior</td><td><b>Arquivo NIfTI</b></td><td>Abre um <code>.nii</code> ou <code>.nii.gz</code>.</td></tr>
-    <tr><td>Barra superior</td><td><b>Exemplo</b></td><td>Carrega um T1 de exemplo (3 MB) para treinar o fluxo.</td></tr>
-    <tr><td>Barra superior</td><td><b>Ajuda</b></td><td>Abre este wiki.</td></tr>
-    <tr><td>Barra superior</td><td>Selo do dispositivo</td><td>Mostra a GPU detectada pelo navegador.</td></tr>
-    <tr><td><b>01 Exame</b></td><td>Identificação, idade, sexo</td><td>A identificação vai para os nomes dos arquivos exportados. Idade e sexo habilitam percentil e z.</td></tr>
-    <tr><td><b>02 Qualidade</b></td><td>Régua A a D</td><td>Resume a adequação da entrada e lista os motivos (voxel, anisotropia, cortes, contraste).</td></tr>
-    <tr><td><b>02 Qualidade</b></td><td>Pipeline</td><td><b>Automático</b> segue a régua; <b>Padrão</b> conforma direto; <b>Robusto</b> reamostra e corrige o viés. As caixas abaixo ligam cada passo do pré-processamento.</td></tr>
-    <tr><td><b>03 Segmentação</b></td><td>Modelo</td><td>O padrão é o <b>SynthSeg 1.0</b>, o único com normas do mesmo método. As outras redes (brainchop) são alternativas leves, comparadas a normas da literatura.</td></tr>
-    <tr><td><b>03 Segmentação</b></td><td>Execução e memória</td><td>GPU (WebGL) ou CPU; memória normal ou baixa. Com memória baixa o app trabalha em blocos menores e avisa quando isso pode mudar o resultado.</td></tr>
-    <tr><td><b>03 Segmentação</b></td><td><b>Segmentar</b> · <b>Cancelar etapa</b> · <b>Pipeline completo</b></td><td>Roda a segmentação; interrompe a etapa em curso; ou roda segmentação e parcelação DKT em sequência.</td></tr>
-    <tr><td><b>04 Parcelação DKT</b></td><td><b>Aplicar DKT ao resultado</b></td><td>Parcela o córtex. Fonte recomendada: FastSurfer em 3 vistas. Em GPU leva alguns minutos; em CPU, horas.</td></tr>
-    <tr><td><b>04b Cerebelo</b></td><td><b>Subsegmentar o cerebelo</b></td><td>Divide o cerebelo em 27 estruturas. Não altera a segmentação principal. Experimental.</td></tr>
-    <tr><td><b>04c Medula cervical</b></td><td><b>Medir a medula cervical</b></td><td>Mede a área da medula por distância à junção pontomedular. Usa o exame original; baixa 60 MB na primeira vez. Experimental; percentil e z nas janelas de 30–50 e 54–74 mm, com idade e sexo informados.</td></tr>
-    <tr><td><b>05 Superfícies</b></td><td><b>Reconstruir superfícies</b></td><td>Calcula a espessura cortical volumétrica e malhas 3D. Em revisão: a malha serve só para visualizar.</td></tr>
+    <tr><td>Centro, depois barra superior</td><td><b>Abrir pasta DICOM</b></td><td>Abre uma pasta de exame. Se houver mais de uma série, o app pede para escolher quais abrir.</td></tr>
+    <tr><td>Centro, depois barra superior</td><td><b>Abrir NIfTI</b></td><td>Abre um <code>.nii</code> ou <code>.nii.gz</code>.</td></tr>
+    <tr><td>Centro, depois barra superior</td><td><b>Usar o exemplo</b></td><td>Carrega um T1 de exemplo (3 MB) para treinar o fluxo.</td></tr>
+    <tr><td>Barra superior</td><td>Selo do dispositivo · <b>Ajuda</b></td><td>Diz se há placa de vídeo ativa (o nome dela aparece ao passar o cursor); abre este wiki.</td></tr>
+    <tr><td>Barra das etapas</td><td><b>1</b>, <b>2</b>, <b>3</b></td><td>Mostra a situação de cada etapa (pronta para rodar, rodando com a porcentagem, concluída, falta algo). Um clique abre a etapa.</td></tr>
+    <tr><td><b>Dados do exame</b></td><td>Identificação, idade, sexo</td><td>A identificação vai para os nomes dos arquivos exportados. Idade e sexo habilitam percentil e z.</td></tr>
+    <tr><td><b>1 Pipeline completo</b></td><td><b>Rodar o pipeline completo</b></td><td>Segmentação com o SynthSeg 1.0 e parcelação do córtex com o FastSurfer, em sequência. Em GPU leva alguns minutos; em CPU, horas. O botão <b>Cancelar</b>, no rodapé, interrompe.</td></tr>
+    <tr><td><b>1 Pipeline completo</b></td><td>Qualidade da imagem</td><td>Nível A (volumétrico) a D, com os motivos (voxel, anisotropia, cortes, contraste).</td></tr>
+    <tr><td><b>1 Pipeline completo</b></td><td>Opções de processamento</td><td>Preparo da imagem (<b>Automático</b> segue a qualidade; <b>Padrão</b> conforma direto; <b>Robusto</b> reamostra e corrige o viés), cada passo do preparo, GPU ou CPU, memória normal ou baixa e a fonte da parcelação. Com memória baixa o app trabalha em blocos menores e avisa quando isso pode mudar o resultado.</td></tr>
+    <tr><td><b>1 Pipeline completo</b></td><td>Rodar só uma parte</td><td><b>Só segmentar</b> (com outro modelo, se quiser) ou <b>Só parcelar o córtex</b>. O SynthSeg é o único com normas do mesmo método; as outras redes (brainchop) são alternativas leves, comparadas a normas da literatura.</td></tr>
+    <tr><td><b>1 Pipeline completo</b></td><td>Espessura e superfícies 3D</td><td>Calcula a espessura cortical volumétrica e malhas 3D. Em revisão: a malha serve só para visualizar.</td></tr>
+    <tr><td><b>2 Cerebelo</b></td><td><b>Medir o cerebelo</b></td><td>Divide o cerebelo em 27 estruturas. Não altera a segmentação principal. Experimental.</td></tr>
+    <tr><td><b>3 Medula cervical</b></td><td><b>Medir a medula cervical</b></td><td>Mede a área da medula por distância à junção pontomedular. Usa o exame original e não depende da etapa 1; baixa 60 MB na primeira vez. Experimental; percentil e z nas janelas de 30–50 e 54–74 mm, com idade e sexo informados. Rodar de novo a etapa 1 apaga as medidas do cerebelo e da medula.</td></tr>
   </table></div>
 
   <h3 id="f-visualizador">Visualizador</h3>
   <ul>
     <li><b>Modo de exibição:</b> Multiplanar, Axial, Coronal, Sagital ou 3D.</li>
-    <li><b>janela:</b> ajusta brilho e contraste da imagem.</li>
-    <li><b>rótulos:</b> controla a opacidade da segmentação sobreposta.</li>
-    <li><b>Entregáveis:</b> cada etapa concluída ganha botões no painel <b>Processamento</b> ("ver exame original", "volume conformado", "ver segmentação", "mapa de confiança", "ver parcelação DKT", "ver lóbulos do cerebelo"). Um clique troca o que está no visualizador.</li>
+    <li><b>Janela:</b> ajusta brilho e contraste da imagem.</li>
+    <li><b>Rótulos:</b> controla a opacidade da segmentação sobreposta.</li>
+    <li><b>Entregáveis:</b> cada etapa concluída ganha botões na aba <b>Andamento</b> ("ver exame original", "volume conformado", "ver segmentação", "mapa de confiança", "ver parcelação DKT", "ver lóbulos do cerebelo"). Um clique troca o que está no visualizador.</li>
   </ul>
 
   <h3 id="f-resultados">Painel de resultados</h3>
-  <p>Os botões <b>Ampliar painel</b> e <b>Recolher seções</b> ficam no topo; clique no título de uma seção para abri-la ou fechá-la.</p>
+  <p>No alto ficam o botão <b>Gerar relatório em PDF</b> e o que falta para ele sair completo. Abaixo, cinco abas: <b>Resumo</b> (comparação por idade e sexo, volumes principais, mapa do z, cerebelo e medula), <b>Medidas</b> (todas as regiões, assimetria, espessura, contexto clínico, exame anterior), <b>Qualidade</b> (inspeção visual, alertas, índice de confiança), <b>Exportar</b> e <b>Andamento</b>. <b>Ampliar</b> põe as seções lado a lado; clique no título de uma seção para recolhê-la.</p>
   <div class="tabela"><table>
     <tr><th>Seção</th><th>O que mostra e o que faz</th></tr>
-    <tr><td><b>Exame</b></td><td>Dimensões, voxel e nível da régua de qualidade.</td></tr>
+    <tr><td><b>Exame</b></td><td>Dimensões, voxel e nível de qualidade da imagem.</td></tr>
     <tr><td><b>Processamento</b></td><td>Linha do tempo das etapas, com avisos e os botões dos entregáveis.</td></tr>
     <tr><td><b>Índice de confiança interno</b></td><td>Um índice por grupo de tecido (confiança da rede × coesão × simetria). É do próprio app e não foi validado: serve para apontar onde olhar.</td></tr>
-    <tr><td><b>Agregados</b> e <b>Regiões</b></td><td>Volume, % do VIC, percentil, z e IC 90% de cada medida. "exp." marca medida experimental; z em cinza indica idade com poucos controles.</td></tr>
+    <tr><td><b>Volumes principais</b> e <b>Volume de cada região</b></td><td>Volume, % do VIC, percentil, z e IC 90% de cada medida. "exp." marca medida experimental; z em cinza indica idade com poucos controles.</td></tr>
     <tr><td><b>Espessura cortical</b></td><td>Espessura por região DKT, em mm, sem z.</td></tr>
-    <tr><td><b>Alertas de QC</b></td><td>Regras automáticas que pedem conferência. Avisam e não bloqueiam; os limites são provisórios.</td></tr>
+    <tr><td><b>Alertas automáticos</b></td><td>Regras automáticas que pedem conferência. Avisam e não bloqueiam; os limites são provisórios.</td></tr>
     <tr><td><b>Inspeção visual da segmentação</b></td><td><b>Inspecionar cortes padronizados</b> abre oito cortes em posições fixadas pela anatomia. Você registra a nota (aprovada, com ressalvas, reprovada), o avaliador e uma observação. Reprovar retira z e percentis.</td></tr>
-    <tr><td><b>Normativo</b></td><td><b>modo</b>: pesquisa (mostra tudo e marca o que é experimental) ou clínico (só medidas com validação completa; hoje nenhuma). <b>normas CUCA</b>: liga as normas do mesmo método. <b>amostra</b>: só bases CC0 ou a ampliada. <b>recentragem</b>: ajuste usado com as normas da literatura.</td></tr>
-    <tr><td><b>Mapa topográfico do z</b></td><td>Desenha cada região do córtex (atlas DKT) e das estruturas subcorticais (atlas aseg) com a cor do seu z: cinza entre −1 e +1; do laranja ao bordô quando o volume é menor que o esperado; do azul-claro ao azul-marinho quando é maior; a cor é contínua e satura em ±3. As estruturas subcorticais aparecem em sete vistas do atlas, com o contorno do córtex e siglas: quatro axiais (de baixo para cima), duas coronais e uma sagital. São projeções em fatia espessa, em que estruturas vizinhas podem se sobrepor. O atlas não traz cápsula interna, claustro, ínsula nem ventrículos. O contorno marca as regiões limítrofes (tracejado) e alteradas (cheio), pela regra do relatório. A figura está em convenção radiológica, com D e E escritos. Passe o cursor numa região para ler volume, z e percentil. <b>Ver em 3D</b> abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez). Ventrículos e substância branca não têm região nos atlas e ficam listados abaixo da figura. Só aparece com o SynthSeg e com idade e sexo informados.</td></tr>
-    <tr><td><b>Painel por contexto clínico</b></td><td>Reúne as medidas que a literatura usa em oito contextos (cognição e Alzheimer, hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e afasias, parkinsonismos atípicos, esclerose múltipla, ataxias). Organiza; não conclui e não tem limiar.</td></tr>
+    <tr><td><b>Comparação por idade e sexo</b></td><td>Percentil, z e IC 90% de cada medida. Em "Escolher as normas": <b>modo</b>: pesquisa (mostra tudo e marca o que é experimental) ou clínico (só medidas com validação completa; hoje nenhuma). <b>normas CUCA</b>: liga as normas do mesmo método. <b>amostra</b>: só bases CC0 ou a ampliada. <b>recentragem</b>: ajuste usado com as normas da literatura.</td></tr>
+    <tr><td><b>Mapa do z por região</b></td><td>Desenha cada região do córtex (atlas DKT) e das estruturas subcorticais (atlas aseg) com a cor do seu z: cinza entre −1 e +1; do laranja ao bordô quando o volume é menor que o esperado; do azul-claro ao azul-marinho quando é maior; a cor é contínua e satura em ±3. As estruturas subcorticais aparecem em sete vistas do atlas, com o contorno do córtex e siglas: quatro axiais (de baixo para cima), duas coronais e uma sagital. São projeções em fatia espessa, em que estruturas vizinhas podem se sobrepor. O atlas não traz cápsula interna, claustro, ínsula nem ventrículos. O contorno marca as regiões limítrofes (tracejado) e alteradas (cheio), pela regra do relatório. A figura está em convenção radiológica, com D e E escritos. Passe o cursor numa região para ler volume, z e percentil. <b>Ver em 3D</b> abre a superfície inflada do córtex e as malhas subcorticais (carrega cerca de 3 MB na primeira vez). Ventrículos e substância branca não têm região nos atlas e ficam listados abaixo da figura. Só aparece com o SynthSeg e com idade e sexo informados.</td></tr>
+    <tr><td><b>Cerebelo</b> e <b>Medula cervical</b></td><td>Aparecem depois das etapas 2 e 3: volumes do cerebelo por lado e por lóbulo e área da medula por distância à junção, com percentil, z e IC 90% quando há norma.</td></tr>
+    <tr><td><b>Medidas por contexto clínico</b></td><td>Reúne as medidas que a literatura usa em oito contextos (cognição e Alzheimer, hidrocefalia de pressão normal, Huntington, epilepsia temporal, demência frontotemporal e afasias, parkinsonismos atípicos, esclerose múltipla, ataxias). Organiza; não conclui e não tem limiar.</td></tr>
     <tr><td><b>Comparação com exame anterior</b></td><td>Abra o JSON do exame anterior da mesma pessoa. Mostra a variação de cada medida e a mínima mudança detectável (MDC95). O app recusa a comparação se os exames não foram medidos do mesmo jeito.</td></tr>
     <tr><td><b>Assimetria</b></td><td>Índice de assimetria de cada par, com z contra controles.</td></tr>
     <tr><td><b>Exportar</b></td><td>Todos os formatos de saída (ver <a href="#relatorios">Relatórios e exportações</a>).</td></tr>
-    <tr><td><b>Coorte</b></td><td><b>Adicionar exame</b> guarda o exame atual numa lista; <b>CSV largo</b> e <b>SAV</b> exportam uma linha por exame. Marque "controle saudável" nos controles do seu serviço.</td></tr>
+    <tr><td><b>Coorte</b></td><td><b>Adicionar exame</b> guarda o exame atual numa lista; <b>CSV da coorte</b> e <b>SPSS da coorte</b> exportam uma linha por exame. Marque "controle saudável" nos controles do seu serviço.</td></tr>
     <tr><td><b>Calibração do sítio</b></td><td>Com 10 controles ou mais do mesmo aparelho e protocolo, corrige o z pelo deslocamento do seu sítio. Dá para exportar e importar a calibração.</td></tr>
   </table></div>
 </section>
@@ -363,7 +361,7 @@
 <section id="relatorios">
   <h2>Uso dos relatórios e exportações dos resultados</h2>
   <h3>O relatório em PDF</h3>
-  <p>O botão <b>PDF</b> monta o relatório e abre a janela de impressão do navegador. Escolha "Salvar como PDF", papel A4. O rodapé de cada página lembra o uso em pesquisa e ensino.</p>
+  <p>O botão <b>Gerar relatório em PDF</b>, no alto dos resultados, monta o relatório e abre a janela de impressão do navegador. Escolha "Salvar como PDF", papel A4. O rodapé de cada página lembra o uso em pesquisa e ensino.</p>
   <div class="tabela"><table>
     <tr><th>Parte do relatório</th><th>Como usar</th></tr>
     <tr><td><b>Cabeçalho e cartões</b></td><td>Identificação, aquisição, idade e sexo, e os volumes principais.</td></tr>
@@ -418,6 +416,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.21.0</b></td><td>30/12/2026</td><td>Tela do app refeita em três etapas (pipeline completo, cerebelo, medula cervical), com o botão do relatório em destaque e os resultados em cinco abas. O cerebelo ganha tabela na tela. O relatório e os números não mudam.</td></tr>
     <tr><td><b>2.20.0</b></td><td>13/12/2026</td><td>Relatório: duas figuras 3D do yabplot (córtex e subcortical) logo abaixo do desenho do ggseg, coloridas com a mesma paleta de z. Nenhuma medida, norma ou limiar muda.</td></tr>
     <tr><td><b>2.19.1</b></td><td>10/12/2026</td><td>Correção: o passo da medula falhava em todo navegador com placa de vídeo ("Failed to compile fragment shader"). Agora roda em WebGL, e um teste de navegador confere a rede contra o PyTorch.</td></tr>
     <tr><td><b>2.19.0</b></td><td>10/12/2026</td><td>Normas da medula cervical: percentil e z da área nas janelas de 30–50 e 54–74 mm, com intervalo de 90% do z pelo teste-reteste da própria medula. A janela de 74–94 mm segue sem norma.</td></tr>
@@ -473,11 +472,11 @@
 
   <h3>Exemplo 1 · Primeiro exame, do início ao PDF</h3>
   <ol>
-    <li>Clique em <b>Exemplo</b>. A régua mostra nível A.</li>
-    <li>Em <b>01 Exame</b>, digite a idade e escolha o sexo.</li>
-    <li>Clique em <b>Pipeline completo</b> e aguarde as etapas 03 e 04.</li>
-    <li>Abra <b>Inspeção visual</b>, percorra os oito cortes e registre "Aprovada".</li>
-    <li>Em <b>Exportar</b>, clique em <b>PDF</b> e salve.</li>
+    <li>Clique em <b>Usar o exemplo</b>. A qualidade da imagem é nível A.</li>
+    <li>Em <b>Dados do exame</b>, digite a idade e escolha o sexo.</li>
+    <li>Clique em <b>Rodar o pipeline completo</b> e aguarde a etapa 1 ficar com ✓.</li>
+    <li>Na aba <b>Qualidade</b>, abra <b>Inspeção visual</b>, percorra os oito cortes e registre "Aprovada".</li>
+    <li>Clique em <b>Gerar relatório em PDF</b> e salve.</li>
   </ol>
   <p><b>O que observar:</b> no relatório, a figura da segmentação, o quadro "Medidas marcadas" e as curvas de centil com o ponto do exame.</p>
 
@@ -492,8 +491,8 @@
 
   <h3>Exemplo 3 · Acrescentar o cerebelo</h3>
   <ol>
-    <li>Com a segmentação pronta, vá a <b>04b Cerebelo</b> e clique em <b>Subsegmentar o cerebelo</b>.</li>
-    <li>No painel <b>Processamento</b>, clique em "ver lóbulos do cerebelo" para conferir os lóbulos coloridos sobre a imagem.</li>
+    <li>Com a etapa 1 pronta, o app abre a etapa <b>2 Cerebelo</b>: clique em <b>Medir o cerebelo</b>.</li>
+    <li>Na aba <b>Resumo</b>, clique em <b>Ver os lóbulos na imagem</b> para conferir os lóbulos coloridos sobre a imagem.</li>
     <li>Gere o PDF: a seção do cerebelo traz volume, percentil, z e IC 90% por lóbulo, com o nome anatômico clássico entre parênteses.</li>
   </ol>
   <p><b>Atenção:</b> a rede foi treinada em exames 3 T Siemens de 1 mm. Em vários lóbulos (VIIb, VIIIa, VIIIb, X) o aparelho desloca o z tanto quanto a variação entre pessoas; as medidas com † têm centis não calibrados.</p>
@@ -501,16 +500,16 @@
   <h3>Exemplo 4 · Comparar com um exame anterior</h3>
   <ol>
     <li>No primeiro exame, exporte o <b>JSON</b> e guarde.</li>
-    <li>No exame novo da mesma pessoa, processe do mesmo jeito e, em <b>Comparação com exame anterior</b>, abra o JSON guardado.</li>
+    <li>No exame novo da mesma pessoa, processe do mesmo jeito e, na aba <b>Medidas</b>, em <b>Comparação com exame anterior</b>, abra o JSON guardado.</li>
     <li>Confira o intervalo em anos e leia a variação de cada medida ao lado da MDC95.</li>
   </ol>
   <p><b>Como ler:</b> variação menor que a MDC95 não se distingue do erro de medida. Para o hipocampo, o erro medido foi de 1,1% no mesmo scanner e 2,1% entre scanners.</p>
 
   <h3>Exemplo 5 · Montar uma tabela de pesquisa</h3>
   <ol>
-    <li>Processe o primeiro exame e, em <b>Coorte</b>, clique em <b>Adicionar exame</b>.</li>
+    <li>Processe o primeiro exame e, na aba <b>Exportar</b>, em <b>Coorte</b>, clique em <b>Adicionar exame</b>.</li>
     <li>Repita para cada participante. Marque "controle saudável" quando for o caso.</li>
-    <li>Ao final, exporte <b>CSV largo</b> ou <b>SAV</b>: uma linha por exame, uma coluna por medida.</li>
+    <li>Ao final, exporte <b>CSV da coorte</b> ou <b>SPSS da coorte</b>: uma linha por exame, uma coluna por medida.</li>
   </ol>
   <p>A lista da coorte fica só neste navegador. Exporte antes de limpar os dados do navegador.</p>
 
@@ -621,7 +620,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.20.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.21.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

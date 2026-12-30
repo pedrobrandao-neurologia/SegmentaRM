@@ -68,3 +68,18 @@ export function relator (nome) {
     fim () { console.log(falhas ? `${nome}: ${falhas} falha(s) de ${n}` : `${nome}: todos os ${n} testes passaram`); return falhas }
   }
 }
+
+// A tela mostra uma etapa e uma aba por vez, com as opções recolhidas: abre o caminho até o controle
+// (etapa, aba, seções recolhidas) como a pessoa faria, para o clique seguinte ser um clique real.
+export async function mostrar (page, seletor) {
+  await page.evaluate((sel) => {
+    const el = document.querySelector(sel)
+    if (!el) throw new Error('controle ausente: ' + sel)
+    for (let p = el; p; p = p.parentElement) {
+      if (p.matches('details')) p.open = true
+      if (p.matches('.etapa[hidden]')) document.querySelector(`#etapas [data-ir="${p.dataset.etapa}"]`).click()
+      if (p.matches('.aba[hidden]')) document.querySelector(`#abas [data-aba="${p.id.slice(4)}"]`).click()
+    }
+  }, seletor)
+}
+export async function clicar (page, seletor) { await mostrar(page, seletor); await page.click(seletor) }

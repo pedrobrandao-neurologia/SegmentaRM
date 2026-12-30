@@ -2,7 +2,7 @@
 // (workers terminados), falha simulada, pipeline completo cancelado no DKT, novo exame.
 import fs from 'node:fs'
 import path from 'node:path'
-import { RAIZ, servidor, navegador, niftiSintetico, relator } from './comum.mjs'
+import { RAIZ, servidor, navegador, niftiSintetico, relator, clicar, mostrar } from './comum.mjs'
 import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 export async function testeEstado () {
@@ -36,7 +36,7 @@ export async function testeEstado () {
     })
     const idle = () => page.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000, polling: 300 })
     const dl = async (k) => {
-      const [d] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }).catch(() => null), page.click(`[data-export="${k}"]`)])
+      const [d] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }).catch(() => null), clicar(page, `[data-export="${k}"]`)])
       if (!d) return null
       const p = await d.path()
       return { name: d.suggestedFilename(), size: fs.statSync(p).size, path: p }
@@ -46,7 +46,7 @@ export async function testeEstado () {
     await page.waitForFunction(() => /Exemplo T1/.test(document.getElementById('stage-lede').textContent), null, { timeout: 60000 })
     let s = await st()
     R.ok(!s.run && s.dkt && s.surfBtn && s.exportHidden, 'após carregar: só Segmentar habilitado')
-    await page.click('#run'); await page.waitForTimeout(100)
+    await clicar(page, '#run'); await page.waitForTimeout(100)
     s = await st(); R.ok(s.running && !s.cancelHidden && s.pickFile, 'durante a segmentação: cancelar visível, abrir desabilitado')
     await idle()
     s = await st()
@@ -58,18 +58,18 @@ export async function testeEstado () {
     const vs = await page.evaluate(() => ({ soft: window.__segrm.stats.volumeSoft, met: window.__segrm.stats.rows.filter(r => r.volMm3 > 0).map(r => r.metodoVolume) }))
     R.ok(vs.soft && vs.met.every(m => m === 'suave'), 'volume suave é o principal no SynthSeg')
 
-    await page.click('#run-dkt'); await idle()
+    await clicar(page, '#run-dkt'); await idle()
     s = await st(); R.ok(s.segKind === 'synthseg-dkt' && s.dkt && !s.surfBtn, 'após o DKT')
     const vd = await page.evaluate(() => window.__segrm.stats.rows.filter(r => /^ctx-/.test(r.name) && r.volMm3 > 0).map(r => r.metodoVolume))
     R.ok(vd.length > 0 && vd.every(m => m === 'suave-redistribuido'), 'parcelas DKT com córtex suave redistribuído')
 
-    await page.click('#run'); await page.waitForTimeout(50)
+    await clicar(page, '#run'); await page.waitForTimeout(50)
     s = await st(); R.ok(!s.surf && s.meshes === 0 && s.exportHidden && s.dkt && s.surfBtn, 'refazer a segmentação invalida o que derivava dela')
     await idle()
     s = await st(); R.ok(s.segKind === 'synthseg' && !s.dkt && s.surfBtn, 'após refazer a segmentação')
 
     await page.evaluate(() => { window.__fakeDelay = 8000 })
-    await page.click('#run')
+    await clicar(page, '#run')
     await page.waitForFunction(() => /fake|Segmentando/.test(document.getElementById('console').textContent) && window.__segrm.running)
     await page.waitForTimeout(3000)
     await page.evaluate(() => document.getElementById('load-example').click())
@@ -82,14 +82,14 @@ export async function testeEstado () {
     R.ok(term[0] === term[1], `workers terminados (${term})`)
 
     await page.evaluate(() => { window.__fakeDelay = 200; window.__fakeFail = /synthseg/ })
-    await page.click('#run'); await idle()
+    await clicar(page, '#run'); await idle()
     s = await st(); R.ok(s.dlgErr && !s.seg && s.exportHidden && s.dkt, 'falha simulada na segmentação')
     await page.click('#err-close')
     await page.evaluate(() => { window.__fakeFail = null })
 
     await page.evaluate(() => { window.__fakeDelay = 200 })
-    await page.selectOption('#model', 'synthseg')
-    await page.click('#run-clinical'); await page.waitForTimeout(100)
+    await mostrar(page, '#model'); await page.selectOption('#model', 'synthseg')
+    await clicar(page, '#run-clinical'); await page.waitForTimeout(100)
     s = await st(); R.ok(s.clin && s.running, 'pipeline completo rodando')
     await page.waitForFunction(() => window.__segrm.segKind === 'synthseg' && window.__segrm.running, null, { timeout: 120000, polling: 50 }).catch(() => {})
     await page.evaluate(() => { window.__fakeDelay = 5000 })

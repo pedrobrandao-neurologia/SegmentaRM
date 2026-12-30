@@ -8,7 +8,8 @@ import { Dcm2niix } from './vendor/dcm2niix/index.jpeg.js'
 import { inferenceModelsList, brainChopOpts } from './brainchop/brainchop-parameters.js'
 import { assessQuality } from './lib/quality.js'
 import { computeStats, aplicarVolumesSuaves, statsToCSV, statsToJSON, statsToWideRow, AVISO_ESPESSURA } from './lib/stats.js'
-import { mascaraDoCerebelo, tabelaDoCerebelo, mapaDeCoresDoCerebelo } from './lib/cerebnet-volumes.js'
+import { mascaraDoCerebelo, tabelaDoCerebelo, mapaDeCoresDoCerebelo, CEREB_LOBULOS, CEREB_VERMIS } from './lib/cerebnet-volumes.js'
+import { ETAPAS, situacaoDasEtapas, pendenciasDoRelatorio, abasDisponiveis } from './lib/etapas.js'
 import { GROUP_PT, ptNameOf } from './lib/labels.js'
 import { writeNifti, gzipBuffer } from './lib/nifti-writer.js'
 import { tableToSav } from './lib/sav.js'
@@ -124,7 +125,9 @@ function log (txt, cls = '') {
   while (consoleEl.children.length > 120) consoleEl.removeChild(consoleEl.children[1])
 }
 function progress (frac) {
-  $('progress').style.width = Math.max(0, Math.min(100, frac * 100)) + '%'
+  ui.pct = Math.max(0, Math.min(1, frac))
+  $('progress').style.width = ui.pct * 100 + '%'
+  agendarInterface()
 }
 
 // devolve a thread principal ao navegador entre blocos síncronos pesados (conformação,
@@ -181,11 +184,133 @@ function syncButtons () {
   if (has('cancel')) $('cancel').hidden = !busy
   for (const id of ['pick-file', 'pick-folder', 'load-example']) if (has(id)) $(id).disabled = busy
   if (has('series')) $('series').disabled = busy
+  agendarInterface()
 }
 function setBusy (on) {
   state.running = on
   if (!on) cancelPending = false
   syncButtons()
+  if (!on && !state.clinicalChain) mostrarResultados()
+}
+
+// ---------- as três etapas e as abas de resultados (lib/etapas.js decide; aqui só se desenha) ----------
+const ui = { pct: 0, etapa: 1, aba: 'andamento', agendada: false, falhou: false }
+function agendarInterface () {
+  if (ui.agendada) return
+  ui.agendada = true
+  queueMicrotask(() => { ui.agendada = false; atualizarInterface() })
+}
+// etapa em execução: a do item aberto na linha do tempo (o que não é cerebelo nem medula é da etapa 1)
+function etapaRodando () {
+  if (!state.running && !state.clinicalChain) return 0
+  return TL.current === 'cereb' ? 2 : TL.current === 'medula' ? 3 : 1
+}
+function etapasAgora () {
+  return situacaoDasEtapas({
+    exame: !!state.rawVol, rodando: etapaRodando(), pct: ui.pct, seg: !!state.seg, segKind: state.segKind,
+    aceitaDkt: !!DKT_SOURCES[state.segKind], temCerebelo: temCerebelo(), cereb: !!state.cereb, medula: state.medula ? state.medula.estado : null
+  })
+}
+function escrever (el, txt) { if (el && el.textContent !== txt) el.textContent = txt }
+function atualizarInterface () {
+  const E = etapasAgora(); const rodando = etapaRodando(); const exame = !!state.rawVol
+  document.querySelector('.app').classList.toggle('com-exame', exame)
+  for (const e of E) {
+    const b = document.querySelector(`#etapas [data-ir="${e.id}"]`)
+    b.dataset.situacao = e.situacao
+    if (e.id === ui.etapa) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current')
+    escrever(b.querySelector('.n'), e.situacao === 'ok' ? '✓' : e.situacao === 'aviso' ? '!' : String(e.id))
+    escrever(b.querySelector('.s'), e.texto)
+    b.setAttribute('aria-label', `Etapa ${e.id}: ${e.nome}. ${e.texto.replace(/, \d+%$/, '')}`)
+    document.querySelector(`.etapa[data-etapa="${e.id}"]`).hidden = e.id !== ui.etapa
+  }
+  const [um, dois, tres] = E
+  // etapa 1: um só botão principal; depois de pronta, quem se destaca é o relatório
+  $('etapa-1-feita').hidden = um.situacao !== 'ok'
+  $('etapa-1-falta').hidden = um.falta !== 'dkt' || !!rodando
+  $('completar-dkt').disabled = $('run-dkt').disabled
+  const rc = $('run-clinical'); const tem = !!state.seg
+  rc.classList.toggle('primary', !tem)
+  escrever(rc, tem ? 'Rodar de novo' : 'Rodar o pipeline completo')
+  escrever($('etapa-1-nota'), tem && (state.cereb || state.medula) ? 'Rodar de novo apaga as medidas do cerebelo e da medula já feitas.'
+    : 'Com placa de vídeo leva alguns minutos; sem ela, horas. As redes são baixadas na primeira vez e depois funcionam sem internet.')
+  if (state.quality) escrever($('qualidade-nivel'), 'nível ' + state.quality.grade)
+  $('etapa-2-falta').hidden = !exame || !!rodando || !!state.cereb || (tem && temCerebelo())
+  $('etapa-2-feita').hidden = dois.situacao !== 'ok'
+  $('run-cereb').classList.toggle('forte', !state.cereb); $('run-medula').classList.toggle('forte', !state.medula)
+  escrever($('run-cereb'), state.cereb ? 'Medir de novo' : 'Medir o cerebelo')
+  $('etapa-3-feita').hidden = tres.situacao !== 'ok'
+  $('etapa-3-vazia').hidden = tres.situacao !== 'aviso'
+  escrever($('run-medula'), state.medula ? 'Medir de novo' : 'Medir a medula cervical')
+  // rodapé: o que está rodando, ou o próximo passo
+  $('pe').hidden = !exame
+  $('andando').hidden = !rodando
+  $('pe-nav').hidden = !!rodando
+  document.querySelector('.progressbar').hidden = !rodando
+  if (rodando) {
+    const it = TL.items.get(TL.current)
+    escrever($('andando-t'), ETAPAS[rodando - 1].nome)
+    escrever($('andando-s'), (it ? it.li.querySelector('strong').textContent : 'Preparando') + (ui.pct > 0 ? `, ${Math.round(ui.pct * 100)}%` : ''))
+  }
+  $('pe-voltar').hidden = ui.etapa === 1
+  escrever($('pe-seguir'), ui.etapa < 3 ? `Continuar: ${ETAPAS[ui.etapa].nome}` : 'Ver os resultados')
+  // resultados: relatório em destaque, o que falta para ele e as abas com conteúdo
+  const exporta = !$('step-export').hidden
+  $('gerar-relatorio').disabled = !exporta
+  const idade = parseFloat($('age').value); const sexo = $('sex').value
+  const pend = pendenciasDoRelatorio({ exame, exporta, idadeSexo: idade > 0 && (sexo === 'F' || sexo === 'M'), falta: rodando ? undefined : um.falta, temInspecao: !!(state.stats && state.seg), inspecao: state.inspecao ? state.inspecao.nota : null })
+  const h = pend.map(x => `<li${x.bom ? ' class="bom"' : ''}><span>${escapeXml(x.texto)}</span>${x.acao ? `<button type="button" class="elo" data-pendencia="${x.acao}">${escapeXml(x.rotulo)}</button>` : ''}</li>`).join('')
+  if ($('pendencias').dataset.h !== h) { $('pendencias').dataset.h = h; $('pendencias').innerHTML = h }
+  const tem2 = abasDisponiveis({ stats: state.stats, medula: state.medula, cereb: state.cereb, qc: state.qc, exporta })
+  if (!tem2[ui.aba]) ui.aba = 'andamento'
+  $('abas').hidden = !exame
+  for (const b of document.querySelectorAll('#abas [data-aba]')) {
+    const k = b.dataset.aba; const on = k === ui.aba
+    b.disabled = !tem2[k]; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1
+    $('aba-' + k).hidden = !on
+  }
+  const n = (state.alertasQC || []).length; const q = $('aba-t-qualidade')
+  const hq = 'Qualidade' + (n && state.stats ? `<span class="conta" title="${n} alerta(s) automático(s)">${n}</span>` : '')
+  if (q.dataset.h !== hq) { q.dataset.h = hq; q.innerHTML = hq }
+}
+function abrirEtapa (n) { ui.etapa = n; $('painel-etapas').scrollTop = 0; atualizarInterface() }
+function abrirAba (k) { ui.aba = k; atualizarInterface(); document.querySelector('.insp-body').scrollTop = 0 }
+// ao terminar, quem acompanhava o andamento passa ao resumo; se houve erro, a mensagem continua à vista
+function mostrarResultados () {
+  if (!ui.falhou && ui.aba === 'andamento' && (state.stats || state.medula)) abrirAba('resumo')
+}
+// terminou a etapa e a pessoa continua nela: abre a seguinte
+async function rodarEtapa (n, fn) {
+  await fn()
+  if (ui.etapa === n && n < 3 && !ui.falhou && etapasAgora()[n - 1].situacao === 'ok') abrirEtapa(n + 1)
+}
+function wireInterface () {
+  $('etapas').onclick = (e) => { const b = e.target.closest('[data-ir]'); if (b) abrirEtapa(+b.dataset.ir) }
+  $('painel-etapas').addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b) abrirEtapa(+b.dataset.ir) })
+  $('pe-voltar').onclick = () => abrirEtapa(ui.etapa - 1)
+  $('pe-seguir').onclick = () => {
+    if (ui.etapa < 3) { abrirEtapa(ui.etapa + 1); return }
+    abrirAba(state.stats || state.medula ? 'resumo' : 'andamento')
+    document.querySelector('.inspector').scrollIntoView({ block: 'start' })
+  }
+  $('completar-dkt').onclick = () => rodarEtapa(1, runDktStep)
+  const abas = [...document.querySelectorAll('#abas [data-aba]')]
+  $('abas').onclick = (e) => { const b = e.target.closest('[data-aba]'); if (b && !b.disabled) abrirAba(b.dataset.aba) }
+  $('abas').onkeydown = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    const on = abas.filter(b => !b.disabled); const i = on.findIndex(b => b.dataset.aba === ui.aba)
+    const b = on[(i + (e.key === 'ArrowRight' ? 1 : -1) + on.length) % on.length]; abrirAba(b.dataset.aba); b.focus()
+  }
+  $('pendencias').onclick = (e) => {
+    const b = e.target.closest('[data-pendencia]'); if (!b) return
+    if (b.dataset.pendencia === 'idade') { const c = $('age').value > 0 ? $('sex') : $('age'); c.scrollIntoView({ block: 'center' }); c.focus() }
+    if (b.dataset.pendencia === 'dkt') { abrirEtapa(1); rodarEtapa(1, runDktStep) }
+    if (b.dataset.pendencia === 'inspecao') { abrirAba('qualidade'); $('inspecao-panel').scrollIntoView({ block: 'start' }) }
+  }
+  $('cereb-ver').onclick = () => viewDeliverable('cereb', 'lóbulos do cerebelo')
+  $('cereb-voltar').onclick = () => viewDeliverable('seg', 'segmentação')
+  // rótulos que abrem arquivo entram na ordem do teclado
+  for (const l of document.querySelectorAll('label.btn')) { l.tabIndex = 0; l.setAttribute('role', 'button'); l.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.click() } } }
 }
 // entrada nova no meio de uma etapa corromperia o estado (a etapa terminaria sobre outro exame)
 function refuseWhileBusy () {
@@ -295,19 +420,19 @@ function exportErrorLog () {
 // tutoriais por tipo de erro — o último é o genérico
 const ERROR_GUIDES = [
   {
-    match: /córtex parcelado|córtex sem parcela|córtex classificável|rode o passo (04|DKT)/i,
+    match: /córtex parcelado|córtex sem parcela|córtex classificável|rode o passo DKT|parcelação DKT antes/i,
     titulo: 'As superfícies precisam da parcelação DKT',
-    porque: 'O passo 05 reconstrói as superfícies a partir dos rótulos de córtex parcelado ' +
-      '(ctx-lh-*/ctx-rh-*) que o passo 04 grava na fita cortical. A segmentação atual não tem ' +
-      'essas parcelas em um ou nos dois hemisférios — em geral porque o passo 04 não chegou a ' +
+    porque: 'O cálculo das superfícies parte dos rótulos de córtex parcelado ' +
+      '(ctx-lh-*/ctx-rh-*) que a parcelação DKT grava na fita cortical. A segmentação atual não tem ' +
+      'essas parcelas em um ou nos dois hemisférios — em geral porque a parcelação não chegou a ' +
       'parcelar (rede sem memória na GPU, entrada fora do domínio T1, resultado descartado) ou ' +
-      'porque a segmentação (passo 03) foi refeita depois do DKT, o que apaga as parcelas. ' +
+      'porque a segmentação foi refeita depois do DKT, o que apaga as parcelas. ' +
       'Nada foi perdido: o resultado anterior permanece intacto.',
     passos: [
-      'Confira no visualizador se o overlay mostra as parcelas coloridas do DKT nos DOIS hemisférios (isso indica que o passo 04 concluiu).',
-      'Re-rode o passo 04 · Parcelação DKT. Se falhar ou parcelar só um lado, troque a fonte (FastSurfer 3 vistas ↔ axial+coronal ↔ rede brainchop) ou mude Memória para Baixa mantendo a GPU (WebGL). Evite CPU no FastSurfer: leva horas — se não houver GPU, prefira a fonte axial+coronal ou a rede brainchop.',
-      'Entrada de baixa qualidade ou não-T1 (régua C/D)? Reprocesse desde o passo 03 com "MP-RAGE sintético 1 mm (SynthSR)" marcado no passo 02.',
-      'Com o DKT refeito, rode o passo 05 · Superfícies de novo. Se só um hemisfério tiver parcelas, o passo agora prossegue com esse lado e avisa no console.',
+      'Confira no visualizador se o overlay mostra as parcelas coloridas do DKT nos DOIS hemisférios (isso indica que a parcelação concluiu).',
+      'Rode a parcelação de novo (etapa 1, "Rodar só uma parte"). Se falhar ou parcelar só um lado, troque a fonte (FastSurfer 3 vistas ↔ axial+coronal ↔ rede brainchop) ou mude Memória para Baixa mantendo a GPU (WebGL). Evite CPU no FastSurfer: leva horas — se não houver GPU, prefira a fonte axial+coronal ou a rede brainchop.',
+      'Entrada de baixa qualidade ou não-T1 (nível C ou D)? Marque "MP-RAGE sintético 1 mm" nas opções de processamento e rode o pipeline completo.',
+      'Com a parcelação refeita, calcule as superfícies de novo. Se só um hemisfério tiver parcelas, o passo agora prossegue com esse lado e avisa no console.',
       'Se o problema persistir, baixe o log de erro abaixo e anexe ao reportar — ele registra o contexto completo para diagnóstico.'
     ]
   },
@@ -334,7 +459,7 @@ const ERROR_GUIDES = [
     passos: [
       'Rode a etapa novamente — falhas transitórias (memória, GPU ocupada) costumam sumir.',
       'Se repetir, troque "Memória" para Baixa; CPU só como último recurso (lento — no FastSurfer/DKT, horas).',
-      'Confira a régua de qualidade (passo 02): entrada não-T1 ou muito anisotrópica degrada todas as redes — considere o SynthSR.',
+      'Confira a qualidade da imagem na etapa 1: entrada não-T1 ou muito anisotrópica degrada todas as redes — considere o SynthSR.',
       'Baixe o log de erro abaixo — ele registra o contexto completo (entrada, seleções, mensagens) para diagnóstico e para reprocessar depois.'
     ]
   }
@@ -384,6 +509,7 @@ function tlReset () {
   if (el) el.innerHTML = ''
   const p = $('tl-panel')
   if (p) p.hidden = true
+  agendarInterface()
 }
 
 function tlRemove (id) {
@@ -403,10 +529,14 @@ function tlStage (id, title) {
     `<div class="tl-head"><strong></strong><span class="tl-time">${new Date().toTimeString().slice(0, 8)}</span></div>` +
     '<div class="tl-notes"></div><div class="tl-acts" hidden></div></div>'
   li.querySelector('strong').textContent = title
+  ui.falhou = false
+  ui.aba = 'andamento'
   $('timeline').appendChild(li)
   TL.items.set(id, { li, notes: li.querySelector('.tl-notes'), acts: li.querySelector('.tl-acts') })
   TL.current = id
-  try { li.scrollIntoView({ block: 'nearest' }) } catch { /* sem scroll */ }
+  agendarInterface()
+  // só dentro do painel que rola (três colunas); com a página empilhada, a tela não pula para cá
+  queueMicrotask(() => { const c = document.querySelector('.insp-body'); if (getComputedStyle(c).overflowY === 'auto') c.scrollTop = c.scrollHeight })
 }
 
 /** kind: 'info' | 'decision' | 'warn' | 'errnote' */
@@ -441,6 +571,7 @@ function tlFail (id, err, etapa = '') {
   const it = TL.items.get(key)
   if (!it) return
   it.li.className = 'tl err'
+  ui.falhou = true
   tlNote(key, err && err.message ? err.message : String(err), 'errnote')
   const b1 = document.createElement('button')
   b1.className = 'chip'
@@ -474,7 +605,7 @@ async function viewDeliverable (kind, label = '') {
     await ensureViewerAlive()
     const nv = state.nv
     if (kind === 'surf') {
-      if (!state.surf) { log('Sem malhas de superfície — rode o passo 05.', 'err'); return }
+      if (!state.surf) { log('Sem malhas de superfície: calcule a espessura e as superfícies na etapa 1.', 'err'); return }
       $('show-surf').checked = true
       await showSurfaces(true)
       log('Visualizador: malhas 3D das superfícies.', 'ok')
@@ -707,15 +838,16 @@ function deviceBadge () {
     if (gl) {
       const dbg = gl.getExtension('WEBGL_debug_renderer_info')
       const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'WebGL2'
-      el.textContent = String(name).slice(0, 34)
-      el.title = String(name)
-      el.dataset.gpu = '1'
+      const software = /swiftshader|llvmpipe|software|basic render/i.test(String(name))
+      el.textContent = software ? 'Sem placa de vídeo' : 'Placa de vídeo ativa'
+      el.title = (software ? 'O processamento vai demorar. ' : '') + String(name)
+      el.dataset.gpu = software ? '0' : '1'
       // libera o contexto de sonda (o navegador limita contextos WebGL vivos por aba)
       try { const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext() } catch { /* sem extensão */ }
       return
     }
   } catch { /* sem WebGL */ }
-  el.textContent = 'sem WebGL2 — usará CPU (lento)'
+  el.textContent = 'Sem WebGL2: usará o processador (lento)'
   el.dataset.gpu = '0'
   $('backend').value = 'cpu'
 }
@@ -945,6 +1077,7 @@ async function clearSegmentationState ({ withConformed = false } = {}) {
   $('norm-panel').hidden = true
   $('mapa-panel').hidden = true; fecharMapa3d()
   if ($('medula-panel')) $('medula-panel').hidden = true
+  if ($('cereb-panel')) $('cereb-panel').hidden = true
   $('results').hidden = true
   $('step-export').hidden = true
   delete $('step-run').dataset.done
@@ -979,6 +1112,8 @@ async function loadVolumeFile (file, sidecar, desc, origem = null) {
   autoWindow()
   $('viewer-block').hidden = false
   $('empty').hidden = true
+  if (!$('lugar-abrir-barra').firstChild) { $('lugar-abrir-barra').append($('abrir-exame')); for (const [id, txt] of [['pick-folder', 'Pasta DICOM'], ['pick-file', 'NIfTI'], ['load-example', 'Exemplo']]) { $(id).classList.add('sm', 'ghost'); $(id).setAttribute('aria-label', 'Abrir outro exame: ' + txt); $(id).textContent = txt } }
+  ui.etapa = 1
   $('results').hidden = true
   $('step-input').dataset.done = '1'
 
@@ -994,17 +1129,17 @@ async function loadVolumeFile (file, sidecar, desc, origem = null) {
   syncButtons()
   $('stage-title').textContent = ($('subject').value || file.name.replace(/\.nii(\.gz)?$/i, ''))
   $('stage-lede').textContent = `${desc} — ${dims.join('×')} voxels de ${pixDims.map(p => Math.abs(p).toFixed(2)).join('×')} mm. ` +
-    `Régua de qualidade: nível ${state.quality.grade} (${state.quality.gradeTxt}).`
+    `Qualidade da imagem: nível ${state.quality.grade} (${state.quality.gradeTxt}).`
   log(`Exame carregado: ${dims.join('×')} @ ${pixDims.map(p => Math.abs(p).toFixed(2)).join('×')} mm — nível ${state.quality.grade}.`, 'ok')
 
   // linha do tempo: novo exame zera tudo e abre a primeira etapa
   tlReset()
   viewCache.clear()
-  tlStage('load', '01 · Exame carregado')
+  tlStage('load', 'Exame carregado')
   tlNote('load', `${desc} — ${dims.join('×')} @ ${pixDims.map(p => Math.abs(p).toFixed(2)).join('×')} mm`)
-  tlNote('load', `régua de qualidade: nível ${state.quality.grade} (${state.quality.gradeTxt})`, state.quality.grade >= 'C' ? 'warn' : 'info')
+  tlNote('load', `qualidade da imagem: nível ${state.quality.grade} (${state.quality.gradeTxt})`, state.quality.grade >= 'C' ? 'warn' : 'info')
   for (const f of (state.quality.findings || []).filter(f => f.bad)) tlNote('load', f.txt, 'warn')
-  if (state.quality.robustRecommended) tlNote('load', 'a régua recomenda o pipeline robusto — será aplicado no modo "Automático"', 'decision')
+  if (state.quality.robustRecommended) tlNote('load', 'a qualidade pede o preparo robusto: será aplicado no modo automático', 'decision')
   tlDone('load', [{ label: 'ver exame original', view: 'raw' }])
   progress(0)
 }
@@ -1027,20 +1162,7 @@ function preencherIdadeSexo (sc) {
 
 function renderQuality (q) {
   const grades = ['A', 'B', 'C', 'D']
-  const gi = grades.indexOf(q.grade)
-  const w = 320, seg = w / 4
-  let svg = `<svg viewBox="0 0 ${w} 72" role="img" aria-label="Qualidade nível ${q.grade}">`
-  for (let i = 0; i < 4; i++) {
-    const active = i === gi
-    svg += `<rect x="${i * seg + 1}" y="18" width="${seg - 4}" height="10" rx="1" fill="${active ? 'var(--accent)' : 'rgba(255,255,255,0.14)'}"/>`
-    svg += `<text x="${i * seg + 1}" y="46" font-family="JetBrains Mono,monospace" font-size="11" font-weight="${active ? 700 : 400}" fill="${active ? 'var(--accent-strong)' : 'var(--faint)'}">${grades[i]}</text>`
-  }
-  // marcas de régua
-  for (let i = 0; i <= 16; i++) {
-    svg += `<line x1="${i * w / 16}" y1="8" x2="${i * w / 16}" y2="${i % 4 === 0 ? 15 : 12}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>`
-  }
-  svg += `<text x="1" y="66" font-family="JetBrains Mono,monospace" font-size="10" fill="var(--dim)">${q.gradeTxt}</text></svg>`
-  $('ruler').innerHTML = svg
+  $('ruler').innerHTML = `<ol class="nivel" aria-label="Qualidade da imagem, de A a D">${grades.map(g => `<li${g === q.grade ? ' aria-current="true"' : ''}>${g}</li>`).join('')}</ol><p class="note">Nível ${q.grade}: ${escapeXml(q.gradeTxt)}.</p>`
   const ul = $('findings')
   ul.innerHTML = ''
   for (const f of q.findings) {
@@ -1505,7 +1627,7 @@ async function runCerebStep () {
   for (let p = 0; p < mask.length; p++) n += mask[p]
   if (!n) { log('CerebNet: a segmentação atual não tem voxels de cerebelo.', 'err'); return }
   setBusy(true)
-  tlStage('cereb', '04b · Cerebelo (CerebNet)')
+  tlStage('cereb', 'Cerebelo (CerebNet)')
   try {
     const isGPU = $('backend').value !== 'cpu'
     state.cerebRetorno = null
@@ -1530,6 +1652,7 @@ async function runCerebStep () {
     state.cerebRetorno = null
     viewCache.delete('cereb')
     await carregarNormasDoCerebelo()
+    renderCerebelo()
     const nzc = normativoDoCerebelo()
     const t = tabelaDoCerebelo(state.cereb.volumes)
     const cm3 = (v) => (v / 1000).toFixed(1).replace('.', ',')
@@ -1542,7 +1665,7 @@ async function runCerebStep () {
     progress(1)
   } catch (e) {
     log('Erro no CerebNet — a segmentação principal permanece intacta: ' + e.message, 'err')
-    stepError('04b · Cerebelo (CerebNet)', e)
+    stepError('Cerebelo (CerebNet)', e)
     progress(0)
   } finally {
     setBusy(false)
@@ -1556,7 +1679,7 @@ async function runMedulaStep () {
   const v = state.rawVol
   if (!v) { log('A medula cervical é medida no exame carregado — carregue um T1 primeiro.', 'err'); return }
   setBusy(true)
-  tlStage('medula', '04c · Medula cervical')
+  tlStage('medula', 'Medula cervical')
   try {
     const isGPU = $('backend').value !== 'cpu'
     const d = dimsOf(v); const n = d[0] * d[1] * d[2]
@@ -1588,7 +1711,7 @@ async function runMedulaStep () {
     progress(1)
   } catch (e) {
     log('Erro na medula cervical — a segmentação principal permanece intacta: ' + e.message, 'err')
-    stepError('04c · Medula cervical', e)
+    stepError('Medula cervical', e)
     progress(0)
   } finally {
     setBusy(false)
@@ -1627,7 +1750,32 @@ function sagitalDaMedula (m) {
   return { src: c.toDataURL('image/png'), w: W, h: H, razao: (H * pis) / (W * ppa) }
 }
 
+// cerebelo na tela: agregados primeiro, lóbulos depois; P, z e IC pela mesma comparação do relatório
+function renderCerebelo () {
+  const painel = $('cereb-panel'); if (!painel) return
+  painel.hidden = !state.cereb
+  if (!state.cereb) return
+  const nz = zVisivel('cerebnet') ? normativoDoCerebelo() : null
+  const t = tabelaDoCerebelo(state.cereb.volumes); const comIc = !!(nz && Object.values(nz.itens).some(it => it.ic90))
+  const linha = (nome, mm3, chave) => {
+    const it = nz && nz.itens[chave]; const f = it && it.extrapolacao ? ' fraco' : ''
+    return `<tr><td>${escapeXml(nome)}</td><td class="num">${(mm3 / 1000).toFixed(2).replace('.', ',')}</td>` + (nz
+      ? `<td class="num${f}">${it ? formatPercentil(it.percentile) : '—'}</td><td class="num${f}">${it ? fmtZs(it.z) : '—'}</td>` + (comIc ? `<td class="num fraco">${it && it.ic90 ? `${fmtZs(it.ic90[0], 1)} a ${fmtZs(it.ic90[1], 1)}` : '—'}</td>` : '') : '') + '</tr>'
+  }
+  const par = (x, p) => linha(x.nome + ', esquerdo', x.E_mm3, 'cbm-Left_' + p) + linha(x.nome + ', direito', x.D_mm3, 'cbm-Right_' + p)
+  const sep = (txt) => `<tr class="groupsep"><td colspan="${nz ? (comIc ? 5 : 4) : 2}">${txt}</td></tr>`
+  $('cereb-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th class="num">cm³</th>' + (nz ? '<th class="num">P</th><th class="num">z</th>' + (comIc ? '<th class="num">IC 90%</th>' : '') : '') + '</tr>'
+  $('cereb-table').querySelector('tbody').innerHTML =
+    linha('Córtex, esquerdo', t.agregados.cortexE_mm3, 'cbm-cortex-lh') + linha('Córtex, direito', t.agregados.cortexD_mm3, 'cbm-cortex-rh') +
+    linha('Vérmis', t.agregados.vermis_mm3, 'cbm-vermis') + par(t.medular, 'Corpus_Medullare') +
+    sep('Lóbulos') + t.lobulos.map((x, i) => par(x, CEREB_LOBULOS[i])).join('') +
+    sep('Vérmis por segmento') + t.vermis.map((x, i) => linha(x.nome, x.total_mm3, 'cbm-Vermis_' + CEREB_VERMIS[i])).join('')
+  $('cereb-nota').textContent = (nz ? `P e z pelas ${nz.proveniencia.norma}; sem calibração de sítio.${Object.values(nz.itens).some(it => it.extrapolacao) ? ' Em cinza: idade na borda ou fora da faixa da norma, z instável.' : ''}` : 'Sem P e z: informe idade e sexo, com as normas CUCA ativas e a inspeção não reprovada.') +
+    (state.cereb.avisoResolucao ? ' ' + state.cereb.avisoResolucao : '')
+}
+
 function renderMedula () {
+  agendarInterface()
   const painel = $('medula-panel'); if (!painel) return
   const m = state.medula
   if (!m) { painel.hidden = true; return }
@@ -1648,13 +1796,13 @@ function renderMedula () {
     m.janelas.map(j => {
       const it = nz && nz.itens['med-' + j.id]
       return `<tr><td>${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm</td><td>${j.area == null ? 'fora da máscara' : br(j.area) + (j.comMargem === false ? ' ‡' : '')}</td>` +
-        (nz ? `<td${it && it.extrapolacao ? ' style="color:var(--muted)"' : ''}>${it ? formatPercentil(it.percentile) : '—'}</td><td${it && it.extrapolacao ? ' style="color:var(--muted)" title="idade na borda ou fora da faixa da norma, ou poucos controles nesta década: z instável"' : ''}>${it ? z2(it.z) + (it.extrapolacao ? ' ·' : '') : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
+        (nz ? `<td${it && it.extrapolacao ? ' class="fraco"' : ''}>${it ? formatPercentil(it.percentile) : '—'}</td><td${it && it.extrapolacao ? ' class="fraco" title="idade na borda ou fora da faixa da norma, ou poucos controles nesta década: z instável"' : ''}>${it ? z2(it.z) + (it.extrapolacao ? ' ·' : '') : '—'}</td>` + (comIc ? `<td>${it && it.ic90 ? z2(it.ic90[0]) + ' a ' + z2(it.ic90[1]) : '—'}</td>` : '') : '') +
         `<td>${j.cortes || '—'}</td></tr>`
     }).join('') + '</tbody></table></div>' +
     (semMargem ? `<p class="note">‡ A máscara termina a menos de ${m.margem} mm da borda inferior desta janela: a área fica sem P e z.</p>` : '') +
     (nz && Object.values(nz.itens).some(it => it.extrapolacao) ? `<p class="note">· z em cinza: idade na borda ou fora da faixa da norma (${nz.proveniencia.faixa[0]} a ${nz.proveniencia.faixa[1]} anos) ou poucos controles nesta década; o z é instável.</p>` : '') +
     (semNorma.length ? `<p class="note">Sem P e z na janela de ${semNorma.map(j => `${j.centro - j.extensao / 2}–${j.centro + j.extensao / 2} mm`).join(' e na de ')}: não há norma para ela.</p>` : '')
-  $('medula-perfil').innerHTML = perfilDaMedulaSVG(m)
+  $('medula-perfil').innerHTML = perfilDaMedulaSVG(m, { largura: 420, altura: 250 })
   if (!m.sagital) m.sagital = sagitalDaMedula(m)
   $('medula-sagital').innerHTML = m.sagital ? `<img src="${m.sagital.src}" alt="Corte sagital pelo plano da junção pontomedular, com a máscara da medula em laranja e a junção marcada por uma cruz" style="aspect-ratio:${m.sagital.w} / ${(m.sagital.w * m.sagital.razao).toFixed(1)}">` : ''
 }
@@ -1668,7 +1816,7 @@ async function runDktStep () {
   }
   setBusy(true)
   tlRemove('surf')
-  tlStage('dkt', '04 · Parcelação DKT')
+  tlStage('dkt', 'Parcelação do córtex (DKT)')
   try {
     const isGPU = $('backend').value !== 'cpu'
     const variant = $('mem').value === 'low' ? 'low' : 'high'
@@ -1715,8 +1863,8 @@ async function runDktStep () {
         else if (s2 > fu.rhBase && s2 <= fu.rhBase + 34) rhP++
       }
       if (!lhP || !rhP) {
-        log(`Atenção: a fusão não deixou parcelas DKT no hemisfério ${!lhP && !rhP ? 'esquerdo NEM no direito' : (!lhP ? 'esquerdo' : 'direito')} — o passo 05 sairá incompleto. Re-rode o DKT com outra fonte (FastSurfer 3 vistas / axial+coronal / brainchop) ou memória baixa na GPU (FastSurfer em CPU leva horas).`, 'err')
-        tlNote('dkt', `sem parcelas no hemisfério ${!lhP && !rhP ? 'esquerdo nem no direito' : (!lhP ? 'esquerdo' : 'direito')} — o passo 05 sairá incompleto; re-rode com outra fonte ou memória baixa na GPU`, 'warn')
+        log(`Atenção: a fusão não deixou parcelas DKT no hemisfério ${!lhP && !rhP ? 'esquerdo NEM no direito' : (!lhP ? 'esquerdo' : 'direito')} — as superfícies sairão incompletas. Rode de novo o DKT com outra fonte (FastSurfer 3 vistas / axial+coronal / brainchop) ou memória baixa na GPU (FastSurfer em CPU leva horas).`, 'err')
+        tlNote('dkt', `sem parcelas no hemisfério ${!lhP && !rhP ? 'esquerdo nem no direito' : (!lhP ? 'esquerdo' : 'direito')} — as superfícies sairão incompletas; rode de novo com outra fonte ou memória baixa na GPU`, 'warn')
       }
       var dktHemiOk = !!(lhP && rhP) // usado no fechamento da etapa abaixo
     }
@@ -1730,7 +1878,7 @@ async function runDktStep () {
     tlDone('dkt', [{ label: 'ver parcelação DKT', view: 'seg' }], dktHemiOk ? 'ok' : 'warn')
   } catch (e) {
     log(`Erro no passo DKT — o resultado ${src.pt} permanece intacto: ` + e.message, 'err')
-    stepError('04 · Parcelação DKT', e)
+    stepError('Parcelação do córtex (DKT)', e)
     progress(0)
   } finally {
     setBusy(false)
@@ -1741,11 +1889,11 @@ async function runDktStep () {
 // ---------- passo 05: superfícies corticais (análogo navegador do recon-surf) ----------
 async function runSurfStep () {
   if (state.running) return
-  tlStage('surf', '05 · Superfícies corticais')
+  tlStage('surf', 'Espessura e superfícies')
   if (!state.seg || !/-dkt$/.test(state.segKind)) {
-    const e = new Error('as superfícies partem de um resultado com parcelação DKT — rode o passo 04 antes')
-    log('As superfícies partem de um resultado com parcelação DKT — rode o passo 04 antes.', 'err')
-    stepError('05 · Superfícies (pré-checagem)', e, { segKind: state.segKind || null })
+    const e = new Error('as superfícies partem de um resultado com parcelação DKT — rode o passo DKT antes')
+    log('As superfícies partem de um resultado com parcelação DKT — rode o passo DKT antes.', 'err')
+    stepError('Espessura e superfícies (pré-checagem)', e, { segKind: state.segKind || null })
     return
   }
   // pré-checagem com diagnóstico: conta voxels de córtex parcelado por hemisfério
@@ -1763,14 +1911,14 @@ async function runSurfStep () {
       else if (s === 2) rh++
     }
     if (!lh && !rh) {
-      const e = new Error('nenhum voxel de córtex parcelado (ctx-lh-*/ctx-rh-*) na segmentação atual — re-rode o passo 04 (DKT) antes das superfícies')
+      const e = new Error('nenhum voxel de córtex parcelado (ctx-lh-*/ctx-rh-*) na segmentação atual — rode de novo a parcelação DKT antes das superfícies')
       log('Erro nas superfícies — o resultado atual permanece intacto: ' + e.message, 'err')
-      stepError('05 · Superfícies (pré-checagem)', e, { cortexParceladoE_vox: lh, cortexParceladoD_vox: rh, segKind: state.segKind })
+      stepError('Espessura e superfícies (pré-checagem)', e, { cortexParceladoE_vox: lh, cortexParceladoD_vox: rh, segKind: state.segKind })
       progress(0)
       return
     }
     if (!lh || !rh) {
-      log(`Aviso: córtex parcelado só no hemisfério ${lh ? 'esquerdo' : 'direito'} — as superfícies prosseguem só com esse lado; re-rode o passo 04 para recuperar o outro.`, 'err')
+      log(`Aviso: córtex parcelado só no hemisfério ${lh ? 'esquerdo' : 'direito'} — as superfícies prosseguem só com esse lado; rode de novo a parcelação DKT para recuperar o outro.`, 'err')
       tlNote('surf', `córtex parcelado só no hemisfério ${lh ? 'esquerdo' : 'direito'} — prosseguindo só com esse lado`, 'warn')
     }
   }
@@ -1790,7 +1938,7 @@ async function runSurfStep () {
   } catch (e) {
     state.thick = null
     if (e && e.cancelled) { // cancelar interrompe o passo 05, não vira "falha da espessura"
-      stepError('05 · Superfícies', e); progress(0); setBusy(false); return
+      stepError('Espessura e superfícies', e); progress(0); setBusy(false); return
     }
     log('Espessura volumétrica não calculada: ' + e.message, 'err')
     tlNote('surf', 'espessura volumétrica falhou: ' + e.message, 'warn')
@@ -1883,7 +2031,7 @@ async function runSurfStep () {
     progress(0)
   } catch (e) {
     log('Erro nas malhas — o resultado DKT' + (state.thick ? ' e a espessura volumétrica permanecem' : ' permanece') + ' intacto: ' + e.message, 'err')
-    stepError('05 · Superfícies', e, e.diag || null)
+    stepError('Espessura e superfícies', e, e.diag || null)
     progress(0)
   } finally {
     setBusy(false)
@@ -2006,10 +2154,11 @@ async function runReconClinical () {
     await runDktStep()
     if (!/-dkt$/.test(state.segKind)) { log('Pipeline interrompido: a parcelação DKT não concluiu — o resultado SynthSeg permanece.', 'err'); return }
     // o passo 05 (superfícies) está em revisão e fica de fora do encadeamento
-    log('Pipeline concluído até a parcelação DKT (volumes + parcelação prontos para exportação). O passo 05 (superfícies) está em revisão e não roda automaticamente.', 'ok')
+    log('Pipeline concluído até a parcelação DKT (volumes + parcelação prontos para exportação). A espessura e as superfícies, em revisão, não rodam automaticamente.', 'ok')
   } finally {
     state.clinicalChain = false
     syncButtons()
+    mostrarResultados()
   }
 }
 
@@ -2117,7 +2266,7 @@ async function runSegmentation () {
       log('SynthSeg: correção de viés e reamostragem clássica NÃO aplicadas — a rede recebe a imagem crua, como no predict.py oficial (é robusta a viés e resolução por treino).')
     }
     if (flags.doReorient || flags.doCrop || flags.doResample || flags.doBias || flags.doSmooth) {
-      tlStage('prep', '02 · Pré-processamento nativo')
+      tlStage('prep', 'Preparo da imagem')
       tlNote('prep', [flags.doReorient && 'reorientação RAS', flags.doCrop && 'recorte de pescoço',
         flags.doResample && 'reamostragem cúbica', flags.doBias && 'correção de viés',
         flags.doSmooth && 'suavização'].filter(Boolean).join(' + '))
@@ -2204,7 +2353,7 @@ async function runSegmentation () {
       tlDone('bet', [{ label: 'máscara (QC)', view: 'mask' }, { label: 'cérebro extraído', view: 'brain' }], cm3 < 700 ? 'warn' : 'ok')
     }
 
-    tlStage('seg', '03 · Segmentação')
+    tlStage('seg', 'Segmentação')
     if (MODEL_MAP[kind].synth) {
       state.modelUsed = MODEL_MAP[kind].pt + (variant === 'low' ? ' · blocos menores' : '')
       log(`Segmentando com ${state.modelUsed}…`)
@@ -2246,7 +2395,7 @@ async function runSegmentation () {
     if (/memory|memória|texture|alloc/i.test(String(e.message))) {
       log('Sugestão: troque "Memória" para Baixa e feche outras abas; CPU só como último recurso (bem mais lento).', 'err')
     }
-    stepError('03 · Segmentação', e)
+    stepError('Segmentação', e)
     progress(0)
   } finally {
     setBusy(false)
@@ -2270,6 +2419,7 @@ function colorOfIndex (idx) {
 function renderResults () {
   const s = state.stats
   $('results').hidden = false
+  agendarInterface()
 
   // cartões de agregados
   const cards = $('cards')
@@ -2278,7 +2428,7 @@ function renderResults () {
     const div = document.createElement('div')
     div.className = 'card'
     div.title = (state.icv.metodo || '') + (state.icv.aviso ? '\nAtenção: ' + state.icv.aviso : '')
-    div.innerHTML = `<div class="k">Volume intracraniano (eTIV)${state.icv.aviso ? ' ⚠' : ''}</div><div class="v">${fmtVol(state.icv.vic_mm3)} <small>estimado</small></div>`
+    div.innerHTML = `<div class="k">Volume intracraniano (eTIV)${state.icv.aviso ? ', ver aviso' : ''}</div><div class="v">${fmtVol(state.icv.vic_mm3)} <small>estimado</small></div>`
     cards.appendChild(div)
   }
   for (const c of s.composites) {
@@ -2311,11 +2461,11 @@ function renderTable () {
   const thead = $('table').querySelector('thead')
   const tbody = $('table').querySelector('tbody')
   const suave = !!s.volumeSoft
-  thead.innerHTML = '<tr><th>Estrutura</th><th>Hemisfério</th>' +
-    `<th style="text-align:right" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede, com os 3 maiores posteriores por voxel (a medida das normas CUCA; fica abaixo do volume do SynthSeg oficial em estruturas finas)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
-    (suave ? '<th style="text-align:right" title="Auditoria: contagem de voxels do argmax (volume rígido)">Rígido</th>' : '') +
-    '<th style="text-align:right" title="Percentual do total rotulado (todos os rótulos, com tronco e líquor) — o mesmo denominador do CSV e do PDF">% total rotulado</th><th style="text-align:right">Intensidade média</th>' +
-    (vic ? '<th style="text-align:right" title="Percentual do volume intracraniano estimado (eTIV) — volume normalizado pelo tamanho da cabeça">% VIC</th>' : '') + '</tr>'
+  thead.innerHTML = '<tr><th>Estrutura</th><th>Lado</th>' +
+    `<th class="num" title="${suave ? 'Valor principal: volume SUAVE — soma das probabilidades posteriores da rede, com os 3 maiores posteriores por voxel (a medida das normas CUCA; fica abaixo do volume do SynthSeg oficial em estruturas finas)' : 'Contagem de voxels rotulados (a rede não fornece posteriores)'}">Volume (mm³)${suave ? ' · suave' : ''}</th>` +
+    (suave ? '<th class="num" title="Auditoria: contagem de voxels do argmax (volume rígido)">Rígido</th>' : '') +
+    '<th class="num" title="Percentual do total rotulado (todos os rótulos, com tronco e líquor) — o mesmo denominador do CSV e do PDF">% total rotulado</th><th class="num">Intensidade média</th>' +
+    (vic ? '<th class="num" title="Percentual do volume intracraniano estimado (eTIV) — volume normalizado pelo tamanho da cabeça">% VIC</th>' : '') + '</tr>'
   tbody.innerHTML = ''
   let lastGroup = null
   for (const r of s.rows) {
@@ -2334,7 +2484,7 @@ function renderTable () {
     tr.innerHTML = `<td>${sw ? `<i class="swatch" style="background:${sw}"></i>` : ''}${r.ptName}</td>` +
       `<td>${r.hemi || '—'}</td>` +
       `<td class="num">${Math.round(r.volMm3).toLocaleString('pt-BR')}</td>` +
-      (suave ? `<td class="num" style="color:var(--muted)" title="${r.metodoVolume === 'suave-redistribuido' ? 'córtex suave redistribuído na proporção das parcelas' : ''}">${r.volHardMm3 != null ? Math.round(r.volHardMm3).toLocaleString('pt-BR') : '—'}</td>` : '') +
+      (suave ? `<td class="num fraco" title="${r.metodoVolume === 'suave-redistribuido' ? 'córtex suave redistribuído na proporção das parcelas' : ''}">${r.volHardMm3 != null ? Math.round(r.volHardMm3).toLocaleString('pt-BR') : '—'}</td>` : '') +
       `<td class="num">${r.pctBrain.toFixed(2)}</td>` +
       `<td class="num">${r.meanInt.toFixed(1)}</td>` +
       (vic ? `<td class="num">${(100 * r.volMm3 / vic).toFixed(3)}</td>` : '')
@@ -2367,27 +2517,23 @@ function renderLadder () {
   const nota = $('ladder-nota')
   if (nota) { const t = zVisivel('IA_DKT') ? fraseMultiplicidadeIa(anot) : ''; nota.textContent = t; nota.hidden = !t }
   if (!pairs.length) { el.innerHTML = '<p class="note">O modelo escolhido não separa hemisférios — sem pares para comparar.</p>'; return }
-  const W = 860, rowH = 21, left = 245, right = 112
-  const H = pairs.length * rowH + 30
-  const mid = left + (W - left - right) / 2
-  const half = (W - left - right) / 2
+  const W = 340; const rowH = 40; const H = pairs.length * rowH; const mid = W / 2
   const maxV = Math.max(...pairs.map(p => Math.max(p.left, p.right)))
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Assimetria esquerda-direita">`
-  svg += `<line x1="${mid}" y1="8" x2="${mid}" y2="${H - 20}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>`
   for (let i = 0; i < pairs.length; i++) {
     const p = pairs[i]
-    const y = 14 + i * rowH
-    const wl = p.left / maxV * (half - 6)
-    const wr = p.right / maxV * (half - 6)
-    const name = p.ptName.length > 34 ? p.ptName.slice(0, 33) + '…' : p.ptName
-    svg += `<text x="${left - 10}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="var(--ink)">${escapeXml(name)}</text>`
-    svg += `<rect x="${mid - wl}" y="${y}" width="${Math.max(1, wl)}" height="12" fill="var(--accent)" rx="2"><title>${escapeXml(p.ptName)} E: ${Math.round(p.left)} mm³</title></rect>`
-    svg += `<rect x="${mid}" y="${y}" width="${Math.max(1, wr)}" height="12" fill="#5E7286" rx="2"><title>${escapeXml(p.ptName)} D: ${Math.round(p.right)} mm³</title></rect>`
+    const y = i * rowH
+    const wl = p.left / maxV * mid
+    const wr = p.right / maxV * mid
     // cor só com referência do mesmo método (|zIA| ≥ 2); sem referência, o IA é descritivo
     const zIA = zVisivel(claimDoPar(p)) ? p.zIA : null
     const aiTxt = (p.ai > 0 ? '+' : '') + p.ai.toFixed(1) + '%' + (zIA != null ? ` z${fmtZs(zIA, 1)}` : '')
     const tip = zIA != null ? `IA esperado ${p.iaMedia.toFixed(1)} ± ${p.iaDp.toFixed(1)}% (controles do mesmo método${p.familiaRef === 'dkt' ? ', com o passo DKT' : ''})` : 'sem referência do mesmo método: IA descritivo'
-    svg += `<text x="${W - 4}" y="${y + 9}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${zIA != null && Math.abs(zIA) >= 2 && p.familiaRef !== 'dkt' ? 'var(--accent-strong)' : 'var(--dim)'}"><title>${escapeXml(tip)}</title>${aiTxt}</text>`
+    const name = p.ptName.length > 30 ? p.ptName.slice(0, 29) + '…' : p.ptName
+    svg += `<text class="nome" x="0" y="${y + 14}">${escapeXml(name)}</text>`
+    svg += `<text class="${zIA != null && Math.abs(zIA) >= 2 && p.familiaRef !== 'dkt' ? 'ia forte' : 'ia'}" x="${W}" y="${y + 14}" text-anchor="end"><title>${escapeXml(tip)}</title>${escapeXml(aiTxt)}</text>`
+    svg += `<rect class="e" x="${mid - wl}" y="${y + 20}" width="${Math.max(1, wl)}" height="8"><title>${escapeXml(p.ptName)} E: ${Math.round(p.left)} mm³</title></rect>`
+    svg += `<rect class="d" x="${mid}" y="${y + 20}" width="${Math.max(1, wr)}" height="8"><title>${escapeXml(p.ptName)} D: ${Math.round(p.right)} mm³</title></rect>`
   }
   svg += '</svg>'
   el.innerHTML = svg
@@ -2511,12 +2657,12 @@ function renderPainel () {
   if (!p) return
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
   const n = (v, d) => v == null ? '—' : v.toFixed(d).replace('.', ',')
-  $('painel-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Valor</th><th style="text-align:right">P</th><th style="text-align:right">z</th></tr>'
+  $('painel-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th class="num">Valor</th><th class="num">P</th><th class="num">z</th></tr>'
   $('painel-table').querySelector('tbody').innerHTML = p.linhas.map(l => {
     const ver = zVisivel(l.claim)
     const dica = l.papel + (l.referencias.length ? ' DOI: ' + l.referencias.join('; ') : '')
     return `<tr title="${esc(dica)}"><td>${esc(l.rotulo)}</td>` +
-      `<td class="num">${l.valor == null ? (l.requer === 'dkt' ? '<span style="color:var(--muted)" title="Medida do passo de parcelação DKT: aplique o passo para ela aparecer">passo DKT</span>' : '—') : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
+      `<td class="num">${l.valor == null ? (l.requer === 'dkt' ? '<span class="fraco" title="Medida do passo de parcelação DKT: aplique o passo para ela aparecer">passo DKT</span>' : '—') : l.unidade === 'cm³' ? l.valor.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm³' : n(l.valor, 2) + (l.unidade === 'razão' ? '' : ' ' + l.unidade)}</td>` +
       `<td class="num">${ver && l.percentil != null ? formatPercentil(l.percentil) : '—'}</td>` +
       `<td class="num">${ver && l.z != null ? fmtZs(l.z) : '—'}</td></tr>`
   }).join('')
@@ -2557,7 +2703,7 @@ function renderLongitudinal () {
     c.avisos.map(a => `<li class="al-atencao">${esc(a.texto)}</li>`).join('')
   $('long-table').hidden = !c.comparavel
   if (!c.comparavel) return
-  $('long-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Δ %</th><th style="text-align:right" title="Variação por ano, em % do valor anterior">%/ano</th><th style="text-align:right" title="Mínima mudança detectável: 2,77 × erro de medida, em % do volume">MDC95 %</th><th title="A variação passa da mínima mudança detectável?">&gt; MDC</th></tr>'
+  $('long-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th class="num">Antes</th><th class="num">Agora</th><th class="num">Δ %</th><th class="num" title="Variação por ano, em % do valor anterior">%/ano</th><th class="num" title="Mínima mudança detectável: 2,77 × erro de medida, em % do volume">MDC95 %</th><th title="A variação passa da mínima mudança detectável?">&gt; MDC</th></tr>'
   $('long-table').querySelector('tbody').innerHTML = c.linhas.map(l =>
     `<tr title="${l.tipoErro ? 'Erro de medida: ' + l.tipoErro : 'Sem erro de medida em % para esta medida: MDC95 a definir'}"><td>${esc(l.rotulo)}</td>` +
     `<td class="num">${cm3(l.antes)}</td><td class="num">${cm3(l.depois)}</td><td class="num">${n(l.deltaPct)}</td><td class="num">${n(l.taxaAnualPct, 2)}</td>` +
@@ -2584,6 +2730,7 @@ async function updateNorms () {
   const age = parseFloat($('age').value)
   const sex = $('sex').value
   renderMedula() // o z da medula só depende de idade, sexo e da amostra das normas
+  renderCerebelo()
   if (!state.stats || !(age > 0) || !(sex === 'F' || sex === 'M')) {
     state.norms = null
     $('norm-panel').hidden = true
@@ -2676,6 +2823,7 @@ function renderAlertas () {
   renderInspecao()
   renderPainel()
   renderLongitudinal()
+  agendarInterface()
 }
 
 // cortes automáticos para a inspeção guiada: um plano por vez, mira no ponto RAS do alvo,
@@ -2814,18 +2962,19 @@ function normOpts () {
 }
 
 // z com sinal explícito (− tipográfico); d casas decimais
-function fmtZs (z, d = 2) { return z == null || !isFinite(z) ? '—' : Math.abs(z) < 0.5 * 10 ** -d ? (0).toFixed(d) : (z >= 0 ? '+' : '−') + Math.abs(z).toFixed(d) }
+function fmtZs (z, d = 2) { return (z == null || !isFinite(z) ? '—' : Math.abs(z) < 0.5 * 10 ** -d ? (0).toFixed(d) : (z >= 0 ? '+' : '−') + Math.abs(z).toFixed(d)).replace('.', ',') }
 
 function renderNorms () {
   const n = state.norms
   renderPainel()
   renderLongitudinal()
   renderMapa()
+  renderCerebelo()
   if (!n || !n.available) { $('norm-panel').hidden = true; return }
   $('norm-panel').hidden = false
   const thead = $('norm-table').querySelector('thead')
   const tbody = $('norm-table').querySelector('tbody')
-  thead.innerHTML = '<tr><th>Medida</th><th style="text-align:right">cm³</th><th style="text-align:right">P</th><th style="text-align:right">z</th><th style="text-align:right" title="Intervalo de 90% do z: erro de medida (teste-reteste publicado; entre scanners se o sítio não está calibrado) + recentragem + calibração. Não inclui a incerteza do próprio modelo normativo.">IC 90%</th><th></th></tr>'
+  thead.innerHTML = '<tr><th>Medida</th><th class="num">cm³</th><th class="num">P</th><th class="num">z</th><th class="num" title="Intervalo de 90% do z: erro de medida (teste-reteste publicado; entre scanners se o sítio não está calibrado) + recentragem + calibração. Não inclui a incerteza do próprio modelo normativo.">IC 90%</th></tr>'
   tbody.innerHTML = ''
   const sub = n.subcorticais || []
   const pv = n.proveniencia || {}
@@ -2870,15 +3019,16 @@ function renderNorms () {
     if (tem) rows.push(g)
   }
   if (inspecaoReprova(state.inspecao)) {
-    tbody.innerHTML = `<tr><td colspan="6" style="white-space:normal;color:var(--dim)">${escapeXml(razaoDoBloqueio(state.inspecao))} Os volumes seguem na tabela de regiões.</td></tr>`
+    tbody.innerHTML = `<tr><td colspan="5">${escapeXml(razaoDoBloqueio(state.inspecao))} Os volumes seguem na tabela de regiões.</td></tr>`
   } else if (state.modo === 'clinico' && !medidas.some(visivel)) {
-    tbody.innerHTML = '<tr><td colspan="6" style="white-space:normal;color:var(--dim)">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>'
+    tbody.innerHTML = '<tr><td colspan="5">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>'
   }
   for (const g of rows) {
     const tr = document.createElement('tr')
     if (g.sep) {
       const aberto = g.grupo && state.normGruposAbertos[g.grupo]
-      tr.innerHTML = `<td colspan="6" style="color:var(--muted);font-family:var(--mono);font-size:10.5px;padding-top:8px${g.grupo ? ';cursor:pointer' : ''}" title="${g.selo || ''}">${g.grupo ? (aberto ? '▾ ' : '▸ ') : ''}${g.sep}${g.grupo && !aberto ? ' — clique para abrir' : ''}</td>`
+      tr.className = 'groupsep' + (g.grupo ? ' abre' : '')
+      tr.innerHTML = `<td colspan="5" title="${g.selo || ''}">${g.grupo ? (aberto ? '▾ ' : '▸ ') : ''}${g.sep}${g.grupo && !aberto ? ' — clique para abrir' : ''}</td>`
       if (g.grupo) {
         tr.dataset.grupo = g.grupo
         tr.onclick = () => { state.normGruposAbertos[g.grupo] = !state.normGruposAbertos[g.grupo]; renderNorms() }
@@ -2886,22 +3036,21 @@ function renderNorms () {
       tbody.appendChild(tr)
       continue
     }
-    const flagTxt = g.flag === 'erro?' ? '⚠ erro?' : g.flag === 'atipico' ? '· atípico' : ''
+    const flagTxt = g.flag === 'erro?' ? '⚠ erro?' : g.flag === 'atipico' ? 'atípico' : ''
     const marca = (g.holm ? ' *' : '') + (g.preEspecificada ? ' •' : '')
     // idade na borda da norma: z em cinza (estimativa instável)
-    const cinza = g.extrapolacao ? 'color:var(--muted)' : ''
+    const cinza = g.extrapolacao ? ' fraco' : ''
     const inc = g.incerteza
     tr.title = [g.extrapolacao ? (g.recentrado && g.recentrado.foraDaFaixa ? 'idade fora da faixa em que a recentragem foi ajustada — z instável' : 'idade na borda/fora da faixa da norma — z instável') : '', g.holm ? 'significativo após correção de Holm (α 5%)' : '', g.preEspecificada ? 'estrutura pré-especificada' : '', g.calibrado ? `calibrado (n = ${g.calibrado.n})` : '', g.recentrado ? `z recentrado pelo método (controles do mesmo método ficam em z ${fmtZs(g.recentrado.desloc)} nesta idade; z sem recentragem ${fmtZs(g.zBruto)})` : '',
       g.nDecada != null && g.extrapolacao ? `poucos controles das normas próprias nesta década de idade (${g.nDecada} exames de ${g.sitiosDecada != null ? g.sitiosDecada : '?'} sítio(s)) — z instável` : '',
       inc ? 'IC 90%: ' + [inc.medida != null ? `medida ±${(1.645 * inc.medida).toFixed(2)} (${inc.entreScanners ? 'entre scanners' : 'mesmo scanner'}; ${inc.fonteMedida}${inc.aproximado ? ', aproximado' : ''})` : '', inc.sitio ? `sítio não calibrado ±${(1.645 * inc.sitio).toFixed(2)}` : '', inc.curva ? `curva ±${(1.645 * inc.curva).toFixed(2)}` : '', inc.recentragem ? `recentragem ±${(1.645 * inc.recentragem).toFixed(2)}` : '', inc.calibracao ? `calibração ±${(1.645 * inc.calibracao).toFixed(2)}` : ''].filter(Boolean).join(', ') : ''].filter(Boolean).join(' · ')
     const s = sit(g)
     const tagExp = s.status !== 'validada' ? ` <span class="tag-exp" title="Medida experimental — ainda falta: ${s.faltam.map(k => NOME_CRITERIO[k] || k).join('; ')}">exp.</span>` : ''
-    tr.innerHTML = `<td>${g.pt}${marca}${tagExp}</td>` +
-      `<td class="num">${g.unidade === 'mm' ? g.value.toFixed(2) + ' mm' : (g.value / 1000).toFixed(1)}</td>` +
-      `<td class="num" style="${cinza}">${formatPercentil(g.percentile)}</td>` +
-      `<td class="num" style="${cinza}">${g.z != null ? fmtZs(g.z) : '—'}</td>` +
-      `<td class="num" style="color:var(--muted);font-size:10.5px">${g.ic90 ? `${fmtZs(g.ic90[0], 1)} a ${fmtZs(g.ic90[1], 1)}` : '—'}</td>` +
-      `<td style="color:${g.flag === 'erro?' ? 'var(--accent-strong)' : 'var(--warn)'};font-family:var(--mono);font-size:10.5px">${flagTxt}</td>`
+    tr.innerHTML = `<td>${g.pt}${marca}${tagExp}${flagTxt ? ` <span class="sinal${g.flag === 'erro?' ? ' grave' : ''}">${flagTxt}</span>` : ''}</td>` +
+      `<td class="num">${(g.unidade === 'mm' ? g.value.toFixed(2) + ' mm' : (g.value / 1000).toFixed(1)).replace('.', ',')}</td>` +
+      `<td class="num${cinza}">${formatPercentil(g.percentile)}</td>` +
+      `<td class="num${cinza}">${g.z != null ? fmtZs(g.z) : '—'}</td>` +
+      `<td class="num fraco">${g.ic90 ? `${fmtZs(g.ic90[0], 1)} a ${fmtZs(g.ic90[1], 1)}` : '—'}</td>`
     tbody.appendChild(tr)
   }
   const note = $('norm-sub-note')
@@ -3434,7 +3583,7 @@ async function handleExport (kind) {
       case 'nii-conf': {
         const b = await ex.niiConf()
         if (b) saveBlob(b, `${sub}_conformado.nii.gz`)
-        else log('Sem volume conformado — rode a segmentação (passo 03).', 'err')
+        else log('Sem volume conformado — rode a segmentação.', 'err')
         break
       }
       case 'nii-native': {
@@ -3458,13 +3607,13 @@ async function handleExport (kind) {
       case 'nii-norm': {
         const b = await ex.niiNorm()
         if (b) saveBlob(b, `${sub}_norm_sintetico.nii.gz`)
-        else log('Sem norm sintético — rode o passo 05 (superfícies).', 'err')
+        else log('Sem norm sintético — calcule as superfícies.', 'err')
         break
       }
       case 'xfm': {
         const b = ex.xfm()
         if (b) saveBlob(b, `${sub}_talairach.xfm`, 'text/plain;charset=utf-8')
-        else log('Sem transformada de Talairach — rode o passo 05 (superfícies).', 'err')
+        else log('Sem transformada de Talairach — calcule as superfícies.', 'err')
         break
       }
       case 'qc-csv': {
@@ -3750,8 +3899,6 @@ function renderCohort () {
 // ---------- entrada: ligações ----------
 function wireInputs () {
   const drop = $('drop')
-  drop.onclick = () => $('file-nifti').click()
-  drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') $('file-nifti').click() }
   $('pick-file').onclick = () => $('file-nifti').click()
   $('pick-folder').onclick = () => $('file-dicom').click()
   // NIfTI avulso: o seletor de séries DICOM anterior não vale mais
@@ -3844,9 +3991,10 @@ function wireInputs () {
     if (cancelJobs()) log('Cancelando a etapa em execução — o worker foi encerrado e a memória dele liberada.', 'err')
     else if (state.running) log('Cancelamento pedido — a etapa para ao iniciar a próxima rede (o trecho atual roda na thread principal).', 'err')
   }
-  $('run-clinical').onclick = runReconClinical
+  wireInterface()
+  $('run-clinical').onclick = () => rodarEtapa(1, runReconClinical)
   $('run-dkt').onclick = runDktStep
-  if ($('run-cereb')) $('run-cereb').onclick = runCerebStep
+  if ($('run-cereb')) $('run-cereb').onclick = () => rodarEtapa(2, runCerebStep)
   if ($('run-medula')) $('run-medula').onclick = runMedulaStep
   $('run-surf').onclick = runSurfStep
   $('show-surf').onchange = () => showSurfaces($('show-surf').checked)
@@ -3873,6 +4021,7 @@ function wireInputs () {
   $('filter').oninput = renderTable
   $('group-filter').onchange = renderTable
   $('subject').oninput = () => { $('stage-title').textContent = $('subject').value || 'Exame' }
+  $('age').oninput = agendarInterface
   $('age').onchange = () => { state.idadeFonte = 'digitada pelo usuário'; updateNorms() }
   if ($('calib-calcular')) $('calib-calcular').onclick = calcularCalibracaoSitio
   if ($('calib-exportar')) {
@@ -3894,7 +4043,7 @@ function wireInputs () {
       ev.target.value = ''
     }
   }
-  $('sex').onchange = updateNorms
+  $('sex').onchange = () => { agendarInterface(); return updateNorms() }
   document.querySelectorAll('[data-export]').forEach(btn => {
     btn.onclick = () => handleExport(btn.dataset.export)
   })
@@ -3926,8 +4075,8 @@ function initLayout () {
   const lay = readLayout()
   const VIEW_MIN = 320 // o visualizador nunca some por arraste
   const limits = {
-    rail: () => [200, Math.max(200, Math.min(560, window.innerWidth - VIEW_MIN - (lay.insp || 400) - 12))],
-    insp: () => [300, Math.max(300, window.innerWidth - VIEW_MIN - (lay.rail || 268) - 12)]
+    rail: () => [280, Math.max(280, Math.min(560, window.innerWidth - VIEW_MIN - (lay.insp || 440) - 12))],
+    insp: () => [340, Math.max(340, window.innerWidth - VIEW_MIN - (lay.rail || 320) - 12)]
   }
   const setVar = (side, px) => app.style.setProperty(side === 'rail' ? '--rail' : '--inspector', px + 'px')
   const apply = (side, px, save) => {
@@ -3962,7 +4111,7 @@ function initLayout () {
     })
     el.addEventListener('keydown', (ev) => {
       const step = ev.shiftKey ? 64 : 16
-      const cur = lay[side] || (side === 'rail' ? 268 : 400)
+      const cur = lay[side] || (side === 'rail' ? 320 : 440)
       const grow = side === 'rail' ? ev.key === 'ArrowRight' : ev.key === 'ArrowLeft'
       const shrink = side === 'rail' ? ev.key === 'ArrowLeft' : ev.key === 'ArrowRight'
       if (grow || shrink) { ev.preventDefault(); apply(side, cur + (grow ? step : -step), true) }
@@ -3982,7 +4131,7 @@ function initLayout () {
   const maxBtn = $('insp-max')
   const setMax = (on) => {
     app.classList.toggle('insp-max', on)
-    if (maxBtn) { maxBtn.setAttribute('aria-pressed', String(on)); maxBtn.textContent = on ? 'Voltar ao visualizador' : 'Ampliar painel' }
+    if (maxBtn) { maxBtn.setAttribute('aria-pressed', String(on)); maxBtn.textContent = on ? 'Voltar ao exame' : 'Ampliar' }
   }
   if (maxBtn) maxBtn.onclick = () => setMax(!app.classList.contains('insp-max'))
   document.addEventListener('keydown', (ev) => {
@@ -4019,16 +4168,6 @@ function initLayout () {
     ev.preventDefault()
     setCollapsed(h.parentElement, !h.parentElement.classList.contains('collapsed'))
   })
-  const colBtn = $('insp-collapse')
-  if (colBtn) {
-    colBtn.onclick = () => {
-      const all = heads().map(h => h.parentElement)
-      const anyOpen = all.some(p => !p.classList.contains('collapsed'))
-      for (const p of all) setCollapsed(p, anyOpen, false)
-      lay.collapsed = [...collapsed]; writeLayout(lay)
-      colBtn.textContent = anyOpen ? 'Abrir seções' : 'Recolher seções'
-    }
-  }
 }
 
 // ---------- arranque ----------

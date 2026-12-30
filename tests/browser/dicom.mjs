@@ -7,7 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
-import { RAIZ, TMP, servidor, navegador, relator, niftiSintetico } from './comum.mjs'
+import { RAIZ, TMP, servidor, navegador, relator, niftiSintetico, clicar } from './comum.mjs'
 import { VOLUME_SUAVE } from '../../lib/versao.js'
 import { arquivoDicom, lerArquivoDicom, valorDe } from '../../lib/dicom-escrita.js'
 import { CLASSE_SEG } from '../../lib/dicom-seg.js'
@@ -94,10 +94,10 @@ export async function testeDicom () {
   ctx.on('request', r => { const u = r.url(); if (!u.startsWith(url) && !/^(data|blob):/.test(u)) errs.push('pedido para fora do app: ' + u) })
   await p.addInitScript({ path: path.join(RAIZ, 'tests/browser/workers-simulados.js') })
   await p.addInitScript((m) => { window.__fakeVolumeSuave = m }, VOLUME_SUAVE)
-  const baixar = async (k) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click(`[data-export="${k}"]`)]); return new Uint8Array(fs.readFileSync(await d.path())) }
+  const baixar = async (k) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), clicar(p, `[data-export="${k}"]`)]); return new Uint8Array(fs.readFileSync(await d.path())) }
   const rodar = async () => {
-    await p.waitForSelector('#run:not([disabled])', { timeout: 120000 })
-    await p.click('#run'); await p.waitForFunction(() => window.__segrm.stats && !window.__segrm.running, null, { timeout: 600000 })
+    await p.waitForSelector('#run:not([disabled])', { timeout: 120000, state: 'attached' })
+    await clicar(p, '#run'); await p.waitForFunction(() => window.__segrm.stats && !window.__segrm.running, null, { timeout: 600000 })
   }
   try {
     await p.goto(url + '/index2.html?mockbet')

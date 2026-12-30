@@ -863,6 +863,8 @@ lib/atlas-mapa.js                      correspondência das medidas com as regi�
 lib/brainDiagram2d.js · brainDiagram3d.js  mapa topográfico do z: desenho 2D (SVG) e 3D (Three.js)
 assets/atlas/                          geometria dos atlas DKT e aseg (ggseg), com README e manifesto
 tools/export_ggseg_atlases.R           exporta os atlas do ggseg para assets/atlas/
+lib/etapas.js                          situação das três etapas, pendências do relatório e abas (funções puras)
+design/tokens.css · DESIGN.md          valores visuais do app e as regras da interface
 lib/yabplot-figura.js                  figuras 3D do yabplot no relatório: aplica a cor do z às camadas prontas
 assets/yabplot/                        camadas das figuras do yabplot (render offline), com README e manifesto
 tools/yabplot_camadas.py               roda o yabplot offline e gera assets/yabplot/
@@ -939,15 +941,17 @@ sw.js · manifest.webmanifest           PWA offline
 
 ## Interface
 
-Layout de estação de trabalho (inspirado no
-[Morfo Studio](https://github.com/pedrobrandao-neurologia/MorfoStudio)): barra superior,
-rail esquerdo com os passos 01–05, **visualizador no centro** com HUD (janelamento
-automático por percentis + botão **"janela"** para ajuste manual por arrasto — ↔
-contraste, ↕ brilho, duplo clique volta ao automático), inspetor à direita e log no
-rodapé. O visualizador **se recupera sozinho de perda de contexto WebGL** (comum após
+Três etapas, no esquema do leadloc: **1 Pipeline completo** (SynthSeg → FastSurfer), **2 Cerebelo**
+(CerebNet) e **3 Medula cervical**. A barra das etapas fica sempre à vista com a situação de cada uma; o
+painel da esquerda mostra os dados do exame e só a etapa aberta; o rodapé dele traz o próximo passo ou o que
+está rodando. Regras visuais em [`DESIGN.md`](DESIGN.md), valores em `design/tokens.css`, lógica das etapas
+em `lib/etapas.js`. À direita, o botão **Gerar relatório em PDF**, o que falta para ele sair completo e cinco
+abas: Resumo, Medidas, Qualidade, Exportar e Andamento. **Visualizador no centro** com HUD (janelamento
+automático por percentis + botão **"Janela"** para ajuste manual por arrasto — ↔
+contraste, ↕ brilho, duplo clique volta ao automático) e log no rodapé. O visualizador **se recupera sozinho de perda de contexto WebGL** (comum após
 inferência pesada na GPU — era a causa da tela branca).
 
-O inspetor traz a **linha do tempo do processamento**: cada etapa aparece em sequência
+A aba Andamento traz a **linha do tempo do processamento**: cada etapa aparece em sequência
 (rodando → concluída/aviso/erro) com as **decisões tomadas em função da imagem** (pipeline
 robusto acionado pela régua, SynthSR ativo, rede recebendo só o cérebro extraído, máscara
 pequena, hemisfério sem parcelas…) e **chips de um clique** que trocam o visualizador para
@@ -956,11 +960,11 @@ conformado, máscara (QC), cérebro extraído, segmentação/parcelação e malh
 com erro ganha os chips "o que fazer" (reabre o tutorial) e "baixar log de erro".
 
 **Quando uma etapa falha**, um pop-up explica em português o que aconteceu e o que fazer
-(ex.: superfícies sem parcelação DKT → re-rodar o passo 04, trocar a fonte ou usar
+(ex.: superfícies sem parcelação DKT → refazer a parcelação na etapa 1, trocar a fonte ou usar
 CPU/memória baixa), e cada erro vira um registro num **log exportável (.txt)** — com
 entrada, seleções, diagnóstico do worker (voxels parcelados por hemisfério etc.) e as
 últimas linhas do console — persistido no navegador (últimos 20) e acessível pelo botão
-do pop-up ou por **Exportar → Log de erros**. O passo de superfícies também deixou de
+do pop-up ou por **Andamento → Baixar o log de erros**. O passo de superfícies também deixou de
 bloquear com parcela em um único hemisfério: prossegue com o lado disponível e avisa.
 
 Tema escuro grafite/osso/
