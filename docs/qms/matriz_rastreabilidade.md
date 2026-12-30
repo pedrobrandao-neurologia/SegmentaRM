@@ -111,6 +111,7 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-085 | `unit/normas_medula` › `arquivos das normas da medula: duas janelas com norma, a de 74–94 mm sem; cobertura, centis e controles marcados`, `compararMedula: z = 0 na mediana, sinal certo, só janelas cobertas e com norma`, `relatório: P e z na janela com norma, aviso na janela sem norma, "fora da máscara" na que não cabe`; `unit/medula` › `janelas: média só quando a janela inteira está coberta…` (margem); `unit/claims` › `critério da norma segue a calibração medida dos centis…`; `browser/layout` › "medula: painel com corte sagital, três janelas…", "relatório CUCA: seção da medula com tabela (P e z na janela com norma)…" |
 | RS-086 | `unit/normas_medula` › `compararMedula: IC 90% do z só com o erro de medida da medula`; `unit/claims` › `critério de desempenho técnico segue o erro medido…` |
 | RS-087 | `unit/yabplot_figura` (cores, contorno, composição, integridade das camadas, JavaScript × Python, legenda); `browser/layout` › `relatório CUCA: figura cortical do yabplot logo abaixo do desenho do ggseg…`, `yabplot, córtex: giro pré-central esquerdo…`, `yabplot, subcortical: hipocampo esquerdo…` |
+| RS-088 | `unit/etapas` (situação, pendências, abas, página); `browser/etapas` (fluxo das três etapas, cancelamento, relatório liberado) |
 
 ## Resumo
 

@@ -12,6 +12,20 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.21.0
+
+- **Três etapas.** No alto da tela: 1 Pipeline completo, 2 Cerebelo, 3 Medula cervical. Cada uma mostra se
+  está pronta para rodar, rodando ou concluída. Ao terminar uma, o app abre a seguinte. As etapas 2 e 3 são
+  opcionais.
+- **Um botão para o principal.** "Rodar o pipeline completo" faz a segmentação e a parcelação do córtex em
+  sequência. Fazer só uma parte, trocar o modelo ou mudar o preparo da imagem continua possível, em seções
+  recolhidas da etapa 1.
+- **Relatório em destaque.** "Gerar relatório em PDF" fica no alto dos resultados. Logo abaixo, o app diz o que
+  falta para ele sair completo: idade e sexo, parcelação ou inspeção visual. O relatório é o mesmo de antes.
+- **Resultados em abas.** Resumo, Medidas, Qualidade, Exportar e Andamento. O cerebelo, que só aparecia no
+  relatório, ganhou tabela no Resumo.
+- **Letra e botões maiores**, textos de método recolhidos e, no celular, abrir o exame é a primeira coisa da tela.
+
 ## O que mudou na versão 2.20.0
 
 - **Duas figuras 3D novas no relatório.** Logo abaixo do desenho plano do mapa topográfico entram o córtex

@@ -2,7 +2,7 @@
 // proveniência e multiplicidade, alertas de QC, calibração do sítio e conteúdo das exportações.
 import fs from 'node:fs'
 import path from 'node:path'
-import { RAIZ, servidor, navegador, relator } from './comum.mjs'
+import { RAIZ, servidor, navegador, relator, clicar, mostrar } from './comum.mjs'
 import { VOLUME_SUAVE } from '../../lib/versao.js'
 
 export async function testeLayout () {
@@ -39,9 +39,9 @@ export async function testeLayout () {
     R.ok(Math.abs(await w('.inspector') - insp0) <= 4, 'duplo clique restaura a largura padrão')
 
     await p.click('#load-example')
-    await p.waitForSelector('#run:not([disabled])', { timeout: 120000 })
-    await p.click('#run'); await p.waitForFunction(() => window.__segrm.stats && !window.__segrm.running, null, { timeout: 600000 })
-    await p.click('#run-dkt'); await p.waitForFunction(() => /-dkt$/.test(window.__segrm.segKind || '') && !window.__segrm.running, null, { timeout: 900000 })
+    await p.waitForSelector('#run:not([disabled])', { timeout: 120000, state: 'attached' })
+    await clicar(p, '#run'); await p.waitForFunction(() => window.__segrm.stats && !window.__segrm.running, null, { timeout: 600000 })
+    await clicar(p, '#run-dkt'); await p.waitForFunction(() => /-dkt$/.test(window.__segrm.segKind || '') && !window.__segrm.running, null, { timeout: 900000 })
     // idade e sexo → comparação normativa, alertas e calibração
     await p.fill('#age', '89'); await p.selectOption('#sex', 'M')
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
@@ -153,14 +153,14 @@ export async function testeLayout () {
     R.ok(pc.antes.visivel && !pc.antes.corpo && pc.antes.valor === '' && pc.antes.opcoes >= 9, `painel por contexto: visível depois da segmentação, sem contexto escolhido por padrão (${pc.antes.opcoes - 1} contextos)`)
     R.ok(pc.depois.corpo && pc.depois.linhas >= 3 && /Hipocampo/i.test(pc.depois.texto) && /entorrinal/i.test(pc.depois.texto) && /10\.\d{4}/.test(pc.depois.dica) && pc.depois.faltam > 0 && /validade clínica/.test(pc.depois.limites) && !pc.depois.cor && pc.meta === 'cognicao_alzheimer' && !pc.fim, `painel por contexto: ${pc.depois.linhas} medidas com o que a literatura mede (DOI), itens não calculados e limites; sem cor; volta a "nenhum"`)
     // desligando as normas próprias: BrainChart/CentileBrain com a recentragem pelo método
-    await p.click('#opt-normas-proprias')
+    await clicar(p, '#opt-normas-proprias')
     await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.globals.some(g => g.familia === 'brainchart'), null, { timeout: 60000 })
     const rc = await p.evaluate(() => ({
       recentrado: window.__segrm.norms.globals.some(g => g.recentrado && isFinite(g.recentrado.desloc)) && !document.getElementById('recentragem-wrap').hidden,
       selo: [...document.querySelectorAll('#norm-table td[title]')].map(t => t.title).join(' | ')
     }))
     R.ok(rc.recentrado && /recentrado por controles do mesmo método/.test(rc.selo), 'sem as normas próprias: z recentrado pelo método (nível A), com selo e opção visível')
-    await p.click('#opt-normas-proprias')
+    await clicar(p, '#opt-normas-proprias')
     await p.waitForFunction(() => window.__segrm.norms && window.__segrm.norms.globals.some(g => g.familia === 'segmentarm'), null, { timeout: 60000 })
     R.ok(/Protocolo deste exame/.test(nm.calib), 'painel de calibração mostra o protocolo')
     // bloco do SynthSeg: registrado; aviso quando menor que o da recentragem (128³)
@@ -207,14 +207,14 @@ export async function testeLayout () {
     await p.$eval('#age', e => e.dispatchEvent(new Event('change')))
     await p.waitForFunction(() => !(window.__segrm.alertasQC || []).some(a => a.id === 'imagem_borrada'), null, { timeout: 30000 }).catch(() => {})
 
-    await p.selectOption('#surf-engine', 'edt')
-    await p.click('#run-surf'); await p.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000 })
+    await mostrar(p, '#surf-engine'); await p.selectOption('#surf-engine', 'edt')
+    await clicar(p, '#run-surf'); await p.waitForFunction(() => !window.__segrm.running, null, { timeout: 1800000 })
     const th = await p.evaluate(() => ({ ok: !!window.__segrm.thick, n: window.__segrm.thick ? window.__segrm.thick.regioes.length : 0, rows: document.querySelectorAll('#surf-table tbody tr').length }))
     R.ok(th.ok && th.rows === th.n && th.n > 0, 'espessura volumétrica calculada e tabelada por região')
     await p.waitForTimeout(1500)
     const espN = await p.evaluate(() => ({ n: (window.__segrm.norms.espessura || []).length, mm: (window.__segrm.norms.espessura || []).every(g => g.unidade === 'mm' && g.familia === 'segmentarm-parcelas'), c: window.__segrm.norms.multiplicidadeParcelas && window.__segrm.norms.multiplicidadeParcelas.controles }))
     R.ok(espN.n === 0, `espessura só em mm: sem z da espessura depois do passo 05 (DEC-21; ${espN.n} medidas com z)`)
-    await p.selectOption('#surf-show-kind', 'both')
+    await mostrar(p, '#surf-show-kind'); await p.selectOption('#surf-show-kind', 'both')
     let kinds = 0
     for (let i = 0; i < 20 && kinds < 4; i++) { await p.waitForTimeout(500); kinds = await p.evaluate(() => window.__segrm.nv.meshes.length) }
     R.ok(kinds === 4, `seletor "ambas" mostra white e pial dos dois hemisférios (${kinds} malhas)`)
@@ -225,10 +225,10 @@ export async function testeLayout () {
     R.ok(cols >= 2, `seções lado a lado no painel ampliado (${cols} colunas)`)
     await p.keyboard.press('Escape'); await p.waitForTimeout(200)
     R.ok(!(await p.$eval('.app', e => e.classList.contains('insp-max'))), 'Esc volta ao visualizador')
-    const h = await p.$('#qc-panel > h3')
+    await mostrar(p, '#qc-panel > h3'); const h = await p.$('#qc-panel > h3')
     if (h) { await h.click(); R.ok(await p.$eval('#qc-panel', e => e.classList.contains('collapsed')), 'seção recolhida pelo título') }
 
-    const dl = async (k) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click(`[data-export="${k}"]`)]); return fs.readFileSync(await d.path()) }
+    const dl = async (k) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), clicar(p, `[data-export="${k}"]`)]); return fs.readFileSync(await d.path()) }
     const csv = (await dl('csv')).toString('utf8')
     R.ok(!/,superficie,/.test(csv) && /,espessura_volumetrica,/.test(csv) && /,nota_metodologica,/.test(csv), 'CSV com espessura + nota metodológica, sem malha')
     R.ok(/volume_rigido_mm3,metodo_volume/.test(csv.split('\r\n')[0]), 'CSV com volume rígido de auditoria e método')
@@ -245,7 +245,7 @@ export async function testeLayout () {
       const nomeAlterado = tal ? (tal.id || tal.name) : 'nenhuma medida comparável'
       if (tal) tal.volMm3 *= 1.1
       if (ant.normativo) ant.normativo.idade = ant.normativo.idade - 2
-      const arq = path.join(path.dirname(await (async () => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('[data-export="json"]')]); return d.path() })()), 'exame_anterior.json')
+      const arq = path.join(path.dirname(await (async () => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), clicar(p, '[data-export="json"]')]); return d.path() })()), 'exame_anterior.json')
       fs.writeFileSync(arq, JSON.stringify(ant))
       await p.setInputFiles('#long-arquivo', arq)
       await p.waitForFunction(() => !document.getElementById('long-corpo').hidden, null, { timeout: 30000 }).catch(() => {})
@@ -257,7 +257,7 @@ export async function testeLayout () {
       R.ok(lg.aberto && lg.n >= 3 && /MDC95/.test(lg.cab) && +lg.intervalo === 2 && lg.temMenos, `comparação com exame anterior: ${lg.n} medidas, intervalo pela idade (${lg.intervalo} anos) e variação de −9,1% na estrutura alterada (${lg.nome})` + (lg.temMenos ? '' : ` [${lg.avisos.slice(0, 200)}]`))
       const jl = JSON.parse((await dl('json')).toString('utf8'))
       R.ok(jl.comparacao_longitudinal && jl.comparacao_longitudinal.comparavel === true && jl.comparacao_longitudinal.linhas.length === lg.n, 'JSON leva a comparação com o exame anterior')
-      await p.click('#long-remover')
+      await clicar(p, '#long-remover')
       R.ok(await p.evaluate(() => window.__segrm.exameAnterior === null && document.getElementById('long-corpo').hidden), 'comparação removida a pedido')
     }
     R.ok(json.normativo && json.normativo.proveniencia && json.normativo.multiplicidade, 'JSON com proveniência e multiplicidade')
@@ -279,7 +279,7 @@ export async function testeLayout () {
       const E = id('Left-Cerebellum-Cortex'); const Dd = id('Right-Cerebellum-Cortex')
       for (let z = 100; z < 140; z++) for (let y = 60; y < 100; y++) for (let x = 90; x < 170; x++) s.seg[x + 256 * (y + 256 * z)] = x < 128 ? Dd : E
     })
-    await p.click('#run-cereb'); await p.waitForFunction(() => window.__segrm.cereb && !window.__segrm.running, null, { timeout: 120000 })
+    await clicar(p, '#run-cereb'); await p.waitForFunction(() => window.__segrm.cereb && !window.__segrm.running, null, { timeout: 120000 })
     const cb = await p.evaluate(() => ({ n: window.__segrm.cereb.volumes.estruturas.length, vox: window.__segrm.cereb.stats.rotuladosVox, max: window.__segrm.cereb.seg.reduce((m, v) => v > m ? v : m, 0), log: document.getElementById('log') ? document.getElementById('log').innerText : document.body.innerText }))
     R.ok(cb.n === 27 && cb.vox === 40 * 40 * 80 && cb.max === 27, `cerebelo: 27 estruturas em ${cb.vox} voxels da máscara`)
     // visão dos lóbulos: cada rótulo com a cor da tabela do CerebNet (nenhum preto), fundo transparente
@@ -295,7 +295,7 @@ export async function testeLayout () {
     R.ok(/_cerebelo_cerebnet\.nii\.gz/.test((await dl('zip')).toString('latin1')), 'cerebelo: ZIP com a segmentação dos lóbulos')
     // medula cervical (worker simulado): passo independente da segmentação, medido na grade original do exame
     R.ok(await p.evaluate(() => !document.getElementById('run-medula').disabled && !window.__segrm.medula && document.getElementById('medula-panel').hidden), 'medula: passo na tela, liberado com o exame carregado, sem resultado antes de rodar')
-    await p.click('#run-medula'); await p.waitForFunction(() => window.__segrm.medula && !window.__segrm.running, null, { timeout: 120000 })
+    await clicar(p, '#run-medula'); await p.waitForFunction(() => window.__segrm.medula && !window.__segrm.running, null, { timeout: 120000 })
     const mdl = await p.evaluate(() => {
       const m = window.__segrm.medula; const raw = window.__segrm.rawVol
       return { estado: m.estado, mask: m.mask ? m.mask.length : 0, nativo: raw.img.length, cortes: m.cortes.length, janelas: m.janelas.map(j => j.area), painel: !document.getElementById('medula-panel').hidden,
@@ -311,7 +311,7 @@ export async function testeLayout () {
     // relatório CUCA: o botão PDF monta a página do relatório num quadro e abre a impressão do navegador
     R.ok(/_relatorio\.html/.test(zip.toString('latin1')) && !/_relatorio\.pdf/.test(zip.toString('latin1')), 'ZIP com o relatório CUCA em página autocontida')
     await p.evaluate(() => { window.__cucaSemImprimir = true })
-    await p.click('[data-export="pdf"]')
+    await clicar(p, '[data-export="pdf"]')
     await p.waitForFunction(() => window.__segrm.cucaRelatorio && document.getElementById('cuca-quadro'), null, { timeout: 120000 })
     const cuca = await p.evaluate(() => {
       const d = window.__segrm.cucaRelatorio.dados
@@ -396,16 +396,16 @@ export async function testeLayout () {
       }
       const painel = await p.evaluate(() => ({ visivel: !document.getElementById('mapa-panel').hidden, regioes: document.querySelectorAll('#mapa-2d svg path[data-regiao]').length, dica: (document.querySelector('#mapa-2d path[data-z] title') || {}).textContent || '', notas: document.querySelectorAll('#mapa-notas li').length, rodape: document.getElementById('mapa-rodape').textContent }))
       R.ok(painel.visivel && painel.regioes === fig.regioes && / cm³ · z [+−]?\d,\d\d/.test(painel.dica) && painel.notas >= 1 && /ggseg\.formats \d/.test(painel.rodape), `painel do mapa topográfico no app, com dica por região (${painel.dica})`)
-      await p.click('#mapa-3d-abrir'); await p.waitForFunction(() => window.__segrm.mapa3d && document.querySelector('#mapa-3d canvas'), null, { timeout: 60000 })
+      await clicar(p, '#mapa-3d-abrir'); await p.waitForFunction(() => window.__segrm.mapa3d && document.querySelector('#mapa-3d canvas'), null, { timeout: 60000 })
       const c3 = await p.evaluate(() => { const c = document.querySelector('#mapa-3d canvas'); const b = c.getBoundingClientRect(); return { w: b.width, h: b.height, x: b.x + b.width / 2, y: b.y + b.height / 2, vistas: [...document.querySelectorAll('#mapa-3d-vistas button')].map(x => x.textContent) } })
       await p.evaluate(() => document.getElementById('mapa-3d').scrollIntoView({ block: 'center' }))
       const cc = await p.evaluate(() => { const b = document.querySelector('#mapa-3d canvas').getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 } })
       let dica3d = '' // o exame simulado não tem todas as parcelas: procura um ponto do córtex com medida
       for (const [dx, dy] of [[0, 0], [-60, -30], [60, -30], [-60, 30], [60, 30], [0, -50], [0, 50], [-100, 0], [100, 0]]) { await p.mouse.move(cc.x + dx, cc.y + dy); await p.waitForTimeout(80); dica3d = await p.$eval('#mapa-3d-dica', e => e.textContent); if (/ cm³ · /.test(dica3d)) break }
       if (process.env.SALVAR_PDF) await (await p.$('#mapa-panel')).screenshot({ path: process.env.SALVAR_PDF.replace(/\.pdf$/, '') + '.mapa.png' }) // inspeção visual do painel
-      await p.selectOption('#mapa-3d-modo', 'subcortical'); await p.waitForTimeout(150)
+      await mostrar(p, '#mapa-3d-modo'); await p.selectOption('#mapa-3d-modo', 'subcortical'); await p.waitForTimeout(150)
       const vistasSub = await p.$$eval('#mapa-3d-vistas button', bs => bs.map(x => x.textContent))
-      await p.click('#mapa-3d-abrir')
+      await clicar(p, '#mapa-3d-abrir')
       const fechado = await p.evaluate(() => !window.__segrm.mapa3d && document.getElementById('mapa-3d').hidden && !document.querySelector('#mapa-3d canvas'))
       R.ok(c3.w > 200 && c3.h > 200 && c3.vistas.join('|') === 'D · lateral|D · medial|E · medial|E · lateral|inferior' && / cm³ · /.test(dica3d) && vistasSub.join('|') === 'anterior|inferior|lateral E|lateral D' && fechado, `mapa 3D: abre sob demanda, vistas pré-definidas, dica sob o cursor (${dica3d}) e fecha`)
     }

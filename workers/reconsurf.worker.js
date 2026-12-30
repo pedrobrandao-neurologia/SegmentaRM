@@ -288,12 +288,12 @@ self.onmessage = async (ev) => {
     diag = { cortexParceladoE_vox: lxn, cortexParceladoD_vox: rxn, cortexSemParcela_vox: ctx0n, substanciaBranca_vox: wmn, rotulosClassificaveis: Object.keys(cls).length, espacamento_mm: sp }
     if (!lxn && !rxn) {
       throw new Error('nenhum voxel de córtex parcelado (ctx-lh-*/ctx-rh-*) na segmentação atual' +
-        (ctx0n ? ` — há ${ctx0n.toLocaleString('pt-BR')} voxels de córtex SEM parcela, sinal de que o passo 04 (DKT) não parcelou ou de que a segmentação foi refeita depois dele; re-rode o passo 04` : ' — a segmentação atual não tem córtex classificável; refaça os passos 03 (segmentação) e 04 (DKT)'))
+        (ctx0n ? ` — há ${ctx0n.toLocaleString('pt-BR')} voxels de córtex SEM parcela, sinal de que a parcelação DKT não parcelou ou de que a segmentação foi refeita depois dele; re-rode o passo 04` : ' — a segmentação atual não tem córtex classificável; refaça os passos 03 (segmentação) e 04 (DKT)'))
     }
     let aviso = null
     if (!lxn || !rxn) {
       const okPt = lxn ? 'esquerdo' : 'direito'
-      aviso = `córtex parcelado só no hemisfério ${okPt} — malhas dos dois lados, mas espessura/área/volume só do ${okPt}; re-rode o passo 04 para recuperar o outro`
+      aviso = `córtex parcelado só no hemisfério ${okPt} — malhas dos dois lados, mas espessura/área/volume só do ${okPt}; rode de novo a parcelação DKT para recuperar o outro`
       post(0.03, 'AVISO: ' + aviso)
     }
 
