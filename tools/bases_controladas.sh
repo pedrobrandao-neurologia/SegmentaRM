@@ -82,6 +82,7 @@ JS
 if [ "$ETAPA" = testar ]; then
   for b in "${MAN[@]}"; do
     node -e "const fs=require('fs');fs.writeFileSync(process.argv[2],JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1],'utf8')).slice(0,1)))" "$W/manifestos/$b.json" "$W/junto/teste_$b.json"
+    read -r f t2 < <(contar "$b"); [ "$f" -eq 0 ] || { echo "$b: já há exames medidos; o teste não é necessário"; rm -f "$W/junto/teste_$b.json"; continue; }
     t=$SECONDS; PARALELO=1 medir "$b" "$W/junto/teste_$b.json"; read -r f t2 < <(contar "$b"); rm -f "$W/junto/teste_$b.json"
     [ "$f" -gt 0 ] || falta "$b: o exame de teste não foi medido; veja (só você) $W/medidas/$b/log/0.log"
     echo "$b: exame de teste medido em $((SECONDS - t)) s; com 1 processo, os $t2 exames levam cerca de $(( (SECONDS - t) * t2 / 3600 )) h"

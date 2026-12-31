@@ -20,14 +20,14 @@ const Z90 = 1.645
 const mediana = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 const meia = (...dp) => Z90 * Math.sqrt(dp.reduce((s, x) => s + x * x, 0))
 
-/** { idade: { n, sitios, hoje, semCurva, c10, c30 } } */
-export function larguras (normas) {
+/** { idade: { n, sitios, hoje, semCurva, c10, c30 } }; medidas: só essas chaves (padrão: todas) */
+export function larguras (normas, medidas = null) {
   const saida = {}
   for (const idade of IDADES) {
     const hoje = []; const semCurva = []; const c10 = []; const c30 = []
     for (const [k, f] of Object.entries(normas.fenotipos)) {
       const e = ERRO.estruturas[k]
-      if (!e) continue
+      if (!e || (medidas && !medidas.includes(k))) continue
       for (const sexo of ['F', 'M']) {
         const b = N.avaliarProprio(normas, k, sexo, idade, 1000)
         if (!b) continue
@@ -51,10 +51,13 @@ export function larguras (normas) {
 }
 
 export function relatorio (nomes, normas) {
-  const L = normas.map(larguras); const f = (x) => x == null ? '—' : x.toFixed(2).replace('.', ',')
+  // dois arquivos: a mediana só é comparável entre as mesmas medidas
+  const comuns = Object.keys(normas[0].fenotipos).filter(k => ERRO.estruturas[k] && normas.every(n => n.fenotipos[k]))
+  if (!comuns.length) throw new Error('os arquivos não têm medida em comum com erro de medida conhecido')
+  const L = normas.map(n => larguras(n, comuns)); const f = (x) => x == null ? '—' : x.toFixed(2).replace('.', ',')
   const l = ['# Meia-largura do IC 90% do z por idade', '', 'Gerado por `tools/normas_ic.mjs`. Mediana entre as medidas e os dois sexos, em unidades de z.', '']
   nomes.forEach((n, i) => l.push(`- **${'AB'[i]}**: \`${n}\`, versão ${normas[i].versao}, ${normas[i].n} exames, ${normas[i].nSitios} sítios`))
-  l.push('')
+  l.push('', `Medidas usadas: ${comuns.length}${normas.length > 1 ? ', as presentes nos dois arquivos' : ''}.`, '')
   if (L.length === 1) {
     l.push('| Idade | Controles na década (sítios) | IC hoje | Com amostra infinita | 10 controles locais | 30 controles locais |', '|---|---|---|---|---|---|')
     for (const i of IDADES) { const a = L[0][i]; l.push(`| ${i} | ${a.n} (${a.sitios}) | ${f(a.hoje)} | ${f(a.semCurva)} | ${f(a.c10)} | ${f(a.c30)} |`) }

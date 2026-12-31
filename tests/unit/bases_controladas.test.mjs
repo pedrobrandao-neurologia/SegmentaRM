@@ -9,6 +9,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { problemas } from '../../tools/normas_pacote.mjs'
+import { relatorio } from '../../tools/normas_ic.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
 const semPandas = spawnSync('python3', ['-c', 'import pandas']).status !== 0 && 'python3 com pandas ausente'
@@ -82,6 +83,15 @@ test('roteiro: recusa pasta de trabalho dentro do repositório e trabalho sem ma
   const dentro = path.join(RAIZ, 'tests/.tmp_bases'); const r = roda(dentro); fs.rmSync(dentro, { recursive: true, force: true })
   assert.equal(r.status, 1); assert.match(r.stdout, /dentro do repositório/)
   const s = roda(path.join(TMP, 'trabalho')); assert.equal(s.status, 1); assert.match(s.stdout, /nenhum manifesto/)
+})
+
+test('largura do IC: compara só as medidas presentes nos dois arquivos', () => {
+  const A = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/normas_segmentarm_ampliadas.json'), 'utf8'))
+  // o mesmo ajuste com menos medidas não estreita intervalo nenhum
+  const B = { ...A, fenotipos: Object.fromEntries(['BrainStemVol', 'Left-Hippocampus'].map(k => [k, A.fenotipos[k]])) }
+  const t = relatorio(['a', 'b'], [A, B]); const mud = [...t.matchAll(/\| ([+-]?\d+)% \|/g)].map(m => +m[1])
+  assert.equal(mud.length, 7); assert.ok(mud.every(x => x === 0), t); assert.match(t, /Medidas usadas: 2,/)
+  assert.throws(() => relatorio(['a', 'b'], [A, { ...A, fenotipos: {} }]), /medida em comum/)
 })
 
 test('pacote: passa o arquivo agregado e barra identificador, sítio pequeno, idade exata e agradecimento pendente', () => {
