@@ -497,8 +497,8 @@ ela nunca viu).
 - Validação deixando cada sítio de fora, sem o DLBS: |média do z| 0,07 contra 0,43 do pipeline
   anterior (BrainChart/CentileBrain + recentragem), e |z| > 1,96 em 5,8% contra 8,2%. A
   vantagem está nas subcorticais; nas medidas globais, as duas empatam.
-- Faltam 1,5 T, brasileiros e uma boa amostra de 80+. O OASIS-3 entra com os termos aceitos
-  pelo usuário (`tools/normas_local.py`). A calibração local continua recomendada.
+- Faltam 1,5 T, brasileiros e uma boa amostra de 80+. OASIS-3, ADNI e HCP-Aging podem
+  entrar com os termos aceitos pelo usuário, no computador dele (`docs/bases_controladas.md`). A calibração local continua recomendada.
 
 Uma caixa no painel normativo volta às normas de literatura, que também valem para as outras
 redes e para o volume rígido:
@@ -927,7 +927,9 @@ tools/recentragem_dlbs.mjs             recentragem do z (nível A) com as normas
 tools/normas_selecao.py                normas próprias: manifesto das bases (OpenNeuro CC0; --indi soma o FCON1000)
 tools/normas_lote.mjs                  normas próprias: baixa → SynthSeg + VIC → apaga a imagem
 tools/normas_bloco.sh                  normas próprias: um bloco retomável do lote (registro em dados/normas/*.jsonl)
-tools/normas_local.py                  normas próprias: exames locais (OASIS-3, controles do serviço)
+tools/normas_local.py                  normas próprias: exames locais (OASIS-3, ADNI, HCP-Aging, controles do serviço)
+tools/bases_controladas.sh             normas com bases de acesso controlado, do manifesto ao pacote conferido
+tools/normas_pacote.mjs · normas_ic.mjs  confere que não sai dado por pessoa; largura do IC antes e depois
 tools/normas_preparar.mjs              normas próprias: tabela + z do pipeline anterior
 tools/normas_ajuste.R                  normas próprias: GAMLSS com sítio aleatório + validação
 tools/normas_relatorio.py              normas próprias: relatórios de docs/validacao/normas*.md

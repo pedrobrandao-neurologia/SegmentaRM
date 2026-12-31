@@ -158,7 +158,7 @@ e excluiu tudo o que dependeria de execução dele ou de terceiros.
 |---|---|
 | Reescaneamento local | A repetibilidade é medida só em bases abertas. As claims dirão que ela não foi medida no scanner do usuário. |
 | Traçado manual do VIC e do hipocampo | O VIC é validado só contra o eTIV do FreeSurfer em dados abertos; a acurácia contra referência manual depende de rótulos abertos (por exemplo Mindboggle-101, se a licença permitir). Sem HarP. |
-| Bases com termo de uso (OASIS-3, ADNI, PPMI, NACC, UK Biobank) | Não entram. Os 80 anos ou mais continuam com poucos controles. |
+| Bases com termo de uso (PPMI, NACC, UK Biobank) | Não entram. **OASIS-3, ADNI e HCP-Aging foram reabertas por Pedro em 31/12/2026** (DEC-38), só para as normas dos mais velhos: roteiro pronto em `docs/bases_controladas.md`, à espera do acesso. |
 | Cabeçalhos DICOM de exemplo (Philips, GE) | A correção de distorção de gradiente segue "não verificado" fora da Siemens. |
 | Avaliadores para o QC visual | O QC automático é validado só contra notas de qualidade já publicadas em bases abertas, se existirem; a tela de inspeção com registro é construída, mas o estudo de concordância não é feito. |
 | Leitores, coortes clínicas e CEP | Sem validade clínica local. As fases 2 a 5 ficam restritas ao que bases abertas com pacientes permitirem; as ferramentas de estudo são entregues sem execução. |

@@ -44,8 +44,16 @@ BASES <- list(
   ds002790 = list(nome = "AOMIC PIOP2", doi = "10.18112/openneuro.ds002790", licenca = "CC0"),
   ds003097 = list(nome = "AOMIC ID1000", doi = "10.18112/openneuro.ds003097", licenca = "CC0"),
   fcon1000 = list(nome = "1000 Functional Connectomes Project (INDI/NITRC)", doi = "10.1073/pnas.0911855107", licenca = "CC BY-NC (uso não comercial)"),
-  oasis3 = list(nome = "OASIS-3", doi = "10.1101/2019.12.13.19014902", licenca = "OASIS-3 Data Use Agreement",
-                agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging. Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352."))
+  oasis3 = list(nome = "OASIS-3", doi = "10.1101/2019.12.13.19014902", licenca = "OASIS Data Use Agreement (só pesquisa acadêmica não comercial)",
+                agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, P30 AG066444, AW00006993."),
+  # texto do agradecimento: copiar do termo aceito, palavra por palavra (docs/bases_controladas.md); o pacote não sai com PENDENTE
+  adni = list(nome = "ADNI (Alzheimer's Disease Neuroimaging Initiative)", doi = "10.1212/WNL.0b013e3181cb3e25", licenca = "ADNI Data Use Agreement", agradecimento = "PENDENTE"),
+  hcpa = list(nome = "HCP-Aging / AABC", doi = "10.1016/j.neuroimage.2018.10.009", licenca = "AABC / HCP-Aging Data Use Terms (não comercial)", agradecimento = "PENDENTE"))
+# NORMAS_AGRADECIMENTOS = JSON {"adni": "texto", "hcpa": "texto"} com o texto exigido por cada termo
+AGR <- Sys.getenv("NORMAS_AGRADECIMENTOS", "")
+if (nzchar(AGR)) for (b in names(ag <- fromJSON(AGR))) if (!is.null(BASES[[b]]) && nzchar(ag[[b]])) BASES[[b]]$agradecimento <- ag[[b]]
+# bases de acesso controlado: idade mínima e máxima não saem exatas (faixaDe)
+CONTROLADAS <- c("oasis3", "adni", "hcpa")
 dir.create(VDIR, showWarnings = FALSE, recursive = TRUE)
 set.seed(20261003)
 
@@ -67,6 +75,12 @@ if (nzchar(FEN_RE)) {
   if (!length(FEN)) stop("NORMAS_FENOTIPOS não casa com nenhuma coluna da tabela")
 }
 IDADES <- 18:90
+# mínimo e máximo de idade são a idade de uma pessoa: quando o extremo vem de base de acesso controlado,
+# sai arredondado à década, sem passar da grade; os das bases abertas saem exatos
+faixaDe <- function(idade, sitio) {
+  r <- range(idade); de <- function(v) any(idade == v & sub("_.*", "", as.character(sitio)) %in% CONTROLADAS)
+  c(if (de(r[1])) max(floor(r[1] / 10) * 10, min(IDADES)) else r[1], if (de(r[2])) min(ceiling(r[2] / 10) * 10, max(IDADES)) else r[2])
+}
 CTRL <- gamlss.control(n.cyc = 200, trace = FALSE)
 
 zSHASHo <- function(y, mu, sigma, nu, tau) sinh(tau * asinh((y - mu) / sigma) - nu)
@@ -164,7 +178,7 @@ umFenotipo <- function(f) {
     n = nrow(dd), nSitios = nlevels(dd$sitio), excluidos = length(excl),
     nPorDecada = as.list(setNames(as.integer(nDec), names(nDec))),
     sitiosPorDecada = as.list(setNames(as.integer(sDec), levels(dec))),
-    faixa = range(dd$idade), bic = round(a$bic, 1),
+    faixa = faixaDe(dd$idade, dd$sitio), bic = round(a$bic, 1),
     blup = as.list(setNames(round(as.numeric(es$coef), 4), levels(dd$sitio))))
 
   # ---- validação deixando um sítio de fora
@@ -235,13 +249,13 @@ out <- list(
   versao = VERSAO, gerado = as.character(Sys.Date()), ativoPorPadrao = PADRAO, volumeSuave = VOLUME,
   licenca = if (all(vapply(bs, function(b) identical((BASES[[b]] %||% list(licenca = "?"))$licenca, "CC0"), TRUE))) "CC0 (todas as bases)" else "inclui bases de uso não comercial (ver bases): uso não comercial",
   bases = lapply(setNames(bs, bs), function(b) c(BASES[[b]] %||% list(nome = b, licenca = "uso local"), list(n = sum(d0$base == b)))),
-  faixa = range(d0$idade),
+  faixa = faixaDe(d0$idade, d0$sitio),
   fonte = if (nzchar(Sys.getenv("NORMAS_FONTE", ""))) Sys.getenv("NORMAS_FONTE") else paste0("Normas SegmentaRM: GAMLSS por fenótipo em volumes do SynthSeg 1.0 do app (volume suave", if (VOLUME == "exato") " exato, registro por classes candidatas" else ", 3 maiores posteriores por voxel", ", bloco 128³, espelhamento E/D) de adultos saudáveis de bases abertas (ver bases e licenca); sítio como efeito aleatório"),
   gerador = if (nzchar(Sys.getenv("NORMAS_GERADOR", ""))) Sys.getenv("NORMAS_GERADOR") else "tools/normas_selecao.py → tools/normas_lote.mjs → tools/normas_preparar.mjs → tools/normas_ajuste.R",
   modelo = "log V ~ SHASHo (ou normal, pelo BIC); mu = pb(idade) + sexo + random(sitio); sigma = pb(idade) + sexo; nu, tau constantes. Curva populacional com efeito de sítio = 0.",
   z = "z = sinh(tau * asinh((ln V - mu) / sigma) - nu)",
   idades = IDADES, n = nrow(d0), nSitios = nlevels(d0$sitio),
-  sitios = lapply(split(d0, d0$sitio), function(x) list(n = nrow(x), base = x$base[1], fabricante = x$fabricante[1], modelo = x$modelo[1], campo = x$campo[1], faixa = range(x$idade))),
+  sitios = lapply(split(d0, d0$sitio), function(x) list(n = nrow(x), base = x$base[1], fabricante = x$fabricante[1], modelo = x$modelo[1], campo = x$campo[1], faixa = faixaDe(x$idade, x$sitio))),
   fenotipos = saida)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null"), SAIDA)
 cat("→", SAIDA, "\n")

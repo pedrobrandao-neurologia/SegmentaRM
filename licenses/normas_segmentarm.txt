@@ -33,9 +33,9 @@ normas_parcelas_ampliadas.json inclui o 1000 Functional Connectomes Project e de
 apenas para fins não comerciais, com a citação de Biswal et al. 2010. O app usa o arquivo da
 amostra que estiver escolhida para as normas SegmentaRM.
 
-Se as normas forem reajustadas com o OASIS-3 (tools/normas_local.py), o uso fica sujeito ao
-OASIS Data Use Agreement aceito por quem baixou os dados, e o agradecimento exigido pelo OASIS
-vai junto no JSON (campo "bases").
+Se as normas forem reajustadas com OASIS-3, ADNI ou HCP-Aging/AABC (tools/bases_controladas.sh), o uso
+fica sujeito ao termo de cada base, aceito por quem baixou os dados (pesquisa, não comercial), e o
+agradecimento exigido por ela vai junto no JSON (campo "bases"). Nenhuma norma embarcada usa essas bases.
 
 NORMAS DA MEDULA CERVICAL (models/normative/normas_medula.json e normas_medula_ampliadas.json)
 São os mesmos exames das duas amostras acima, medidos com o passo da medula do app (porte do
