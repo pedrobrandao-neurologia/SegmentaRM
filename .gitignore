@@ -10,4 +10,12 @@ docs/poster/*_previa.png
 *OAS3[0-9]*
 OASIS3_*.csv
 manifesto_oasis3*.json
+manifesto_adni*.json
+manifesto_hcpa*.json
 resultados_oasis3*
+resultados_adni*
+resultados_hcpa*
+ADNIMERGE*.csv
+MPRAGEMETA*.csv
+agradecimentos.json
+*_SO_LOCAL.md

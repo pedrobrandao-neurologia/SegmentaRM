@@ -11,7 +11,7 @@ Modo genérico (controles do serviço ou qualquer base já organizada):
   python3 tools/normas_local.py --csv controles.csv --base servico --saida manifesto_local.json
   colunas do CSV: arquivo, idade, sexo (F/M), sitio [, sujeito, fabricante, modelo, campo]
 
-Modo OASIS-3 (exige o Data Use Agreement do OASIS aceito pelo próprio usuário; passo a passo em docs/oasis3.md):
+Modo OASIS-3 (exige o Data Use Agreement do OASIS aceito pelo próprio usuário; passo a passo em docs/bases_controladas.md):
   python3 tools/normas_local.py --oasis3 <pasta dos NIfTI> --tabelas <pasta dos CSV> --saida manifesto_oasis3.json \
       [--estavel] [--diagnosticos OASIS3_UDSd1_diagnoses.csv] [--priorizar-idade 80] [--janela 365]
   - tabelas: OASIS3_demographics.csv, OASIS3_UDSb4_cdr.csv e OASIS3_MR_json.csv, procuradas em --tabelas
@@ -35,18 +35,37 @@ Modo OASIS-3 (exige o Data Use Agreement do OASIS aceito pelo próprio usuário;
   - scanner com menos de 5 pessoas fica de fora (--min-sitio; é o mínimo por sítio de tools/normas_variancia_z.mjs);
   - o manifesto sai do mais velho para o mais novo: se o lote parar no meio, a faixa que falta já está medida.
 
-Depois:  node tools/normas_lote.mjs manifesto_oasis3.json <resultados>
-         node tools/normas_preparar.mjs <resultados (todos)> tabela.csv
-         Rscript tools/normas_ajuste.R tabela.csv models/normative/normas_segmentarm.json <validação>
-"""
-import argparse, glob, gzip, json, os, re, struct
-import pandas as pd
+Modo ADNI (exige o Data Use Agreement do ADNI aceito pelo próprio usuário):
+  python3 tools/normas_local.py --adni <pasta dos NIfTI> --adnimerge ADNIMERGE.csv --scanner MPRAGEMETA.csv \
+      --saida manifesto_adni.json [--estavel] [--priorizar-idade 80]
+  - colunas lidas pelo conversor do Clinica (adni_to_bids): ADNIMERGE com PTID, EXAMDATE, EXAMDATE_bl, AGE, PTGENDER e
+    DX; MPRAGEMETA com SubjectID, ImageUID, ScanDate e MagStrength;
+  - T1: arquivo .nii(.gz) cujo nome termina em _I<número da imagem>, com o sujeito 000_S_0000 no caminho. A data vem de
+    MPRAGEMETA ou da pasta com a data do exame; sem data, fica de fora;
+  - fica de fora a imagem já processada pelo ADNI (nome com N3, B1 Correction, Scaled ou Mask): as normas do CUCA
+    são de imagens como saem do aparelho. O critério é só o nome do arquivo;
+  - cognitivamente normal: DX = CN na visita mais próxima, a até --janela dias (90 por padrão, o limite acima do qual
+    o Clinica avisa); com --estavel, CN também em todas as visitas posteriores;
+  - idade = AGE (na entrada) + dias desde EXAMDATE_bl / 365,25;
+  - sítio = centro (três primeiros algarismos do PTID) e campo. O campo vem de MPRAGEMETA ou do sidecar.
 
-# texto exigido pelo termo de uso (página do OASIS lida em 31/12/2026); o mesmo está em tools/normas_ajuste.R
-OASIS3_AGRADECIMENTO = ('Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal '
-                        'Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, '
-                        'P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, '
-                        'P30 AG066444, AW00006993.')
+Modo HCP-Aging / AABC (exige os termos de uso do AABC aceitos pelo próprio usuário):
+  python3 tools/normas_local.py --hcpa <pasta> --participantes tabela.csv --idade-unidade meses|anos --saida manifesto_hcpa.json
+  - os nomes das colunas da tabela do AABC NÃO foram conferidos: o script tenta os da NDA (src_subject_id, interview_age,
+    sex, site) e, se não achar, lista as colunas e pede --col-sujeito, --col-idade, --col-sexo, --col-sitio, --col-visita;
+  - a unidade da idade é obrigatória (a coluna interview_age da NDA é em meses);
+  - T1: arquivo *T1w_MPR*.nii(.gz) sem processar, com o sujeito HCA0000000 e a visita V# no caminho; ficam de fora os
+    arquivos de MNINonLinear, T1w/ (processados), _Norm. e eco isolado (_e1., _e2., …) — use --padrao-t1 se o nome for outro;
+  - 90 anos ou mais fica de fora: a base agrupa essas idades, e a idade exata não é conhecida (--idade-maxima muda isso);
+  - não há diagnóstico: a base recruta "envelhecimento típico". Para exigir um valor mínimo de um teste cognitivo,
+    use --col-teste e --teste-minimo (o projeto não sugere valor);
+  - sítio = coluna de sítio da tabela.
+
+Nos três modos: um exame por pessoa, sítio com pelo menos --min-sitio pessoas, e a tela só mostra contagens
+(menos de 5 sai como "<5"). O encadeamento é feito por tools/bases_controladas.sh.
+"""
+import argparse, datetime, glob, gzip, json, os, re, struct
+import pandas as pd
 
 
 def coluna(df, opcoes, nome, forcada=None):
@@ -215,26 +234,204 @@ def modo_oasis3(a):
             validas.append((dias, idade, arq, fab, mod, campo))
         if not validas:
             fora('pessoa: ' + recusas[0]); continue
-        esc = next((v for v in validas if a.priorizar_idade and v[1] >= a.priorizar_idade), validas[0])
-        dias, idade, arq, fab, mod, campo = esc
+        dias, idade, arq, fab, mod, campo = escolher(validas, a)
         out.append(dict(id=f'oasis3_{suj}_d{dias:04d}', base='oasis3', sujeito=suj, sitio='oasis3_' + sitio_de(fab, mod, campo),
                         idade=round(idade, 2), sexo=sx, fabricante=fab, modelo=mod, campo=campo,
                         licenca='OASIS-3 Data Use Agreement', arquivo=os.path.abspath(arq)))
-    # scanner com poucas pessoas não estima o efeito de sítio e exporia uma pessoa nos agregados do arquivo de normas
+    if not arqs:
+        raise SystemExit(f'nenhum *_T1w.nii(.gz) em {a.oasis3}')
+    return fechar(out, motivos, len(arqs), len(porPessoa), a)
+
+
+def escolher(validas, a):
+    """um exame por pessoa: o primeiro válido, ou o primeiro a partir da idade priorizada (posição 1 = idade)"""
+    return next((v for v in validas if a.priorizar_idade and v[1] >= a.priorizar_idade), validas[0])
+
+
+def fechar(out, motivos, n_arqs, n_pessoas, a):
+    """tira sítio pequeno, ordena do mais velho para o mais novo e mostra só contagens"""
+    # sítio com poucas pessoas não estima o efeito de sítio e exporia uma pessoa nos agregados do arquivo de normas
     tam = {}
     for o in out:
         tam[o['sitio']] = tam.get(o['sitio'], 0) + 1
     pequenos = {k: n for k, n in tam.items() if n < a.min_sitio}
     if pequenos:
-        motivos[f'scanner com menos de {a.min_sitio} pessoas'] = sum(pequenos.values())
+        motivos[f'sítio com menos de {a.min_sitio} pessoas ({len(pequenos)} sítios)'] = sum(pequenos.values())
         out = [o for o in out if o['sitio'] not in pequenos]
     out.sort(key=lambda o: (-(o['idade'] // 5), o['id']))
-    print(f'{len(arqs)} T1 encontrados; {len(porPessoa)} pessoas; {len(out)} incluídas')
+    print(f'{n_arqs} T1 encontrados; {n_pessoas} pessoas; {len(out)} incluídas')
     for m, n in sorted(motivos.items(), key=lambda x: -x[1]):
-        print(f'  fora — {m}: {n}')
-    if not arqs:
-        raise SystemExit(f'nenhum *_T1w.nii(.gz) em {a.oasis3}')
+        print(f'  fora — {m}: {poucos(n)}')
     return out
+
+
+def poucos(n):
+    """contagem para a tela: grupo de 1 a 4 pessoas não é mostrado com o número"""
+    return '<5' if 0 < n < 5 else str(n)
+
+
+def data(v):
+    """2010-03-05 ou 3/5/2010 (mês/dia/ano) → date; None se não for data"""
+    v = str(v).strip()
+    for f in ('%Y-%m-%d', '%m/%d/%Y', '%m/%d/%y'):
+        try:
+            return datetime.datetime.strptime(v[:10], f).date()
+        except ValueError:
+            continue
+    return None
+
+
+def sexo_de(v, codigos=None):
+    v = str(v).strip().upper()
+    if codigos and v in codigos:
+        return codigos[v]
+    return {'F': 'F', 'M': 'M', 'FEMALE': 'F', 'MALE': 'M'}.get(v)
+
+
+def campo_nominal(v):
+    """1.494 e 1.5, 2.89 e 3: o mesmo campo escrito de dois jeitos (o ADNI só tem 1,5 e 3 T)"""
+    v = pd.to_numeric(v, errors='coerce')
+    return None if v is None or v != v or not v > 0 else 1.5 if v < 2.25 else 3.0
+
+
+def modo_adni(a):
+    if not a.adnimerge:
+        raise SystemExit('falta --adnimerge <ADNIMERGE.csv>')
+    dm = pd.read_csv(a.adnimerge, low_memory=False)
+    cp = coluna(dm, ['PTID'], 'sujeito', a.col_sujeito); ce = coluna(dm, ['EXAMDATE'], 'data')
+    cb = coluna(dm, ['EXAMDATE_bl'], 'data de entrada'); ci = coluna(dm, ['AGE'], 'idade', a.col_idade)
+    cg = coluna(dm, ['PTGENDER'], 'sexo', a.col_sexo); cd = coluna(dm, ['DX'], 'diagnostico')
+    pessoas = {}
+    for r in dm[[cp, ce, cb, ci, cg, cd]].itertuples(index=False, name=None):
+        suj, ex, en, idade, sx, dx = r
+        ex, en, idade = data(ex), data(en), pd.to_numeric(idade, errors='coerce')
+        p = pessoas.setdefault(str(suj), dict(sexo=None, entrada=None, idade=None, visitas=[]))
+        p['sexo'] = p['sexo'] or sexo_de(sx); p['entrada'] = p['entrada'] or en
+        if p['idade'] is None and idade == idade: p['idade'] = float(idade)
+        if ex and isinstance(dx, str) and dx.strip(): p['visitas'].append((ex, dx.strip()))
+    meta = {}
+    if a.scanner:
+        m = pd.read_csv(a.scanner, low_memory=False)
+        cu = coluna(m, ['ImageUID'], 'imagem'); cs = coluna(m, ['ScanDate'], 'data do exame'); cf = coluna(m, ['MagStrength'], 'campo')
+        for u, d, f in m[[cu, cs, cf]].itertuples(index=False, name=None):
+            u = pd.to_numeric(u, errors='coerce')
+            if u == u: meta[int(u)] = (data(d), f if f == f else None)
+
+    motivos = {}
+    fora = lambda m: motivos.__setitem__(m, motivos.get(m, 0) + 1)
+    arqs = sorted(x for e in ('*.nii', '*.nii.gz') for x in glob.glob(os.path.join(a.adni, '**', e), recursive=True))
+    porPessoa = {}
+    for arq in arqs:
+        rel = os.path.relpath(arq, a.adni).replace(os.sep, '/')
+        ms = re.search(r'(?<!\d)(\d{3}_S_\d{4,5})(?!\d)', rel); mi = re.search(r'_I(\d+)\.nii(\.gz)?$', rel)
+        if not (ms and mi):
+            fora('T1: nome sem sujeito ou número da imagem'); continue
+        if re.search(r'(?<![a-z0-9])(n3|b1[_-]?correction|scaled|mask)(?![a-z0-9])', re.sub(r'_', ' ', rel.lower())):
+            fora('T1: já processado pelo ADNI'); continue
+        dt, campo = meta.get(int(mi.group(1)), (None, None))
+        if not dt:
+            md = re.search(r'/(\d{4}-\d{2}-\d{2})(?:_[\d_.]+)?/', '/' + rel)
+            dt = data(md.group(1)) if md else None
+        if not dt:
+            fora('T1: sem data do exame'); continue
+        porPessoa.setdefault(ms.group(1), []).append((dt, int(mi.group(1)), arq, campo))
+
+    out = []
+    for suj, exames in sorted(porPessoa.items()):
+        p = pessoas.get(suj)
+        if not p:
+            fora('pessoa fora do ADNIMERGE'); continue
+        if not p['sexo'] or p['idade'] is None or not p['entrada']:
+            fora('pessoa sem idade, sexo ou data de entrada'); continue
+        validas, recusas = [], []
+        for dt, img, arq, campo in sorted(exames, key=lambda x: (x[0], x[1])):
+            idade = p['idade'] + (dt - p['entrada']).days / 365.25
+            dx = mais_proxima([((v - dt).days, d) for v, d in p['visitas']], 0, a.janela)
+            if not idade >= 18: recusas.append('menor de 18 anos'); continue
+            if dx is None: recusas.append('visita clínica fora da janela'); continue
+            if dx != 'CN': recusas.append('diagnóstico diferente de CN'); continue
+            if a.estavel and any(v > dt and d != 'CN' for v, d in p['visitas']): recusas.append('progrediu depois (--estavel)'); continue
+            if not orientacao_definida(arq): recusas.append('T1 sem orientação no cabeçalho ou ilegível'); continue
+            fab, mod, cs = scanner(arq); campo = campo_nominal(campo or cs)
+            if not campo and not a.aceitar_sem_scanner: recusas.append('campo do aparelho desconhecido'); continue
+            validas.append((dt, idade, img, arq, fab, mod, campo))
+        if not validas:
+            fora('pessoa: ' + recusas[0]); continue
+        dt, idade, img, arq, fab, mod, campo = escolher(validas, a)
+        out.append(dict(id=f'adni_{suj}_I{img}', base='adni', sujeito=suj, sitio='adni_' + sitio_de(None, suj[:3], campo),
+                        idade=round(idade, 2), sexo=p['sexo'], fabricante=None, modelo=None, campo=None if campo is None else float(campo),
+                        licenca='ADNI Data Use Agreement', arquivo=os.path.abspath(arq)))
+    if not arqs:
+        raise SystemExit(f'nenhum .nii(.gz) em {a.adni}')
+    return fechar(out, motivos, len(arqs), len(porPessoa), a)
+
+
+def modo_hcpa(a):
+    if not a.participantes:
+        raise SystemExit('falta --participantes <tabela.csv>')
+    if a.idade_unidade not in ('meses', 'anos'):
+        raise SystemExit('diga a unidade da coluna de idade: --idade-unidade meses ou --idade-unidade anos')
+    d = pd.read_csv(a.participantes, sep=None, engine='python')
+    cs = coluna(d, ['src_subject_id', 'subject', 'subject_id', 'participant_id'], 'sujeito', a.col_sujeito)
+    ci = coluna(d, ['interview_age', 'age'], 'idade', a.col_idade); cg = coluna(d, ['sex', 'gender'], 'sexo', a.col_sexo)
+    ct = coluna(d, ['site'], 'sitio', a.col_sitio)
+    cv = a.col_visita or next((c for c in d.columns if c.lower() in ('visit', 'redcap_event', 'event_name', 'session')), None)
+    if a.col_visita: coluna(d, [], 'visita', a.col_visita)
+    if (a.col_teste is None) != (a.teste_minimo is None):
+        raise SystemExit('--col-teste e --teste-minimo andam juntos')
+    if a.col_teste: coluna(d, [], 'teste', a.col_teste)
+    linhas = {}
+    for r in d.to_dict('records'):
+        m = re.search(r'HCA\d{7}', str(r[cs]))
+        if not m: continue
+        v = re.search(r'V(\d+)', str(r[cv])) if cv else re.search(r'_V(\d+)', str(r[cs]))
+        linhas.setdefault(m.group(0), {})[int(v.group(1)) if v else None] = r
+    if not linhas:
+        raise SystemExit(f'nenhum código HCA0000000 na coluna "{cs}"; indique a certa com --col-sujeito')
+
+    motivos = {}
+    fora = lambda m: motivos.__setitem__(m, motivos.get(m, 0) + 1)
+    arqs = sorted(x for x in glob.glob(os.path.join(a.hcpa, '**', a.padrao_t1), recursive=True) if re.search(r'\.nii(\.gz)?$', x))
+    porPessoa = {}
+    for arq in arqs:
+        rel = os.path.relpath(arq, a.hcpa).replace(os.sep, '/')
+        m = re.search(r'(HCA\d{7})(?:_V(\d+))?', rel)
+        if not m:
+            fora('T1: nome sem sujeito'); continue
+        if re.search(r'(^|/)(MNINonLinear|T1w)/|_Norm\.nii|_e\d\.nii', rel):
+            fora('T1: processado, normalizado ou eco isolado'); continue
+        porPessoa.setdefault(m.group(1), {}).setdefault(int(m.group(2)) if m.group(2) else None, []).append(arq)
+
+    fator = 12 if a.idade_unidade == 'meses' else 1
+    out = []
+    for suj, visitas_ in sorted(porPessoa.items()):
+        if suj not in linhas:
+            fora('pessoa fora da tabela'); continue
+        validas, recusas = [], []
+        for v in sorted(visitas_, key=lambda x: (x is None, x)):
+            # sem visita na tabela só serve se a pessoa tem uma linha só: usar a idade de outra visita seria erro
+            r = linhas[suj].get(v) or (linhas[suj].get(None) if len(linhas[suj]) == 1 and v in (None, 1) else None)
+            if r is None: recusas.append('visita fora da tabela'); continue
+            idade = pd.to_numeric(r[ci], errors='coerce') / fator; sx = sexo_de(r[cg]); st = r[ct]
+            if not idade == idade or not sx: recusas.append('sem idade ou sexo'); continue
+            if idade > 120: raise SystemExit(f'idade acima de 120 anos com --idade-unidade {a.idade_unidade}: confira a unidade da coluna "{ci}"')
+            if idade < 18: recusas.append('menor de 18 anos'); continue
+            if idade >= a.idade_maxima: recusas.append(f'{a.idade_maxima:g} anos ou mais (idade agrupada na base)'); continue
+            if a.col_teste and not pd.to_numeric(r[a.col_teste], errors='coerce') >= a.teste_minimo: recusas.append('teste cognitivo abaixo do mínimo ou ausente'); continue
+            if st != st or st is None or not str(st).strip(): recusas.append('sem sítio'); continue
+            arq = next((x for x in visitas_[v] if orientacao_definida(x)), None)
+            if not arq: recusas.append('T1 sem orientação no cabeçalho ou ilegível'); continue
+            validas.append((v, float(idade), arq, sx, str(st)))
+        if not validas:
+            fora('pessoa: ' + recusas[0]); continue
+        v, idade, arq, sx, st = escolher(validas, a)
+        fab, mod, campo = scanner(arq)
+        out.append(dict(id=f'hcpa_{suj}_V{v or 1}', base='hcpa', sujeito=suj, sitio='hcpa_' + sitio_de(None, st, None),
+                        idade=round(idade, 2), sexo=sx, fabricante=fab, modelo=mod, campo=campo,
+                        licenca='AABC / HCP-Aging Data Use Terms', arquivo=os.path.abspath(arq)))
+    if not arqs:
+        raise SystemExit(f'nenhum {a.padrao_t1} em {a.hcpa}; use --padrao-t1 se o nome for outro')
+    return fechar(out, motivos, len(arqs), len(porPessoa), a)
 
 
 def main():
@@ -245,17 +442,25 @@ def main():
     ap.add_argument('--scanner'); ap.add_argument('--diagnosticos')
     ap.add_argument('--priorizar-idade', type=float, default=None); ap.add_argument('--aceitar-sem-scanner', action='store_true')
     ap.add_argument('--min-sitio', type=int, default=5)
-    ap.add_argument('--estavel', action='store_true'); ap.add_argument('--janela', type=int, default=365)
+    ap.add_argument('--estavel', action='store_true'); ap.add_argument('--janela', type=int, default=None)
     ap.add_argument('--sexo-masculino', type=int, default=1)
-    for c in ('sujeito', 'idade', 'sexo', 'dias', 'cdr'):
+    ap.add_argument('--adni'); ap.add_argument('--adnimerge')
+    ap.add_argument('--hcpa'); ap.add_argument('--participantes'); ap.add_argument('--idade-unidade'); ap.add_argument('--idade-maxima', type=float, default=90)
+    ap.add_argument('--padrao-t1', default='*T1w_MPR*'); ap.add_argument('--col-teste'); ap.add_argument('--teste-minimo', type=float)
+    for c in ('sujeito', 'idade', 'sexo', 'dias', 'cdr', 'sitio', 'visita'):
         ap.add_argument(f'--col-{c}', default=None)
     a = ap.parse_args()
+    if sum(bool(x) for x in (a.oasis3, a.adni, a.hcpa, a.csv)) != 1:
+        raise SystemExit('use um modo por vez: --oasis3, --adni, --hcpa ou --csv')
+    a.janela = a.janela or (90 if a.adni else 365)
     if a.oasis3:
         out = modo_oasis3(a)
-    elif a.csv:
-        out = modo_csv(a)
+    elif a.adni:
+        out = modo_adni(a)
+    elif a.hcpa:
+        out = modo_hcpa(a)
     else:
-        raise SystemExit('use --csv ou --oasis3')
+        out = modo_csv(a)
     # células vazias viram NaN no pandas e 'NaN' não é JSON: troca por null e falha cedo se sobrar algum
     out = [{k: (None if isinstance(v, float) and v != v else v) for k, v in o.items()} for o in out]
     with open(a.saida, 'w', encoding='utf-8') as f:
@@ -263,8 +468,8 @@ def main():
     if out:
         d = pd.DataFrame(out)
         d['decada'] = (d.idade // 10 * 10).astype(int)
-        print(d.groupby(['sitio']).size().to_string())
-        print(pd.crosstab(d.decada, d.sexo).to_string())
+        print('pessoas por sítio: ' + ', '.join(f'{k} {poucos(n)}' for k, n in d.groupby('sitio').size().items()))
+        print('pessoas por década: ' + ', '.join(f'{k} {poucos(n)}' for k, n in d.groupby('decada').size().items()))
     print('→', a.saida)
 
 

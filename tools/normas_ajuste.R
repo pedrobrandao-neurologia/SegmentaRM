@@ -45,7 +45,15 @@ BASES <- list(
   ds003097 = list(nome = "AOMIC ID1000", doi = "10.18112/openneuro.ds003097", licenca = "CC0"),
   fcon1000 = list(nome = "1000 Functional Connectomes Project (INDI/NITRC)", doi = "10.1073/pnas.0911855107", licenca = "CC BY-NC (uso não comercial)"),
   oasis3 = list(nome = "OASIS-3", doi = "10.1101/2019.12.13.19014902", licenca = "OASIS Data Use Agreement (só pesquisa acadêmica não comercial)",
-                agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, P30 AG066444, AW00006993."))
+                agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, P30 AG066444, AW00006993."),
+  # texto do agradecimento: copiar do termo aceito, palavra por palavra (docs/bases_controladas.md); o pacote não sai com PENDENTE
+  adni = list(nome = "ADNI (Alzheimer's Disease Neuroimaging Initiative)", doi = "10.1212/WNL.0b013e3181cb3e25", licenca = "ADNI Data Use Agreement", agradecimento = "PENDENTE"),
+  hcpa = list(nome = "HCP-Aging / AABC", doi = "10.1016/j.neuroimage.2018.10.009", licenca = "AABC / HCP-Aging Data Use Terms (não comercial)", agradecimento = "PENDENTE"))
+# NORMAS_AGRADECIMENTOS = JSON {"adni": "texto", "hcpa": "texto"} com o texto exigido por cada termo
+AGR <- Sys.getenv("NORMAS_AGRADECIMENTOS", "")
+if (nzchar(AGR)) for (b in names(ag <- fromJSON(AGR))) if (!is.null(BASES[[b]]) && nzchar(ag[[b]])) BASES[[b]]$agradecimento <- ag[[b]]
+# bases de acesso controlado: idade mínima e máxima não saem exatas (faixaDe)
+CONTROLADAS <- c("oasis3", "adni", "hcpa")
 dir.create(VDIR, showWarnings = FALSE, recursive = TRUE)
 set.seed(20261003)
 
@@ -67,10 +75,10 @@ if (nzchar(FEN_RE)) {
   if (!length(FEN)) stop("NORMAS_FENOTIPOS não casa com nenhuma coluna da tabela")
 }
 IDADES <- 18:90
-# mínimo e máximo de idade são a idade de uma pessoa: quando o extremo vem de base de acesso controlado (OASIS-3),
+# mínimo e máximo de idade são a idade de uma pessoa: quando o extremo vem de base de acesso controlado,
 # sai arredondado à década, sem passar da grade; os das bases abertas saem exatos
 faixaDe <- function(idade, sitio) {
-  r <- range(idade); de <- function(v) any(idade == v & startsWith(as.character(sitio), "oasis3_"))
+  r <- range(idade); de <- function(v) any(idade == v & sub("_.*", "", as.character(sitio)) %in% CONTROLADAS)
   c(if (de(r[1])) max(floor(r[1] / 10) * 10, min(IDADES)) else r[1], if (de(r[2])) min(ceiling(r[2] / 10) * 10, max(IDADES)) else r[2])
 }
 CTRL <- gamlss.control(n.cyc = 200, trace = FALSE)

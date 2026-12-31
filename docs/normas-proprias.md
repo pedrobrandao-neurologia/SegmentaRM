@@ -47,7 +47,7 @@ Levantamento feito em out/2026. Os números do OpenNeuro foram lidos do S3 públ
 
 | Base | Conteúdo | Termos |
 |---|---|---|
-| **OASIS-3** | 755 cognitivamente normais, 42–95 anos, 1,5 e 3T | Melhor fonte para 75–95 anos |
+| **OASIS-3** | 755 cognitivamente normais, 42–95 anos, 1,5 e 3T | Só pesquisa acadêmica não comercial. Melhor fonte para 75–95 anos |
 | **OASIS-1** | 316 não dementes, 18–96 anos, 1,5T | — |
 | **Calgary-Campinas CC-359** | 359 saudáveis, ~60 por combinação GE/Philips/Siemens × 1,5/3T | CC BY-ND; adquirido em Calgary, não é população brasileira |
 | **BrainLat** | 250 controles latino-americanos, 21–89 anos | Synapse; condições *incertas*; sem o Brasil |
@@ -56,6 +56,9 @@ Levantamento feito em out/2026. Os números do OpenNeuro foram lidos do S3 públ
 ### Nível C — controlados
 
 ADNI/AIBL, HCP-Aging, UK Biobank e ELSA-Brasil. Os dados agregados costumam poder ser publicados, os individuais não.
+
+**OASIS-3, ADNI e HCP-Aging** têm roteiro próprio, que roda inteiro no computador de quem aceitou os termos:
+[`bases_controladas.md`](bases_controladas.md).
 
 **Brasil:** não foi encontrada nenhuma base aberta de T1 de adultos saudáveis brasileiros (*incerto*). A calibração local continua essencial.
 
@@ -145,7 +148,7 @@ Pálido e accumbens recebem marca de baixa confiabilidade (dependem do contraste
 
 ## 5. Riscos
 
-**Licenças.** CC0 e OASIS são tranquilos. Para as demais:
+**Licenças.** CC0 é tranquila. OASIS, ADNI e HCP-Aging são de pesquisa não comercial, com agradecimento obrigatório. Para as demais:
 - IXI (BY-SA) e CC-359 (BY-ND): não está claro se coeficientes contam como "adaptação". O conservador é publicar os coeficientes sob BY-SA se o IXI entrar, ou usar essas bases só para validação.
 - Bases NC (SALD, NKI): ficam num arquivo separado ou fora.
 
@@ -167,7 +170,7 @@ Pálido e accumbens recebem marca de baixa confiabilidade (dependem do contraste
 | Ajuste | `tools/normas_ajuste.R` | GAMLSS por fenótipo (SHASHo ou normal sobre ln V, pelo BIC); μ = P-spline da idade + sexo + sítio aleatório; σ = P-spline da idade + sexo; σ_sítio por REML; erro da curva por bootstrap de sítios (B = 40); validação deixando cada sítio de fora |
 | Relatório | `tools/normas_relatorio.py` | [`validacao/normas.md`](validacao/normas.md) |
 | Componentes de variância (desde a 1.12.0; ainda não aplicado às normas embarcadas) | `tools/normas_variancia_z.mjs` | grava em cada fenótipo a variância do z entre sítios e dentro do sítio, tiradas da validação com sítio deixado de fora; a calibração de sítio usa esses números na média encolhida |
-| Locais (nível B) | `tools/normas_local.py` | manifesto de exames do disco do usuário (OASIS-3 ou controles do serviço) |
+| Locais (níveis B e C) | `tools/normas_local.py`, `tools/bases_controladas.sh` | manifesto de exames do disco do usuário (OASIS-3, ADNI, HCP-Aging ou controles do serviço) e a cadeia até o pacote conferido |
 
 Amostra (F/M): 10s 15/11 · 20s 58/44 · 30s 26/24 · 40s 23/20 · 50s 64/49 · 60s 64/60 ·
 70s 62/60 · 80+ 34/27. Fabricantes: Philips 301, Siemens 280, GE 60.
@@ -211,8 +214,8 @@ CentileBrain continuam como alternativa no painel; as parcelas corticais seguem 
    sai em −0,6 (E) e −0,9 (D): a curva desses anos é, na prática, a do DLBS. O app marca o z em
    cinza quando a década tem < 30 controles **ou** < 3 sítios, e o erro da curva aos 85 anos
    (0,2–0,3 z; 1,1 no corno temporal E) entra no IC. **O OASIS-3 (nível B) é o próximo passo:**
-   `tools/normas_local.py --oasis3` já monta o manifesto a partir dos arquivos que o usuário
-   baixar depois de aceitar os termos.
+   com ADNI e HCP-Aging, ele tem roteiro em [`bases_controladas.md`](bases_controladas.md), a partir
+   dos arquivos que o usuário baixar depois de aceitar os termos.
 2. **Só 3 T e só EUA/Europa** (Philips, Siemens, GE) na amostra CC0; a ampliada (§7) soma 8 países. Nada de 1,5 T nem de brasileiros: a
    calibração local continua recomendada.
 3. **Pálido:** depende do contraste. A variação entre sítios estimada é de 0,65–1,0 z, e o IC
