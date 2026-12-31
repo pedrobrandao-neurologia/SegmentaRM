@@ -5,3 +5,9 @@ tests/golden/.local/
 tests/golden/resultados/
 
 docs/poster/*_previa.png
+
+# dados de acesso controlado (OASIS-3, ADNI, HCP-Aging/AABC): nada por pessoa entra no repositório
+*OAS3[0-9]*
+OASIS3_*.csv
+manifesto_oasis3*.json
+resultados_oasis3*
