@@ -61,10 +61,20 @@ Modo HCP-Aging / AABC (exige os termos de uso do AABC aceitos pelo próprio usu�
     use --col-teste e --teste-minimo (o projeto não sugere valor);
   - sítio = coluna de sítio da tabela.
 
-Nos três modos: um exame por pessoa, sítio com pelo menos --min-sitio pessoas, e a tela só mostra contagens
+Modo OASIS-1 (exige o termo do OASIS aceito pelo próprio usuário):
+  python3 tools/normas_local.py --oasis1 <pasta dos discos> --planilha oasis_cross-sectional.csv --nifti <pasta> --saida manifesto_oasis1.json
+  - a imagem é a média alinhada das 3 ou 4 aquisições (PROCESSED/MPRAGE/SUBJ_111/*.img, 256×256×160, 1 mm), a mesma que
+    o Clinica usa; está em formato Analyze, sem orientação. O script grava uma cópia em NIfTI na pasta --nifti com a
+    orientação fixa do conversor do Clinica (oasis_to_bids), e recusa imagem com outra dimensão;
+  - entra CDR 0; sem CDR, só quem tem menos de 60 anos (a CDR foi aplicada aos mais velhos). A sessão de reteste (MR2)
+    fica de fora. A planilha .xlsx do site tem de ser salva antes como CSV;
+  - um sítio só (Siemens Vision 1,5 T). OASIS-1 e OASIS-3 são do mesmo centro e podem ter pessoas em comum, sem código
+    que as ligue: não junte as duas sem levar isso em conta.
+
+Em todos os modos de base: um exame por pessoa, sítio com pelo menos --min-sitio pessoas, e a tela só mostra contagens
 (menos de 5 sai como "<5"). O encadeamento é feito por tools/bases_controladas.sh.
 """
-import argparse, datetime, glob, gzip, json, os, re, struct
+import argparse, array, datetime, glob, gzip, json, os, re, struct, sys
 import pandas as pd
 
 
@@ -366,6 +376,67 @@ def modo_adni(a):
     return fechar(out, motivos, len(arqs), len(porPessoa), a)
 
 
+# orientação do OASIS-1 no conversor do Clinica (oasis_to_bids/_utils.py): i = anterior, j = superior, k = da direita p/ a esquerda
+OASIS1_DIM, OASIS1_AFIM = (256, 256, 160), ((0, 0, -1, 80), (1, 0, 0, -128), (0, 1, 0, -128))
+
+
+def oasis1_nifti(img, destino):
+    """Analyze (.hdr/.img, int16) → NIfTI-1 com a orientação fixa; devolve o motivo da recusa, ou None"""
+    try:
+        h = open(img[:-4] + '.hdr', 'rb').read(348); d = array.array('h', open(img, 'rb').read())
+        o = '<' if struct.unpack('<i', h[:4])[0] == 348 else '>'
+        n, *dim = struct.unpack(o + '5h', h[40:50]); tipo = struct.unpack(o + 'h', h[70:72])[0]
+        vox = struct.unpack(o + '3f', h[80:92])
+    except (OSError, ValueError, struct.error):
+        return 'imagem ilegível ou sem .hdr'
+    if tuple(dim[:3]) != OASIS1_DIM or (n > 3 and dim[3] > 1) or tipo != 4 or any(abs(v - 1) > 1e-3 for v in vox) or len(d) != 256 * 256 * 160:
+        return 'imagem com dimensão ou tipo inesperado'
+    if (o == '<') != (sys.byteorder == 'little'): d.byteswap()
+    if sys.byteorder == 'big': d.byteswap()
+    c = bytearray(352); struct.pack_into('<i', c, 0, 348); struct.pack_into('<8h', c, 40, 3, *OASIS1_DIM, 1, 1, 1, 1)
+    struct.pack_into('<2h', c, 70, 4, 16); struct.pack_into('<8f', c, 76, 1, 1, 1, 1, 0, 0, 0, 0); struct.pack_into('<3f', c, 108, 352, 1, 0)
+    c[123] = 2; struct.pack_into('<2h', c, 252, 0, 1)
+    for i, l in enumerate(OASIS1_AFIM): struct.pack_into('<4f', c, 280 + 16 * i, *l)
+    c[344:348] = b'n+1\0'
+    with open(destino + '.parte', 'wb') as f: f.write(c); f.write(d.tobytes())
+    os.replace(destino + '.parte', destino)
+
+
+def modo_oasis1(a):
+    if not (a.planilha and a.nifti):
+        raise SystemExit('faltam --planilha <oasis_cross-sectional.csv> e --nifti <pasta para as imagens convertidas>')
+    if not a.planilha.lower().endswith('.csv'):
+        raise SystemExit('salve a planilha como CSV antes')
+    d = pd.read_csv(a.planilha, sep=None, engine='python')
+    cs = coluna(d, ['ID'], 'sujeito', a.col_sujeito); ci = coluna(d, ['Age'], 'idade', a.col_idade)
+    cg = coluna(d, ['M/F'], 'sexo', a.col_sexo); cc = coluna(d, ['CDR'], 'cdr', a.col_cdr)
+    linhas = {str(r[cs]).strip(): r for r in d.to_dict('records')}
+    os.makedirs(a.nifti, exist_ok=True); motivos = {}
+    fora = lambda m: motivos.__setitem__(m, motivos.get(m, 0) + 1)
+    arqs = sorted(glob.glob(os.path.join(a.oasis1, '**', 'PROCESSED', 'MPRAGE', 'SUBJ_111', '*.img'), recursive=True))
+    if not arqs:
+        raise SystemExit(f'nenhum PROCESSED/MPRAGE/SUBJ_111/*.img em {a.oasis1}')
+    out, vistos = [], set()
+    for arq in arqs:
+        m = re.search(r'(OAS1_\d{4})_MR(\d)', os.path.relpath(arq, a.oasis1))
+        if not m: fora('T1: nome sem sujeito'); continue
+        suj, ses = m.groups()
+        if ses != '1': fora('T1: sessão de reteste'); continue
+        if suj in vistos: fora('T1: repetido'); continue
+        vistos.add(suj); r = linhas.get(f'{suj}_MR1')
+        if r is None: fora('pessoa fora da planilha'); continue
+        idade = pd.to_numeric(r[ci], errors='coerce'); cdr = pd.to_numeric(r[cc], errors='coerce'); sx = sexo_de(r[cg])
+        if not idade >= 18 or not sx: fora('pessoa: sem idade ou sexo, ou menor de 18 anos'); continue
+        if cdr != cdr and idade >= 60: fora('pessoa: 60 anos ou mais sem CDR'); continue
+        if cdr == cdr and cdr != 0: fora('pessoa: CDR maior que 0'); continue
+        nii = os.path.join(os.path.abspath(a.nifti), suj + '_T1w.nii')
+        erro = None if os.path.exists(nii) else oasis1_nifti(arq, nii)
+        if erro: fora('pessoa: ' + erro); continue
+        out.append(dict(id=f'oasis1_{suj}', base='oasis1', sujeito=suj, sitio='oasis1_vision_1_5t', idade=round(float(idade), 2), sexo=sx,
+                        fabricante='Siemens', modelo='Vision', campo=1.5, licenca='OASIS-1 Data Use Agreement', arquivo=nii))
+    return fechar(out, motivos, len(arqs), len(vistos), a)
+
+
 def modo_hcpa(a):
     if not a.participantes:
         raise SystemExit('falta --participantes <tabela.csv>')
@@ -445,16 +516,19 @@ def main():
     ap.add_argument('--estavel', action='store_true'); ap.add_argument('--janela', type=int, default=None)
     ap.add_argument('--sexo-masculino', type=int, default=1)
     ap.add_argument('--adni'); ap.add_argument('--adnimerge')
+    ap.add_argument('--oasis1'); ap.add_argument('--planilha'); ap.add_argument('--nifti')
     ap.add_argument('--hcpa'); ap.add_argument('--participantes'); ap.add_argument('--idade-unidade'); ap.add_argument('--idade-maxima', type=float, default=90)
     ap.add_argument('--padrao-t1', default='*T1w_MPR*'); ap.add_argument('--col-teste'); ap.add_argument('--teste-minimo', type=float)
     for c in ('sujeito', 'idade', 'sexo', 'dias', 'cdr', 'sitio', 'visita'):
         ap.add_argument(f'--col-{c}', default=None)
     a = ap.parse_args()
-    if sum(bool(x) for x in (a.oasis3, a.adni, a.hcpa, a.csv)) != 1:
-        raise SystemExit('use um modo por vez: --oasis3, --adni, --hcpa ou --csv')
+    if sum(bool(x) for x in (a.oasis1, a.oasis3, a.adni, a.hcpa, a.csv)) != 1:
+        raise SystemExit('use um modo por vez: --oasis1, --oasis3, --adni, --hcpa ou --csv')
     a.janela = a.janela or (90 if a.adni else 365)
     if a.oasis3:
         out = modo_oasis3(a)
+    elif a.oasis1:
+        out = modo_oasis1(a)
     elif a.adni:
         out = modo_adni(a)
     elif a.hcpa:

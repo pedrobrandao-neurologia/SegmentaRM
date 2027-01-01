@@ -1,5 +1,5 @@
 #!/bin/bash
-# Normas do CUCA com bases de acesso controlado (OASIS-3, ADNI, HCP-Aging/AABC). Roda INTEIRO no computador de
+# Normas do CUCA com bases de acesso controlado (OASIS-1, OASIS-3, ADNI, HCP-Aging/AABC). Roda INTEIRO no computador de
 # quem aceitou os termos; passo a passo em docs/bases_controladas.md.
 #
 #   bash tools/bases_controladas.sh <pasta de trabalho> [etapa]
@@ -33,13 +33,14 @@ quer () { [ "$ETAPA" = tudo ] || [ "$ETAPA" = "$1" ]; }
 falta () { echo "PAROU: $1"; exit 1; }
 
 MAN=()
-for b in ${BASES:-oasis3 adni hcpa}; do
-  case "$b" in oasis3|adni|hcpa) ;; *) falta "base desconhecida em BASES: $b" ;; esac
+for b in ${BASES:-oasis1 oasis3 adni hcpa}; do
+  case "$b" in oasis1|oasis3|adni|hcpa) ;; *) falta "base desconhecida em BASES: $b" ;; esac
   if [ -s "$W/manifestos/$b.json" ]; then MAN+=("$b"); elif [ -n "${BASES:-}" ]; then falta "não há $W/manifestos/$b.json"; fi
 done
-[ ${#MAN[@]} -gt 0 ] || falta "nenhum manifesto em $W/manifestos (oasis3.json, adni.json ou hcpa.json); ver docs/bases_controladas.md"
+[ ${#MAN[@]} -gt 0 ] || falta "nenhum manifesto em $W/manifestos (oasis1.json, oasis3.json, adni.json ou hcpa.json); ver docs/bases_controladas.md"
+case " ${MAN[*]} " in *" oasis1 "*" oasis3 "*) echo "AVISO: OASIS-1 e OASIS-3 podem ter pessoas em comum, sem código que as ligue. Para usar só uma: BASES=\"oasis3 …\"" ;; esac
 export NORMAS_AGRADECIMENTOS="$W/agradecimentos.json"
-[ -f "$NORMAS_AGRADECIMENTOS" ] || echo '{ "adni": "", "hcpa": "" }' > "$NORMAS_AGRADECIMENTOS"
+[ -f "$NORMAS_AGRADECIMENTOS" ] || echo '{ "oasis1": "", "adni": "", "hcpa": "" }' > "$NORMAS_AGRADECIMENTOS"
 
 if quer conferir || quer testar || quer medir; then
   command -v node >/dev/null || falta "falta o Node.js"
