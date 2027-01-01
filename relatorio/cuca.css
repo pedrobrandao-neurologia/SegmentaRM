@@ -175,7 +175,8 @@ table.data.ap3 { font-size:6.3pt; } table.data.ap3 td, table.data.ap3 th { paddi
 table.data.ap4 { font-size:5.9pt; } table.data.ap4 td, table.data.ap4 th { padding-left:.3mm; padding-right:.3mm; } table.data.ap4 td.ic, table.data.ap4 th { font-size:5.5pt; }
 /* quebras de página: a caixa e a figura longas continuam na página seguinte; título não fica sozinho no pé */
 .marcadas { -webkit-box-decoration-break:clone; box-decoration-break:clone; } .marcadas .dlab, .marcadas .legend { break-after:avoid; }
-.mapafig .mapa2d { break-inside:avoid; }
+.mapafig .mapa2d, .mapafig .mapa3d { break-inside:avoid; }
+.mapafig .mapa3d-tit { break-after:avoid; }
 table.data tr.lobo, .fsum .grp { break-after:avoid; }
 /* nem começo nem fim de tabela com menos de quatro linhas numa página */
 table.data thead, table.data tbody tr:nth-child(-n+3) { break-after:avoid; }

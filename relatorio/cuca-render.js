@@ -72,7 +72,7 @@ function cucaMontar (D) {
   const yabplot = (Y) => {
     if (!Y) return '';
     const fileira = (titulo, alt, vistas, classe) => vistas && vistas.length
-      ? `<div class="nb"><div class="mapa3d-tit">${titulo}</div><div class="mapa3d mapayab ${classe}">${vistas.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="${alt}, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div></div>` : '';
+      ? `<div class="mapa3d-tit">${titulo}</div><div class="mapa3d mapayab ${classe}">${vistas.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="${alt}, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div>` : '';
     return fileira('Córtex em 3D · yabplot, atlas Desikan-Killiany', 'Córtex em 3D (yabplot)', Y.cortical, 'yab-cortex') +
       fileira('Subcortical em 3D · yabplot, atlas aseg', 'Subcortical em 3D (yabplot)', Y.subcortical, 'yab-sub') +
       (Y.legenda ? `<p class="mapa3d-leg">${esc(Y.legenda)}</p>` : '');
