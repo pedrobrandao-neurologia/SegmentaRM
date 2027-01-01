@@ -4,6 +4,28 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.22.0] — 2027-01-01
+
+**Relatório em PDF que cabe na página.** Pedido de Pedro (01/01/2027): tudo dentro da página, sem perder informação.
+Nenhuma medida, norma, z, percentil ou limiar muda.
+
+### Corrigido
+- **Tabelas dentro da margem:** a do cerebelo passava 7 mm da margem direita, e a dos núcleos, 2 mm quando havia muitas
+  medidas marcadas. Uma trava mede cada tabela antes de imprimir e reduz fonte e espaço se ela não couber.
+
+### Mudado
+- O vérmis do cerebelo virou uma tabela própria, com P, z e IC 90% em colunas (antes, tudo numa célula). O selo de
+  |z| ≥ 3 ficou mais curto ("≥3", explicado na legenda).
+- "Medidas marcadas", mapa topográfico e curvas continuam na página seguinte em vez de pular inteiros e deixar meia
+  página em branco. Título e cabeçalho de tabela não ficam sozinhos no pé da página.
+
+### Adicionado
+- **Código do z ajustado pelo tamanho da cabeça ("z aj."), ainda oculto** (DEC-39): conta, colunas no relatório, na tela
+  e nas exportações, e ferramentas do ajuste. As normas que ele usa estão em cálculo; até elas chegarem, a coluna não
+  aparece em lugar nenhum (`NORMAS_VIC_NO_APP` em `lib/versao.js`). Medição que levou à decisão: `docs/validacao/vic_ajuste.md`.
+- Teste de navegador `relatorio`: monta o relatório de um controle CC0 com todas as seções e confere, em A4, que
+  nenhuma tabela passa da margem e nenhum texto é cortado.
+
 ## [2.21.0] — 2026-12-30
 
 **Interface do app refeita em três etapas, com o relatório em destaque.** Pedido de Pedro (30/12/2026): manter a

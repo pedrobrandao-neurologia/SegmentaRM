@@ -48,12 +48,13 @@ BASES <- list(
                 agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, P30 AG066444, AW00006993."),
   # texto do agradecimento: copiar do termo aceito, palavra por palavra (docs/bases_controladas.md); o pacote não sai com PENDENTE
   adni = list(nome = "ADNI (Alzheimer's Disease Neuroimaging Initiative)", doi = "10.1212/WNL.0b013e3181cb3e25", licenca = "ADNI Data Use Agreement", agradecimento = "PENDENTE"),
+  oasis1 = list(nome = "OASIS-1 (Cross-Sectional)", doi = "10.1162/jocn.2007.19.9.1498", licenca = "OASIS-1 Data Use Agreement (pesquisa, não comercial)", agradecimento = "PENDENTE"),
   hcpa = list(nome = "HCP-Aging / AABC", doi = "10.1016/j.neuroimage.2018.10.009", licenca = "AABC / HCP-Aging Data Use Terms (não comercial)", agradecimento = "PENDENTE"))
 # NORMAS_AGRADECIMENTOS = JSON {"adni": "texto", "hcpa": "texto"} com o texto exigido por cada termo
 AGR <- Sys.getenv("NORMAS_AGRADECIMENTOS", "")
 if (nzchar(AGR)) for (b in names(ag <- fromJSON(AGR))) if (!is.null(BASES[[b]]) && nzchar(ag[[b]])) BASES[[b]]$agradecimento <- ag[[b]]
 # bases de acesso controlado: idade mínima e máxima não saem exatas (faixaDe)
-CONTROLADAS <- c("oasis3", "adni", "hcpa")
+CONTROLADAS <- c("oasis1", "oasis3", "adni", "hcpa")
 dir.create(VDIR, showWarnings = FALSE, recursive = TRUE)
 set.seed(20261003)
 
@@ -74,6 +75,20 @@ if (nzchar(FEN_RE)) {
   FEN <- grep(FEN_RE, names(d0), value = TRUE)
   if (!length(FEN)) stop("NORMAS_FENOTIPOS não casa com nenhuma coluna da tabela")
 }
+# Norma condicionada ao tamanho da cabeça: NORMAS_VIC=1 põe ln(VIC) na média (coluna vic da tabela).
+#   mu = pb(idade) + sexo + b·(ln VIC − ln vicRef) + random(sítio)
+# Só entram exames com VIC sem aviso do registro; a curva exportada é a de um VIC igual a vicRef.
+# O erro-padrão da curva usa a família normal no bootstrap (NORMAS_BOOT_NORMAL=1), bem mais rápida.
+COM_VIC <- Sys.getenv("NORMAS_VIC", "") == "1"
+BOOT_NORMAL <- Sys.getenv("NORMAS_BOOT_NORMAL", "") == "1"
+VIC_REF <- 1.5e6
+d0$lv <- 0
+nSemVic <- 0L
+if (COM_VIC) {
+  nSemVic <- sum(!(is.finite(d0$vic) & d0$vic > 0 & d0$vicAviso == 0))
+  d0 <- d0[is.finite(d0$vic) & d0$vic > 0 & d0$vicAviso == 0, ]; d0$sitio <- droplevels(d0$sitio)
+  d0$lv <- log(d0$vic / VIC_REF); FEN <- setdiff(FEN, "vic")
+}
 IDADES <- 18:90
 # mínimo e máximo de idade são a idade de uma pessoa: quando o extremo vem de base de acesso controlado,
 # sai arredondado à década, sem passar da grade; os das bases abertas saem exatos
@@ -86,20 +101,21 @@ CTRL <- gamlss.control(n.cyc = 200, trace = FALSE)
 zSHASHo <- function(y, mu, sigma, nu, tau) sinh(tau * asinh((y - mu) / sigma) - nu)
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+MU <- if (COM_VIC) ly ~ pb(idade) + sexoM + lv + random(sitio) else ly ~ pb(idade) + sexoM + random(sitio)
 ajustar <- function(dd, familia) {
   if (familia == "SHASHo") {
-    gamlss(ly ~ pb(idade) + sexoM + random(sitio), sigma.formula = ~ pb(idade) + sexoM,
+    gamlss(MU, sigma.formula = ~ pb(idade) + sexoM,
            nu.formula = ~ 1, tau.formula = ~ 1, family = SHASHo, data = dd, control = CTRL)
   } else {
-    gamlss(ly ~ pb(idade) + sexoM + random(sitio), sigma.formula = ~ pb(idade) + sexoM,
+    gamlss(MU, sigma.formula = ~ pb(idade) + sexoM,
            family = NO, data = dd, control = CTRL)
   }
 }
 
 # parâmetros populacionais (efeito de sítio = 0) para idades/sexos quaisquer
-popParams <- function(m, dd, idade, sexoM) {
+popParams <- function(m, dd, idade, sexoM, lv = 0) {
   ref <- levels(dd$sitio)[1]
-  nd <- data.frame(idade = idade, sexoM = sexoM, sitio = factor(rep(ref, length(idade)), levels = levels(dd$sitio)))
+  nd <- data.frame(idade = idade, sexoM = sexoM, lv = rep_len(lv, length(idade)), sitio = factor(rep(ref, length(idade)), levels = levels(dd$sitio)))
   p <- suppressWarnings(predictAll(m, newdata = nd, data = dd, type = "response", output = "list"))
   s <- getSmo(m, "mu", which = 2)
   b <- as.numeric(s$coef)[match(ref, levels(dd$sitio))]
@@ -117,7 +133,7 @@ ajusteFenotipo <- function(dd) {
 }
 
 zDe <- function(m, dd, novos) {
-  p <- popParams(m, dd, novos$idade, novos$sexoM)
+  p <- popParams(m, dd, novos$idade, novos$sexoM, novos$lv)
   zSHASHo(log(novos$y), p$mu, p$sigma, p$nu, p$tau)
 }
 
@@ -126,9 +142,9 @@ umFenotipo <- function(f) {
   t0 <- Sys.time()
   set.seed(20261003 + match(f, FEN))
   loso <- list()
-  d <- d0[is.finite(d0[[f]]) & d0[[f]] > 0, c("id", "sitio", "idade", "sexoM", f)]  # só as colunas do modelo: o gamlss recusa NA em qualquer outra
+  d <- d0[is.finite(d0[[f]]) & d0[[f]] > 0, c("id", "sitio", "idade", "sexoM", "lv", f)]  # só as colunas do modelo: o gamlss recusa NA em qualquer outra
   if (f == "vic") d <- d[d0$vicAviso[match(d$id, d0$id)] == 0, ]
-  names(d)[5] <- "y"; d$ly <- log(d$y); d$sitio <- droplevels(d$sitio)
+  names(d)[6] <- "y"; d$ly <- log(d$y); d$sitio <- droplevels(d$sitio)
   # 1º ajuste → exclui falha técnica (|z| > 5) → ajuste final
   a <- ajusteFenotipo(d)
   zz <- zSHASHo(d$ly, fitted(a$m, "mu"), fitted(a$m, "sigma"),
@@ -139,8 +155,9 @@ umFenotipo <- function(f) {
   es <- getSmo(m, "mu", which = 2)
   # σ_sítio exportado (vai para o IC do z): REML de um modelo misto com a mesma média (spline
   # natural da idade + sexo) — o λ local do random() do gamlss encolhe para 0 com sítios pequenos
-  sb <- tryCatch(as.numeric(VarCorr(lme(ly ~ splines::ns(idade, 4) + sexoM, random = ~ 1 | sitio, data = d,
-                                         method = "REML"))[1, "StdDev"]), error = function(e) es$sigb)
+  fixos <- if (COM_VIC) ly ~ splines::ns(idade, 4) + sexoM + lv else ly ~ splines::ns(idade, 4) + sexoM
+  reml <- tryCatch(do.call(lme, list(fixos, random = ~ 1 | sitio, data = d, method = "REML")), error = function(e) NULL)
+  sb <- if (is.null(reml)) es$sigb else as.numeric(VarCorr(reml)[1, "StdDev"])
   grade <- lapply(c(F = 0, M = 1), function(sx) {
     p <- popParams(m, dd, IDADES, rep(sx, length(IDADES)))
     list(mu = round(p$mu, 6), sigma = round(p$sigma, 6))
@@ -154,7 +171,7 @@ umFenotipo <- function(f) {
       ss <- sample(sitios, replace = TRUE)
       db <- do.call(rbind, lapply(seq_along(ss), function(i) { x <- dd[dd$sitio == ss[i], ]; x$sitio <- paste0(ss[i], "_", i); x }))
       db$sitio <- factor(db$sitio)
-      mb <- tryCatch(ajustar(db, a$familia), error = function(e) NULL)
+      mb <- tryCatch(ajustar(db, if (BOOT_NORMAL) "NO" else a$familia), error = function(e) NULL)
       if (is.null(mb)) next
       pb_ <- tryCatch(popParams(mb, db, rep(IDADES, 2), rep(c(0, 1), each = length(IDADES))), error = function(e) NULL)
       if (!is.null(pb_)) bm[[length(bm) + 1]] <- pb_$mu
@@ -180,6 +197,9 @@ umFenotipo <- function(f) {
     sitiosPorDecada = as.list(setNames(as.integer(sDec), levels(dec))),
     faixa = faixaDe(dd$idade, dd$sitio), bic = round(a$bic, 1),
     blup = as.list(setNames(round(as.numeric(es$coef), 4), levels(dd$sitio))))
+
+  if (COM_VIC) saida <- c(saida, list(expoenteVic = round(coef(m, "mu")[["lv"]], 4),
+    expoenteVicEP = if (is.null(reml)) NULL else round(summary(reml)$tTable["lv", "Std.Error"], 4)))
 
   # ---- validação deixando um sítio de fora
   for (s in levels(dd$sitio)) {
@@ -257,6 +277,10 @@ out <- list(
   idades = IDADES, n = nrow(d0), nSitios = nlevels(d0$sitio),
   sitios = lapply(split(d0, d0$sitio), function(x) list(n = nrow(x), base = x$base[1], fabricante = x$fabricante[1], modelo = x$modelo[1], campo = x$campo[1], faixa = faixaDe(x$idade, x$sitio))),
   fenotipos = saida)
+if (COM_VIC) {
+  out$modelo <- sub("sexo + random(sitio)", "sexo + b*(ln VIC - ln vicRef) + random(sitio)", out$modelo, fixed = TRUE)
+  out$vic <- list(ref = VIC_REF, faixa = range(d0$vic), nSemVic = nSemVic, bootstrap = if (BOOT_NORMAL) "normal" else "família do fenótipo")
+}
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null"), SAIDA)
 cat("→", SAIDA, "\n")
 if (length(faltam)) cat("ATENÇÃO: fenótipos SEM ajuste (fora do JSON):", paste(faltam, collapse = ", "), "\n")

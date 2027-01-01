@@ -12,6 +12,11 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 **Privacidade:** tudo roda no seu navegador. Nenhuma imagem e nenhum dado saem do dispositivo.
 
+## O que mudou na versão 2.22.0
+
+- **Relatório em PDF.** Todas as tabelas cabem na página, e há menos espaço em branco. O vérmis do cerebelo ganhou
+  tabela própria. Nenhum número mudou e nenhuma informação saiu.
+
 ## O que mudou na versão 2.21.0
 
 - **Três etapas.** No alto da tela: 1 Pipeline completo, 2 Cerebelo, 3 Medula cervical. Cada uma mostra se

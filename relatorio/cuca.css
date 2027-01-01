@@ -86,15 +86,16 @@ ul { margin:0; padding-left:3.2mm; } li { margin:.5mm 0; }
 
 /* tabelas */
 table.data { width:100%; border:1px solid var(--hair); border-collapse:separate; border-spacing:0; font-size:7.2pt; font-variant-numeric:tabular-nums; }
-table.data th { font-size:6.8pt; font-weight:700; color:#000; text-align:right; vertical-align:bottom; padding:1.5mm 1.1mm .9mm; border-bottom:1px solid var(--hair); background:#fff; }
+table.data th { font-size:6.8pt; font-weight:700; color:#000; text-align:right; vertical-align:bottom; padding:1.5mm .8mm .9mm; border-bottom:1px solid var(--hair); background:#fff; }
 table.data th.grp { text-align:center; }
-table.data td { padding:.5mm 1.1mm; text-align:right; white-space:nowrap; border-bottom:1px solid var(--hair); }
+table.data td { padding:.5mm .8mm; text-align:right; white-space:nowrap; border-bottom:1px solid var(--hair); }
 table.data tbody tr:last-child td { border-bottom:0; }
-table.data .l { text-align:left; white-space:normal; min-width:27mm; }
+table.data .l { text-align:left; white-space:normal; min-width:25mm; }
 table.data .sep { border-left:1px solid var(--hair); }
 table.data td.ic { color:var(--mute); font-size:6.5pt; }
 table.data td.mu { color:var(--mute); }
 table.data td.z { font-weight:700; }
+table.data td.zaj { color:var(--theme); }
 table.data .pre { color:var(--theme); font-weight:700; }
 table.data tr.lobo td { background:var(--line); font-weight:700; }
 table.data tr.parc td.l { padding-left:3mm; }
@@ -106,11 +107,11 @@ table.data td.f2, table.data td.f2.mu, table.data td.f2.ic { color:var(--flag-te
 table.data td.fn.f1 { box-shadow:inset 2.2pt 0 0 var(--flag-bar1); }
 table.data td.fn.f2 { box-shadow:inset 2.2pt 0 0 var(--flag-bar2); font-weight:700; }
 /* mini-gráfico de z */
-th.fc, td.fc { width:25mm; text-align:center; padding-left:1.4mm; padding-right:1.4mm; }
+th.fc, td.fc { width:21.6mm; text-align:center; }
 th.fc em { display:block; font-style:normal; font-weight:400; font-size:5.6pt; }
 .scale { display:flex; justify-content:space-between; font-size:5.2pt; padding:0 .4mm; }
 .scale i { font-style:normal; }
-svg.strip { display:block; width:23mm; height:2.75mm; margin:0 auto; }
+svg.strip { display:block; width:20mm; height:2.4mm; margin:0 auto; }
 svg.strip .band { fill:#eef2f4; } svg.strip .zero { stroke:#98a2b3; stroke-width:.6; }
 svg.strip .t3 { stroke:#d0d5dd; stroke-width:.5; stroke-dasharray:1 1; }
 svg.strip .ci { stroke:#7f97a1; stroke-width:1.1; } svg.strip .pt { fill:var(--link); stroke:var(--link); stroke-width:.7; }
@@ -119,8 +120,8 @@ svg.strip .ci.f2 { stroke:var(--flag-bar2); } svg.strip .pt.f2 { fill:var(--flag
 svg.strip .pt.hollow { fill:#fff; }
 
 /* métodos e reprodutibilidade */
-.metodos { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.4mm 5mm; font-size:6.9pt; }
-.metodos h4 { margin-top:0; color:var(--theme); } .metodos p { margin:0; } .metodos > div { break-inside:avoid; } .repro { break-inside:avoid; }
+.metodos { columns:3; column-gap:5mm; font-size:6.9pt; }
+.metodos h4 { margin-top:0; color:var(--theme); } .metodos p { margin:0; } .metodos > div { break-inside:avoid; margin-bottom:2mm; } .repro { break-inside:avoid; }
 .repro { margin-top:3.4mm; font-size:6.7pt; } .repro h4 { margin-top:.6mm; }
 .hash { font-family:'PlexMono',ui-monospace,monospace; font-size:5.1pt; word-break:break-all; color:var(--mute); line-height:1.4; }
 .cred, .tiny { font-size:6.2pt; color:var(--mute); }
@@ -138,16 +139,14 @@ table.data tr { break-inside:avoid; }
 .graf svg { width:100%; display:block; }
 .graf svg text { font-family:'SourceSans3',sans-serif; font-size:6.4px; fill:#6b6b6b; }
 .refs { margin-top:2.4mm; }
-.refs ol { margin:0; padding-left:5mm; columns:2; column-gap:6mm; font-size:6.4pt; line-height:1.4; color:var(--text); }
-.refs li { break-inside:avoid; margin-bottom:.8mm; overflow-wrap:anywhere; }
+.refs ol { margin:0; padding-left:5mm; columns:2; column-gap:6mm; font-size:6pt; line-height:1.32; color:var(--text); }
+.refs li { break-inside:avoid; margin-bottom:.5mm; overflow-wrap:anywhere; }
 
 /* 2.7.0: tabela do cerebelo (CerebNet) */
-table.cereb tr.grp td { font-weight:600; font-size:6.6pt; color:var(--theme); text-transform:uppercase; letter-spacing:.04em; padding-top:1.6mm; border-bottom:1px solid var(--hair); }
 table.cereb tr.tot td { font-weight:600; }
-table.cereb { width:auto; min-width:70%; }
-table.cereb .tz { color:var(--mute); font-size:6.4pt; margin-left:1.2mm; }
+table.cereb.vermis { width:58%; margin-top:2mm; }
 table.cereb .cls { color:var(--mute); font-size:6.4pt; font-weight:400; }
-table.cereb th.l, table.cereb td.l { white-space:normal; min-width:62mm; }
+table.cereb th.l, table.cereb td.l { white-space:normal; min-width:36mm; }
 
 /* mapa topográfico (diagramas do ggseg): desenho vetorial 2D e vistas 3D do subcortical */
 .mapafig { margin-top:2.6mm; }
@@ -168,3 +167,19 @@ table.cereb th.l, table.cereb td.l { white-space:normal; min-width:62mm; }
 .medula .medsag img { width:100%; display:block; background:#000; }
 .medula .medsag figcaption { font-size:6.4pt; color:var(--mute); padding-top:.6mm; }
 .medula .medperfil svg { display:block; width:100%; height:auto; margin-top:1.5mm; }
+
+/* 2.22.0: o que não cabe na largura aperta (fonte e espaço), sem perder coluna; ver ajustarTabelas em cuca-render.js */
+table.data.ap1 { font-size:6.9pt; } table.data.ap1 td, table.data.ap1 th { padding-left:.6mm; padding-right:.6mm; }
+table.data.ap2 { font-size:6.6pt; } table.data.ap2 td, table.data.ap2 th { padding-left:.5mm; padding-right:.5mm; } table.data.ap2 td.ic, table.data.ap2 th { font-size:6.2pt; }
+table.data.ap3 { font-size:6.3pt; } table.data.ap3 td, table.data.ap3 th { padding-left:.4mm; padding-right:.4mm; } table.data.ap3 td.ic, table.data.ap3 th { font-size:5.9pt; }
+table.data.ap4 { font-size:5.9pt; } table.data.ap4 td, table.data.ap4 th { padding-left:.3mm; padding-right:.3mm; } table.data.ap4 td.ic, table.data.ap4 th { font-size:5.5pt; }
+/* quebras de página: a caixa e a figura longas continuam na página seguinte; título não fica sozinho no pé */
+.marcadas { -webkit-box-decoration-break:clone; box-decoration-break:clone; } .marcadas .dlab, .marcadas .legend { break-after:avoid; }
+.mapafig .mapa2d, .mapafig .mapa3d { break-inside:avoid; }
+.mapafig .mapa3d-tit { break-after:avoid; }
+table.data tr.lobo, .fsum .grp { break-after:avoid; }
+/* nem começo nem fim de tabela com menos de quatro linhas numa página */
+table.data thead, table.data tbody tr:nth-child(-n+3) { break-after:avoid; }
+table.data tbody tr:nth-last-child(-n+3) { break-before:avoid; }
+.destaque { break-inside:avoid; }
+p { orphans:3; widows:3; }

@@ -58,7 +58,7 @@
 <main>
 
 <section id="inicio">
-  <span class="selo">Wiki · versão 2.21.0</span>
+  <span class="selo">Wiki · versão 2.22.0</span>
   <h1>CUCA: tutorial de uso</h1>
   <p class="lead">O CUCA (Cerebral Unsupervised Computational Anatomy) mede volumes cerebrais em ressonância magnética ponderada em T1, compara com normas do próprio método e gera um relatório. Tudo roda no navegador: nenhuma imagem sai do computador.</p>
   <div class="aviso"><p><b>Uso em pesquisa e ensino.</b> O CUCA não é dispositivo médico, não tem registro na ANVISA e não substitui a leitura radiológica. Um percentil ou z fora da faixa não é diagnóstico.</p></div>
@@ -416,6 +416,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
+    <tr><td><b>2.22.0</b></td><td>01/01/2027</td><td>Relatório em PDF com todas as tabelas dentro da página e menos espaço em branco. O vérmis do cerebelo ganha tabela própria. Nenhum número muda.</td></tr>
     <tr><td><b>2.21.0</b></td><td>30/12/2026</td><td>Tela do app refeita em três etapas (pipeline completo, cerebelo, medula cervical), com o botão do relatório em destaque e os resultados em cinco abas. O cerebelo ganha tabela na tela. O relatório e os números não mudam.</td></tr>
     <tr><td><b>2.20.0</b></td><td>13/12/2026</td><td>Relatório: duas figuras 3D do yabplot (córtex e subcortical) logo abaixo do desenho do ggseg, coloridas com a mesma paleta de z. Nenhuma medida, norma ou limiar muda.</td></tr>
     <tr><td><b>2.19.1</b></td><td>10/12/2026</td><td>Correção: o passo da medula falhava em todo navegador com placa de vídeo ("Failed to compile fragment shader"). Agora roda em WebGL, e um teste de navegador confere a rede contra o PyTorch.</td></tr>
@@ -620,7 +621,7 @@
   </ol>
 </section>
 
-<p class="rodape">CUCA · wiki da versão 2.21.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
+<p class="rodape">CUCA · wiki da versão 2.22.0 · uso em pesquisa e ensino · não é dispositivo médico.</p>
 </main>
 </div>
 <script src="./wiki.js"></script>

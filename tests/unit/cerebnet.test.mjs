@@ -184,7 +184,7 @@ test('normas do cerebelo: z pela mesma conta das normas próprias, no relatório
   const r = ctx.cucaMontar(JSON.parse(JSON.stringify(D)))
   const quadro = (r.html.match(/Medidas marcadas\*[\s\S]*?<\/aside>/) || [''])[0]
   assert.ok(/<span class="tag f2">Crus I do cerebelo E \(P &lt; 0,1; z [−-]\d/.test(quadro) && !/Crus I do cerebelo D/.test(quadro) && !/Vérmis/.test(quadro), 'só o lóbulo com z < −3 entra no quadro, como alterado')
-  const tab = (r.html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  const tab = (r.html.match(/<table class="data cereb[\s\S]*?<\/table>/g) || []).join('')
   assert.equal((tab.match(/†/g) || []).length, 2, 'duas medidas com †')
   assert.ok(/<th>P<\/th><th>z<\/th>/.test(tab) && /<td class="l fn f2">Crus I <span class="cls">\(lóbulo semilunar superior\)<\/span><\/td><td class="f2">/.test(tab) && (tab.match(/class="l fn f[12]"/g) || []).length === 1, 'tabela com P e z; só a linha marcada leva a classe de marcação')
   // modo clínico (claim experimental): sem P e sem z
@@ -236,8 +236,8 @@ test('normas do cerebelo com erro de medida: IC 90% do z, sem mudar o z', async 
   assert.ok(Array.isArray(crus.E.ic) && crus.E.ic.length === 2 && Array.isArray(crus.D.ic))
   assert.match(D.notas.cerebelo, /IC 90% do z: erro de medida do cerebelo no teste-reteste/)
   const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
-  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
-  assert.equal((tab.match(/<th>IC 90%<\/th>/g) || []).length, 2)
+  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb[\s\S]*?<\/table>/g) || []).join('')
+  assert.equal((tab.match(/<th>IC 90%<\/th>/g) || []).length, 3, 'esquerdo, direito e vérmis')
   const csv = statsToCSV(stats, meta)
   const cab = csv.replace(/^﻿/, '').split('\r\n')[0].split(/[;,]/); const li = csv.split('\r\n').find(l => /Left_CrusI/.test(l)).split(/[;,]/)
   assert.ok(li[cab.indexOf('ic90_z_inf')] !== '' && li[cab.indexOf('ic90_z_sup')] !== '')
@@ -320,7 +320,7 @@ test('nomes clássicos do cerebelo: entre parênteses na tabela do relatório', 
   assert.ok(!('classico' in D.cerebelo.agregados[0]), 'agregados sem nome clássico')
   assert.match(D.notas.cerebelo, /Crus I e Crus II formam o lóbulo ansiforme/); assert.match(D.notas.cerebelo, /fissura primária \(entre V e VI\)/); assert.match(D.notas.cerebelo, /variam entre atlas/)
   const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js').toString(), ctx)
-  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb">[\s\S]*?<\/table>/) || [''])[0]
+  const tab = (ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html.match(/<table class="data cereb[\s\S]*?<\/table>/g) || []).join('')
   assert.equal((tab.match(/<span class="cls">/g) || []).length, 16)
   assert.ok(/Lóbulo IX <span class="cls">\(tonsila cerebelar\)<\/span>/.test(tab) && /Vérmis X <span class="cls">\(nódulo\)<\/span>/.test(tab) && /Corpo medular <span class="cls">\(árvore da vida, arbor vitae\)<\/span>/.test(tab))
   // CSV e quadro de medidas marcadas seguem com os nomes do CerebNet
