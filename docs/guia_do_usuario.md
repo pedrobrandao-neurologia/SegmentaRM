@@ -14,13 +14,8 @@ clínica avaliada: todas aparecem como **experimentais**.
 
 ## O que mudou na versão 2.22.0
 
-- **z aj., ao lado do z.** É o mesmo z, ajustado pelo tamanho da cabeça: compara o exame a pessoas da mesma idade,
-  do mesmo sexo e com a cabeça do mesmo tamanho. Numa cabeça pequena, todas as estruturas tendem a ser menores, e o z
-  sem ajuste pode sair baixo só por isso.
-- **O que não muda.** As marcações (limítrofe e alterado), os alertas e a correção de Holm seguem com o z de sempre.
-- **Quando não aparece.** Se o volume intracraniano tem aviso do registro, ou está fora da faixa dos controles, o
-  relatório fica sem z ajustado e diz o motivo.
-- **Relatório em PDF.** Todas as tabelas cabem na página, e há menos espaço em branco. O vérmis ganhou tabela própria.
+- **Relatório em PDF.** Todas as tabelas cabem na página, e há menos espaço em branco. O vérmis do cerebelo ganhou
+  tabela própria. Nenhum número mudou e nenhuma informação saiu.
 
 ## O que mudou na versão 2.21.0
 

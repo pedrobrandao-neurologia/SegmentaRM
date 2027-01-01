@@ -26,8 +26,21 @@ export function statsDoControle (v, p) {
   return aplicarVolumesSuaves(s, v.softExato, 'exato')
 }
 
+/**
+ * Normas com o tamanho da cabeça para os testes: as do app, se já acompanham a versão; senão, uma SINTÉTICA
+ * (as normas em uso com expoente 0,75 para todas as medidas), que só serve para conferir a conta e a página.
+ */
+export function normasVicDeTeste () {
+  const M = 'models/normative/'
+  if (existe(M + 'normas_vic_ampliadas.json')) return ler(M + 'normas_vic_ampliadas.json')
+  const [a, p, c] = ['normas_segmentarm_ampliadas.json', 'normas_parcelas_ampliadas.json', 'normas_cerebelo_ampliadas.json'].map(f => ler(M + f))
+  const fenotipos = {}
+  for (const n of [a, p, c]) for (const [k, f] of Object.entries(n.fenotipos)) if (k !== 'vic' && !/^esp-/.test(k)) fenotipos[k] = { ...f, expoenteVic: 0.75 }
+  return { ...a, fenotipos, vic: { ref: 1.5e6, faixa: [1.05e6, 2.05e6], nSemVic: 0 } }
+}
+
 /** { dados, norms } do controle; opts.escala multiplica os volumes (para encher as marcações) */
-export async function relatorioDoControle (id, { escala = 1, vic = true } = {}) {
+export async function relatorioDoControle (id, { escala = 1, vic = true, ajuste = true } = {}) {
   globalThis.fetch = async (u) => { const f = String(u).replace(/^\.\//, ''); return { ok: existe(f), json: async () => ler(f) } }
   await N.loadNorms()
   const v = achar('dados/normas_v2', id, 'softExato'); const p = achar('dados/parcelas', id, 'parcelas')
@@ -36,7 +49,7 @@ export async function relatorioDoControle (id, { escala = 1, vic = true } = {}) 
   const quem = { age: v.idade, sex: v.sexo }; const M = 'models/normative/'
   const icv = { vic_mm3: v.vic, aviso: vic ? v.vicAviso : 'registro ao template de qualidade baixa' }
   const vicOk = icv.aviso ? null : icv.vic_mm3
-  const normasVic = process.env.NORMAS_VIC_TESTE ? JSON.parse(fs.readFileSync(process.env.NORMAS_VIC_TESTE, 'utf8')) : ler(M + 'normas_vic_ampliadas.json')
+  const normasVic = ajuste ? normasVicDeTeste() : undefined
   const model = 'SynthSeg 1.0 + DKT (FastSurfer (3 vistas))'
   const normasProprias = ler(M + 'normas_segmentarm_ampliadas.json'); const normasParcelas = ler(M + 'normas_parcelas_ampliadas.json')
   const norms = N.compareToNorms(stats, quem, { ferramentaPaciente: model, metodoVolume: 'suave', normasProprias, normasParcelas, normasVic, erroMedida: ler(M + 'erro_medida.json'), erroMedidaParcelas: ler(M + 'erro_medida_parcelas.json'), vic: vicOk })
@@ -47,7 +60,7 @@ export async function relatorioDoControle (id, { escala = 1, vic = true } = {}) 
   if (c) {
     const AG = { 'Left-Cerebellum-Cortex': 8, 'Right-Cerebellum-Cortex': 47, Cbm_Vermis: 632 }
     cerebelo = { modelo: 'CerebNet v1.0.0', estruturas: Object.entries(c.cerebelo.v).map(([nome, mm3]) => ({ nome, mm3 })), agregados: Object.entries(c.cerebelo.ag).map(([nome, mm3]) => ({ nome, fsId: AG[nome], mm3 })) }
-    cerebelo.normativo = N.compararCerebelo(cerebelo, quem, ler(M + 'normas_cerebelo_ampliadas.json'), ler(M + 'erro_medida_cerebelo.json'), { normasVic, vic: vicOk })
+    cerebelo.normativo = N.compararCerebelo(cerebelo, quem, ler(M + 'normas_cerebelo_ampliadas.json'), ler(M + 'erro_medida_cerebelo.json'), ajuste ? { normasVic, vic: vicOk } : null)
   }
   let medula = null
   if (m && m.medula.estado === 'ok') {

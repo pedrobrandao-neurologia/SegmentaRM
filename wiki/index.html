@@ -385,7 +385,6 @@
     <tr><th>O que aparece</th><th>O que é</th><th>O que não é</th></tr>
     <tr><td><b>Volume</b></td><td>O volume medido da estrutura neste exame.</td><td>Não é comparável ao de outras ferramentas.</td></tr>
     <tr><td><b>Percentil e z</b></td><td>Posição em relação a adultos saudáveis da mesma idade e sexo, medidos pelo mesmo método. z = 0 é a mediana.</td><td>Não é probabilidade de doença. z baixo pode vir de variação normal, de erro de segmentação ou do aparelho.</td></tr>
-    <tr><td><b>z aj.</b></td><td>O mesmo z, comparado a pessoas com o mesmo tamanho de cabeça (volume intracraniano).</td><td>Não marca medida nem gera alerta. Não aparece quando o volume intracraniano tem aviso.</td></tr>
     <tr><td><b>IC 90% do z</b></td><td>Faixa em que o z poderia estar por causa do erro de medida e da diferença entre aparelhos.</td><td>Não cobre erro grosseiro de segmentação; para isso serve a inspeção.</td></tr>
     <tr><td><b>† ao lado do z</b> (cerebelo)</td><td>Medida cujos centis não ficaram calibrados em sítio não visto.</td><td>Não invalida o volume.</td></tr>
     <tr><td><b>|z| ≥ 3</b></td><td>Achado atípico: confira a segmentação antes de qualquer leitura.</td><td>—</td></tr>
@@ -417,7 +416,7 @@
   <p>O CUCA usa versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de rede, normas, cálculo do z ou limiares sobe a versão, gera hashes novos e é registrada em <code>docs/validacao/</code>. A versão em uso aparece no relatório e nas exportações. O registro completo é o arquivo <code>CHANGELOG.md</code> do repositório.</p>
   <div class="tabela"><table>
     <tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr>
-    <tr><td><b>2.22.0</b></td><td>01/01/2027</td><td>z ajustado pelo tamanho da cabeça (z aj.) ao lado do z, nas tabelas, na tela e nas exportações. O z, as marcações e os alertas não mudam. Relatório em PDF com todas as tabelas dentro da página.</td></tr>
+    <tr><td><b>2.22.0</b></td><td>01/01/2027</td><td>Relatório em PDF com todas as tabelas dentro da página e menos espaço em branco. O vérmis do cerebelo ganha tabela própria. Nenhum número muda.</td></tr>
     <tr><td><b>2.21.0</b></td><td>30/12/2026</td><td>Tela do app refeita em três etapas (pipeline completo, cerebelo, medula cervical), com o botão do relatório em destaque e os resultados em cinco abas. O cerebelo ganha tabela na tela. O relatório e os números não mudam.</td></tr>
     <tr><td><b>2.20.0</b></td><td>13/12/2026</td><td>Relatório: duas figuras 3D do yabplot (córtex e subcortical) logo abaixo do desenho do ggseg, coloridas com a mesma paleta de z. Nenhuma medida, norma ou limiar muda.</td></tr>
     <tr><td><b>2.19.1</b></td><td>10/12/2026</td><td>Correção: o passo da medula falhava em todo navegador com placa de vídeo ("Failed to compile fragment shader"). Agora roda em WebGL, e um teste de navegador confere a rede contra o PyTorch.</td></tr>
@@ -573,7 +572,6 @@
     <dt>Hash SHA-256</dt><dd>Impressão digital de um arquivo. Se o arquivo muda, o hash muda; serve para saber exatamente quais pesos e normas geraram um resultado.</dd>
     <dt>HOC</dt><dd>Ocupação hipocampal: hipocampo ÷ (hipocampo + corno temporal).</dd>
     <dt>IA</dt><dd>Índice de assimetria: 200 × (E − D) ÷ (E + D), em %. Positivo = esquerda maior.</dd>
-    <dt>z aj.</dt><dd>z ajustado pelo tamanho da cabeça: vem de normas com o volume intracraniano na média.</dd>
     <dt>IC 90% do z</dt><dd>Intervalo que reúne o erro de medida, a variância entre sítios e o erro da curva.</dd>
     <dt>ICC</dt><dd>Coeficiente de correlação intraclasse: concordância entre medidas repetidas, de 0 a 1.</dd>
     <dt>MDC95</dt><dd>Mínima mudança detectável: 2,77 × erro de medida. Variação menor não se distingue do erro.</dd>

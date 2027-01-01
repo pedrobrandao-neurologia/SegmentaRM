@@ -21,7 +21,7 @@ import { makeZip } from './lib/zip.js'
 import { arquivosBids, tabelaLonga, paraTsv, COLUNAS_LONGAS, proveniencia, rotuloBids } from './lib/bids.js'
 import { fuseDKT } from './lib/dkt-fusion.js'
 import { loadNorms, compareToNorms, compararCerebelo, compararMedula, formatPercentil, seloNorma, erroMedida, metodoDoVolumeDaNorma, normaComMediaEncolhida, parcelacaoDasNormas, fraseMultiplicidadeParcelas, fraseCentisParcelas } from './lib/normative.js'
-import { VERSION, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
+import { VERSION, NORMAS_VIC_NO_APP, VOLUME_SUAVE, rotuloDoVolumeSuave } from './lib/versao.js'
 import { situacao, statusDaMedida, criteriosFaltantes } from './lib/claims.js'
 import { cortesPadronizados, novoRegistro, textoInspecao, inspecaoReprova, razaoDoBloqueio } from './lib/inspecao.js'
 import { carregarReferenciaDaNitidez, situarNitidez, textoDaNitidez } from './lib/nitidez.js'
@@ -2879,6 +2879,7 @@ function carregarNormasDasParcelas () {
 // aparece ao lado do z; a mesma amostra das normas CUCA em uso, carregadas na primeira comparação
 let normasVicP = null
 function carregarNormasVic () {
+  if (!NORMAS_VIC_NO_APP) return Promise.resolve(null)
   if (!normasVicP) {
     const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
     normasVicP = Promise.all([ler('normas_vic.json'), ler('normas_vic_ampliadas.json')]).then(([cc0, ampliada]) => {
@@ -2944,7 +2945,7 @@ function normativoDoCerebelo () {
   if (!state.cereb || !nc || !state.normasPropriasAtivas) return null
   const age = parseFloat($('age').value); const sex = $('sex').value
   if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
-  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null, nc.erro || null, { normasVic: normasVicDaAmostra(), vic: vicUtilizavel() })
+  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null, nc.erro || null, NORMAS_VIC_NO_APP ? { normasVic: normasVicDaAmostra(), vic: vicUtilizavel() } : null)
 }
 const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
 // referência de assimetria dos lobos e das parcelas da amostra em uso, quando o exame tem a
@@ -2976,7 +2977,7 @@ function normOpts () {
     // o VIC só entra na comparação com as normas próprias (é o mesmo eTIV afim dos controles)
     vic: vicUtilizavel(),
     // z ajustado pelo tamanho da cabeça, ao lado do z (a amostra é a das normas em uso)
-    normasVic: normasVicDaAmostra(),
+    normasVic: NORMAS_VIC_NO_APP ? normasVicDaAmostra() : undefined,
     calibracao: state.calibracao || null
   }
 }

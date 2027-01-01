@@ -5,16 +5,25 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import { avaliarPelaCabeca, motivoSemAjusteDaCabeca, avaliarProprio, volumeProprioNoZ, compararCerebelo } from '../../lib/normative.js'
 import { statsToCSV, statsToJSON } from '../../lib/stats.js'
-import { relatorioDoControle } from '../relatorio_exame.mjs'
+import { NORMAS_VIC_NO_APP } from '../../lib/versao.js'
+import { relatorioDoControle, normasVicDeTeste } from '../relatorio_exame.mjs'
 
 const ler = (f) => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8')
 const M = 'models/normative/'
 const ARQ = { ampliada: ['normas_vic_ampliadas.json', 'normas_segmentarm_ampliadas.json', 'normas_parcelas_ampliadas.json', 'normas_cerebelo_ampliadas.json'], cc0: ['normas_vic.json', 'normas_segmentarm.json', 'normas_parcelas.json', 'normas_cerebelo.json'] }
-const N = Object.fromEntries(Object.entries(ARQ).map(([k, v]) => [k, v.map(f => JSON.parse(ler(M + f)))]))
+const existe = (f) => fs.existsSync(new URL('../../' + M + f, import.meta.url))
+const json = (f) => JSON.parse(ler(M + f))
+const NV = normasVicDeTeste() // sintética enquanto os arquivos não acompanham o app
 const quem = { age: 65, sex: 'F' }
 
-test('arquivos: as mesmas medidas de volume, a mesma amostra e sem dado individual', () => {
-  for (const [nome, [nv, seg, par, cb]] of Object.entries(N)) {
+test('chave do app: a coluna só liga com os arquivos presentes, no cache e no manifesto', () => {
+  const todos = ['normas_vic.json', 'normas_vic_ampliadas.json']
+  assert.deepEqual(todos.map(existe), todos.map(() => NORMAS_VIC_NO_APP))
+  for (const f of todos) for (const onde of ['sw.js', 'tools/manifesto_sha256.mjs']) assert.equal(ler(onde).includes(f), NORMAS_VIC_NO_APP, onde + ' ' + f)
+})
+
+test('arquivos: as mesmas medidas de volume, a mesma amostra e sem dado individual', { skip: NORMAS_VIC_NO_APP ? false : 'os arquivos ainda não acompanham o app' }, () => {
+  for (const [nome, [nv, seg, par, cb]] of Object.entries(ARQ).map(([k, v]) => [k, v.map(json)])) {
     const esperadas = [...Object.keys(seg.fenotipos).filter(k => k !== 'vic'), ...Object.keys(par.fenotipos).filter(k => !/^esp-/.test(k)), ...Object.keys(cb.fenotipos)].sort()
     assert.deepEqual(Object.keys(nv.fenotipos).sort(), esperadas, nome)
     assert.equal(esperadas.length, 127)
@@ -29,7 +38,7 @@ test('arquivos: as mesmas medidas de volume, a mesma amostra e sem dado individu
 })
 
 test('conta: mediana do VIC de referência, lei de potência e mesmo z com cabeça e volume proporcionais', () => {
-  const nv = N.ampliada[0]
+  const nv = NV
   for (const k of ['Left-Hippocampus', 'CortexVol', 'ctx-lh-entorhinal', 'cbm-Left_CrusI']) {
     const b = nv.fenotipos[k].expoenteVic; const v0 = volumeProprioNoZ(nv, k, 'F', 65, -1.2)
     assert.ok(Math.abs(avaliarPelaCabeca(nv, k, quem, v0, nv.vic.ref).z + 1.2) < 1e-6, k)
@@ -44,7 +53,7 @@ test('conta: mediana do VIC de referência, lei de potência e mesmo z com cabe�
 })
 
 test('intervalo: centrado no z, com o erro de medida do VIC somado em quadratura', () => {
-  const nv = N.ampliada[0]; const erro = JSON.parse(ler(M + 'erro_medida.json')); const k = 'Left-Hippocampus'
+  const nv = NV; const erro = JSON.parse(ler(M + 'erro_medida.json')); const k = 'Left-Hippocampus'
   const v = volumeProprioNoZ(nv, k, 'F', 65, -1)
   const sem = avaliarPelaCabeca(nv, k, quem, v, 1.4e6, erro, null); const com = avaliarPelaCabeca(nv, k, quem, v, 1.4e6, erro, erro.estruturas.vic.intraPct)
   const larg = (e) => e.ic90[1] - e.ic90[0]
@@ -53,7 +62,7 @@ test('intervalo: centrado no z, com o erro de medida do VIC somado em quadratura
 })
 
 test('condições: sem VIC, com aviso ou fora da faixa dos controles não há z ajustado, e o motivo é dito', async () => {
-  const nv = N.ampliada[0]
+  const nv = NV
   assert.match(motivoSemAjusteDaCabeca(null, 1.4e6), /não foram carregadas/)
   assert.match(motivoSemAjusteDaCabeca(nv, null), /não foi medido ou tem aviso/)
   assert.match(motivoSemAjusteDaCabeca(nv, 3e6), /3000 cm³\) está fora da faixa dos controles/)
@@ -84,6 +93,14 @@ test('relatório, CSV e JSON: z ajustado ao lado do z, sem mudar o z, as marcaç
   assert.equal(c(hip, 'z_ajustado_vic'), it.ajustado.z.toFixed(2)); assert.equal(c(hip, 'z'), it.z.toFixed(2)); assert.ok(c(hip, 'ic90_z_ajustado_inf') !== '')
   const j = JSON.parse(statsToJSON(com.stats, com.meta))
   assert.ok(j.normativo.ajuste_cabeca.ativo && j.normativo.subcorticais[0].ajustado.expoente > 0)
-  assert.equal(avaliarProprio(N.ampliada[1], 'Left-Hippocampus', com.meta.sex, com.meta.age, it.value).z.toFixed(6), it.z.toFixed(6))
-  assert.ok(!('ajusteCabeca' in compararCerebelo(com.meta.cerebelo, { age: com.meta.age, sex: com.meta.sex }, N.ampliada[3])), 'sem as normas com VIC, o cerebelo segue como antes')
+  assert.equal(avaliarProprio(json(ARQ.ampliada[1]), 'Left-Hippocampus', com.meta.sex, com.meta.age, it.value).z.toFixed(6), it.z.toFixed(6))
+  assert.ok(!('ajusteCabeca' in compararCerebelo(com.meta.cerebelo, { age: com.meta.age, sex: com.meta.sex }, json(ARQ.ampliada[3]))), 'sem as normas com VIC, o cerebelo segue como antes')
+})
+
+test('sem as normas com o tamanho da cabeça (app de hoje), nada do z ajustado aparece', { skip: NORMAS_VIC_NO_APP && 'as normas acompanham o app' }, async () => {
+  const r = await relatorioDoControle('ds004856_sub-4169_w1', { ajuste: false }); const D = r.dados()
+  const ctx = {}; vm.runInNewContext(ler('relatorio/cuca-render.js'), ctx)
+  const html = ctx.cucaMontar(JSON.parse(JSON.stringify(D))).html
+  assert.ok(!('ajusteCabeca' in r.norms) && !('ajuste_cabeca' in D) && D.notas.cabeca === '' && !/z aj\.|tamanho da cabeça/.test(html))
+  assert.ok(!/ajustado_vic/.test(statsToCSV(r.stats, r.meta)))
 })

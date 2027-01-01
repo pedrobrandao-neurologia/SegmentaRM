@@ -13,7 +13,7 @@ const PX = 96 / 25.4
 export async function testeRelatorio () {
   const R = relator('RELATÓRIO'); const { srv, url } = await servidor(); const b = await navegador()
   try {
-    for (const [nome, id, opts] of [['completo', 'ds004856_sub-4169_w1', {}], ['marcado', 'ds004856_sub-4169_w1', { escala: 0.7 }], ['sem-vic', 'ds004856_sub-4169_w1', { vic: false }]]) {
+    for (const [nome, id, opts] of [['completo', 'ds004856_sub-4169_w1', { ajuste: false }], ['ajustado', 'ds004856_sub-4169_w1', {}], ['marcado', 'ds004856_sub-4169_w1', { escala: 0.7 }], ['sem-vic', 'ds004856_sub-4169_w1', { vic: false }]]) {
       const p = await b.newPage({ viewport: { width: Math.round(UTIL.w * PX), height: Math.round(UTIL.h * PX) } })
       await p.emulateMedia({ media: 'print' }); await p.goto(url + '/relatorio/cuca.html')
       // cortes de exame: retângulos no formato das capturas do app

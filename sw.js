@@ -30,7 +30,6 @@ const SHELL = [
   './models/normative/normas_parcelas.json', './models/normative/normas_parcelas_ampliadas.json', './models/normative/erro_medida_parcelas.json',
   './wiki/index.html', './wiki/wiki.css', './wiki/wiki.js',
   './models/normative/normas_cerebelo.json', './models/normative/normas_cerebelo_ampliadas.json', './models/normative/erro_medida_cerebelo.json',
-  './models/normative/normas_vic.json', './models/normative/normas_vic_ampliadas.json',
   './models/normative/normas_medula.json', './models/normative/normas_medula_ampliadas.json', './models/normative/erro_medida_medula.json',
   './lib/atlas-mapa.js', './lib/brainDiagram2d.js', './lib/brainDiagram3d.js', './lib/yabplot-figura.js', './lib/etapas.js', './design/tokens.css',
   './lib/cuca-dados.js', './relatorio/cuca.html', './relatorio/cuca.css', './relatorio/cuca-render.js',
