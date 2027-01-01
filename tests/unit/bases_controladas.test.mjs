@@ -9,6 +9,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { problemas } from '../../tools/normas_pacote.mjs'
+import { lerNifti } from '../../tools/synthseg_node.mjs'
 import { relatorio } from '../../tools/normas_ic.mjs'
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url))
@@ -76,6 +77,24 @@ test('OASIS-3: CDR 0 na janela, scanner da tabela, hipocampo parcial fora', { sk
   const t = path.join(TMP, 'tab'); fs.mkdirSync(t); fs.writeFileSync(path.join(t, 'OASIS3_demographics.csv'), dem.join('\n')); fs.writeFileSync(path.join(t, 'OASIS3_UDSb4_cdr.csv'), cdr.join('\n')); fs.writeFileSync(path.join(t, 'OASIS3_MR_json.csv'), mr.join('\n'))
   const r = local(['--oasis3', d, '--tabelas', t]); assert.equal(r.status, 0, r.stderr)
   assert.equal(r.man.length, 5); assert.equal(new Set(r.man.map(e => e.sitio)).size, 1); assert.match(r.stdout, /acq-hippocampus\): <5/)
+})
+
+test('OASIS-1: Analyze vira NIfTI com a orientação do Clinica; CDR, reteste e dimensão conferidos', { skip: semPandas }, () => {
+  const d = path.join(TMP, 'oasis1'); const S = (n) => `OAS1_000${n}`; const l = ['ID,M/F,Hand,Age,Educ,SES,MMSE,CDR,eTIV']
+  const analyze = (id, k = 160) => {
+    const p = path.join(d, 'disc1', id, 'PROCESSED', 'MPRAGE', 'SUBJ_111'); fs.mkdirSync(p, { recursive: true }); const h = Buffer.alloc(348)
+    h.writeInt32BE(348, 0); [4, 256, 256, k, 1].forEach((v, i) => h.writeInt16BE(v, 40 + 2 * i)); h.writeInt16BE(4, 70); [1, 1, 1].forEach((v, i) => h.writeFloatBE(v, 80 + 4 * i))
+    const b = Buffer.alloc(256 * 256 * k * 2); b.writeInt16BE(777, 2 * (3 + 256 * (5 + 256 * 7))); const f = path.join(p, `${id}_mpr_n4_anon_sbj_111`); fs.writeFileSync(f + '.hdr', h); fs.writeFileSync(f + '.img', b)
+  }
+  // 1 a 5: entram (1 sem CDR, aos 25 anos); 6: 70 anos sem CDR; 7: CDR 0,5; 8: dimensão errada; reteste da 1
+  for (let n = 1; n <= 8; n++) { l.push(`${S(n)}_MR1,${n % 2 ? 'M' : 'F'},R,${n === 1 ? 25 : 70},,,,${n === 1 || n === 6 ? '' : n === 7 ? 0.5 : 0},`); analyze(S(n) + '_MR1', n === 8 ? 128 : 160) }
+  analyze(S(1) + '_MR2'); l.push(`${S(1)}_MR2,M,R,25,,,,,`)
+  const T = path.join(TMP, 'oasis1.csv'); fs.writeFileSync(T, l.join('\n'))
+  const r = local(['--oasis1', d, '--planilha', T, '--nifti', path.join(TMP, 'oasis1nii')]); assert.equal(r.status, 0, r.stderr)
+  assert.deepEqual(r.man.map(e => e.sujeito).sort(), [1, 2, 3, 4, 5].map(S)); assert.match(r.stdout, /sem CDR: <5/); assert.match(r.stdout, /dimensão ou tipo inesperado: <5/)
+  const v = lerNifti(r.man[0].arquivo); const dados = v.data || v.img
+  assert.deepEqual([...v.dims].slice(0, 3), [256, 256, 160]); assert.equal(dados[3 + 256 * (5 + 256 * 7)], 777)
+  const A = v.affine; assert.deepEqual([0, 1, 2].map(i => A[i][0] * 3 + A[i][1] * 5 + A[i][2] * 7 + A[i][3]), [73, -125, -123])
 })
 
 test('roteiro: recusa pasta de trabalho dentro do repositório e trabalho sem manifesto', () => {

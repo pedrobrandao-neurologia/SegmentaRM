@@ -48,12 +48,13 @@ BASES <- list(
                 agradecimento = "Data were provided in part by OASIS-3: Longitudinal Multimodal Neuroimaging: Principal Investigators: T. Benzinger, D. Marcus, J. Morris; NIH P30 AG066444, P50 AG00561, P30 NS09857781, P01 AG026276, P01 AG003991, R01 AG043434, UL1 TR000448, R01 EB009352, P30 AG066444, AW00006993."),
   # texto do agradecimento: copiar do termo aceito, palavra por palavra (docs/bases_controladas.md); o pacote não sai com PENDENTE
   adni = list(nome = "ADNI (Alzheimer's Disease Neuroimaging Initiative)", doi = "10.1212/WNL.0b013e3181cb3e25", licenca = "ADNI Data Use Agreement", agradecimento = "PENDENTE"),
+  oasis1 = list(nome = "OASIS-1 (Cross-Sectional)", doi = "10.1162/jocn.2007.19.9.1498", licenca = "OASIS-1 Data Use Agreement (pesquisa, não comercial)", agradecimento = "PENDENTE"),
   hcpa = list(nome = "HCP-Aging / AABC", doi = "10.1016/j.neuroimage.2018.10.009", licenca = "AABC / HCP-Aging Data Use Terms (não comercial)", agradecimento = "PENDENTE"))
 # NORMAS_AGRADECIMENTOS = JSON {"adni": "texto", "hcpa": "texto"} com o texto exigido por cada termo
 AGR <- Sys.getenv("NORMAS_AGRADECIMENTOS", "")
 if (nzchar(AGR)) for (b in names(ag <- fromJSON(AGR))) if (!is.null(BASES[[b]]) && nzchar(ag[[b]])) BASES[[b]]$agradecimento <- ag[[b]]
 # bases de acesso controlado: idade mínima e máxima não saem exatas (faixaDe)
-CONTROLADAS <- c("oasis3", "adni", "hcpa")
+CONTROLADAS <- c("oasis1", "oasis3", "adni", "hcpa")
 dir.create(VDIR, showWarnings = FALSE, recursive = TRUE)
 set.seed(20261003)
 
