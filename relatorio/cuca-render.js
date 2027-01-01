@@ -34,13 +34,18 @@ function cucaMontar (D) {
     return 0;
   }
   const fc = lv => lv ? ' f' + lv : '';
-  const aty = z => (z != null && Math.abs(z) >= 3) ? '<span class="aty" title="|z| ≥ 3: achado atípico">|z|≥3</span>' : '';
+  const aty = z => (z != null && Math.abs(z) >= 3) ? '<span class="aty" title="|z| ≥ 3: achado atípico">≥3</span>' : '';
+  // z ajustado pelo tamanho da cabeça, ao lado do z: informativo, nunca marca a célula nem a medida
+  const AJ = !!D.ajuste_cabeca;
+  const zajTd = (m, f) => AJ ? `<td class="zaj${f || ''}">${m && m.zaj != null ? sgn(m.zaj, 2) : ''}</td>` : '';
+  const zajTh = AJ ? '<th>z aj.</th>' : '';
   const FLAGS = [];               // resumo: {lv, txt}
   function note(lv, nome, m) {
     if (!lv) return;
     const parts = [];
     if (m.P != null) parts.push('P ' + pTxt(m));
     if (m.z != null) parts.push('z ' + sgn(m.z, 2));
+    if (AJ && m.zaj != null) parts.push('aj. ' + sgn(m.zaj, 2));
     FLAGS.push({ lv, txt: `${nome} (${parts.join('; ')})` });
   }
 
@@ -67,7 +72,7 @@ function cucaMontar (D) {
   const yabplot = (Y) => {
     if (!Y) return '';
     const fileira = (titulo, alt, vistas, classe) => vistas && vistas.length
-      ? `<div class="mapa3d-tit">${titulo}</div><div class="mapa3d mapayab ${classe}">${vistas.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="${alt}, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div>` : '';
+      ? `<div class="nb"><div class="mapa3d-tit">${titulo}</div><div class="mapa3d mapayab ${classe}">${vistas.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="${alt}, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div></div>` : '';
     return fileira('Córtex em 3D · yabplot, atlas Desikan-Killiany', 'Córtex em 3D (yabplot)', Y.cortical, 'yab-cortex') +
       fileira('Subcortical em 3D · yabplot, atlas aseg', 'Subcortical em 3D (yabplot)', Y.subcortical, 'yab-sub') +
       (Y.legenda ? `<p class="mapa3d-leg">${esc(Y.legenda)}</p>` : '');
@@ -98,6 +103,7 @@ function cucaMontar (D) {
       const bits = [];
       if (g.P != null) bits.push('P ' + pTxt(g));
       if (g.z != null) bits.push('z ' + sgn(g.z, 2));
+      if (AJ && g.zaj != null) bits.push('aj. ' + sgn(g.zaj, 2));
       if (g.pct_vic != null && g.pct_vic < 100) bits.push(pct(g.pct_vic) + '% do VIC');
       if (c.extra) bits.push(esc(c.extra));
       return `<div class="k${fc(lv)}"><span class="lab">${esc(c.rotulo || g.nome)}</span><div class="n">${fmt(g.cm3, g.dec || 1)}<small>cm³</small></div><div class="s">${bits.join(' · ')}</div></div>`;
@@ -110,10 +116,10 @@ function cucaMontar (D) {
       const lv = level(g); note(lv, g.nome, g); const f = fc(lv);
       return `<tr><td class="l fn${f}">${esc(g.nome)}${g.prespec ? ' <span class="pre">•</span>' : ''}</td><td class="${f}">${fmt(g.cm3, g.dec || 1)}</td>` +
         `<td class="mu${f}">${fmt(g.mediana, 1)}</td><td class="${f}">${pTxt(g)}</td><td class="z${f}">${sgn(g.z, 2)}${aty(g.z)}</td>` +
-        `<td class="ic${f}">${ic(g.ic)}</td><td class="fc">${strip([{ m: g }])}</td><td>${pct(g.pct_vic)}</td>` +
+        `<td class="ic${f}">${ic(g.ic)}</td>${zajTd(g, f)}${AJ ? `<td class="ic${f}">${ic(g.icaj)}</td>` : ''}<td class="fc">${strip([{ m: g }])}</td><td>${pct(g.pct_vic)}</td>` +
         (lat ? `<td class="sep">${mm3(g.E_mm3)}</td><td>${mm3(g.D_mm3)}</td><td>${sgn(g.IA, 1)}</td>` : '') + '</tr>';
     }).join('');
-    return `<table class="data"><thead><tr><th class="l">Medida</th><th>cm³</th><th>Mediana</th><th>P</th><th>z</th><th>IC 90% do z</th>` +
+    return `<table class="data"><thead><tr><th class="l">Medida</th><th>cm³</th><th>Mediana</th><th>P</th><th>z</th><th>IC 90% do z</th>${zajTh}${AJ ? '<th>IC 90% do z aj.</th>' : ''}` +
       `<th class="fc">${SCALE}</th><th>% VIC</th>${lat ? '<th class="sep">E (mm³)</th><th>D (mm³)</th><th>IA %</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
@@ -138,30 +144,32 @@ function cucaMontar (D) {
   /* ---------- cerebelo (CerebNet): P e z quando há norma, com as marcações do relatório ---------- */
   function tCereb() {
     const C = D.cerebelo;
-    const comZ = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => x.E || x.T);
-    const comIc = [...C.lobulos, ...C.vermis, C.medular, ...C.agregados].some(x => (x.E && x.E.ic) || (x.D && x.D.ic) || (x.T && x.T.ic));
-    const grupo = t => `<tr class="grp"><td class="l" colspan="${comZ ? (comIc ? 12 : 10) : 6}">${esc(t)}</td></tr>`;
+    const pares = [...C.lobulos, C.medular, ...C.agregados.filter(x => x.E_mm3 != null)];
+    const impares = [...C.vermis, ...C.agregados.filter(x => x.E_mm3 == null)]; // linha média: uma medida só
+    const todos = [...pares.flatMap(x => [x.E, x.D]), ...impares.map(x => x.T)].filter(Boolean);
+    const comZ = todos.length > 0, comIc = todos.some(m => m.ic);
     // P e z com as mesmas regras de "Medidas marcadas" das outras tabelas (desde a 2.9.0)
-    const pzc = (m, lv, sep) => `<td class="${sep ? 'sep' : ''}${fc(lv)}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>` + (comIc ? `<td class="ic${fc(lv)}">${m ? ic(m.ic) : ''}</td>` : '');
+    const pzc = (m, lv) => comZ ? `<td class="${fc(lv).trim()}">${m ? pTxt(m) : ''}</td><td class="z${m && m.instavel ? ' mu' : ''}${fc(lv)}">${m ? sgn(m.z, 2) + (m.nc ? '†' : '') + aty(m.z) : ''}</td>${zajTd(m, fc(lv))}` + (comIc ? `<td class="ic${fc(lv)}">${m ? ic(m.ic) : ''}</td>` : '') : '';
+    const pzh = comZ ? `<th>P</th><th>z</th>${zajTh}${comIc ? '<th>IC 90%</th>' : ''}` : '';
+    const nLado = comZ ? 3 + (AJ ? 1 : 0) + (comIc ? 1 : 0) : 1;
     const nomeCb = n => /cerebel|Vérmis/i.test(n) ? n : n + ' do cerebelo';
     // nome do CerebNet e, entre parênteses, o nome anatômico clássico
     const rot = x => esc(x.nome) + (x.classico ? ` <span class="cls">(${esc(x.classico)})</span>` : '');
-    const tr = (x, cls) => {
-      const c = cls ? ` class="${cls}"` : '';
-      if (!comZ) return `<tr${c}><td class="l">${rot(x)}</td><td>${mm3(x.E_mm3)}</td><td>${mm3(x.D_mm3)}</td><td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
-      const e = x.E || null, d = x.D || null, le = level(e), ld = level(d), lt = level(x.T), mx = Math.max(le, ld, lt);
-      note(le, nomeCb(x.nome) + ' E', e); note(ld, nomeCb(x.nome) + ' D', d); note(lt, nomeCb(x.nome), x.T);
-      return `<tr${c}><td class="l fn${fc(mx)}">${rot(x)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
-        `<td class="sep${fc(lt)}">${mm3(x.total_mm3)}${x.T ? ` <span class="tz">P ${pTxt(x.T)} · z ${sgn(x.T.z, 2)}${x.T.nc ? '†' : ''}${x.T.ic ? ' (IC 90% ' + ic(x.T.ic) + ')' : ''}${aty(x.T.z)}</span>` : ''}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
+    const par = (x, cls) => {
+      const e = x.E || null, d = x.D || null, le = level(e), ld = level(d);
+      note(le, nomeCb(x.nome) + ' E', e); note(ld, nomeCb(x.nome) + ' D', d);
+      return `<tr${cls ? ` class="${cls}"` : ''}><td class="l fn${fc(Math.max(le, ld))}">${rot(x)}</td><td class="${fc(le).trim()}">${mm3(x.E_mm3)}</td>${pzc(e, le)}<td class="sep${fc(ld)}">${mm3(x.D_mm3)}</td>${pzc(d, ld)}` +
+        `<td class="sep">${mm3(x.total_mm3)}</td><td>${pct(x.pct_vic)}</td><td>${sgn(x.IA, 1)}</td></tr>`;
     };
-    const cab = comZ
-      ? `<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>P</th><th>z</th>${comIc ? '<th>IC 90%</th>' : ''}<th class="sep">Direito (mm³)</th><th>P</th><th>z</th>${comIc ? '<th>IC 90%</th>' : ''}<th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>`
-      : '<tr><th class="l">Estrutura</th><th>Esquerdo (mm³)</th><th>Direito (mm³)</th><th class="sep">Total (mm³)</th><th>% VIC</th><th>IA %</th></tr>';
-    return `<table class="data cereb"><thead>${cab}</thead><tbody>` +
-      grupo('Lóbulos dos hemisférios') + C.lobulos.map(x => tr(x)).join('') +
-      grupo('Vérmis') + C.vermis.map(x => tr(x)).join('') +
-      grupo('Substância branca') + tr(C.medular) +
-      grupo('Agregados') + C.agregados.map(x => tr(x, 'tot')).join('') + '</tbody></table>';
+    const impar = (x, cls) => {
+      const lt = level(x.T); note(lt, nomeCb(x.nome), x.T);
+      return `<tr${cls ? ` class="${cls}"` : ''}><td class="l fn${fc(lt)}">${rot(x)}</td><td class="${fc(lt).trim()}">${mm3(x.total_mm3)}</td>${pzc(x.T, lt)}<td class="sep">${pct(x.pct_vic)}</td></tr>`;
+    };
+    return `<table class="data cereb"><thead><tr><th class="l" rowspan="2">Hemisférios cerebelares</th><th colspan="${nLado}" class="grp">Esquerdo</th><th colspan="${nLado}" class="grp sep">Direito</th><th colspan="3" class="grp sep">Bilateral</th></tr>` +
+      `<tr><th>mm³</th>${pzh}<th class="sep">mm³</th>${pzh}<th class="sep">Total</th><th>% VIC</th><th>IA %</th></tr></thead><tbody>` +
+      pares.map(x => par(x, C.agregados.includes(x) ? 'tot' : '')).join('') + '</tbody></table>' +
+      `<table class="data cereb vermis nb"><thead><tr><th class="l">Vérmis (linha média)</th><th>mm³</th>${pzh}<th class="sep">% VIC</th></tr></thead><tbody>` +
+      impares.map(x => impar(x, C.agregados.includes(x) ? 'tot' : '')).join('') + '</tbody></table>';
   }
 
   /* ---------- curvas de centil: um gráfico pequeno por medida, em SVG ---------- */
@@ -201,9 +209,9 @@ function cucaMontar (D) {
 
   function sideCells(m, holm, first) {
     const lv = level(m), f = fc(lv), sep = first ? '' : ' sep';
-    if (!m.P && m.P !== 0 && m.z == null) return { lv, html: `<td class="${sep}">${mm3(m.mm3)}</td><td></td><td></td><td></td><td></td>` };
+    if (!m.P && m.P !== 0 && m.z == null) return { lv, html: `<td class="${sep}">${mm3(m.mm3)}</td><td></td><td></td><td></td>${AJ ? '<td></td>' : ''}<td></td>` };
     return { lv, html: `<td class="${sep}${f}">${mm3(m.mm3)}</td><td class="mu${f}">${fmt(m.mediana, 1)}</td><td class="${f}">${pTxt(m)}</td>` +
-      `<td class="z${f}">${sgn(m.z, 2)}${holm ? '*' : ''}${aty(m.z)}</td><td class="ic${f}">${ic(m.ic)}</td>` };
+      `<td class="z${f}">${sgn(m.z, 2)}${holm ? '*' : ''}${aty(m.z)}</td>${zajTd(m, f)}<td class="ic${f}">${ic(m.ic)}</td>` };
   }
   const ziaCell = (z, lim) => `<td class="${z != null && Math.abs(z) >= lim ? 'zia2' : ''}">${sgn(z, 1)}</td>`;
 
@@ -215,9 +223,9 @@ function cucaMontar (D) {
         `<td class="fc">${strip([{ m: r.E, side: 'E' }, { m: r.D, side: 'D' }])}</td>` +
         `<td class="sep">${mm3(r.total_mm3)}</td><td>${pct(r.pct_vic)}</td><td>${sgn(r.IA, 1)}</td>${ziaCell(r.zIA, 2)}</tr>`;
     }).join('');
-    return `<table class="data"><thead><tr><th class="l" rowspan="2">Estrutura</th><th colspan="5" class="grp">Esquerdo</th><th colspan="5" class="grp sep">Direito</th>` +
+    return `<table class="data"><thead><tr><th class="l" rowspan="2">Estrutura</th><th colspan="${AJ ? 6 : 5}" class="grp">Esquerdo</th><th colspan="${AJ ? 6 : 5}" class="grp sep">Direito</th>` +
       `<th class="fc" rowspan="2">${SCALE}<em>● E ○ D</em></th><th colspan="4" class="grp sep">Bilateral e assimetria</th></tr>` +
-      `<tr><th>mm³</th><th>Med.</th><th>P</th><th>z</th><th>IC 90%</th><th class="sep">mm³</th><th>Med.</th><th>P</th><th>z</th><th>IC 90%</th>` +
+      `<tr><th>mm³</th><th>Med.</th><th>P</th><th>z</th>${zajTh}<th>IC 90%</th><th class="sep">mm³</th><th>Med.</th><th>P</th><th>z</th>${zajTh}<th>IC 90%</th>` +
       `<th class="sep">Total</th><th>% VIC</th><th>IA %</th><th>z IA</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
@@ -226,15 +234,15 @@ function cucaMontar (D) {
       const le = level(r.E), ld = level(r.D), mx = Math.max(le, ld);
       note(le, r.nome + ' E', r.E); note(ld, r.nome + ' D', r.D);
       return `<tr class="${isLobo ? 'lobo' : 'parc'}"><td class="l fn${fc(mx)}">${esc(r.nome)}</td>` +
-        `<td class="${fc(le)}">${mm3(r.E.mm3)}</td><td class="z${fc(le)}">${sgn(r.E.z, 2)}${aty(r.E.z)}</td><td class="ic${fc(le)}">${ic(r.E.ic)}</td>` +
-        `<td class="sep${fc(ld)}">${mm3(r.D.mm3)}</td><td class="z${fc(ld)}">${sgn(r.D.z, 2)}${aty(r.D.z)}</td><td class="ic${fc(ld)}">${ic(r.D.ic)}</td>` +
+        `<td class="${fc(le)}">${mm3(r.E.mm3)}</td><td class="z${fc(le)}">${sgn(r.E.z, 2)}${aty(r.E.z)}</td>${zajTd(r.E, fc(le))}<td class="ic${fc(le)}">${ic(r.E.ic)}</td>` +
+        `<td class="sep${fc(ld)}">${mm3(r.D.mm3)}</td><td class="z${fc(ld)}">${sgn(r.D.z, 2)}${aty(r.D.z)}</td>${zajTd(r.D, fc(ld))}<td class="ic${fc(ld)}">${ic(r.D.ic)}</td>` +
         `<td class="fc">${strip([{ m: r.E, side: 'E' }, { m: r.D, side: 'D' }])}</td>` +
         `<td class="sep">${mm3(r.total_mm3)}</td><td>${pct(r.pct_vic)}</td><td>${sgn(r.IA, 1)}</td><td>${sgn(r.zIA, 1)}</td></tr>`;
     };
     const rows = D.parcelas.map(l => row(l.soma, true) + (l.parcelas || []).map(p => row(p, false)).join('')).join('');
-    return `<table class="data"><thead><tr><th class="l" rowspan="2">Região</th><th colspan="3" class="grp">Esquerdo</th><th colspan="3" class="grp sep">Direito</th>` +
+    return `<table class="data"><thead><tr><th class="l" rowspan="2">Região</th><th colspan="${AJ ? 4 : 3}" class="grp">Esquerdo</th><th colspan="${AJ ? 4 : 3}" class="grp sep">Direito</th>` +
       `<th class="fc" rowspan="2">${SCALE}<em>● E ○ D</em></th><th colspan="4" class="grp sep">Bilateral e assimetria</th></tr>` +
-      `<tr><th>mm³</th><th>z</th><th>IC 90%</th><th class="sep">mm³</th><th>z</th><th>IC 90%</th><th class="sep">Total</th><th>% VIC</th><th>IA %</th><th>z IA</th></tr></thead><tbody>${rows}</tbody></table>`;
+      `<tr><th>mm³</th><th>z</th>${zajTh}<th>IC 90%</th><th class="sep">mm³</th><th>z</th>${zajTh}<th>IC 90%</th><th class="sep">Total</th><th>% VIC</th><th>IA %</th><th>z IA</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function tQC() {
@@ -257,7 +265,7 @@ function cucaMontar (D) {
     const tags = (arr, c) => arr.map(f => `<span class="tag ${c}">${esc(f.txt)}</span>`).join('');
     return `<div class="legend"><span class="sw f2">Alterado</span> P &lt; ${fmt(CFG.alterado.P, 0)} ou z &lt; ${sgn(CFG.alterado.z, 1)}` +
       `<span class="sw">Limítrofe</span> P &lt; ${fmt(CFG.limitrofe.P, 0)} ou z &lt; ${sgn(CFG.limitrofe.z, 1)}` +
-      `<span class="aty">|z|≥3</span> achado atípico (QC) · <span class="zia2">sublinhado</span> |z IA| ≥ 2</div>` +
+      `<span class="aty">≥3</span> |z| ≥ 3, achado atípico (QC) · <span class="zia2">sublinhado</span> |z IA| ≥ 2</div>` +
       `<div class="fsum"><span class="grp">Alterado (${l2.length})</span>${l2.length ? tags(l2, 'f2') : '—'}</div>` +
       `<div class="fsum"><span class="grp">Limítrofe (${l1.length})</span>${l1.length ? tags(l1, '') : '—'}</div>` +
       (D.notas && D.notas.marcadas ? `<p class="note">* ${D.notas.marcadas}</p>` : '');
@@ -275,8 +283,8 @@ function cucaMontar (D) {
   ${header()}
   ${cards()}
   ${fig && fig.imagens && fig.imagens.length ? `<figure class="segfig nb">${cap('Figura ' + (++nFig), 'Segmentação', 'rótulos sobrepostos ao volume conformado')}<div class="imgs">${fig.imagens.map(i => `<figure><img src="${i.src}" alt="${esc(i.legenda || i.plano)}"><figcaption>${esc(i.legenda || i.plano)}</figcaption></figure>`).join('')}</div>${N.segmentacao ? `<p class="note">${N.segmentacao}</p>` : ''}</figure>` : ''}
-  <aside class="boxed nb" style="margin-top:1.6mm"><div class="dlab" style="margin-bottom:.4mm">Medidas marcadas*</div>${flagSummary()}</aside>
-  ${D.mapa && D.mapa.svg ? `<figure class="mapafig nb">${cap('Figura ' + (++nFig), 'Mapa topográfico do z', 'cada região colorida pelo z da sua medida, por idade e sexo')}<div class="mapa2d">${D.mapa.svg}</div>${yabplot(D.mapa.yabplot)}${D.mapa.vistas3d && D.mapa.vistas3d.length ? `<div class="mapa3d-tit">Subcortical em 3D · malhas do atlas aseg</div><div class="mapa3d">${D.mapa.vistas3d.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="Subcortical em 3D, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div><p class="mapa3d-leg">Mesmas cores e contornos do desenho plano. Translúcidas: estruturas sem z ou que o CUCA não mede. Nas vistas anterior e inferior, a direita do cérebro fica à esquerda da figura; nas laterais, só as estruturas do lado indicado ficam à frente.</p>` : ''}<figcaption class="note">${(D.mapa.notas || []).map(esc).join(' ')}${D.mapa.rodape ? ' ' + esc(D.mapa.rodape) : ''}</figcaption></figure>` : D.mapa && D.mapa.erro ? `<p class="note">Mapa topográfico não desenhado: ${esc(D.mapa.erro)}</p>` : ''}
+  <aside class="boxed marcadas" style="margin-top:1.6mm"><div class="dlab" style="margin-bottom:.4mm">Medidas marcadas*</div>${flagSummary()}</aside>
+  ${D.mapa && D.mapa.svg ? `<figure class="mapafig">${cap('Figura ' + (++nFig), 'Mapa topográfico do z', 'cada região colorida pelo z da sua medida, por idade e sexo')}<div class="mapa2d">${D.mapa.svg}</div>${yabplot(D.mapa.yabplot)}${D.mapa.vistas3d && D.mapa.vistas3d.length ? `<div class="mapa3d-tit">Subcortical em 3D · malhas do atlas aseg</div><div class="mapa3d">${D.mapa.vistas3d.map(v => `<figure style="flex:${v.w} 1 0"><img src="${v.src}" alt="Subcortical em 3D, vista ${esc(v.rotulo)}"><figcaption>${esc(v.rotulo)}</figcaption></figure>`).join('')}</div><p class="mapa3d-leg">Mesmas cores e contornos do desenho plano. Translúcidas: estruturas sem z ou que o CUCA não mede. Nas vistas anterior e inferior, a direita do cérebro fica à esquerda da figura; nas laterais, só as estruturas do lado indicado ficam à frente.</p>` : ''}<figcaption class="note">${(D.mapa.notas || []).map(esc).join(' ')}${D.mapa.rodape ? ' ' + esc(D.mapa.rodape) : ''}</figcaption></figure>` : D.mapa && D.mapa.erro ? `<p class="note">Mapa topográfico não desenhado: ${esc(D.mapa.erro)}</p>` : ''}
 
   ${kick(++nSec, 'Controle de qualidade', 'Segmentação, nitidez e inspeção guiada')}
   <aside class="boxed destaque"><div class="dlab">Destaques do QC</div><div class="dtxt">${D.destaques.map(t => `<p>${t}</p>`).join('')}</div></aside>
@@ -288,7 +296,7 @@ function cucaMontar (D) {
   </div>
 
   ${kick(++nSec, 'Volumes globais', 'Comparação com a norma do mesmo método, por idade e sexo')}
-  ${cap('Tabela 2', 'Volumes globais e intracraniano')}${T.globais}<p class="note">${N.globais}</p>
+  ${cap('Tabela 2', 'Volumes globais e intracraniano')}${T.globais}<p class="note">${N.globais}</p>${N.cabeca ? `<p class="note">${N.cabeca}</p>` : ''}
 
   ${kick(++nSec, 'Estruturas subcorticais, ventrículos e cerebelo', 'Por hemisfério, com assimetria')}
   ${cap('Tabela 3', 'Volumes por hemisfério, comparação normativa e assimetria')}${T.sub}<p class="note">${N.subcorticais}</p>
@@ -297,7 +305,7 @@ function cucaMontar (D) {
     <div><p class="note" style="margin-top:6mm">${N.hipocampo}</p></div>
   </div>` : ''}
 
-  ${temCurvas ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
+  ${temCurvas ? `<section>${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
   <figure>${cap('Figura ' + (++nFig), 'Curvas de centil por idade', 'posição deste exame')}<div class="grafs">${D.curvas.graficos.map(g => grafico(g, D.curvas)).join('')}</div><figcaption class="note">${N.curvas}</figcaption></figure></section>`
     : D.curvas && D.curvas.src ? `<section class="nb">${kick(++nSec, 'Curvas de centil', D.curvas.subtitulo)}
   <figure>${cap('Figura ' + (++nFig), 'Curvas de centil', D.curvas.subtitulo)}<img class="curvas" style="width:62%;margin:0 auto" src="${D.curvas.src}" alt="Curvas de centil"><figcaption style="text-align:center">${N.curvas}</figcaption></figure></section>` : ''}
@@ -352,7 +360,23 @@ function cucaRender (D, doc) {
   if (!st) { st = doc.createElement('style'); st.id = 'cuca-rodape'; doc.head.appendChild(st); }
   const aspas = (t) => '"' + String(t).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
   st.textContent = `@page { @bottom-left { content: ${aspas(cucaRodape(D))}; font: 6.5pt 'SourceSans3', sans-serif; color: #6b6b6b; } @bottom-right { content: "página " counter(page) " / " counter(pages); font: 6.5pt 'SourceSans3', sans-serif; color: #6b6b6b; } }`;
+  ajustarTabelas(doc);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => ajustarTabelas(doc)); // as larguras mudam com as fontes carregadas
   return r;
+}
+
+/**
+ * Garantia de que nenhuma tabela passa da área útil do A4: mede cada uma na largura da página impressa
+ * e, se não couber, aperta um passo de cada vez (classes ap1 a ap4 de cuca.css). Nenhuma coluna sai.
+ */
+function ajustarTabelas (doc) {
+  const el = doc.getElementById('report');
+  const antes = el.style.width; el.style.width = '188mm'; // 210 mm menos as margens de @page
+  for (const t of doc.querySelectorAll('#report table.data')) {
+    t.classList.remove('ap1', 'ap2', 'ap3', 'ap4');
+    for (let k = 1; k <= 4 && t.offsetWidth > t.parentElement.clientWidth + 1; k++) { t.classList.remove('ap' + (k - 1)); t.classList.add('ap' + k); }
+  }
+  el.style.width = antes;
 }
 
 if (typeof window !== 'undefined') {

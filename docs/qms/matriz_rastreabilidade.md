@@ -112,6 +112,8 @@ Os testes de navegador usam redes simuladas: verificam o fluxo, a interface e os
 | RS-086 | `unit/normas_medula` › `compararMedula: IC 90% do z só com o erro de medida da medula`; `unit/claims` › `critério de desempenho técnico segue o erro medido…` |
 | RS-087 | `unit/yabplot_figura` (cores, contorno, composição, integridade das camadas, JavaScript × Python, legenda); `browser/layout` › `relatório CUCA: figura cortical do yabplot logo abaixo do desenho do ggseg…`, `yabplot, córtex: giro pré-central esquerdo…`, `yabplot, subcortical: hipocampo esquerdo…` |
 | RS-088 | `unit/etapas` (situação, pendências, abas, página); `browser/etapas` (fluxo das três etapas, cancelamento, relatório liberado) |
+| RS-089 | `unit/normas_vic` (arquivos, conta, intervalo, condições de uso, relatório e exportações; z e marcações iguais com e sem o ajuste) |
+| RS-090 | `browser/relatorio` (margem, texto cortado, blocos indivisíveis e número de páginas em três relatórios) |
 
 ## Resumo
 

@@ -4,6 +4,34 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.22.0] — 2027-01-01
+
+**z ajustado pelo tamanho da cabeça ao lado do z, e relatório que cabe na página.** Decisão de Pedro (DEC-39,
+01/01/2027): o z ajustado aparece ao lado; o z de sempre, as marcações, os alertas e a correção de Holm não mudam.
+
+### Adicionado
+- **z aj.** nos volumes globais, subcorticais, de parcelas, lobos e cerebelo (127 medidas): o exame é comparado a
+  pessoas com o mesmo volume intracraniano (VIC). Aparece nas tabelas, nos cartões e no quadro "Medidas marcadas" do
+  relatório, na tela, no CSV, no JSON e na linha larga. O IC 90% dele, que inclui o erro de medida do VIC, sai na
+  tabela dos volumes globais e nas exportações.
+- **Normas com ln(VIC) na média** (`models/normative/normas_vic.json` e `normas_vic_ampliadas.json`): mesmos controles
+  e mesmo modelo das normas em uso, com um expoente por medida. Validação em `docs/validacao/normas_vic.md`.
+- Sem VIC utilizável (aviso do registro) ou com VIC fora da faixa dos controles, não há z ajustado, e o relatório diz
+  o motivo. Ocupação hipocampal, assimetria, espessura e medula não são ajustadas.
+- Teste de navegador `relatorio`: monta o relatório de um controle CC0 com todas as seções e confere, em A4, que
+  nenhuma tabela passa da margem e nenhum texto é cortado. `tests/relatorio_exame.mjs`, `tools/normas_vic_tabela.mjs`,
+  `tools/normas_vic_juntar.mjs`.
+
+### Corrigido
+- **Relatório em PDF:** a tabela do cerebelo passava 7 mm da margem direita, e a dos núcleos, 2 mm quando havia muitas
+  medidas marcadas. Uma trava mede cada tabela antes de imprimir e reduz fonte e espaço se ela não couber.
+
+### Mudado
+- **Relatório em PDF, sem perder informação:** o vérmis do cerebelo virou uma tabela própria, com P, z, z aj. e IC 90% em
+  colunas (antes, tudo numa célula). O selo de |z| ≥ 3 ficou mais curto ("≥3", explicado na legenda).
+- "Medidas marcadas", mapa topográfico e curvas continuam na página seguinte em vez de pular inteiros e deixar meia
+  página em branco. Título e cabeçalho de tabela não ficam sozinhos no pé da página.
+
 ## [2.21.0] — 2026-12-30
 
 **Interface do app refeita em três etapas, com o relatório em destaque.** Pedido de Pedro (30/12/2026): manter a

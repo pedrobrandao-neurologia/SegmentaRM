@@ -25,6 +25,8 @@ const COMPONENTES = {
   normas_segmentarm_ampliadas: { descricao: 'Normas SegmentaRM ampliadas: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_segmentarm_ampliadas.json'] },
   normas_parcelas: { descricao: 'Normas SegmentaRM das parcelas: volume por parcela DKT e por lobo e espessura cortical, pelo passo DKT do app, bases abertas CC0', arquivos: ['models/normative/normas_parcelas.json'] },
   normas_parcelas_ampliadas: { descricao: 'Normas SegmentaRM das parcelas, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_parcelas_ampliadas.json'] },
+  normas_vic: { descricao: 'Normas CUCA com o tamanho da cabeça (ln VIC na média): 127 volumes globais, subcorticais, de parcelas, lobos e cerebelo, para o z ajustado; bases abertas CC0', arquivos: ['models/normative/normas_vic.json'] },
+  normas_vic_ampliadas: { descricao: 'Normas CUCA com o tamanho da cabeça, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_vic_ampliadas.json'] },
   normas_cerebelo: { descricao: 'Normas CUCA do cerebelo: volume das 27 estruturas do CerebNet e de três agregados, pelo porte do app, bases abertas CC0', arquivos: ['models/normative/normas_cerebelo.json'] },
   normas_cerebelo_ampliadas: { descricao: 'Normas CUCA do cerebelo, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)', arquivos: ['models/normative/normas_cerebelo_ampliadas.json'] },
   erro_medida_cerebelo: { descricao: 'Erro de medida teste-reteste das medidas do cerebelo (CerebNet): 27 estruturas e três agregados (intervalo de 90% do z)', arquivos: ['models/normative/erro_medida_cerebelo.json'] },

@@ -1757,14 +1757,15 @@ function renderCerebelo () {
   if (!state.cereb) return
   const nz = zVisivel('cerebnet') ? normativoDoCerebelo() : null
   const t = tabelaDoCerebelo(state.cereb.volumes); const comIc = !!(nz && Object.values(nz.itens).some(it => it.ic90))
+  const comAj = !!(nz && nz.ajusteCabeca && nz.ajusteCabeca.ativo)
   const linha = (nome, mm3, chave) => {
     const it = nz && nz.itens[chave]; const f = it && it.extrapolacao ? ' fraco' : ''
     return `<tr><td>${escapeXml(nome)}</td><td class="num">${(mm3 / 1000).toFixed(2).replace('.', ',')}</td>` + (nz
-      ? `<td class="num${f}">${it ? formatPercentil(it.percentile) : '—'}</td><td class="num${f}">${it ? fmtZs(it.z) : '—'}</td>` + (comIc ? `<td class="num fraco">${it && it.ic90 ? `${fmtZs(it.ic90[0], 1)} a ${fmtZs(it.ic90[1], 1)}` : '—'}</td>` : '') : '') + '</tr>'
+      ? `<td class="num${f}">${it ? formatPercentil(it.percentile) : '—'}</td><td class="num${f}">${it ? fmtZs(it.z) : '—'}</td>` + (comAj ? celulaZAjustado(it && it.ajustado) : '') + (comIc ? `<td class="num fraco">${it && it.ic90 ? `${fmtZs(it.ic90[0], 1)} a ${fmtZs(it.ic90[1], 1)}` : '—'}</td>` : '') : '') + '</tr>'
   }
   const par = (x, p) => linha(x.nome + ', esquerdo', x.E_mm3, 'cbm-Left_' + p) + linha(x.nome + ', direito', x.D_mm3, 'cbm-Right_' + p)
-  const sep = (txt) => `<tr class="groupsep"><td colspan="${nz ? (comIc ? 5 : 4) : 2}">${txt}</td></tr>`
-  $('cereb-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th class="num">cm³</th>' + (nz ? '<th class="num">P</th><th class="num">z</th>' + (comIc ? '<th class="num">IC 90%</th>' : '') : '') + '</tr>'
+  const sep = (txt) => `<tr class="groupsep"><td colspan="${nz ? 4 + (comIc ? 1 : 0) + (comAj ? 1 : 0) : 2}">${txt}</td></tr>`
+  $('cereb-table').querySelector('thead').innerHTML = '<tr><th>Medida</th><th class="num">cm³</th>' + (nz ? '<th class="num">P</th><th class="num">z</th>' + (comAj ? TH_Z_AJUSTADO : '') + (comIc ? '<th class="num">IC 90%</th>' : '') : '') + '</tr>'
   $('cereb-table').querySelector('tbody').innerHTML =
     linha('Córtex, esquerdo', t.agregados.cortexE_mm3, 'cbm-cortex-lh') + linha('Córtex, direito', t.agregados.cortexD_mm3, 'cbm-cortex-rh') +
     linha('Vérmis', t.agregados.vermis_mm3, 'cbm-vermis') + par(t.medular, 'Corpus_Medullare') +
@@ -2745,6 +2746,7 @@ async function updateNorms () {
     // normas das parcelas e referência de assimetria dos lobos e das parcelas: basta o exame ter a
     // parcelação com que foram medidas (a assimetria não depende de as normas CUCA estarem ativas)
     if (parcelacaoDasNormas(state.modelUsed)) await carregarNormasDasParcelas()
+    if (state.normasPropriasAtivas) await carregarNormasVic()
     state.norms = compareToNorms(state.stats, { age, sex }, normOpts())
     renderNorms()
     if (state.norms.flags.length) {
@@ -2873,6 +2875,22 @@ function carregarNormasDasParcelas () {
   }
   return normasParcelasP
 }
+// normas com o tamanho da cabeça (models/normative/normas_vic*.json): dão o z ajustado pelo VIC que
+// aparece ao lado do z; a mesma amostra das normas CUCA em uso, carregadas na primeira comparação
+let normasVicP = null
+function carregarNormasVic () {
+  if (!normasVicP) {
+    const ler = async (arq) => { try { const r = await fetch('./models/normative/' + arq); return r.ok ? await r.json() : null } catch { return null } }
+    normasVicP = Promise.all([ler('normas_vic.json'), ler('normas_vic_ampliadas.json')]).then(([cc0, ampliada]) => {
+      state.normasVic = { cc0, ampliada }
+      if (!cc0 && !ampliada) normasVicP = null // falhou o download: tenta de novo na próxima vez
+      return state.normasVic
+    })
+  }
+  return normasVicP
+}
+const normasVicDaAmostra = () => (state.normasVic && state.normasVic[amostraDasNormas()]) || null
+const vicUtilizavel = () => (state.icv && state.icv.vic_mm3 > 0 && !state.icv.aviso ? state.icv.vic_mm3 : null)
 // normas do cerebelo (models/normative/normas_cerebelo*.json): a mesma amostra das normas CUCA em
 // uso; carregadas na primeira vez em que o passo do cerebelo é rodado
 let normasCerebeloP = null
@@ -2926,7 +2944,7 @@ function normativoDoCerebelo () {
   if (!state.cereb || !nc || !state.normasPropriasAtivas) return null
   const age = parseFloat($('age').value); const sex = $('sex').value
   if (!(age > 0) || !(sex === 'F' || sex === 'M')) return null
-  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null, nc.erro || null)
+  return compararCerebelo(state.cereb.volumes, { age, sex }, nc[amostraDasNormas()] || null, nc.erro || null, { normasVic: normasVicDaAmostra(), vic: vicUtilizavel() })
 }
 const amostraDasNormas = () => state.normasAmostras && state.normasProprias === state.normasAmostras.ampliada ? 'ampliada' : 'cc0'
 // referência de assimetria dos lobos e das parcelas da amostra em uso, quando o exame tem a
@@ -2956,13 +2974,19 @@ function normOpts () {
     ...normasDasParcelasAtivas(),
     espessura: state.thick || null,
     // o VIC só entra na comparação com as normas próprias (é o mesmo eTIV afim dos controles)
-    vic: state.icv && state.icv.vic_mm3 > 0 && !state.icv.aviso ? state.icv.vic_mm3 : null,
+    vic: vicUtilizavel(),
+    // z ajustado pelo tamanho da cabeça, ao lado do z (a amostra é a das normas em uso)
+    normasVic: normasVicDaAmostra(),
     calibracao: state.calibracao || null
   }
 }
 
 // z com sinal explícito (− tipográfico); d casas decimais
 function fmtZs (z, d = 2) { return (z == null || !isFinite(z) ? '—' : Math.abs(z) < 0.5 * 10 ** -d ? (0).toFixed(d) : (z >= 0 ? '+' : '−') + Math.abs(z).toFixed(d)).replace('.', ',') }
+
+// z ajustado pelo tamanho da cabeça (coluna ao lado do z); não marca nem gera alerta
+const TH_Z_AJUSTADO = '<th class="num" title="O mesmo z, comparado a pessoas com o mesmo tamanho de cabeça (VIC). É informativo: as marcações, os alertas e a correção de Holm usam o z ao lado.">z aj.</th>'
+const celulaZAjustado = (a) => `<td class="num${a && a.extrapolacao ? ' fraco' : ''}"${a && a.ic90 ? ` title="IC 90%: ${fmtZs(a.ic90[0], 1)} a ${fmtZs(a.ic90[1], 1)}"` : ''}>${a ? fmtZs(a.z) : '—'}</td>`
 
 function renderNorms () {
   const n = state.norms
@@ -2974,8 +2998,10 @@ function renderNorms () {
   $('norm-panel').hidden = false
   const thead = $('norm-table').querySelector('thead')
   const tbody = $('norm-table').querySelector('tbody')
-  thead.innerHTML = '<tr><th>Medida</th><th class="num">cm³</th><th class="num">P</th><th class="num">z</th><th class="num" title="Intervalo de 90% do z: erro de medida (teste-reteste publicado; entre scanners se o sítio não está calibrado) + recentragem + calibração. Não inclui a incerteza do próprio modelo normativo.">IC 90%</th></tr>'
+  const comAj = !!(n.ajusteCabeca && n.ajusteCabeca.ativo)
+  thead.innerHTML = '<tr><th>Medida</th><th class="num">cm³</th><th class="num">P</th><th class="num">z</th>' + (comAj ? TH_Z_AJUSTADO : '') + '<th class="num" title="Intervalo de 90% do z: erro de medida (teste-reteste publicado; entre scanners se o sítio não está calibrado) + recentragem + calibração. Não inclui a incerteza do próprio modelo normativo.">IC 90%</th></tr>'
   tbody.innerHTML = ''
+  const nCol = comAj ? 6 : 5
   const sub = n.subcorticais || []
   const pv = n.proveniencia || {}
   const np = pv.segmentarm
@@ -3019,16 +3045,16 @@ function renderNorms () {
     if (tem) rows.push(g)
   }
   if (inspecaoReprova(state.inspecao)) {
-    tbody.innerHTML = `<tr><td colspan="5">${escapeXml(razaoDoBloqueio(state.inspecao))} Os volumes seguem na tabela de regiões.</td></tr>`
+    tbody.innerHTML = `<tr><td colspan="${nCol}">${escapeXml(razaoDoBloqueio(state.inspecao))} Os volumes seguem na tabela de regiões.</td></tr>`
   } else if (state.modo === 'clinico' && !medidas.some(visivel)) {
-    tbody.innerHTML = '<tr><td colspan="5">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>'
+    tbody.innerHTML = `<tr><td colspan="${nCol}">Modo clínico: nenhuma medida tem claim validada nesta versão; z e percentis não são exibidos. As comparações normativas ficam no modo pesquisa, como medidas experimentais.</td></tr>`
   }
   for (const g of rows) {
     const tr = document.createElement('tr')
     if (g.sep) {
       const aberto = g.grupo && state.normGruposAbertos[g.grupo]
       tr.className = 'groupsep' + (g.grupo ? ' abre' : '')
-      tr.innerHTML = `<td colspan="5" title="${g.selo || ''}">${g.grupo ? (aberto ? '▾ ' : '▸ ') : ''}${g.sep}${g.grupo && !aberto ? ' — clique para abrir' : ''}</td>`
+      tr.innerHTML = `<td colspan="${nCol}" title="${g.selo || ''}">${g.grupo ? (aberto ? '▾ ' : '▸ ') : ''}${g.sep}${g.grupo && !aberto ? ' — clique para abrir' : ''}</td>`
       if (g.grupo) {
         tr.dataset.grupo = g.grupo
         tr.onclick = () => { state.normGruposAbertos[g.grupo] = !state.normGruposAbertos[g.grupo]; renderNorms() }
@@ -3050,6 +3076,7 @@ function renderNorms () {
       `<td class="num">${(g.unidade === 'mm' ? g.value.toFixed(2) + ' mm' : (g.value / 1000).toFixed(1)).replace('.', ',')}</td>` +
       `<td class="num${cinza}">${formatPercentil(g.percentile)}</td>` +
       `<td class="num${cinza}">${g.z != null ? fmtZs(g.z) : '—'}</td>` +
+      (comAj ? celulaZAjustado(g.ajustado) : '') +
       `<td class="num fraco">${g.ic90 ? `${fmtZs(g.ic90[0], 1)} a ${fmtZs(g.ic90[1], 1)}` : '—'}</td>`
     tbody.appendChild(tr)
   }
@@ -3073,6 +3100,8 @@ function renderNorms () {
         (ppv.centis ? ' ' + fraseCentisParcelas(ppv.centis, comEsp) : ''))
     }
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
+    if (comAj) partes.push(`z aj. = o mesmo z ajustado pelo tamanho da cabeça (VIC ${Math.round(state.icv.vic_mm3 / 1000)} cm³): compara o exame a pessoas com cabeça do mesmo tamanho. É informativo; marcações e alertas usam o z sem ajuste (validação em ${n.ajusteCabeca.validacao}).`)
+    else if (n.ajusteCabeca && n.ajusteCabeca.motivo) partes.push(`Sem z ajustado pelo tamanho da cabeça: ${n.ajusteCabeca.motivo}.`)
     note.hidden = false
     note.textContent = partes.join(' ')
   }
@@ -3149,6 +3178,7 @@ function reprodutibilidadeMeta () {
     // com as normas próprias, o BrainChart fica só nas parcelas corticais sem norma do mesmo método
     if (!pv.segmentarm || (!pv.parcelas && state.norms.parcels && state.norms.parcels.length)) add('normas_brainchart')
     if (pv.centilebrain) add('normas_centilebrain')
+    if (state.norms.ajusteCabeca && state.norms.ajusteCabeca.ativo) add(amostraDasNormas() === 'ampliada' ? 'normas_vic_ampliadas' : 'normas_vic')
   }
   if (state.icv) add('vic_template')
   if (state.icv && state.vicValidacao) add('vic_validacao')
