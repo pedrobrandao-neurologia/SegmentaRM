@@ -268,6 +268,7 @@ function cucaMontar (D) {
       `<span class="aty">≥3</span> |z| ≥ 3, achado atípico (QC) · <span class="zia2">sublinhado</span> |z IA| ≥ 2</div>` +
       `<div class="fsum"><span class="grp">Alterado (${l2.length})</span>${l2.length ? tags(l2, 'f2') : '—'}</div>` +
       `<div class="fsum"><span class="grp">Limítrofe (${l1.length})</span>${l1.length ? tags(l1, '') : '—'}</div>` +
+      (AJ && D.notas && D.notas.ajuste_curta ? `<p class="note">${D.notas.ajuste_curta}</p>` : '') +
       (D.notas && D.notas.marcadas ? `<p class="note">* ${D.notas.marcadas}</p>` : '');
   }
 

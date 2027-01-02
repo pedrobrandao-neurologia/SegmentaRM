@@ -347,3 +347,10 @@ O que a validação com sítio deixado de fora mostrou (`docs/validacao/versao_2
 
 Diferenças em relação às normas dos volumes: não há calibração de sítio para estas medidas, elas
 não geram bandeira e a norma só vale para a parcelação com que foi medida.
+
+## Normas com o tamanho da cabeça (desde a 2.23.0)
+
+`normas_vic_ampliadas.json` e `normas_vic.json` são as mesmas normas de volume (globais, subcorticais, lobos, parcelas e
+cerebelo) com ln(VIC) na média: um expoente por medida. Dão o **z aj.**, informativo, ao lado do z. Só entram controles
+com VIC sem aviso. Não há calibração de sítio, e num scanner não calibrado o z aj. pode sair mais baixo do que deveria.
+Validação e limites: `docs/validacao/normas_vic.md`.

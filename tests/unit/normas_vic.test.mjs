@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
-import { avaliarPelaCabeca, motivoSemAjusteDaCabeca, avaliarProprio, volumeProprioNoZ, compararCerebelo } from '../../lib/normative.js'
+import { avaliarPelaCabeca, motivoSemAjusteDaCabeca, avaliarProprio, volumeProprioNoZ, compararCerebelo, AVISO_SCANNER_Z_AJUSTADO } from '../../lib/normative.js'
 import { statsToCSV, statsToJSON } from '../../lib/stats.js'
 import { NORMAS_VIC_NO_APP } from '../../lib/versao.js'
 import { relatorioDoControle, normasVicDeTeste } from '../relatorio_exame.mjs'
@@ -87,12 +87,14 @@ test('relatório, CSV e JSON: z ajustado ao lado do z, sem mudar o z, as marcaç
   assert.ok(D.globais.find(g => g.id === 'gmv').zaj != null && D.globais.find(g => g.id === 'gmv').icaj.length === 2 && !('zaj' in D.globais.find(g => g.id === 'etiv')))
   assert.ok((rc.html.match(/<th>z aj\.<\/th>/g) || []).length === 8 && !/z aj\.<\/th>/.test(rs.html), 'globais 1, subcorticais 2, parcelas 2, cerebelo 3')
   assert.match(D.notas.cabeca, /É informativo: as marcações, os alertas e a correção de Holm usam o z sem ajuste/)
+  // aviso do scanner (DEC-40): na primeira página, na nota da Tabela 2 e no JSON
+  assert.ok((rc.html.match(/Atenção ao scanner:/g) || []).length === 2 && rc.html.includes(AVISO_SCANNER_Z_AJUSTADO) && !/Atenção ao scanner/.test(rs.html))
   // exportações
   const csv = statsToCSV(com.stats, com.meta).split('\r\n'); const H = csv[0].replace('\uFEFF', '').split(','); const c = (l, k) => l.split(',')[H.indexOf(k)]
   const hip = csv.find(l => /Left-Hippocampus/.test(l)); const it = com.norms.subcorticais.find(x => x.chave === 'Left-Hippocampus')
   assert.equal(c(hip, 'z_ajustado_vic'), it.ajustado.z.toFixed(2)); assert.equal(c(hip, 'z'), it.z.toFixed(2)); assert.ok(c(hip, 'ic90_z_ajustado_inf') !== '')
   const j = JSON.parse(statsToJSON(com.stats, com.meta))
-  assert.ok(j.normativo.ajuste_cabeca.ativo && j.normativo.subcorticais[0].ajustado.expoente > 0)
+  assert.ok(j.normativo.ajuste_cabeca.ativo && j.normativo.ajuste_cabeca.aviso === AVISO_SCANNER_Z_AJUSTADO && j.normativo.subcorticais[0].ajustado.expoente > 0)
   assert.equal(avaliarProprio(json(ARQ.ampliada[1]), 'Left-Hippocampus', com.meta.sex, com.meta.age, it.value).z.toFixed(6), it.z.toFixed(6))
   assert.ok(!('ajusteCabeca' in compararCerebelo(com.meta.cerebelo, { age: com.meta.age, sex: com.meta.sex }, json(ARQ.ampliada[3]))), 'sem as normas com VIC, o cerebelo segue como antes')
 })

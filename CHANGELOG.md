@@ -4,6 +4,24 @@ Versionamento semântico (MAIOR.MENOR.CORREÇÃO). Qualquer mudança em pesos de
 cálculo do z ou limiares sobe a versão, regenera os hashes de `models/manifest-sha256.json`
 e é registrada em `docs/validacao/`.
 
+## [2.23.0] — 2027-01-02
+
+**z ajustado pelo tamanho da cabeça ao lado do z.** Decisões de Pedro: mostrar ao lado (DEC-39) e publicar com aviso
+sobre o scanner (DEC-40). O z, os percentis, as marcações, os alertas e a correção de Holm não mudam.
+
+### Adicionado
+- Coluna **z aj.** nos volumes globais, subcorticais, lobos, parcelas e cerebelo: no relatório, na tela, no CSV, no JSON e
+  na tabela de pesquisa. Só aparece com VIC sem aviso e dentro da faixa dos controles; senão, o motivo é dito.
+- Normas com ln(VIC) na média, 127 medidas: `normas_vic_ampliadas.json` (915 controles, 33 sítios) e `normas_vic.json`
+  (CC0: 572 controles, 13 sítios).
+- **Aviso do scanner** junto da explicação do z aj.: sem calibração, ele pode sair mais baixo do que deveria.
+
+### Validação (`docs/validacao/normas_vic.md`)
+- A correlação mediana do z com o tamanho da cabeça cai de 0,50 para 0,00 (ampliada) e de 0,53 para 0,00 (CC0).
+- Limitação: em centro não visto, z aj. < −2 em 4,6% das medidas globais e subcorticais, contra 3,5% no z (esperado
+  2,3%). O excesso vem quase todo de um centro (DLBS: 9,6% contra 5,4%; demais: 3,2% contra 3,0%).
+- Não verificado: 80 anos ou mais em outros scanners, atrofia acentuada e hidrocefalia.
+
 ## [2.22.0] — 2027-01-01
 
 **Relatório em PDF que cabe na página.** Pedido de Pedro (01/01/2027): tudo dentro da página, sem perder informação.

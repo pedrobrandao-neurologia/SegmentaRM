@@ -233,7 +233,7 @@ export async function testeLayout () {
     R.ok(!/,superficie,/.test(csv) && /,espessura_volumetrica,/.test(csv) && /,nota_metodologica,/.test(csv), 'CSV com espessura + nota metodológica, sem malha')
     R.ok(/volume_rigido_mm3,metodo_volume/.test(csv.split('\r\n')[0]), 'CSV com volume rígido de auditoria e método')
     R.ok(/,z_assimetria,/.test(csv.split('\r\n')[0]), 'CSV com coluna de z da assimetria')
-    R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3$/.test(csv.split('\r\n')[0]) && /,CUCA,/.test(csv), 'CSV com z, percentil e IC das normas CUCA')
+    R.ok(/,norma,z,percentil,ic90_z_inf,ic90_z_sup,mediana_esperada_mm3,z_ajustado_vic,percentil_ajustado_vic,ic90_z_ajustado_inf,ic90_z_ajustado_sup$/.test(csv.split('\r\n')[0]) && /,CUCA,/.test(csv), 'CSV com z, percentil e IC das normas CUCA, e o z ajustado depois das colunas de antes')
     const json = JSON.parse((await dl('json')).toString('utf8'))
     R.ok(json.superficie == null && json.espessura_volumetrica && /VOLUMÉTRICO/.test(json.espessura_volumetrica.aviso_metodologico), 'JSON sem malha; espessura com aviso')
     // comparação com exame anterior: o JSON deste exame, com uma medida 10% maior e 2 anos a menos, como "anterior"

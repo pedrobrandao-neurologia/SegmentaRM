@@ -51,4 +51,15 @@ L <- c(sprintf("## Amostra %s", ROT), "",
   linhaQ(sprintf("Todas as %d medidas, sem ajuste", length(unique(so$fenotipo))), so, "z.app"), linhaQ("Todas, ajustado", so, "z.aj"), "",
   sprintf("Correlação mediana do z com o tamanho da cabeça: %s sem ajuste, %s com ajuste.", br(cors[1], 2), br(cors[2], 2)), "",
   sprintf("Diferença entre o z ajustado e o z: mediana absoluta %s; em 95%% dos casos, até %s.", br(median(abs(dif)), 2), br(quantile(abs(dif), .95), 2)), "")
+# 3. o excesso de z baixo vem de um sítio? O sítio com maior aumento de z < −2, por idade, contra os demais
+# (análise posterior aos resultados: descreve, não testa)
+m$idade <- d$idade[match(m$id, d$id)]; g1 <- m[m$fam == "Globais e subcorticais", ]
+exc <- tapply((g1$z.aj < -2) - (g1$z.app < -2), g1$sitio, sum); alvo <- names(which.max(exc))
+g1$fx <- cut(g1$idade, c(0, 40, 60, 70, 80, 120), right = FALSE, labels = c("< 40", "40–59", "60–69", "70–79", "≥ 80"))
+linhaS <- function(x, nome, k) sprintf("| %s | %s | %d | %s | %s | %s%% | %s%% |", nome, k, length(unique(x$id)), br(mean(x$z.app), 2), br(mean(x$z.aj), 2), br(100 * mean(x$z.app < -2)), br(100 * mean(x$z.aj < -2)))
+L <- c(L, "### De onde vem o excesso de z baixo", "",
+  sprintf("Sítio com o maior aumento de z < −2 nas medidas globais e subcorticais: `%s`. Tabela por idade, contra todos os outros sítios juntos.", alvo), "",
+  "| Sítio | Idade | Pessoas | z médio, sem ajuste | z médio, ajustado | z < −2, sem ajuste | z < −2, ajustado |", "|---|---|---|---|---|---|---|",
+  unlist(lapply(c(TRUE, FALSE), function(eh) { x <- g1[(g1$sitio == alvo) == eh, ]; nome <- if (eh) alvo else "demais"
+    c(vapply(levels(g1$fx), function(k) linhaS(x[x$fx == k, ], nome, k), ""), linhaS(x, nome, "todas")) })), "")
 writeLines(L, SAIDA); cat(L, sep = "\n")
