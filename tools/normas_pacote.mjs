@@ -13,10 +13,10 @@ import { fileURLToPath } from 'node:url'
 import { relatorio } from './normas_ic.mjs'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export const CONTROLADAS = ['oasis1', 'oasis3', 'adni', 'hcpa']
+export const CONTROLADAS = ['oasis3', 'adni', 'hcpa']
 export const MIN_SITIO = 5
 // código de pessoa das três bases
-const CODIGO = /OAS3\d{4}|OAS1_\d{4}|\d{3}_S_\d{4}|HCA\d{7}/
+const CODIGO = /OAS3\d{4}|\d{3}_S_\d{4}|HCA\d{7}/
 
 /** problemas que impedem o arquivo de sair (lista vazia = pode) */
 export function problemas (normas, manifestos) {
