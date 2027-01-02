@@ -9,7 +9,8 @@ validação na doença de Alzheimer**.
 OpenNeuro ds007857 (CC0). Grupo do `participants.tsv`, da avaliação neuropsicológica do estudo: CCL (`MCI`) e controles
 (`CN`), 60 anos ou mais, um T1 por pessoa pela mesma regra nos dois grupos. Não há biomarcador de Alzheimer.
 
-- **Análise principal:** só exames feitos depois da atualização do aparelho: 51 com CCL e 157 controles.
+- **Análise principal:** só exames feitos depois da atualização do aparelho: 51 com CCL e 157 controles (156 com a
+  regra da seção 8).
 - Fora dela: 1 pessoa com CCL sem informação do aparelho e 77 controles de antes da atualização (só na análise 5c).
 - 1 pessoa com demência de Alzheimer: fora.
 
@@ -48,7 +49,8 @@ e. Correlação de Spearman entre o z do hipocampo e o MoCA, em cada grupo.
 ## 6. Qualidade e falhas
 
 Todo exame medido entra, inclusive os com aviso de qualidade; conta-se quantos são. A análise principal é repetida sem
-eles. Exame que não puder ser medido é relatado.
+eles. Exame que não puder ser medido é relatado. Arquivo com o brilho estourado (ver seção 8) conta como
+falha: fica fora da AUC e é relatado por grupo.
 
 ## 7. Limites previstos
 
@@ -57,4 +59,6 @@ Alzheimer, e uma AUC alta não diz que funciona. Um só aparelho. Grupos com ida
 
 ## 8. Desvios
 
-Nenhum até aqui.
+| Data | O que mudou | Motivo | Antes ou depois de ver os dados |
+|---|---|---|---|
+| 02/01/2027 | Arquivo com brilho estourado (valores de −32768 a 32767 e volume de hipocampo nulo) fica fora da AUC e é contado como falha, nos dois grupos | Um controle (sub-mindo311) veio assim da base, nos dois T1; a segmentação falhou e o QC deu 0 | Antes de medir os exames de CCL; depois de ver esse controle |

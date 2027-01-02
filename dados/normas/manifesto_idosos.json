@@ -7345,7 +7345,7 @@
 "fabricante": "GE",
 "modelo": "Discovery MR750",
 "campo": 3,
-"ajuste": true,
+"ajuste": false,
 "licenca": "CC0",
 "url": "https://s3.amazonaws.com/openneuro.org/ds007857/sub-mindo311/ses-placebo/anat/sub-mindo311_ses-placebo_T1w.nii.gz"
 },

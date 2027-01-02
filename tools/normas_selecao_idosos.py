@@ -35,6 +35,10 @@ BASES = {
                      saude='README: sem doença neurológica ou psiquiátrica'),
 }
 
+# medidos, mas fora do ajuste: o arquivo publicado tem o brilho estourado (inteiro de 16 bits; fundo em -32768 e couro
+# cabeludo que dá a volta para valores positivos), nos dois T1 da pessoa, e a segmentação falha (hipocampo = 0, QC = 0)
+FORA_DO_AJUSTE = {'ds007857_sub-mindo311'}
+
 
 def candidatos(pasta, ds, b):
     ks = set(listar(pasta, ds)); p = participantes(pasta, ds); fora = {}; out = []
@@ -75,7 +79,7 @@ def main():
         b = BASES[o['base']]
         out.append(dict(id=f"{o['base']}_{o['sujeito']}", base=o['base'], sujeito=o['sujeito'], sitio=o['sitio'], idade=o['idade'], sexo=o['sexo'],
                         fabricante=s.get('Manufacturer') or b.get('fabricante'), modelo=s.get('ManufacturersModelName') or b.get('modelo'),
-                        campo=s.get('MagneticFieldStrength') or b.get('campo'), ajuste=b.get('ajuste', True), licenca='CC0', url=f"{S3}/{o['chave']}"))
+                        campo=s.get('MagneticFieldStrength') or b.get('campo'), ajuste=b.get('ajuste', True) and f"{o['base']}_{o['sujeito']}" not in FORA_DO_AJUSTE, licenca='CC0', url=f"{S3}/{o['chave']}"))
     json.dump(out, open(a.saida, 'w'), indent=0, ensure_ascii=False, allow_nan=False)
     d = pd.DataFrame(out); d['faixa'] = pd.cut(d.idade, [60, 70, 80, 200], right=False, labels=['60-69', '70-79', '80+'])
     print(pd.crosstab(d.sitio, d.faixa, margins=True).to_string())
