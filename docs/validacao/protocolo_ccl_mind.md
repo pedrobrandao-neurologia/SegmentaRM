@@ -62,3 +62,21 @@ Alzheimer, e uma AUC alta não diz que funciona. Um só aparelho. Grupos com ida
 | Data | O que mudou | Motivo | Antes ou depois de ver os dados |
 |---|---|---|---|
 | 02/01/2027 | Arquivo com brilho estourado (valores de −32768 a 32767 e volume de hipocampo nulo) fica fora da AUC e é contado como falha, nos dois grupos | Um controle (sub-mindo311) veio assim da base, nos dois T1; a segmentação falhou e o QC deu 0 | Antes de medir os exames de CCL; depois de ver esse controle |
+
+## 9. Detalhes da análise
+
+Escritos em 02/01/2027, **antes de medir os exames de CCL** e sem calcular z ou volume por grupo. O texto acima deixava
+estes pontos em aberto. A análise está em `tools/ccl_mind_analise.mjs`, conferida com dados simulados
+(`tests/unit/ccl_mind_analise.test.mjs`).
+
+- **Aviso de qualidade:** nota de qualidade da imagem diferente de A, aviso no registro do VIC ou algum grupo de
+  estruturas em alerta no controle de qualidade.
+- **Exame com aviso no VIC:** fica fora só das análises que usam o VIC (5c, z ajustado, e 5d), como no app.
+- **Volume cerebral total:** córtex mais substância branca cerebral (`TCV` das normas).
+- **Ocupação hipocampal:** z do app, média dos dois lados, com `referencia_mesmo_metodo_ampliada.json`.
+- **5a, z centrado:** z menos a média dos controles do aparelho; cada controle é centrado pelas outras nove partes.
+- **5c, regressão:** z do hipocampo por grupo, idade e sexo (diferença de z entre grupos). Também a AUC do resíduo por
+  idade e sexo, com a reta ajustada só nos controles e cada controle previsto sem ele mesmo.
+- **5d:** mesmo resíduo, para o volume dos dois hipocampos dividido pelo VIC.
+- **IC das AUC secundárias:** o mesmo bootstrap da principal. Spearman: IC pela transformação de Fisher.
+- **MoCA:** `participants.tsv` público da base.
