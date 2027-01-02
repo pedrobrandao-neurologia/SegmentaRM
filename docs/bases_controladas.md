@@ -1,4 +1,4 @@
-# Normas com OASIS-3, ADNI e HCP-Aging: passo a passo
+# Normas com OASIS-1, OASIS-3, ADNI e HCP-Aging: passo a passo
 
 Para quem aceitou os termos dessas bases. **Tudo roda no seu computador.** Só sai dele a pasta `pacote/`, com
 coeficientes e contagens, depois de conferida por programa.
@@ -27,6 +27,7 @@ inteiro antes de aceitar: só você pode aceitá-lo.
 |---|---|---|
 | **HCP-Aging / AABC** | Cadastro no BALSA, com e-mail acadêmico | Não comercial. Trabalho derivado só "sob os mesmos termos": **pergunte ao AABC se coeficientes de normas podem ir num app público**, e guarde a resposta |
 | **ADNI** | Pedido na LONI IDA, cerca de 2 semanas | Resumos podem ser publicados; dado por pessoa, não. Restrição a ferramentas de IA (item 4 e Apêndice A). Manuscrito passa antes pelo comitê |
+| **OASIS-1** | Formulário em sites.wustl.edu/oasisbrains, aberto em 31/12/2026 | Só pesquisa não comercial; só a pessoa autorizada acessa. 18 a 96 anos, 1,5 T |
 | **OASIS-3** | Pedidos fechados pelo recesso; notícias em 2027 | Só pesquisa acadêmica não comercial; só a pessoa autorizada acessa; destruir os dados ao fim |
 
 ## 3. Preparar o computador
@@ -79,6 +80,17 @@ python3 tools/normas_local.py --oasis3 /dados/oasis3 --tabelas /dados/oasis3/tab
   --priorizar-idade 80 --saida $W/manifestos/oasis3.json
 ```
 
+**OASIS-1** (os discos descompactados e a planilha `oasis_cross-sectional` salva como CSV):
+
+```bash
+python3 tools/normas_local.py --oasis1 /dados/oasis1 --planilha /dados/oasis1/oasis_cross-sectional.csv \
+  --nifti $W/oasis1_nifti --saida $W/manifestos/oasis1.json
+```
+
+As imagens vêm num formato antigo, sem orientação. O script grava cópias em NIfTI com a orientação fixa usada pelo
+conversor do Clinica. **Confira a olho, em 2 ou 3 exames, se a orientação está certa antes de medir todos.** OASIS-1 e
+OASIS-3 podem ter pessoas em comum, sem código que as ligue: prefira usar só uma (`BASES="oasis3 …"`).
+
 O que cada modo aceita e recusa está no início de `tools/normas_local.py`.
 
 ## 5. Rodar
@@ -91,8 +103,8 @@ bash tools/bases_controladas.sh $W            # tudo; pode parar e rodar de novo
 
 - `PARALELO=2` mede com dois processos, se houver memória.
 - Dá para rodar com uma base só e repetir quando chegar outra: o que já foi medido é reaproveitado.
-- **Agradecimentos:** antes do fim, copie para `$W/agradecimentos.json` o texto exigido pelo termo do ADNI e do
-  HCP-Aging, palavra por palavra. Sem ele o pacote não sai. O do OASIS-3 já está no código.
+- **Agradecimentos:** antes do fim, copie para `$W/agradecimentos.json` o texto exigido pelo termo do OASIS-1, do
+  ADNI e do HCP-Aging, palavra por palavra. Sem ele o pacote não sai. O do OASIS-3 já está no código.
 
 ## 6. O resultado
 
@@ -107,11 +119,12 @@ bash tools/bases_controladas.sh $W            # tudo; pode parar e rodar de novo
 ## 7. Limites
 
 - Cobre os volumes do SynthSeg. Parcelas do córtex, cerebelo e medula continuam com as normas atuais.
-- "Saudável" não é igual nas três: OASIS-3 usa CDR 0; ADNI, diagnóstico CN; HCP-Aging recruta envelhecimento típico, sem
+- "Saudável" não é igual em todas: OASIS-1 e OASIS-3 usam CDR 0 (no OASIS-1, quem tem menos de 60 anos entra sem CDR); ADNI, diagnóstico CN; HCP-Aging recruta envelhecimento típico, sem
   diagnóstico no manifesto. Parte dos idosos sem sintomas tem Alzheimer pré-clínico.
 - Testado só com pastas e números fictícios e com o T1 público de exemplo. **Nada foi testado com dados reais dessas
   bases**, nem em macOS.
 
 Referências (conferidas no PubMed): Petersen RC et al. *Neurology*. 2010;74(3):201-209.
 [doi:10.1212/WNL.0b013e3181cb3e25](https://doi.org/10.1212/WNL.0b013e3181cb3e25). Bookheimer SY et al. *Neuroimage*.
-2019;185:335-348. [doi:10.1016/j.neuroimage.2018.10.009](https://doi.org/10.1016/j.neuroimage.2018.10.009).
+2019;185:335-348. [doi:10.1016/j.neuroimage.2018.10.009](https://doi.org/10.1016/j.neuroimage.2018.10.009). OASIS-1:
+[doi:10.1162/jocn.2007.19.9.1498](https://doi.org/10.1162/jocn.2007.19.9.1498).

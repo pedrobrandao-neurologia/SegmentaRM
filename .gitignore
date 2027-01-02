@@ -10,6 +10,9 @@ docs/poster/*_previa.png
 *OAS3[0-9]*
 OASIS3_*.csv
 manifesto_oasis3*.json
+manifesto_oasis1*.json
+resultados_oasis1*
+oasis_cross-sectional*
 manifesto_adni*.json
 manifesto_hcpa*.json
 resultados_oasis3*
