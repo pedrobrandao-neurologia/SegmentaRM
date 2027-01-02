@@ -1,6 +1,7 @@
 # Proposta: validação de critério na doença de Alzheimer (DA × controles)
 
-Avaliação de viabilidade de 02/01/2027, a pedido de Pedro. **Nada foi executado.** O que não foi conferido está escrito
+Avaliação de viabilidade de 02/01/2027, a pedido de Pedro. **Reserva das bases e ensaio com o MiND autorizados por Pedro no mesmo dia (DEC-41);
+protocolo do ensaio em `docs/validacao/protocolo_ccl_mind.md`.** O que não foi conferido está escrito
 como "não verificado".
 
 ## 1. Resposta
@@ -26,8 +27,8 @@ não verificado).
 
 ## 3. Cuidado com a independência
 
-O OASIS-1 estava previsto para as **normas**. Os controles dele não podem servir às normas e à validação. Proposta:
-**reservar OASIS-1 e MIRIAD inteiros para a validação.** Os controles do MiND estão nas normas em preparo; o ensaio com
+O OASIS-1 estava previsto para as **normas**. Os controles dele não podem servir às normas e à validação. Decidido:
+**OASIS-1 e MIRIAD inteiros reservados para a validação.** O OASIS-3 pode ter pessoas do OASIS-1, sem código que as ligue. Os controles do MiND estão nas normas em preparo; o ensaio com
 eles usa as normas publicadas hoje, que não os incluem, ou uma norma ajustada sem o MiND.
 
 ## 4. Desenho

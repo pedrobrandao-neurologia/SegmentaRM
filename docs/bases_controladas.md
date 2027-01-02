@@ -1,5 +1,9 @@
 # Normas com OASIS-1, OASIS-3, ADNI e HCP-Aging: passo a passo
 
+> **OASIS-1 fora das normas (02/01/2027, DEC-41).** Ele e o MIRIAD estão reservados para a validação na doença de
+> Alzheimer, e o roteiro das normas o recusa. O OASIS-3 pode ter pessoas do OASIS-1, sem código que as ligue: **decidir
+> antes de usá-lo nas normas.**
+
 Para quem aceitou os termos dessas bases. **Tudo roda no seu computador.** Só sai dele a pasta `pacote/`, com
 coeficientes e contagens, depois de conferida por programa.
 

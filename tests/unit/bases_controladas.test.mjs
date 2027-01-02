@@ -104,6 +104,15 @@ test('roteiro: recusa pasta de trabalho dentro do repositório e trabalho sem ma
   const s = roda(path.join(TMP, 'trabalho')); assert.equal(s.status, 1); assert.match(s.stdout, /nenhum manifesto/)
 })
 
+test('roteiro: o OASIS-1, reservado para a validação, não entra nas normas', () => {
+  const w = path.join(TMP, 'trabalho_oasis1'); fs.mkdirSync(path.join(w, 'manifestos'), { recursive: true })
+  fs.writeFileSync(path.join(w, 'manifestos/oasis1.json'), JSON.stringify([{ id: 'x', base: 'oasis1', sujeito: 'x', arquivo: '/nada' }]))
+  const roda = (env) => spawnSync('bash', [path.join(RAIZ, 'tools/bases_controladas.sh'), w, 'conferir'], { encoding: 'utf8', env: { ...process.env, BASES: '', ...env } })
+  const r = roda({}); assert.equal(r.status, 1); assert.match(r.stdout, /OASIS-1 deixado de fora/); assert.match(r.stdout, /nenhum manifesto/)
+  const s = roda({ BASES: 'oasis1' }); assert.equal(s.status, 1); assert.match(s.stdout, /reservado para a validação/)
+  assert.doesNotMatch(roda({ BASES: 'oasis1', OASIS1_NAS_NORMAS: 'sim' }).stdout, /reservado/)
+})
+
 test('largura do IC: compara só as medidas presentes nos dois arquivos', () => {
   const A = JSON.parse(fs.readFileSync(path.join(RAIZ, 'models/normative/normas_segmentarm_ampliadas.json'), 'utf8'))
   // o mesmo ajuste com menos medidas não estreita intervalo nenhum
