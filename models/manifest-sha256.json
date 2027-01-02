@@ -1,5 +1,5 @@
 {
- "gerado": "2027-01-01",
+ "gerado": "2027-01-02",
  "componentes": {
   "synthseg1": {
    "descricao": "SynthSeg 1.0 (pesos tfjs convertidos do synthseg_1.0.h5 oficial)",
@@ -232,6 +232,26 @@
     {
      "arquivo": "models/normative/normas_parcelas_ampliadas.json",
      "sha256": "aee162e0fcf93756e090a6de362fd17018e1c0e9954ba510abd657d363f32f93"
+    }
+   ]
+  },
+  "normas_vic": {
+   "descricao": "Normas CUCA com o tamanho da cabeça (ln VIC na média): 127 volumes globais, subcorticais, de parcelas, lobos e cerebelo, para o z ajustado; bases abertas CC0",
+   "sha256": "27f92a086febb6b320b2bf75b1375a3ae905c1bf974422377036477a610c2846",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_vic.json",
+     "sha256": "f5ea163937bfe146e9cb80ede8a872df51f1a500dab207dd7a16aa61aeb7dbdd"
+    }
+   ]
+  },
+  "normas_vic_ampliadas": {
+   "descricao": "Normas CUCA com o tamanho da cabeça, amostra ampliada: bases CC0 + 1000 Functional Connectomes (uso não comercial)",
+   "sha256": "e5504f4f3d73521bf7ee88b71633c57bc1505f9bb334e5eb02c7e2f93b1385b6",
+   "arquivos": [
+    {
+     "arquivo": "models/normative/normas_vic_ampliadas.json",
+     "sha256": "044dc13b82fc8f69c37cd8b4cd38d9e0657716cb466e3b18a944aa95ae78530c"
     }
    ]
   },

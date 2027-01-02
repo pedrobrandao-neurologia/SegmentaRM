@@ -1,6 +1,6 @@
 # Validação das normas com o tamanho da cabeça (z ajustado)
 
-Situação: **não publicado no app**. Os arquivos estão em `dados/normas_vic/`; a coluna "z aj." continua desligada (`NORMAS_VIC_NO_APP = false` em `lib/versao.js`) até a decisão de Pedro (DEC-40).
+Situação: publicado na 2.23.0, com aviso sobre o scanner, por decisão de Pedro (DEC-40). O z ajustado é só informativo. Normas em `models/normative/normas_vic*.json`; z de cada controle em `dados/normas_vic/`.
 
 Modelo: o das normas em uso mais ln(VIC) na média (`docs/validacao/vic_ajuste.md`, DEC-39). Cada controle é avaliado com as normas ajustadas sem o sítio dele, sem calibração do scanner.
 
@@ -9,6 +9,7 @@ Modelo: o das normas em uso mais ln(VIC) na média (`docs/validacao/vic_ajuste.m
 - **O efeito do tamanho da cabeça some.** A correlação mediana do z com o VIC cai de 0,50 para 0,00 (ampliada) e de 0,53 para 0,00 (CC0).
 - **O z ajustado marca mais valores baixos que o z em uso.** Nas medidas globais e subcorticais, z < −2 em 4,6% contra 3,5% (ampliada) e 5,6% contra 4,3% (CC0). O esperado é 2,3%.
 - **O excesso vem quase todo de um sítio, o DLBS**, em todas as idades, inclusive abaixo de 40 anos. Isso aponta para o scanner, não para a idade: o cérebro total do DLBS fica em média em z −0,1 sem ajuste e −0,9 com ajuste, ou seja, lá o VIC medido é grande para o cérebro. Nos demais sítios juntos, a proporção quase não muda (3,0% contra 3,2%; 2,8% contra 2,7%).
+- **Não é só o DLBS.** Na ampliada, o ICBM (80 pessoas) também sobe, de 2,3% para 5,9%; outros sítios descem, e no conjunto quase se compensam.
 - **Consequência:** num scanner não calibrado que se comporte como o do DLBS, o z ajustado sai mais baixo do que deveria. Não há como saber, sem controles do próprio scanner, se é o caso.
 
 ## Limitações

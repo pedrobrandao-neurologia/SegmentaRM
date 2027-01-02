@@ -2986,7 +2986,7 @@ function normOpts () {
 function fmtZs (z, d = 2) { return (z == null || !isFinite(z) ? '—' : Math.abs(z) < 0.5 * 10 ** -d ? (0).toFixed(d) : (z >= 0 ? '+' : '−') + Math.abs(z).toFixed(d)).replace('.', ',') }
 
 // z ajustado pelo tamanho da cabeça (coluna ao lado do z); não marca nem gera alerta
-const TH_Z_AJUSTADO = '<th class="num" title="O mesmo z, comparado a pessoas com o mesmo tamanho de cabeça (VIC). É informativo: as marcações, os alertas e a correção de Holm usam o z ao lado.">z aj.</th>'
+const TH_Z_AJUSTADO = '<th class="num" title="O mesmo z, comparado a pessoas com o mesmo tamanho de cabeça (VIC). É informativo: as marcações, os alertas e a correção de Holm usam o z ao lado. Sem calibração do scanner, pode sair mais baixo do que deveria.">z aj.</th>'
 const celulaZAjustado = (a) => `<td class="num${a && a.extrapolacao ? ' fraco' : ''}"${a && a.ic90 ? ` title="IC 90%: ${fmtZs(a.ic90[0], 1)} a ${fmtZs(a.ic90[1], 1)}"` : ''}>${a ? fmtZs(a.z) : '—'}</td>`
 
 function renderNorms () {
@@ -3101,7 +3101,7 @@ function renderNorms () {
         (ppv.centis ? ' ' + fraseCentisParcelas(ppv.centis, comEsp) : ''))
     }
     else partes.push('As normas são de volumes FreeSurfer; o paciente é medido com outra ferramenta — sem a recentragem pelo método (controles do mesmo SynthSeg) ou a calibração do sítio, os z podem ter viés sistemático. z em cinza: idade na borda da norma. IC 90%: erro de medida (entre scanners enquanto o sítio não estiver calibrado) + recentragem + calibração; não inclui a incerteza do próprio modelo normativo.')
-    if (comAj) partes.push(`z aj. = o mesmo z ajustado pelo tamanho da cabeça (VIC ${Math.round(state.icv.vic_mm3 / 1000)} cm³): compara o exame a pessoas com cabeça do mesmo tamanho. É informativo; marcações e alertas usam o z sem ajuste (validação em ${n.ajusteCabeca.validacao}).`)
+    if (comAj) partes.push(`z aj. = o mesmo z ajustado pelo tamanho da cabeça (VIC ${Math.round(state.icv.vic_mm3 / 1000)} cm³): compara o exame a pessoas com cabeça do mesmo tamanho. É informativo; marcações e alertas usam o z sem ajuste. Atenção ao scanner: ${n.ajusteCabeca.aviso} Validação em ${n.ajusteCabeca.validacao}.`)
     else if (n.ajusteCabeca && n.ajusteCabeca.motivo) partes.push(`Sem z ajustado pelo tamanho da cabeça: ${n.ajusteCabeca.motivo}.`)
     note.hidden = false
     note.textContent = partes.join(' ')
